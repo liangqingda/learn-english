@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 315,
+  "revision": 316,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1293,6 +1293,33 @@
       ],
       "first_learned_at": "2026-11-19T07:54:43+08:00",
       "last_learned_at": "2026-11-19T07:54:43+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:knock-over": {
+      "id": "phrases:knock-over",
+      "category": "phrases",
+      "key": "knock-over",
+      "status": "learning",
+      "title": "knock over：碰倒、撞翻（口语也指撞倒人；美式俚语指抢劫）",
+      "explanation": "knock over 是「knock + over」的可分短语动词，核心义是外力使直立的东西倒下：knock over a cup / a vase / a bike。用于人时指把人撞倒，美式常说 The car knocked him over，英式更常说 knock sb down。美式俚语里 knock over a bank / a store 指抢银行、抢店铺，带黑帮色彩。可分结构要求代词夹在中间：knock it over，不说 knock over it；名词可前可后：knock over the vase / knock the vase over。被动式 The vase was knocked over 常见。",
+      "source": "knock over",
+      "example": "I knocked over a glass of water while reaching for the phone.（我伸手去拿手机时碰倒了一杯水）",
+      "tags": [
+        "ame-slang",
+        "phrasal-verb",
+        "register",
+        "separable"
+      ],
+      "first_learned_at": "2026-11-25T07:25:58+08:00",
+      "last_learned_at": "2026-11-25T07:25:58+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
