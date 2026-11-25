@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 312,
+  "revision": 317,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -116,6 +116,31 @@
       ],
       "first_learned_at": "2026-11-08T16:21:04+08:00",
       "last_learned_at": "2026-11-08T16:21:04+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:asphalt": {
+      "id": "vocabulary:asphalt",
+      "category": "vocabulary",
+      "key": "asphalt",
+      "status": "learning",
+      "title": "asphalt：沥青，重音在第一音节",
+      "explanation": "asphalt 指铺路用的沥青，也指铺了沥青的路面；美式日常口语里同义常说 blacktop（a blacktop lot），asphalt 更偏正式和技术说法。作动词是“给…铺沥青”。重音固定在第一音节：美式 /ˈæs.fɔːlt/，英式 /ˈæs.fælt/，不是 as-PHALT；重音一挪，在美剧里就对不上听到的词。词源是希腊语 ásphalton（天然沥青），经拉丁语、法语进入英语。",
+      "source": "Parking space is just a piece of asphalt.",
+      "example": "The lot was repaved with fresh asphalt last summer.",
+      "tags": [
+        "pronunciation",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-11-26T07:48:02+08:00",
+      "last_learned_at": "2026-11-26T07:48:02+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

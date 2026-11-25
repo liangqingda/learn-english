@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 316,
+  "revision": 317,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1746,6 +1746,31 @@
       ],
       "first_learned_at": "2026-11-23T07:46:05+08:00",
       "last_learned_at": "2026-11-23T07:46:05+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:parking-space": {
+      "id": "phrases:parking-space",
+      "category": "phrases",
+      "key": "parking-space",
+      "status": "learning",
+      "title": "parking space：划好的车位，与 spot / lot / garage 的分工",
+      "explanation": "parking space 指一块划好、可以单独占用或出租的停车位，常见于租售、规划、标价语境；日常口语更常说 parking spot，强调“这一格”。整片停车场是 parking lot（美式），室内的多层停车楼是 parking garage，英式停车场多说 car park。parking space 是可数名词，标准书面句里要带冠词或写成复数；口语、标题里偶尔省掉冠词，但不该当默认写法。",
+      "source": "Parking space is just a piece of asphalt.",
+      "example": "A parking space downtown rents for three hundred dollars a month.",
+      "tags": [
+        "collocation",
+        "parking"
+      ],
+      "first_learned_at": "2026-11-26T07:48:02+08:00",
+      "last_learned_at": "2026-11-26T07:48:02+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

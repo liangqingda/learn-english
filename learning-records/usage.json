@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 307,
+  "revision": 318,
   "category": "usage",
   "records": {
     "usage:cannot-vs-cant": {
@@ -67,6 +67,32 @@
         }
       ],
       "key": "go-for-it-vs-go-ahead"
+    },
+    "usage:just-a-minimizer": {
+      "id": "usage:just-a-minimizer",
+      "category": "usage",
+      "key": "just-a-minimizer",
+      "status": "learning",
+      "title": "“is just a …”：把对方看重的东西降格成“不过是”",
+      "explanation": "just 放在系动词后、表语前时，把表语降格成“不过是…”，说话人并不认同对方给这个事物的价值。和 only 不同：only 中性陈述“仅仅、只有”，不带态度；nothing but 更重、更情绪化，常带怨气；merely 更书面、更像论证里的限定。轻视感靠重读点亮：重读 just 时贬低态度最明显，轻读的 just 仍可表“仅仅”，但整句会落成中性陈述，贬低意味基本消失。",
+      "source": "Parking space is just a piece of asphalt.",
+      "example": "A diploma is just a piece of paper.",
+      "tags": [
+        "nuance",
+        "register",
+        "tone"
+      ],
+      "first_learned_at": "2026-11-26T07:48:02+08:00",
+      "last_learned_at": "2026-11-26T07:49:58+08:00",
+      "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "usage:may-proceed-traffic-permission": {
       "id": "usage:may-proceed-traffic-permission",
