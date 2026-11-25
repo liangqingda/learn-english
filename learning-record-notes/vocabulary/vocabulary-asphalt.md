@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>—</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-11-26 07:47</td></tr>
-<tr><td>笔记更新时间</td><td>2026-11-26 07:50</td></tr>
+<tr><td>笔记更新时间</td><td>2026-11-26 07:56</td></tr>
 </table>
 
 ## 讲解
@@ -32,9 +32,8 @@
 
 🗣 **发音**：
 - 重音在第一音节：美式 /ˈæs.fɔːlt/，英式 /ˈæs.fælt/，不是 as-PHALT。
-- `a piece of asphalt` 里 `of` 通常弱读成 /əv/，口语还会再吞掉 /v/ 只剩 /ə/，`piece` 的 /s/ 与它连成 /ˈpiː.sə(v)/，听起来像 a piece a。
-  - of 吞掉之后，听感上是 piece 直接接下一个词；判断 of 还在只能靠语法和上下文，耳朵听不出来。
-- `of` 后面接元音时 /v/ 连过去，整串读 /ə.væs.fɔlt/，不是 of 独立一拍再起 asphalt。
+- `piece` 与 `of` 相连：of 弱读成 /əv/，常再吞掉 /v/ 只剩 /ə/，/s/ 连到它上面，读 /ˈpiː.sə(v)/，听起来像 a piece a。
+- `of` 与 `asphalt` 相连：/v/ 连到 /æ/ 上，读 /ə.væs.fɔlt/。
 
 🧱 **举一反三**：
 - The whole lot is a slab of asphalt and nothing else.（整片场地就是一块光秃秃的沥青地）
