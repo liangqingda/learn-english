@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 317,
+  "revision": 319,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2088,6 +2088,34 @@
       "mastered_at": null,
       "review_history": [],
       "key": "steaming-forests-nature-writing"
+    },
+    "phrases:step-on-it": {
+      "id": "phrases:step-on-it",
+      "category": "phrases",
+      "key": "step-on-it",
+      "status": "learning",
+      "title": "step on it：催人快点、赶紧行动（字面是踩油门）",
+      "explanation": "固定祈使表达，意为「快点／加速／赶紧办」。it 没有前文先行词，指的正是油门踏板，所以整句等于「踩上去」，用来催车速，也扩大到催进度。语气很直接，对平级、队友、司机说自然，对上级或客户要软化（Could you step on it? / We're a bit pressed for time）。变体 step on the gas 更完整、更明确指车；英式同级说法是 put your foot down；只催时间、不涉及速度时更常说 hurry up / get a move on。发音上 step 的 /p/ 与 on 连读，on 与 it 也连成一串，it 的词尾 t 常不除阻。字面用法（真踩到某物）与习语义并存，靠语境区分。",
+      "source": "用户输入：step on it",
+      "example": "We're going to miss the train—step on it!",
+      "tags": [
+        "american-english",
+        "idiom",
+        "imperative",
+        "informal",
+        "register"
+      ],
+      "first_learned_at": "2026-12-04T08:54:37+08:00",
+      "last_learned_at": "2026-12-04T08:54:37+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:stock-market-crash": {
       "id": "phrases:stock-market-crash",
