@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 318,
+  "revision": 320,
   "category": "usage",
   "records": {
     "usage:cannot-vs-cant": {
@@ -284,6 +284,33 @@
           "new_status": "learning"
         }
       ]
+    },
+    "usage:step-on-it-to-superior-soften": {
+      "id": "usage:step-on-it-to-superior-soften",
+      "category": "usage",
+      "key": "step-on-it-to-superior-soften",
+      "status": "learning",
+      "title": "对上级催进度：加 please 仍是命令，要换成问句",
+      "explanation": "同一件「快一点」的事，说法不同，权力关系就不同。祈使句 Step on it / Please step on it 的主语是 you，等于在指挥对方，对平级、队友、司机没问题，对上级或客户就成了越位；Please 只补礼貌，不改变命令句式。真正软化的做法是换成问句或把压力放在事情上：Could you speed this up? / Would you mind getting this to me a bit sooner? / We're a bit pressed for time on this—can we pull it forward? 这样请求的对象还是对方，但选择权留给了对方。",
+      "source": "对部门总监说：Please step on it. we need the numbers now.",
+      "example": "Could you speed this up? We need the numbers now.",
+      "tags": [
+        "imperative",
+        "politeness",
+        "register",
+        "workplace"
+      ],
+      "first_learned_at": "2026-12-04T09:00:10+08:00",
+      "last_learned_at": "2026-12-04T09:00:10+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "usage:tolerate-for-rules-not-bear": {
       "id": "usage:tolerate-for-rules-not-bear",

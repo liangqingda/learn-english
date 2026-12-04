@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 315,
+  "revision": 320,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -790,6 +790,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "mean-that-object-clause"
+    },
+    "grammar:need-to-do-verb-pattern": {
+      "id": "grammar:need-to-do-verb-pattern",
+      "category": "grammar",
+      "key": "need-to-do-verb-pattern",
+      "status": "learning",
+      "title": "need 接动词要写 need to do，不能省 to",
+      "explanation": "need 作实义动词、后面接另一个动作时，要用 need to + 动词原形：we need to step on it。写成 we need step on it 是把 need 当情态动词用了，但情态动词只有 can/must/should 这一组，need 不在其中，所以必须带 to。只有在否定和疑问里才可能不带 to（You needn't worry / Need I say more?），而且那种用法很正式、偏英式，日常口语里一律 need to do。",
+      "source": "The customer needs the plan by 3:00, so we need step on it.",
+      "example": "The client needs the proposal by three, so we need to step on it.",
+      "tags": [
+        "modal-like-need",
+        "need",
+        "verb-pattern"
+      ],
+      "first_learned_at": "2026-12-04T09:00:10+08:00",
+      "last_learned_at": "2026-12-04T09:00:10+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:no-way-that-clause": {
       "id": "grammar:no-way-that-clause",

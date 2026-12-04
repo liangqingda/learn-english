@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 308,
+  "revision": 320,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -3659,6 +3659,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "los-angeles-english-place-name"
+    },
+    "errors:lowercase-after-period-new-sentence": {
+      "id": "errors:lowercase-after-period-new-sentence",
+      "category": "errors",
+      "key": "lowercase-after-period-new-sentence",
+      "status": "learning",
+      "title": "句号之后的第一个词要大写",
+      "explanation": "英语里句子是大小写的基本单位：句号、问号、感叹号结束一句，下一句的第一个字母必须大写。把两句写成一串小写（Please step on it. we need the numbers now.）属于标点后的书写错误，读起来像没断句。中间用逗号连接时才保持小写：Please step on it, we need the numbers now.",
+      "source": "Please step on it. we need the numbers now.",
+      "example": "Could you speed this up? We need the numbers now.",
+      "tags": [
+        "capitalization",
+        "punctuation",
+        "writing-mechanics"
+      ],
+      "first_learned_at": "2026-12-04T09:00:10+08:00",
+      "last_learned_at": "2026-12-04T09:00:10+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "errors:make-something-free-for-users": {
       "id": "errors:make-something-free-for-users",
