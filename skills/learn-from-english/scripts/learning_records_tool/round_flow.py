@@ -230,7 +230,8 @@ def write_note(note: dict[str, Any], repo_root: Path) -> dict[str, Any]:
         write_explanation(cli, note_file, explain, exists=exists)
         result["explain_written"] = True
 
-    block = f"# {date} {time} · {kind}\n\n{body.strip()}\n"
+    # 日期区块标题带固定图标：模板与校验器都以 `# 🗓 …` 为标准写法
+    block = f"# 🗓 {date} {time} · {kind}\n\n{body.strip()}\n"
     appended = run_note(cli, ["append", "--file", note_file, "--content-file", "-"], block)
     result["block"] = {
         "heading": appended.get("heading"),

@@ -179,7 +179,7 @@ class ReviewRoundTest(unittest.TestCase):
         self.assertEqual(payload["steps"], ["review", "note", "menu"])
         self.assertEqual(payload["review"]["review_count"], 1)
         self.assertEqual(
-            payload["note"]["block"]["heading"], "# 2026-11-16 21:30 · 复习"
+            payload["note"]["block"]["heading"], "# 🗓 2026-11-16 21:30 · 复习"
         )
         self.assertTrue(payload["note"]["explain_written"])
         self.assertTrue(payload["check_ok"])
@@ -197,7 +197,7 @@ class ReviewRoundTest(unittest.TestCase):
         payload = json.loads(second.stdout)
         self.assertTrue(payload["note"]["block"]["duplicate"])
         note = (self.repo / NOTE_FILE).read_text(encoding="utf-8")
-        self.assertEqual(note.count("# 2026-11-16 21:30 · 复习"), 1)
+        self.assertEqual(note.count("# 🗓 2026-11-16 21:30 · 复习"), 1)
 
     def test_retrying_the_same_payload_skips_the_explanation_writes(self) -> None:
         self.seed_record()
