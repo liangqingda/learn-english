@@ -24,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from note_icons import LEAD_EMOJI_CLASS, ensure_heading_icon  # noqa: E402
 from note_store import (  # noqa: E402
     DETAIL_TITLE_MAX,
     INDEX_TITLE,
@@ -317,9 +318,7 @@ KIND_PATTERN = "|".join(TEMPLATE["kinds"])
 # 校验前统一剥掉，`## 🎭 场景对话` 与 `## 场景对话` 才算同一个小节，固定标题
 # `## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题` / `# 🗓 …` 也按不带图标解析；
 # 正文里的 emoji（判定标记 ✅/⚠️/❌、正误对照）不在行首装饰位，不受影响。
-LEAD_EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
-)
+LEAD_EMOJI_RE = re.compile(LEAD_EMOJI_CLASS)
 SECTION_RE = re.compile(
     rf"^# (?:{LEAD_EMOJI_RE.pattern}\s*)?"
     rf"(\d{{4}}-\d{{2}}-\d{{2}}) (\d{{2}}:\d{{2}}) · ({KIND_PATTERN})\s*$"
@@ -383,10 +382,9 @@ QUIZ_SECTION = "本轮习题"
 BASE_SECTION = "基础信息"  # 旧版追踪信息的二级标题，迁移时删掉
 BASIC_SECTION = "基础信息"
 ROUND_SECTION = "本轮信息"
-# 固定标题的标准图标（`## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题` / `# 🗓 …`）：
-# 新写的照模板带，`--fix` 也用它把旧笔记补到同一套，写与不写都不影响解析
-FIXED_HEADING_ICONS = {"基础信息": "📋", "讲解": "📘", "本轮习题": "🧪"}
-ICON_FIX_NOTE = "给固定标题补上图标（📋 基础信息 / 📘 讲解 / 🧪 本轮习题 / 🗓 日期区块）"
+# 固定标题的标准图标（`## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题` / `# 🗓 …`）与
+# 菜单项小节的关键词映射都在 `note_icons` 里维护：写入器补图标、校验器判缺失共用同一份。
+ICON_FIX_NOTE = "给缺图标的标题补上图标（固定标题与菜单项小节，日期区块补 🗓）"
 TRACKING_SUMMARY = "追踪信息"  # 旧版轮次折叠块的 summary，迁移时改成 ROUND_SECTION
 SECTION2_RE = re.compile(
     r'^## (?!#|追踪)(\S.*?)(?:\s+<a id="(?:practice|round)-[^"]+"></a>)?\s*$'
@@ -1054,6 +1052,15 @@ def check(path: Path) -> list[dict]:
     for i, line in enumerate(lines):
         if re.match(r"^# ", line) and not SECTION_RE.match(line):
             add(i + 1, "一级标题只能写成 `# <YYYY-MM-DD HH:MM> · <复习|练习|套题>`：讲解是文件顶部的 `## 讲解` 小节，不是轮次区块；记录 ID 与知识点写进追踪表格")
+
+    # 1b. 标题必须带图标：日期区块补 🗓，固定标题用固定图标，菜单项小节按关键词映射取图标。
+    #     写入器落盘时已补齐；这里拦的是手写、旧笔记或其他写入路径留下的空图标。
+    for i, line in enumerate(lines):
+        if line.startswith("### ") or not (line.startswith("# ") or line.startswith("## ")):
+            continue
+        fixed = ensure_heading_icon(line)
+        if fixed != line:
+            add(i + 1, f"标题缺少图标：应为 `{fixed.strip()}`（`--fix` 会自动补上）")
 
     # 2. 区块标题
     sections = [(i + 1, m.group(1), m.group(2), m.group(3)) for i, line in enumerate(lines) if (m := SECTION_RE.match(line))]
@@ -2164,7 +2171,7 @@ def move_round_tables_under_quiz(lines: list[str]) -> tuple[list[str], bool]:
         while after < len(lines) and not lines[after].strip():
             after += 1
         section = SECTION2_RE.match(lines[after]) if after < len(lines) else None
-        if not section or section.group(1).strip() != QUIZ_SECTION:
+        if not section or section_key(section.group(1)) != QUIZ_SECTION:
             index += 1
             continue
         table_block = lines[probe : close + 1]
@@ -2215,24 +2222,14 @@ def reorder_block_sections(lines: list[str]) -> tuple[list[str], bool]:
     return output, changed
 
 
-def _with_fixed_heading_icon(line: str) -> str:
-    """给固定标题补上标准图标：`## 讲解` → `## 📘 讲解`、`# 2026-… · 复习` → `# 🗓 …`。
+def _with_heading_icon(line: str) -> str:
+    """给缺图标的标题补图标：`## 讲解` → `## 📘 讲解`、`# 2026-… · 复习` → `# 🗓 …`。
 
-    只补这四类固定标题，菜单项标题、题干和其他行一律不动；已带图标的原样返回，
-    所以重复跑 `--fix` 是幂等的。
+    固定标题与菜单项小节同一套：固定标题取固定图标，菜单项小节按 `note_icons`
+    的关键词映射取图标。已带图标的原样返回，所以重复跑 `--fix` 是幂等的；
+    `### ` 题目行与正文不受影响。
     """
-    stripped = line.strip()
-    if stripped.startswith("## "):
-        anchor = INLINE_ANCHOR_RE.search(stripped)
-        body = stripped[: anchor.start()] if anchor else stripped
-        tail = stripped[anchor.start() :] if anchor else ""
-        title = section_key(body)
-        name = title[3:] if title.startswith("## ") else title
-        icon = FIXED_HEADING_ICONS.get(name)
-        return f"## {icon} {name}{tail}" if icon else line
-    if SECTION_RE.match(stripped) and not LEAD_EMOJI_RE.match(stripped[2:]):
-        return f"# 🗓 {stripped[2:]}"
-    return line
+    return ensure_heading_icon(line)
 
 
 def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
@@ -2571,8 +2568,8 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
         fixes.append("按真实习题小节重建隐藏锚点与文件级索引块")
         output = indexed.rstrip("\n").split("\n")
 
-    # 固定标题补标准图标：`## 基础信息` / `## 讲解` / `## 本轮习题` / `# <时间> · 复习`
-    iconed = [_with_fixed_heading_icon(line) for line in output]
+    # 标题补标准图标：日期区块 🗓、固定标题 📋/📘/🧪、菜单项小节按关键词映射取图标
+    iconed = [_with_heading_icon(line) for line in output]
     if iconed != output:
         fixes.append(ICON_FIX_NOTE)
         output = iconed

@@ -26,6 +26,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from note_icons import LEAD_EMOJI_CLASS, apply_heading_icons, ensure_heading_icon
 
 
 class NoteError(Exception):
@@ -42,10 +43,8 @@ SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
-# 行首装饰性 emoji 的字符类：标题上的图标只做分区标识，解析时一律剥掉再比对。
-# 固定标题（`# 🗓 …` / `## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题`）也走这一套：
-# 写与不写图标是同一节，旧笔记不必批量补。
-LEAD_EMOJI_CLASS = "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
+# 行首装饰性 emoji 的字符类由 note_icons 统一维护：标题上的图标只做分区标识，
+# 解析时一律剥掉再比对，落盘时由 `_write` 统一补齐（固定标题与日期区块也不例外）。
 HEADING_RE = re.compile(
     rf"^# (?:{LEAD_EMOJI_CLASS}\s*)?"
     rf"(?P<date>\d{{4}}-\d{{2}}-\d{{2}}) (?P<time>([01]\d|2[0-3]):[0-5]\d) · (?P<kind>复习|练习|套题)$"
@@ -129,8 +128,12 @@ def _normalize_text(text: str) -> str:
 
 
 def _normalize_block(text: str) -> str:
-    """Return the block as a heading first, trailing-newline terminated chunk."""
-    block = _normalize_text(text).strip("\n")
+    """Return the block as a heading first, trailing-newline terminated chunk.
+
+    标题图标在这里就补齐，后面的重号判断、返回的 `heading` 与实际落盘内容于是都带着
+    同一个图标，不会出现「文件里有 🗓、返回值里没有」这种前后不一致。
+    """
+    block = apply_heading_icons(_normalize_text(text).strip("\n"))
     lines = block.split("\n")
     while lines and not lines[0].strip():
         lines.pop(0)
@@ -314,7 +317,8 @@ def _section_text(line: str) -> str:
     return _split_inline_anchor(line.rstrip())[0].strip()
 
 
-# 标题行首的装饰性 emoji（`## 🎭 场景对话`、`# 🗓 …`）：只在比对时剥掉，落盘保留调用方写的原样。
+# 标题行首的装饰性 emoji（`## 🎭 场景对话`、`# 🗓 …`）：比对与去重时剥掉，
+# 落盘时由 `_write` 经 `note_icons` 统一补齐，调用方写不写都不影响最终文件。
 LEAD_EMOJI_RE = re.compile(LEAD_EMOJI_CLASS)
 
 
@@ -1212,8 +1216,12 @@ class NoteStore:
             raise NoteError(f"cannot read note {path}: {exc}") from exc
 
     def _write(self, path: Path, text: str) -> None:
-        """落盘前重建习题 / 复习索引块，再原子替换。"""
-        self._publish(path, apply_practice_index(text))
+        """落盘前补齐标题图标，再重建习题 / 复习索引块，最后原子替换。
+
+        所有写入都经过这里，所以调用方漏写图标也不会留下没图标的标题；
+        写入器与校验器共用 `note_icons` 的映射，两边不会挑出不同的图标。
+        """
+        self._publish(path, apply_practice_index(apply_heading_icons(text)))
 
     def _publish(self, path: Path, text: str) -> None:
         """原文照写，不动索引块：回滚成写入前的版本时用它。"""
@@ -1526,7 +1534,8 @@ class NoteStore:
         block = _normalize_block(raw_block)
         _check_round_sections(block)
         wanted = _normalize_text(heading).strip()
-        if _block_heading(block) != wanted:
+        # 标题上的分区图标是装饰：比对前两边都补齐，调用方写不写图标都能对上新旧区块
+        if ensure_heading_icon(_block_heading(block)) != ensure_heading_icon(wanted):
             raise NoteError(
                 "replacement block must keep the original heading line unchanged"
             )
@@ -1636,6 +1645,7 @@ class NoteStore:
         if not section:
             raise NoteError("note section is empty")
         section = fill_generated_at(section, _now_stamp())
+        section = apply_heading_icons(section)
         first = section.split("\n")[0].strip()
         if not first.startswith("## "):
             raise NoteError("a note section must start with a '## ' heading")
@@ -1854,6 +1864,7 @@ class NoteStore:
         section = _normalize_text(content).strip("\n")
         if not section:
             raise NoteError("note section is empty")
+        section = apply_heading_icons(section)
         first = section.split("\n")[0].strip()
         if not first.startswith("## "):
             raise NoteError("a note section must start with a '## ' heading")

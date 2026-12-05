@@ -24,7 +24,7 @@ SCRIPT = SCRIPT_DIR / "note.py"
 
 def round_block(stamp: str = "2026-11-07 21:00", kind: str = "复习", body: str = "第 1 轮") -> str:
     return (
-        "## 基础信息\n\n"
+        "## 📋 基础信息\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
         "<tr><td>记录 ID / 试卷 ID</td><td>errors:out-west</td></tr>\n"
@@ -34,7 +34,7 @@ def round_block(stamp: str = "2026-11-07 21:00", kind: str = "复习", body: str
         "<tr><td>笔记生成时间</td><td>2026-11-07 21:05</td></tr>\n"
         "<tr><td>笔记更新时间</td><td>2026-11-07 21:05</td></tr>\n"
         "</table>\n\n"
-        f"# {stamp} · {kind}\n\n"
+        f"# 🗓 {stamp} · {kind}\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         "<colgroup><col width=\"150\"><col></colgroup>\n"
         f"<tr><td>目标知识点</td><td>{body}</td></tr>\n"
@@ -43,7 +43,7 @@ def round_block(stamp: str = "2026-11-07 21:00", kind: str = "复习", body: str
 
 
 def extra_section(
-    title: str = "## 扩展练习",
+    title: str = "## 🗂 扩展练习",
     marker: str = "别的会话追加的小节",
 ) -> str:
     """日期区块里合法的菜单项小节：只放习题，不写讲解要点。"""
@@ -76,18 +76,18 @@ class NoteAppendTest(unittest.TestCase):
     def test_append_part_adds_to_an_existing_section_only(self) -> None:
         self.store.write_explanation(
             self.note,
-            "## 基础信息\n\n<table>\n</table>\n\n## 讲解\n\n**错误机制**：\n\n- 讲解\n",
+            "## 📋 基础信息\n\n<table>\n</table>\n\n## 📘 讲解\n\n**错误机制**：\n\n- 讲解\n",
         )
         self.store.append(self.note, round_block())
         self.store.append_section(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
+            "# 🗓 2026-11-07 21:00 · 复习",
             extra_section().strip("\n"),
         )
         result = self.store.append_part(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
-            "## 扩展练习",
+            "# 🗓 2026-11-07 21:00 · 复习",
+            "## 🗂 扩展练习",
             "### 2. 翻译\n\n**题目**：中译英：她往西边出发了。\n\n"
             "**我的答案**：She headed out west.\n\n"
             "**判定**：✅ 正确\n\n"
@@ -102,7 +102,7 @@ class NoteAppendTest(unittest.TestCase):
         self.assertTrue(result["appended_part"])
         text = self.note.read_text(encoding="utf-8")
         # 一处讲解区骨架小节 + 一处日期区块习题小节
-        self.assertEqual(text.count("## 扩展练习"), 2)
+        self.assertEqual(text.count("## 🗂 扩展练习"), 2)
         self.assertIn("### 2. 翻译", text)
         self.assertLess(text.index("### 1. 翻译"), text.index("### 2. 翻译"))
 
@@ -134,7 +134,7 @@ class NoteAppendTest(unittest.TestCase):
         result = self.store.append(
             self.note,
             round_block("2026-11-07 21:00", body="第 2 轮").replace(
-                "# 2026-11-07 21:00", "# 🗓 2026-11-07 21:00", 1
+                "# 🗓 2026-11-07 21:00", "# 2026-11-07 21:00", 1
             ),
         )
         self.assertEqual(result["heading"], "# 🗓 2026-11-07 21:01 · 复习")
@@ -143,7 +143,7 @@ class NoteAppendTest(unittest.TestCase):
         """首次落盘时调用方手写的 `生成时间` 被落盘时刻覆盖，不保留手写值。"""
         self.store.append(self.note, round_block())
         section = (
-            "## 扩展练习\n\n"
+            "## 🗂 扩展练习\n\n"
             '<table style="border-collapse:collapse;width:auto">\n'
             '<colgroup><col width="150"></colgroup>\n'
             "<tr><td>生成时间</td><td>2026-11-07 08:10</td></tr>\n"
@@ -159,7 +159,7 @@ class NoteAppendTest(unittest.TestCase):
             "</details>\n"
         )
         self.store.append_section(
-            self.note, "# 2026-11-07 21:00 · 复习", section
+            self.note, "# 🗓 2026-11-07 21:00 · 复习", section
         )
         text = self.note.read_text(encoding="utf-8")
         self.assertNotIn("2026-11-07 08:10", text)
@@ -170,7 +170,7 @@ class NoteAppendTest(unittest.TestCase):
         """重写既有小节时保留原有首次落盘时间，不被新时刻覆盖。"""
         self.store.append(self.note, round_block())
         section = (
-            "## 扩展练习\n\n"
+            "## 🗂 扩展练习\n\n"
             '<table style="border-collapse:collapse;width:auto">\n'
             "<tr><td>本轮得分</td><td>6 / 10</td></tr>\n"
             "<tr><td>题量与错题数</td><td>1 题 / 0 处错误</td></tr>\n"
@@ -184,7 +184,7 @@ class NoteAppendTest(unittest.TestCase):
             "</details>\n"
         )
         self.store.append_section(
-            self.note, "# 2026-11-07 21:00 · 复习", section
+            self.note, "# 🗓 2026-11-07 21:00 · 复习", section
         )
         before = self.note.read_text(encoding="utf-8")
         match = re.search(r"<tr><td>生成时间</td><td>([^<]+)</td></tr>", before)
@@ -192,9 +192,9 @@ class NoteAppendTest(unittest.TestCase):
         original_stamp = match.group(1)
         self.store.replace_block(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
-            "# 2026-11-07 21:00 · 复习\n\n"
-            "## 扩展练习\n\n"
+            "# 🗓 2026-11-07 21:00 · 复习",
+            "# 🗓 2026-11-07 21:00 · 复习\n\n"
+            "## 🗂 扩展练习\n\n"
             '<table style="border-collapse:collapse;width:auto">\n'
             "<tr><td>本轮得分</td><td>7 / 10</td></tr>\n"
             "<tr><td>题量与错题数</td><td>1 题 / 0 处错误</td></tr>\n"
@@ -217,49 +217,49 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append(self.note, round_block("2026-11-07 09:00", body="第 1 轮"))
         self.store.append(self.note, round_block("2026-11-07 21:00", body="第 2 轮"))
         self.store.append_section(
-            self.note, "# 2026-11-07 09:00 · 复习", extra_section().strip("\n")
+            self.note, "# 🗓 2026-11-07 09:00 · 复习", extra_section().strip("\n")
         )
         result = self.store.append_section(
-            self.note, "# 2026-11-07 21:00 · 复习", extra_section().strip("\n")
+            self.note, "# 🗓 2026-11-07 21:00 · 复习", extra_section().strip("\n")
         )
-        self.assertEqual(result["section"], "## 扩展练习 - 02")
+        self.assertEqual(result["section"], "## 🗂 扩展练习 - 02")
         self.assertEqual(len(result["section_renamed"]), 2)
         text = self.note.read_text(encoding="utf-8")
-        self.assertIn("## 扩展练习 - 01", text)
-        self.assertIn("## 扩展练习 - 02", text)
-        self.assertNotIn("\n## 扩展练习\n", text)
+        self.assertIn("## 🗂 扩展练习 - 01", text)
+        self.assertIn("## 🗂 扩展练习 - 02", text)
+        self.assertNotIn("\n## 🗂 扩展练习\n", text)
 
     def test_append_section_inserts_newest_section_before_existing_menu_sections(self) -> None:
         """新小节插在区块前言之后、既有菜单项小节之前（区块内新的在前）。"""
         self.store.append(self.note, round_block("2026-11-07 21:00", body="第 1 轮"))
         self.store.append_section(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
-            extra_section("## 旧小节", "旧内容").strip("\n"),
+            "# 🗓 2026-11-07 21:00 · 复习",
+            extra_section("## 🗂 旧小节", "旧内容").strip("\n"),
         )
         self.store.append_section(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
-            extra_section("## 新小节", "新内容").strip("\n"),
+            "# 🗓 2026-11-07 21:00 · 复习",
+            extra_section("## 🗂 新小节", "新内容").strip("\n"),
         )
         text = self.note.read_text(encoding="utf-8")
-        self.assertLess(text.index("# 2026-11-07 21:00"), text.index("新内容"))
+        self.assertLess(text.index("# 🗓 2026-11-07 21:00"), text.index("新内容"))
         self.assertLess(text.index("新内容"), text.index("旧内容"))
 
     def test_repeated_menu_section_lands_above_the_older_copy(self) -> None:
         """同一菜单项的新一份（` - 02`）排在旧一份（` - 01`）之上。"""
         self.store.append(self.note, round_block("2026-11-07 09:00", body="第 1 轮"))
         self.store.append_section(
-            self.note, "# 2026-11-07 09:00 · 复习", extra_section().strip("\n")
+            self.note, "# 🗓 2026-11-07 09:00 · 复习", extra_section().strip("\n")
         )
         result = self.store.append_section(
             self.note,
-            "# 2026-11-07 09:00 · 复习",
-            extra_section("## 扩展练习", "新内容").strip("\n"),
+            "# 🗓 2026-11-07 09:00 · 复习",
+            extra_section("## 🗂 扩展练习", "新内容").strip("\n"),
         )
-        self.assertEqual(result["section"], "## 扩展练习 - 02")
+        self.assertEqual(result["section"], "## 🗂 扩展练习 - 02")
         text = self.note.read_text(encoding="utf-8")
-        self.assertLess(text.index("## 扩展练习 - 02"), text.index("## 扩展练习 - 01"))
+        self.assertLess(text.index("## 🗂 扩展练习 - 02"), text.index("## 🗂 扩展练习 - 01"))
 
     def test_append_numbers_sections_of_a_repeated_menu_item(self) -> None:
         """整块 append 里同名菜单小节也按当天顺序编号。"""
@@ -273,38 +273,38 @@ class NoteAppendTest(unittest.TestCase):
         )
         self.assertEqual(
             sorted(item["to"] for item in result["section_renamed"]),
-            ["## 扩展练习 - 01", "## 扩展练习 - 02"],
+            ["## 🗂 扩展练习 - 01", "## 🗂 扩展练习 - 02"],
         )
         text = self.note.read_text(encoding="utf-8")
-        self.assertIn("## 扩展练习 - 01", text)
-        self.assertIn("## 扩展练习 - 02", text)
+        self.assertIn("## 🗂 扩展练习 - 01", text)
+        self.assertIn("## 🗂 扩展练习 - 02", text)
 
     def test_same_menu_item_on_another_day_stays_unnumbered(self) -> None:
         """跨天各自从「不带后缀」起算。"""
         self.store.append(self.note, round_block("2026-11-07 09:00", body="第 1 轮"))
         self.store.append(self.note, round_block("2026-11-08 09:00", body="第 2 轮"))
-        for heading in ("# 2026-11-07 09:00 · 复习", "# 2026-11-08 09:00 · 复习"):
+        for heading in ("# 🗓 2026-11-07 09:00 · 复习", "# 🗓 2026-11-08 09:00 · 复习"):
             result = self.store.append_section(
                 self.note, heading, extra_section().strip("\n")
             )
-            self.assertEqual(result["section"], "## 扩展练习")
+            self.assertEqual(result["section"], "## 🗂 扩展练习")
             self.assertEqual(result["section_renamed"], [])
         text = self.note.read_text(encoding="utf-8")
         self.assertEqual(
-            len([line for line in text.split("\n") if line.startswith("## 扩展练习")]), 2
+            len([line for line in text.split("\n") if line.startswith("## 🗂 扩展练习")]), 2
         )
 
     def test_append_part_refuses_a_story_block_in_a_round_section(self) -> None:
         """故事原文再选一次要走 append-explain-part，不能追加进日期区块的小节。"""
         self.store.append(self.note, round_block())
         self.store.append_section(
-            self.note, "# 2026-11-07 21:00 · 复习", extra_section().strip("\n")
+            self.note, "# 🗓 2026-11-07 21:00 · 复习", extra_section().strip("\n")
         )
         with self.assertRaises(NoteError) as caught:
             self.store.append_part(
                 self.note,
-                "# 2026-11-07 21:00 · 复习",
-                "## 扩展练习",
+                "# 🗓 2026-11-07 21:00 · 复习",
+                "## 🗂 扩展练习",
                 "<details><summary>故事原文 2 · 第二版</summary>\n\nOne line.\n\n</details>\n",
             )
         self.assertIn("日期区块只放习题", str(caught.exception))
@@ -315,15 +315,15 @@ class NoteAppendTest(unittest.TestCase):
         with self.assertRaises(NoteError) as caught:
             self.store.append_section(
                 self.note,
-                "# 2026-11-07 21:00 · 复习",
-                "## 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
+                "# 🗓 2026-11-07 21:00 · 复习",
+                "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
         self.assertIn("日期区块只放习题", str(caught.exception))
 
     def test_append_refuses_a_story_block_inside_the_round(self) -> None:
         block = round_block() + (
-            "\n## 读一个围绕 out west 的小故事\n\n"
+            "\n## 📖 读一个围绕 out west 的小故事\n\n"
             "**讲解要点**：\n- out west 表示往西\n\n"
             "<details><summary>故事原文 · 往西的那条路</summary>\n\nOne line.\n\n</details>\n"
         )
@@ -334,7 +334,7 @@ class NoteAppendTest(unittest.TestCase):
     def _note_with_explanation(self) -> None:
         self.store.write_explanation(
             self.note,
-            "## 基础信息\n\n<table>\n</table>\n\n## 讲解\n\n**错误机制**：\n\n- 讲解\n",
+            "## 📋 基础信息\n\n<table>\n</table>\n\n## 📘 讲解\n\n**错误机制**：\n\n- 讲解\n",
         )
 
     def test_append_explain_section_lands_after_explanation_and_before_rounds(self) -> None:
@@ -343,20 +343,30 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append(self.note, round_block())
         result = self.store.append_explain_section(
             self.note,
-            "## 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n  - She went out west.（她往西边去了。）\n",
+            "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n  - She went out west.（她往西边去了。）\n",
         )
         self.assertTrue(result["appended_section"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertLess(text.index("## 讲解"), text.index("## 对比 out west 和 in the west"))
+        self.assertLess(text.index("## 📘 讲解"), text.index("## 🔄 对比 out west 和 in the west"))
         self.assertLess(
-            text.index("## 对比 out west 和 in the west"),
-            text.index("# 2026-11-07 21:00 · 复习"),
+            text.index("## 🔄 对比 out west 和 in the west"),
+            text.index("# 🗓 2026-11-07 21:00 · 复习"),
         )
+
+    def test_append_explain_section_fills_the_missing_heading_icon(self) -> None:
+        """调用方漏写分区图标时由写入器补齐：文件与返回值都带同一个图标。"""
+        self._note_with_explanation()
+        result = self.store.append_explain_section(
+            self.note,
+            "## 看一套围绕的完整场景对话\n\n**讲解要点**：\n- 一条要点\n",
+        )
+        self.assertEqual(result["section"], "## 🎭 看一套围绕的完整场景对话")
+        self.assertIn("## 🎭 看一套围绕的完整场景对话", self.note.read_text(encoding="utf-8"))
 
     def test_append_explain_section_reports_duplicates(self) -> None:
         """同一菜单项重复选中不再记录：第二次写入返回 duplicate，文件不变。"""
         self._note_with_explanation()
-        section = "## 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
+        section = "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
         self.store.append_explain_section(self.note, section)
         before = self.note.read_bytes()
         result = self.store.append_explain_section(self.note, section)
@@ -369,12 +379,12 @@ class NoteAppendTest(unittest.TestCase):
         self._note_with_explanation()
         self.store.append_explain_section(
             self.note,
-            "## 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
+            "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
             "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
             self.note,
-            "## 读一个围绕 out west 的小故事",
+            "## 📖 读一个围绕 out west 的小故事",
             "<details>\n<summary>故事原文 2 · 第二版</summary>\n\nSecond version.\n\n</details>\n",
         )
         self.assertTrue(result["appended_part"])
@@ -388,7 +398,7 @@ class NoteAppendTest(unittest.TestCase):
         with self.assertRaises(NoteError) as caught:
             self.store.append_explain_section(
                 self.note,
-                "## 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n  - 示例\n\n"
+                "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n  - 示例\n\n"
                 "<details><summary>故事原文</summary>\n\nOne line.\n\n</details>\n",
             )
         self.assertIn("必须带上标题", str(caught.exception))
@@ -401,7 +411,7 @@ class NoteAppendTest(unittest.TestCase):
         self._note_with_explanation()
         self.store.append_explain_section(
             self.note,
-            "## 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
+            "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
             "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
@@ -423,7 +433,7 @@ class NoteAppendTest(unittest.TestCase):
         """带不带行首 emoji 是同一个菜单项：第二次写入必须返回 duplicate。"""
         self._note_with_explanation()
         self.store.append_explain_section(
-            self.note, "## 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
+            self.note, "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n"
         )
         before = self.note.read_bytes()
         result = self.store.append_explain_section(
@@ -436,36 +446,36 @@ class NoteAppendTest(unittest.TestCase):
         """标题只差行首图标时仍算同一个菜单项：同一天第二份照样补 ` - 02`。"""
         self.store.append(self.note, round_block("2026-11-07 09:00", body="第 1 轮"))
         self.store.append_section(
-            self.note, "# 2026-11-07 09:00 · 复习", extra_section().strip("\n")
+            self.note, "# 🗓 2026-11-07 09:00 · 复习", extra_section().strip("\n")
         )
         result = self.store.append_section(
             self.note,
-            "# 2026-11-07 09:00 · 复习",
+            "# 🗓 2026-11-07 09:00 · 复习",
             extra_section("## 🧩 扩展练习").strip("\n"),
         )
         self.assertTrue(result["section"].endswith("扩展练习 - 02"))
         text = self.note.read_text(encoding="utf-8")
         # 旧份补号时沿用自己原来的标题写法，不被新份的图标改写
-        self.assertIn("## 扩展练习 - 01", text)
+        self.assertIn("## 🗂 扩展练习 - 01", text)
         self.assertIn("## 🧩 扩展练习 - 02", text)
 
     def test_append_explain_section_rewrite_replaces_only_that_section(self) -> None:
         """`--rewrite` 用来修正首轮写错的讲解小节，其它小节与日期区块不能动。"""
         self._note_with_explanation()
         self.store.append_explain_section(
-            self.note, "## 对比 A 和 B\n\n**讲解要点**：\n- 旧的一条\n"
+            self.note, "## 🔄 对比 A 和 B\n\n**讲解要点**：\n- 旧的一条\n"
         )
         before = self.note.read_text(encoding="utf-8")
         result = self.store.append_explain_section(
             self.note,
-            "## 对比 A 和 B\n\n**讲解要点**：\n- 新的一条\n",
+            "## 🔄 对比 A 和 B\n\n**讲解要点**：\n- 新的一条\n",
             rewrite=True,
         )
         self.assertTrue(result["rewritten"])
         after = self.note.read_text(encoding="utf-8")
         self.assertIn("新的一条", after)
         self.assertNotIn("旧的一条", after)
-        self.assertEqual(after.count("## 对比 A 和 B"), 1)
+        self.assertEqual(after.count("## 🔄 对比 A 和 B"), 1)
         # 其余内容保持原样（只多了一次「笔记更新时间」的时间戳变化）
         self.assertEqual(
             [line for line in before.split("\n") if line.startswith("# ")],
@@ -475,7 +485,7 @@ class NoteAppendTest(unittest.TestCase):
     def test_rewrite_refuses_to_drop_the_story_block(self) -> None:
         """`--rewrite` 是整节替换：新内容漏掉已有原文时必须拒绝，避免静默丢内容。"""
         self._note_with_explanation()
-        story_heading = "## 读一个围绕 a price to pay 的小故事"
+        story_heading = "## 📖 读一个围绕 a price to pay 的小故事"
         self.store.append_explain_section(
             self.note,
             story_heading
@@ -497,7 +507,7 @@ class NoteAppendTest(unittest.TestCase):
     def test_rewrite_refuses_to_reduce_the_story_blocks(self) -> None:
         """整节重写不能把已有的两段原文缩成一段。"""
         self._note_with_explanation()
-        heading = "## 读一个围绕 a price to pay 的小故事"
+        heading = "## 📖 读一个围绕 a price to pay 的小故事"
         table = (
             "\n| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
             "|---|---|---|\n| 第 1 段 | 代价 | 固定搭配 |\n\n"
@@ -532,7 +542,7 @@ class NoteAppendTest(unittest.TestCase):
     def test_rewrite_may_extend_explanation_when_the_block_is_kept(self) -> None:
         """讲解要点可以在后续按需补充：带上原文整节重写，原文与编号保持不变。"""
         self._note_with_explanation()
-        story_heading = "## 读一个围绕 a price to pay 的小故事"
+        story_heading = "## 📖 读一个围绕 a price to pay 的小故事"
         story_source = (
             "<details>\n<summary>故事原文 · 那条小路</summary>\n\nLine one. Line two.\n\n"
             "| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
@@ -564,19 +574,19 @@ class NoteAppendTest(unittest.TestCase):
         """`sections` 要能看到文件级讲解区，调用方才能在写入前判断是否已记录过。"""
         self._note_with_explanation()
         self.store.append_explain_section(
-            self.note, "## 对比 A 和 B\n\n**讲解要点**：\n- 一条\n"
+            self.note, "## 🔄 对比 A 和 B\n\n**讲解要点**：\n- 一条\n"
         )
         whole = self.store.sections(self.note)
-        self.assertEqual(whole["explain_sections"], ["## 讲解", "## 对比 A 和 B"])
-        self.assertNotIn("## 基础信息", whole["explain_sections"])
+        self.assertEqual(whole["explain_sections"], ["## 📘 讲解", "## 🔄 对比 A 和 B"])
+        self.assertNotIn("## 📋 基础信息", whole["explain_sections"])
 
     def test_append_part_refuses_a_missing_section(self) -> None:
         self.store.append(self.note, round_block())
         with self.assertRaises(NoteError):
             self.store.append_part(
                 self.note,
-                "# 2026-11-07 21:00 · 复习",
-                "## 不存在的小节",
+                "# 🗓 2026-11-07 21:00 · 复习",
+                "## 🗂 不存在的小节",
                 "正文",
             )
 
@@ -585,8 +595,8 @@ class NoteAppendTest(unittest.TestCase):
         self.assertTrue(result["appended"])
         self.assertEqual(result["blocks"], 1)
         text = self.note.read_text(encoding="utf-8")
-        self.assertTrue(text.startswith("## 基础信息\n"))
-        self.assertIn("# 2026-11-07 21:00 · 复习\n", text)
+        self.assertTrue(text.startswith("## 📋 基础信息\n"))
+        self.assertIn("# 🗓 2026-11-07 21:00 · 复习\n", text)
         self.assertEqual(text.count("\n---\n"), 0)
 
     def test_second_append_adds_single_divider_between_blocks(self) -> None:
@@ -602,21 +612,21 @@ class NoteAppendTest(unittest.TestCase):
         """历史笔记只有复习区块时，explain --update 要把 `## 讲解` 插到基础信息表之后。"""
         self.store.append(self.note, round_block("2026-11-07 21:00"))
         self.store.append(self.note, round_block("2026-11-08 09:30"))
-        self.assertNotIn("## 讲解", self.note.read_text(encoding="utf-8"))
+        self.assertNotIn("## 📘 讲解", self.note.read_text(encoding="utf-8"))
 
         result = self.store.write_explanation(
             self.note,
-            "## 讲解\n\n**错误机制**：\n\n- 占位：本条为历史知识点补建笔记。\n",
+            "## 📘 讲解\n\n**错误机制**：\n\n- 占位：本条为历史知识点补建笔记。\n",
             update=True,
         )
 
         self.assertTrue(result["inserted"])
         self.assertFalse(result["updated"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertEqual(text.count("## 讲解"), 1)
+        self.assertEqual(text.count("## 📘 讲解"), 1)
         # 讲解必须紧跟基础信息表、在所有日期区块之前
-        self.assertLess(text.index("</table>"), text.index("## 讲解"))
-        self.assertLess(text.index("## 讲解"), text.index("# 2026-11-07 21:00 · 复习"))
+        self.assertLess(text.index("</table>"), text.index("## 📘 讲解"))
+        self.assertLess(text.index("## 📘 讲解"), text.index("# 🗓 2026-11-07 21:00 · 复习"))
         # 两个已有区块一字不动
         self.assertEqual(
             result_order(text), ["2026-11-08 09:30", "2026-11-07 21:00"]
@@ -626,11 +636,11 @@ class NoteAppendTest(unittest.TestCase):
     def test_update_still_replaces_an_existing_explanation(self) -> None:
         self.store.write_explanation(
             self.note,
-            "## 基础信息\n\n<table>\n</table>\n\n## 讲解\n\n- 旧讲解\n",
+            "## 📋 基础信息\n\n<table>\n</table>\n\n## 📘 讲解\n\n- 旧讲解\n",
         )
         result = self.store.write_explanation(
             self.note,
-            "## 讲解\n\n**错误机制**：\n\n- 新讲解\n",
+            "## 📘 讲解\n\n**错误机制**：\n\n- 新讲解\n",
             update=True,
         )
         self.assertFalse(result.get("inserted", False))
@@ -643,23 +653,23 @@ class NoteAppendTest(unittest.TestCase):
         """基础信息没有表格时，讲解也不能落到某一轮区块的表格之后。"""
         self.note.parent.mkdir(parents=True, exist_ok=True)
         self.note.write_text(
-            "## 基础信息\n\n# 2026-11-07 21:00 · 复习\n\n<table>\n</table>\n",
+            "## 📋 基础信息\n\n# 🗓 2026-11-07 21:00 · 复习\n\n<table>\n</table>\n",
             encoding="utf-8",
         )
         result = self.store.write_explanation(
-            self.note, "## 讲解\n\n**错误机制**：\n\n- 讲解\n", update=True
+            self.note, "## 📘 讲解\n\n**错误机制**：\n\n- 讲解\n", update=True
         )
         self.assertTrue(result["inserted"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertLess(text.index("## 讲解"), text.index("# 2026-11-07 21:00 · 复习"))
+        self.assertLess(text.index("## 📘 讲解"), text.index("# 🗓 2026-11-07 21:00 · 复习"))
 
     def test_insert_explanation_refuses_a_foreign_record(self) -> None:
         self.store.append(self.note, round_block())
         with self.assertRaises(NoteError):
             self.store.write_explanation(
                 self.note,
-                "## 基础信息\n\n<table>\n<tr><td>记录 ID / 试卷 ID</td><td>errors:other</td></tr>\n"
-                "</table>\n\n## 讲解\n\n**错误机制**：\n\n- 讲解\n",
+                "## 📋 基础信息\n\n<table>\n<tr><td>记录 ID / 试卷 ID</td><td>errors:other</td></tr>\n"
+                "</table>\n\n## 📘 讲解\n\n**错误机制**：\n\n- 讲解\n",
                 update=True,
             )
 
@@ -676,7 +686,7 @@ class NoteAppendTest(unittest.TestCase):
         result = self.store.append(self.note, round_block(body="改过的内容"))
         self.assertTrue(result["appended"])
         self.assertTrue(result["heading_adjusted"])
-        self.assertEqual(result["requested_heading"], "# 2026-11-07 21:00 · 复习")
+        self.assertEqual(result["requested_heading"], "# 🗓 2026-11-07 21:00 · 复习")
         self.assertNotEqual(result["heading"], result["requested_heading"])
         text = self.note.read_text(encoding="utf-8")
         self.assertIn("改过的内容", text)
@@ -685,7 +695,7 @@ class NoteAppendTest(unittest.TestCase):
         # 最新一轮排在最前：顺延到更晚分钟的那块在旧区块之上
         self.assertLess(
             text.index(result["heading"]),
-            text.index("# 2026-11-07 21:00 · 复习"),
+            text.index("# 🗓 2026-11-07 21:00 · 复习"),
         )
 
     def test_identical_content_with_same_heading_is_a_duplicate(self) -> None:
@@ -743,15 +753,15 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append(self.note, round_block("2026-11-06 10:00"))
         text = self.note.read_text(encoding="utf-8")
         # 历史区块一个字都不改，整段原样留在最新一轮之后
-        self.assertTrue(text.startswith("## 基础信息\n"))
+        self.assertTrue(text.startswith("## 📋 基础信息\n"))
         self.assertTrue(text.rstrip("\n").endswith(legacy.rstrip("\n").split("\n")[-1]))
-        self.assertLess(text.index("# 2026-11-06 10:00 · 复习"), text.index("# 2026-11-04 10:00 · 复习"))
+        self.assertLess(text.index("# 🗓 2026-11-06 10:00 · 复习"), text.index("# 🗓 2026-11-04 10:00 · 复习"))
         # 写入器只把新轮次插到最前，历史区块的相对顺序原样保留（历史乱序由一次性迁移处理）
         self.assertEqual(result_order(text), ["2026-11-06 10:00", "2026-11-04 10:00", "2026-11-05 10:00"])
         self.assertEqual(text.count("\n---\n"), 1)
 
     def test_block_must_start_with_a_round_heading(self) -> None:
-        for content in ("", "no heading here\n", "## 本轮习题\n", "\n\n"):
+        for content in ("", "no heading here\n", "## 🧪 本轮习题\n", "\n\n"):
             with self.assertRaises(NoteError):
                 _normalize_block(content)
 
@@ -780,7 +790,7 @@ class NoteAppendTest(unittest.TestCase):
     def test_symlink_target_is_rejected(self) -> None:
         self.repo.joinpath("learning-record-notes").mkdir(parents=True)
         target = self.repo / "victim.md"
-        target.write_text("# 2026-11-07 21:00 · 复习\n", encoding="utf-8")
+        target.write_text("# 🗓 2026-11-07 21:00 · 复习\n", encoding="utf-8")
         link = self.repo / "learning-record-notes" / "errors-victim.md"
         os.symlink(target, link)
         with self.assertRaises(NoteError):
@@ -798,7 +808,7 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append(self.note, round_block("2026-11-07 21:00"))
         self.store.replace_block(
             self.note,
-            "# 2026-11-07 21:00 · 复习",
+            "# 🗓 2026-11-07 21:00 · 复习",
             round_block("2026-11-07 21:00", body="修正后"),
         )
         self.assertNotEqual(updated_at_value(self.note), "2026-11-07 21:05")
@@ -853,7 +863,7 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append(self.note, round_block("2026-11-08 09:30", body="第 2 轮"))
         self.store.append(self.note, round_block("2026-11-09 09:30", body="第 3 轮"))
         result = self.store.replace_block(
-            self.note, "# 2026-11-08 09:30 · 复习", round_block("2026-11-08 09:30", body="修正后")
+            self.note, "# 🗓 2026-11-08 09:30 · 复习", round_block("2026-11-08 09:30", body="修正后")
         )
         self.assertTrue(result["replaced"])
         text = self.note.read_text(encoding="utf-8")
@@ -869,10 +879,10 @@ class NoteAppendTest(unittest.TestCase):
     def test_replace_block_rejects_unknown_or_changed_heading(self) -> None:
         self.store.append(self.note, round_block())
         with self.assertRaises(NoteError):
-            self.store.replace_block(self.note, "# 2026-11-10 10:00 · 复习", round_block())
+            self.store.replace_block(self.note, "# 🗓 2026-11-10 10:00 · 复习", round_block())
         with self.assertRaises(NoteError):
             self.store.replace_block(
-                self.note, "# 2026-11-07 21:00 · 复习", round_block("2026-11-07 22:00")
+                self.note, "# 🗓 2026-11-07 21:00 · 复习", round_block("2026-11-07 22:00")
             )
 
     def test_replace_block_refuses_ambiguous_heading(self) -> None:
@@ -882,12 +892,12 @@ class NoteAppendTest(unittest.TestCase):
         )
         with self.assertRaises(NoteError):
             self.store.replace_block(
-                self.note, "# 2026-11-07 21:00 · 复习", round_block()
+                self.note, "# 🗓 2026-11-07 21:00 · 复习", round_block()
             )
 
     def test_check_reports_validator_issues(self) -> None:
         self.store.append(self.note, round_block())
-        self.store.append(self.note, "# 2026-11-08 09:00 · 复习\n")
+        self.store.append(self.note, "# 🗓 2026-11-08 09:00 · 复习\n")
         report = self.store.check(self.note)
         self.assertFalse(report["ok"])
         self.assertTrue(report["issues"])
@@ -936,11 +946,11 @@ class NoteAppendTest(unittest.TestCase):
         self.assertFalse(text.startswith("\n"))
         for part in text.split("\n---\n"):
             # 第一段前面还有文件级「基础信息」折叠块
-            self.assertRegex(part.lstrip("\n"), r"^(## 基础信息|# 2026-11-07)")
-            self.assertIn("# 2026-11-07", part)
+            self.assertRegex(part.lstrip("\n"), r"^(## 📋 基础信息|# 🗓 2026-11-07)")
+            self.assertIn("# 🗓 2026-11-07", part)
 
 
-NOTE_HEAD = """## 基础信息
+NOTE_HEAD = """## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -954,9 +964,9 @@ NOTE_HEAD = """## 基础信息
 
 """
 
-VALID_BLOCK = """# {heading}
+VALID_BLOCK = """# 🗓 {heading}
 
-## 本轮习题
+## 🧪 本轮习题
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -993,7 +1003,7 @@ def block_text(heading: str, answer: str) -> str:
 
 
 EXPLAIN_BLOCK = (
-    "## 讲解\n\n"
+    "## 📘 讲解\n\n"
     "**错误机制**：\n\n- 方位短语分写\n"
     "  - She headed out west.（她往西边出发了。）\n\n"
     "**使用场景**：\n\n- 招呼客人自取食物\n"
@@ -1056,7 +1066,7 @@ class NoteWriteEntireTest(unittest.TestCase):
     def test_rejection_of_a_new_file_leaves_no_file_behind(self) -> None:
         target = "learning-record-notes/grammar/grammar-present-perfect.md"
 
-        result = self.store.write_entire(target, "## 讲解\n\n没有基础信息表\n")
+        result = self.store.write_entire(target, "## 📘 讲解\n\n没有基础信息表\n")
 
         self.assertFalse(result["written"])
         self.assertFalse((self.repo / target).exists())
@@ -1153,14 +1163,14 @@ class NoteCliTest(unittest.TestCase):
             ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text_with_explanation(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
-        section = extra_section("## 扩展练习", "第一题的题干").strip("\n") + "\n"
+        section = extra_section("## 🗂 扩展练习", "第一题的题干").strip("\n") + "\n"
         added = self.run_cli(
             [
                 "append-section",
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
                 "--check",
@@ -1177,7 +1187,7 @@ class NoteCliTest(unittest.TestCase):
             if line.startswith("<tr><td>生成时间</td><td>")
         ]
         self.assertTrue(stamp_row)
-        self.assertIn("## 扩展练习", text)
+        self.assertIn("## 🗂 扩展练习", text)
 
     def test_cli_append_part_adds_a_second_exercise_and_still_validates(self) -> None:
         """append-part 只在既有小节里补写题目：小节数不变，笔记仍然通过校验。"""
@@ -1185,14 +1195,14 @@ class NoteCliTest(unittest.TestCase):
             ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text_with_explanation(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
-        section = extra_section("## 扩展练习", "第一题的题干").strip("\n") + "\n"
+        section = extra_section("## 🗂 扩展练习", "第一题的题干").strip("\n") + "\n"
         added = self.run_cli(
             [
                 "append-section",
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
@@ -1218,9 +1228,9 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--section",
-                "## 扩展练习",
+                "## 🗂 扩展练习",
                 "--content-file",
                 "-",
                 "--check",
@@ -1233,7 +1243,7 @@ class NoteCliTest(unittest.TestCase):
         self.assertTrue(payload["check"]["ok"])
         text = self.note.read_text(encoding="utf-8")
         # 一处讲解区骨架小节 + 一处日期区块习题小节
-        self.assertEqual(text.count("## 扩展练习"), 2)
+        self.assertEqual(text.count("## 🗂 扩展练习"), 2)
         self.assertIn("### 2. 翻译", text)
 
     def test_cli_append_part_rejects_a_new_section_heading(self) -> None:
@@ -1247,13 +1257,13 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--section",
-                "## 某小节",
+                "## 🗂 某小节",
                 "--content-file",
                 "-",
             ],
-            "## 另一个小节\n\n正文\n",
+            "## 🗂 另一个小节\n\n正文\n",
         )
         self.assertEqual(completed.returncode, 2)
         self.assertIn("append-section", completed.stderr)
@@ -1286,7 +1296,7 @@ class NoteCliTest(unittest.TestCase):
                 "-",
                 "--check",
             ],
-            NOTE_HEAD + "# 2026-11-09 09:00 · 复习\n",
+            NOTE_HEAD + "# 🗓 2026-11-09 09:00 · 复习\n",
         )
         self.assertEqual(completed.returncode, 1, completed.stderr)
         payload = json.loads(completed.stdout)
@@ -1357,7 +1367,7 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
@@ -1388,7 +1398,7 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
@@ -1396,10 +1406,10 @@ class NoteCliTest(unittest.TestCase):
         )
         self.assertEqual(replaced.returncode, 0, replaced.stderr)
         payload = json.loads(replaced.stdout)
-        self.assertEqual(payload["preserved_sections"], ["## 扩展练习"])
+        self.assertEqual(payload["preserved_sections"], ["## 🗂 扩展练习"])
         text = self.note.read_text(encoding="utf-8")
         self.assertIn("westward", text)
-        self.assertIn("## 扩展练习", text)
+        self.assertIn("## 🗂 扩展练习", text)
         self.assertIn("别的会话追加的小节", text)
 
     def test_cli_replace_drops_a_section_only_when_explicitly_allowed(self) -> None:
@@ -1421,9 +1431,9 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--drop-section",
-                "## 扩展练习",
+                "## 🗂 扩展练习",
                 "--content-file",
                 "-",
             ],
@@ -1432,7 +1442,7 @@ class NoteCliTest(unittest.TestCase):
         self.assertEqual(replaced.returncode, 0, replaced.stderr)
         text = self.note.read_text(encoding="utf-8")
         self.assertIn("westward", text)
-        self.assertNotIn("## 扩展练习", text)
+        self.assertNotIn("## 🗂 扩展练习", text)
 
     def test_cli_append_section_keeps_the_rest_of_the_block(self) -> None:
         completed = self.run_cli(
@@ -1453,17 +1463,17 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
-            extra_section("## 对比「out west」和相近表达", "别的会话刚写的小节").strip("\n") + "\n",
+            extra_section("## 🔄 对比「out west」和相近表达", "别的会话刚写的小节").strip("\n") + "\n",
         )
         self.assertEqual(appended.returncode, 0, appended.stderr)
         payload = json.loads(appended.stdout)
         self.assertTrue(payload["appended_section"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertIn("## 对比「out west」和相近表达", text)
+        self.assertIn("## 🔄 对比「out west」和相近表达", text)
         self.assertIn(before.strip(), text.strip())
         again = self.run_cli(
             [
@@ -1471,11 +1481,11 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
-            extra_section("## 对比「out west」和相近表达", "别的会话刚写的小节").strip("\n") + "\n",
+            extra_section("## 🔄 对比「out west」和相近表达", "别的会话刚写的小节").strip("\n") + "\n",
         )
         self.assertEqual(again.returncode, 0, again.stderr)
         self.assertTrue(json.loads(again.stdout)["duplicate"])
@@ -1490,7 +1500,7 @@ class NoteCliTest(unittest.TestCase):
                 "-",
             ],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west")
-            + extra_section("## 对比「out west」和相近表达", "旧内容"),
+            + extra_section("## 🔄 对比「out west」和相近表达", "旧内容"),
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         again = self.run_cli(
@@ -1499,27 +1509,27 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
-            extra_section("## 对比「out west」和相近表达", "新内容").strip("\n") + "\n",
+            extra_section("## 🔄 对比「out west」和相近表达", "新内容").strip("\n") + "\n",
         )
         self.assertEqual(again.returncode, 0, again.stderr)
         payload = json.loads(again.stdout)
         self.assertTrue(payload["appended_section"])
-        self.assertEqual(payload["section"], "## 对比「out west」和相近表达 - 02")
+        self.assertEqual(payload["section"], "## 🔄 对比「out west」和相近表达 - 02")
         self.assertEqual(
             [item["to"] for item in payload["section_renamed"]],
             [
-                "## 对比「out west」和相近表达 - 01",
-                "## 对比「out west」和相近表达 - 02",
+                "## 🔄 对比「out west」和相近表达 - 01",
+                "## 🔄 对比「out west」和相近表达 - 02",
             ],
         )
         text = self.note.read_text(encoding="utf-8")
         self.assertIn("旧内容", text)
         self.assertIn("新内容", text)
-        self.assertIn("## 对比「out west」和相近表达 - 01 <a id=", text)
+        self.assertIn("## 🔄 对比「out west」和相近表达 - 01 <a id=", text)
 
     def test_cli_replace_rewriting_two_sections_needs_declaration(self) -> None:
         completed = self.run_cli(
@@ -1531,14 +1541,14 @@ class NoteCliTest(unittest.TestCase):
                 "-",
             ],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west")
-            + extra_section("## 小节甲", "旧甲")
-            + extra_section("## 小节乙", "旧乙"),
+            + extra_section("## 🗂 小节甲", "旧甲")
+            + extra_section("## 🗂 小节乙", "旧乙"),
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         replacement = (
             block_text(heading="2026-11-09 09:00 · 复习", answer="west")
-            + extra_section("## 小节甲", "新甲")
-            + extra_section("## 小节乙", "新乙")
+            + extra_section("## 🗂 小节甲", "新甲")
+            + extra_section("## 🗂 小节乙", "新乙")
         )
         refused = self.run_cli(
             [
@@ -1546,7 +1556,7 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
                 "-",
             ],
@@ -1562,11 +1572,11 @@ class NoteCliTest(unittest.TestCase):
                 "--file",
                 "learning-record-notes/errors/errors-out-west.md",
                 "--heading",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
                 "--rewrite-section",
-                "## 小节甲",
+                "## 🗂 小节甲",
                 "--rewrite-section",
-                "## 小节乙",
+                "## 🗂 小节乙",
                 "--content-file",
                 "-",
             ],
@@ -1575,7 +1585,7 @@ class NoteCliTest(unittest.TestCase):
         self.assertEqual(allowed.returncode, 0, allowed.stderr)
         payload = json.loads(allowed.stdout)
         self.assertEqual(
-            payload["modified_sections"], ["## 小节甲", "## 小节乙"]
+            payload["modified_sections"], ["## 🗂 小节甲", "## 🗂 小节乙"]
         )
         text = self.note.read_text(encoding="utf-8")
         self.assertIn("新甲", text)
@@ -1721,7 +1731,7 @@ class NoteCliTest(unittest.TestCase):
             result = note.verify_tracking(
                 NoteStore(self.repo),
                 "learning-record-notes/errors/errors-out-west.md",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
             note.record_tracking = original
@@ -1753,7 +1763,7 @@ class NoteCliTest(unittest.TestCase):
         )
         with self.note.open("a", encoding="utf-8") as handle:
             handle.write(
-                "\n## 练习「out west」的关键语法结构\n\n"
+                "\n## 🧩 练习「out west」的关键语法结构\n\n"
                 '<table style="border-collapse:collapse;width:auto">\n'
                 "<tr><td>生成时间</td><td>2026-11-09 09:07</td></tr>\n"
                 "<tr><td>本轮得分</td><td>6 / 10</td></tr>\n"
@@ -1766,7 +1776,7 @@ class NoteCliTest(unittest.TestCase):
             result = note.verify_tracking(
                 NoteStore(self.repo),
                 "learning-record-notes/errors/errors-out-west.md",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
             note.record_tracking = original
@@ -1807,7 +1817,7 @@ class NoteCliTest(unittest.TestCase):
             clean = note.verify_tracking(
                 NoteStore(self.repo),
                 "learning-record-notes/errors/errors-out-west.md",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
             )
             self.assertEqual(clean, {})
             text = self.note.read_text(encoding="utf-8").replace(
@@ -1820,7 +1830,7 @@ class NoteCliTest(unittest.TestCase):
             dirty = note.verify_tracking(
                 NoteStore(self.repo),
                 "learning-record-notes/errors/errors-out-west.md",
-                "# 2026-11-09 09:00 · 复习",
+                "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
             note.record_tracking = original
@@ -1841,10 +1851,11 @@ def install_stub_record_store(repo: Path, tracking: dict) -> None:
 
 
 def result_order(text: str) -> list[str]:
+    """日期区块的落盘顺序：只取日期时间，标题上的 🗓 图标不参与比较。"""
     return [
-        line[2:].split(" · ")[0]
+        line[len("# 🗓 ") :].split(" · ")[0]
         for line in text.split("\n")
-        if line.startswith("# 2026-")
+        if line.startswith("# 🗓 2026-")
     ]
 
 

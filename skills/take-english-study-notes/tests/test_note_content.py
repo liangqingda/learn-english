@@ -35,7 +35,7 @@ def basic_block(values: dict[str, str]) -> str:
         f"<tr><td>{row}</td><td>{values.get(row, '—')}</td></tr>" for row in check_note.BASIC_ROWS
     )
     return (
-        "## 基础信息\n\n"
+        "## 📋 基础信息\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
         f"{rows}\n"
@@ -72,8 +72,8 @@ def sentence_making_note(*, stem: str, answer_block: str) -> str:
     )
     return (
         basic_block(basic)
-        + "# 2026-11-07 12:00 · 复习\n\n"
-        + "## 本轮习题\n\n"
+        + "# 🗓 2026-11-07 12:00 · 复习\n\n"
+        + "## 🧪 本轮习题\n\n"
         + table
         + "\n### 1. 造句\n\n"
         + f"**题目**：{stem}\n\n"
@@ -89,7 +89,7 @@ def note_with_explanation(**kwargs) -> str:
     marker = "\n# "
     index = text.index(marker)
     explain = (
-        "\n## 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
+        "\n## 📘 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
         "**举一反三**：\n\n- She headed out west.（她往西边出发。）\n"
     )
     return text[:index] + explain + text[index:]
@@ -126,9 +126,9 @@ def note_text(
     )
     return (
         basic_block(basic)
-        + f"# {stamp} · 复习\n"
+        + f"# 🗓 {stamp} · 复习\n"
         "\n"
-        "## 本轮习题\n\n"
+        "## 🧪 本轮习题\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
         f"{table}\n"
@@ -188,9 +188,9 @@ def paper_note_text(*, second_reference: str | None = "第 1 题", second_detail
     )
     return (
         basic_block(basic)
-        + "# 2026-11-07 12:00 · 套题\n"
+        + "# 🗓 2026-11-07 12:00 · 套题\n"
         "\n"
-        "## 本轮习题\n\n"
+        "## 🧪 本轮习题\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
         f"{table}\n"
@@ -251,7 +251,7 @@ def story_block(
 
 def story_section(*parts: str) -> str:
     return (
-        "## 读一个围绕 out west 的小故事\n\n"
+        "## 📖 读一个围绕 out west 的小故事\n\n"
         "**讲解要点**：\n"
         "- out west 表示“往西边、在西边”\n"
         "  - She headed out west.（她往西边出发。）\n\n"
@@ -266,8 +266,8 @@ def with_menu_section(base: str, section: str) -> str:
 def second_round(stamp: str, section: str = "") -> str:
     """一个最小的后续轮次区块（最新在前），用于同一天多次练习的校验。"""
     return (
-        f"# {stamp} · 复习\n\n"
-        "## 本轮习题\n\n"
+        f"# 🗓 {stamp} · 复习\n\n"
+        "## 🧪 本轮习题\n\n"
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
         f"<tr><td>生成时间</td><td>{stamp}</td></tr>\n"
@@ -307,7 +307,7 @@ def with_second_round(base: str, stamp: str, section: str = "") -> str:
     )
 
 
-def menu_practice(title: str = "## 练习「out west」的关键语法结构") -> str:
+def menu_practice(title: str = "## 🧩 练习「out west」的关键语法结构") -> str:
     return (
         "\n" + title + "\n\n"
         "### 1. 翻译\n\n"
@@ -330,7 +330,7 @@ def menu_practice_scored(
     stamp: str = "2026-11-06 21:00",
 ) -> str:
     """带三行得分表的菜单项小节：有习题就计分，得分只落在笔记里。"""
-    title = "## 练习「out west」的关键语法结构"
+    title = "## 🧩 练习「out west」的关键语法结构"
     table = (
         '<table style="border-collapse:collapse;width:auto">\n'
         '<colgroup><col width="150"><col></colgroup>\n'
@@ -345,21 +345,21 @@ def menu_practice_scored(
 def practice_note_text(*, menu_counts: str = "1 题 / 0 处错误") -> str:
     """练习轮次：题目自带菜单项标题，该轮不写 `## 本轮习题`，轮次信息表挂在该小节标题下。"""
     base = note_text().replace(
-        "# 2026-11-07 12:00 · 复习", "# 2026-11-07 12:00 · 练习"
+        "# 🗓 2026-11-07 12:00 · 复习", "# 🗓 2026-11-07 12:00 · 练习"
     ).replace('<tr><td>分类 · 状态变化</td><td>errors · learning → familiar</td></tr>\n', "")
-    head, _sep, rest = base.partition("## 本轮习题\n\n")
+    head, _sep, rest = base.partition("## 🧪 本轮习题\n\n")
     table_end = rest.index("</table>") + len("</table>\n\n")
     table = rest[:table_end].replace("1 题 / 0 处错误", menu_counts)
-    return head + "## 练习「out west」的关键语法结构\n\n" + table + rest[table_end:]
+    return head + "## 🧩 练习「out west」的关键语法结构\n\n" + table + rest[table_end:]
 
 
 def with_file_level_section(base: str, section: str) -> str:
     """把讲解型小节放在 `## 讲解` 之后、所有日期区块之前（文件级讲解区）。"""
     index = base.index("\n# ")
     head, rest = base[:index], base[index:]
-    if "## 讲解" not in head:
+    if "## 📘 讲解" not in head:
         head += (
-            "\n## 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
+            "\n## 📘 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
             "**举一反三**：\n\n- She headed out west.（她往西边出发。）\n"
         )
     return head + "\n" + section + rest
@@ -474,7 +474,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_dialogue_section_in_a_round_block_is_rejected(self) -> None:
         text = with_menu_section(
             note_text(),
-            "## 看一套围绕 out west 的完整场景对话\n\n"
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
             "**讲解要点**：\n- out west 表示往西边\n"
             "  - She headed out west.（她往西边出发。）\n\n"
             "<details><summary>场景对话原文 · 问路</summary>\n\n"
@@ -506,7 +506,7 @@ class NoteContentValidationTest(unittest.TestCase):
             "</details>\n"
         )
         section = (
-            "## 看一套围绕 out west 的完整场景对话\n\n"
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
             "**讲解要点**：\n- out west 表示往西边\n"
             "  - She headed out west.（她往西边出发。）\n\n"
             + block
@@ -517,7 +517,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_round_section_with_explanation_points_is_rejected(self) -> None:
         """日期区块里的同名小节只写习题：重复写讲解要点必须被拦下。"""
         text = note_text() + (
-            "\n## 用 out west 做翻译练习\n\n"
+            "\n## ✍️ 用 out west 做翻译练习\n\n"
             "**讲解要点**：\n- 方位短语保持分写\n"
             "  - She headed out west.（她往西边出发。）\n"
         )
@@ -534,26 +534,26 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_file_level_menu_section_after_explanation_passes(self) -> None:
         """讲解型菜单项写在 `## 讲解` 之后、日期区块之前是合法结构。"""
         text = note_with_explanation().replace(
-            "\n# 2026-11-07 12:00 · 复习",
-            "\n## 对比 out west 和 in the west\n\n**讲解要点**：\n- 方位短语保持分写\n"
+            "\n# 🗓 2026-11-07 12:00 · 复习",
+            "\n## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 方位短语保持分写\n"
             "  - She headed out west.（她往西边出发。）\n"
-            "\n# 2026-11-07 12:00 · 复习",
+            "\n# 🗓 2026-11-07 12:00 · 复习",
         )
         self.assertEqual(self.check(text), [])
 
     def test_file_level_menu_section_with_exercises_is_rejected(self) -> None:
         text = note_with_explanation().replace(
-            "\n# 2026-11-07 12:00 · 复习",
-            "\n## 用 out west 做翻译练习\n\n**讲解要点**：\n- 方位短语保持分写\n\n"
+            "\n# 🗓 2026-11-07 12:00 · 复习",
+            "\n## ✍️ 用 out west 做翻译练习\n\n**讲解要点**：\n- 方位短语保持分写\n\n"
             "### 1. 翻译\n\n**题目**：中译英。\n\n**我的答案**：She headed out west.\n"
-            "\n# 2026-11-07 12:00 · 复习",
+            "\n# 🗓 2026-11-07 12:00 · 复习",
         )
         self.assert_caught(text, "不要写习题")
 
     def test_menu_section_before_explanation_is_rejected(self) -> None:
         text = note_with_explanation().replace(
-            "## 讲解",
-            "## 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n\n## 讲解",
+            "## 📘 讲解",
+            "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n\n## 📘 讲解",
         )
         self.assert_caught(text, "必须写在 `## 讲解` 之后")
 
@@ -561,7 +561,7 @@ class NoteContentValidationTest(unittest.TestCase):
         """带习题的菜单项在日期区块里只写习题，不重复讲解要点。"""
         text = with_file_level_section(
             note_text() + (
-                "\n## 用 out west 做翻译练习\n\n"
+                "\n## ✍️ 用 out west 做翻译练习\n\n"
                 "### 1. 翻译\n\n"
                 "**题目**：中译英：她往西边出发了。\n\n"
                 "**我的答案**：She headed out west.\n\n"
@@ -574,7 +574,7 @@ class NoteContentValidationTest(unittest.TestCase):
         "  - 示例二\n\n"
                 "</details>\n"
             ),
-            "## 用 out west 做翻译练习\n",
+            "## ✍️ 用 out west 做翻译练习\n",
         )
         self.assertEqual(self.check(text), [])
 
@@ -588,11 +588,11 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_same_day_repeated_menu_section_with_sequence_passes(self) -> None:
         text = with_file_level_section(
             with_second_round(
-                note_text() + menu_practice("## 练习「out west」的关键语法结构 - 01"),
+                note_text() + menu_practice("## 🧩 练习「out west」的关键语法结构 - 01"),
                 "2026-11-07 21:00",
-                menu_practice("## 练习「out west」的关键语法结构 - 02"),
+                menu_practice("## 🧩 练习「out west」的关键语法结构 - 02"),
             ),
-            "## 练习「out west」的关键语法结构\n",
+            "## 🧩 练习「out west」的关键语法结构\n",
         )
         self.assertEqual(self.check(text), [])
 
@@ -611,14 +611,14 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_practice_anchor_and_file_level_index_are_generated(self) -> None:
         """同日两份习题：各自标题行右侧隐藏锚点，文件级小节按时间倒序列出两条索引。"""
         text = with_file_level_section(
-            note_text() + menu_practice("## 练习「out west」的关键语法结构 - 01"),
-            "## 练习「out west」的关键语法结构\n\n"
+            note_text() + menu_practice("## 🧩 练习「out west」的关键语法结构 - 01"),
+            "## 🧩 练习「out west」的关键语法结构\n\n"
             "**讲解要点**：\n\n- 方向副词短语\n"
             "  - She headed out west.（她往西边出发。）\n",
         )
         text = apply_practice_index(
             with_second_round(
-                text, "2026-11-07 21:00", menu_practice("## 练习「out west」的关键语法结构 - 02")
+                text, "2026-11-07 21:00", menu_practice("## 🧩 练习「out west」的关键语法结构 - 02")
             )
         )
         self.assertEqual(self.check_raw(text), [])
@@ -639,7 +639,7 @@ class NoteContentValidationTest(unittest.TestCase):
         """索引链接的时间取该小节的 `生成时间`，不取日期区块标题：13:10 写的节显示 13:10。"""
         text = with_file_level_section(
             note_text() + menu_practice_scored(stamp="2026-11-07 13:10"),
-            "## 练习「out west」的关键语法结构\n\n"
+            "## 🧩 练习「out west」的关键语法结构\n\n"
             "**讲解要点**：\n\n- 方向副词短语\n"
             "  - She headed out west.（她往西边出发。）\n",
         )
@@ -665,33 +665,65 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         self.assert_caught(text, "`生成时间` 不得早于轮次标题时间")
 
-    def test_fix_reports_nothing_but_the_icon_pass_on_an_valid_note(self) -> None:
-        """合规文件只补固定标题图标，且补完再跑 `--fix` 零修复：锚点不能被当成序号的一部分。"""
+    def test_fix_adds_only_heading_icons_then_reports_nothing(self) -> None:
+        """缺图标的标题由 `--fix` 补齐，补完再跑 `--fix` 零修复：锚点不能被当成序号的一部分。"""
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
         )
         self.assertEqual(self.check_raw(text), [])
-        fixed, fixes = check_note.apply_safe_fixes(text)
+        iconless = "\n".join(
+            HEADING_ICON_RE.sub(r"\1 ", line) if line.startswith(("# ", "## ")) else line
+            for line in text.split("\n")
+        )
+        self.assertIn("标题缺少图标", "\n".join(issue["message"] for issue in self.check_raw(iconless)))
+        fixed, fixes = check_note.apply_safe_fixes(iconless)
         self.assertEqual(fixes, [check_note.ICON_FIX_NOTE])
         self.assertEqual(check_note.apply_safe_fixes(fixed), (fixed, []))
         self.assertEqual(self.check_raw(fixed), [])
-        # 除图标外一字未动
+        # 只补了图标，其余正文一字未动
         self.assertEqual(
             [line for line in without_heading_icons(fixed) if line.strip()],
             [line for line in without_heading_icons(text) if line.strip()],
         )
+
+    def test_heading_without_icon_is_caught_and_fixed_from_the_keyword(self) -> None:
+        """菜单小节丢了图标照样拦下：`--fix` 按标题关键词补回同一个图标。"""
+        text = apply_practice_index(
+            with_file_level_section(
+                note_with_explanation(),
+                "## 🎭 看一套围绕「out west」的完整场景对话\n\n"
+                "**讲解要点**：\n\n- 场景里只说真实会说的话\n"
+                "  - She headed out west.（她往西边去了。）\n\n"
+                "<details>\n<summary>场景对话原文 · 车库门口</summary>\n\n"
+                "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
+                "- **Ann**：She headed out west.\n  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
+                "- **Tom**：Out west? That is a long drive.\n  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
+                "- **Ann**：It is, but she likes the quiet.\n  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
+                "</details>\n",
+            )
+        )
+        self.assertEqual(self.check_raw(text), [])
+        iconless = text.replace("## 🎭 ", "## ")
+        messages = [issue["message"] for issue in self.check_raw(iconless)]
+        self.assertTrue(
+            any("标题缺少图标" in message and "🎭" in message for message in messages), messages
+        )
+        fixed, fixes = check_note.apply_safe_fixes(iconless)
+        self.assertEqual(fixes, [check_note.ICON_FIX_NOTE])
+        self.assertIn("## 🎭 看一套围绕「out west」的完整场景对话", fixed)
+        self.assertEqual(self.check_raw(fixed), [])
 
     def test_index_block_sits_after_the_explanation(self) -> None:
         """`复习历史：` 与索引块都落在讲解内容之后、小节末尾，不再挡在正文前面。"""
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
@@ -701,7 +733,7 @@ class NoteContentValidationTest(unittest.TestCase):
         practice_index = text.index("<!-- practice-index -->")
         self.assertLess(text.index("**错误机制**"), round_index)
         self.assertLess(text.index("**讲解要点**"), practice_index)
-        self.assertLess(round_index, text.index("## 练习「out west」的关键语法结构"))
+        self.assertLess(round_index, text.index("## 🧩 练习「out west」的关键语法结构"))
         self.assertLess(text.rindex(INDEX_TITLE), practice_index)
         self.assertEqual(text.count(INDEX_TITLE), 2)
 
@@ -717,7 +749,7 @@ class NoteContentValidationTest(unittest.TestCase):
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
@@ -745,8 +777,8 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assertEqual(len(entries), 2)
         self.assertIn("#round-2026-11-07-2100", entries[0])
         self.assertIn("#round-2026-11-07-1200", entries[1])
-        self.assertIn('## 本轮习题 <a id="round-2026-11-07-2100"></a>', text)
-        self.assertIn('## 本轮习题 <a id="round-2026-11-07-1200"></a>', text)
+        self.assertIn('## 🧪 本轮习题 <a id="round-2026-11-07-2100"></a>', text)
+        self.assertIn('## 🧪 本轮习题 <a id="round-2026-11-07-1200"></a>', text)
 
     def test_missing_round_anchor_is_rejected(self) -> None:
         text = apply_practice_index(note_with_explanation())
@@ -777,7 +809,7 @@ class NoteContentValidationTest(unittest.TestCase):
         text = apply_practice_index(
             with_file_level_section(
                 note_text() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
@@ -790,7 +822,7 @@ class NoteContentValidationTest(unittest.TestCase):
         text = apply_practice_index(
             with_file_level_section(
                 note_text() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
@@ -807,7 +839,7 @@ class NoteContentValidationTest(unittest.TestCase):
         text = apply_practice_index(
             with_file_level_section(
                 note_text() + menu_practice(),
-                "## 练习「out west」的关键语法结构\n\n"
+                "## 🧩 练习「out west」的关键语法结构\n\n"
                 "**讲解要点**：\n\n- 方向副词短语\n"
                 "  - She headed out west.（她往西边出发。）\n",
             )
@@ -823,7 +855,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_stale_index_block_without_exercises_is_rejected(self) -> None:
         text = with_file_level_section(
             note_text(),
-            "## 练习「out west」的关键语法结构\n\n"
+            "## 🧩 练习「out west」的关键语法结构\n\n"
             "**讲解要点**：\n\n- 方向副词短语\n"
             "  - She headed out west.（她往西边出发。）\n"
             "\n<!-- practice-index -->\n"
@@ -835,7 +867,7 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_sequence_suffix_on_a_single_section_is_rejected(self) -> None:
         """当天只有一份时不要加序号后缀。"""
-        text = note_text() + menu_practice("## 练习「out west」的关键语法结构 - 01")
+        text = note_text() + menu_practice("## 🧩 练习「out west」的关键语法结构 - 01")
         self.assert_caught(text, "不要加序号后缀")
 
     def test_baseline_note_is_valid(self) -> None:
@@ -1155,7 +1187,7 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_fix_repairs_safe_issues_only(self) -> None:
         broken = note_text().replace("**我的答案**：B", "**我的答案**：1. B")
-        broken = broken.replace("# 2026-11-07 12:00 · 复习", "# 2026-11-07 12:00 · 复习  ")
+        broken = broken.replace("# 🗓 2026-11-07 12:00 · 复习", "# 🗓 2026-11-07 12:00 · 复习  ")
         fixed, fixes = check_note.apply_safe_fixes(broken)
         self.assertIn("去掉行尾空格", fixes)
         self.assertIn("去掉 `我的答案` 的题号前缀", fixes)
@@ -1165,8 +1197,8 @@ class NoteContentValidationTest(unittest.TestCase):
         first = note_text()
         second = note_text(stamp="2026-11-06 12:00")
         # 第二个区块不再带文件级基础信息头
-        second = second[second.index("# 2026-11-06 12:00") :].replace(
-            "# 2026-11-06 12:00 · 复习", "# 2026-11-06 12:00 · 练习"
+        second = second[second.index("# 🗓 2026-11-06 12:00") :].replace(
+            "# 🗓 2026-11-06 12:00 · 复习", "# 🗓 2026-11-06 12:00 · 练习"
         )
         joined = first.rstrip("\n") + "\n" + second
         fixed, fixes = check_note.apply_safe_fixes(joined)
@@ -1178,14 +1210,14 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assertEqual(
             self.check(
                 with_file_level_section(
-                    practice_note_text(), "## 练习「out west」的关键语法结构\n"
+                    practice_note_text(), "## 🧩 练习「out west」的关键语法结构\n"
                 )
             ),
             [],
         )
 
     def test_practice_block_needs_questions(self) -> None:
-        text = practice_note_text().split("## 练习「out west」的关键语法结构")[0]
+        text = practice_note_text().split("## 🧩 练习「out west」的关键语法结构")[0]
         self.assert_caught(text, "练习区块必须有题目")
 
     def test_review_block_needs_questions(self) -> None:
@@ -1195,16 +1227,16 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_block_without_any_group_heading_is_caught(self) -> None:
         """日期标题下既没有 `## 本轮习题`、也没有带标题的题组小节时直接报错。"""
-        text = note_text().split("## 本轮习题")[0] + "### 1. 单项选择\n"
+        text = note_text().split("## 🧪 本轮习题")[0] + "### 1. 单项选择\n"
         self.assert_caught(text, "区块内缺少题组")
 
     def test_fix_moves_the_round_table_under_the_quiz_heading(self) -> None:
         """旧布局把表格放在日期标题后，`--fix` 只换位置，内容一字不动。"""
         text = note_text()
-        head, _sep, rest = text.partition("## 本轮习题\n\n")
+        head, _sep, rest = text.partition("## 🧪 本轮习题\n\n")
         table_end = rest.index("</table>") + len("</table>\n\n")
         table, remainder = rest[:table_end], rest[table_end:]
-        moved = head + table + "## 本轮习题\n\n" + remainder
+        moved = head + table + "## 🧪 本轮习题\n\n" + remainder
         self.assert_caught(moved, "日期标题后不要再直接放表格")
         fixed, fixes = check_note.apply_safe_fixes(moved)
         self.assertIn("把日期标题下的轮次信息表移到 `## 本轮习题` 之下", fixes)
@@ -1222,7 +1254,7 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_block_sections_must_be_newest_first(self) -> None:
         """同一区块内菜单项小节按落盘时间倒序：旧的在前会被拦下，`--fix` 重排到新的在前。"""
-        base_title = "## 练习「out west」的关键语法结构"
+        base_title = "## 🧩 练习「out west」的关键语法结构"
         older = menu_practice_scored(stamp="2026-11-07 12:00").replace(
             base_title, f"{base_title} - 01"
         )
@@ -1377,7 +1409,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_scored_menu_section_passes(self) -> None:
         text = with_file_level_section(
             with_menu_section(note_text(), menu_practice_scored()),
-            "## 练习「out west」的关键语法结构\n",
+            "## 🧩 练习「out west」的关键语法结构\n",
         )
         self.assertEqual(self.check(text), [])
 
@@ -1392,10 +1424,10 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_round_table_must_sit_under_quiz_heading(self) -> None:
         """表格挂在日期标题后、`## 本轮习题` 之前要报错：它必须写在标题之下。"""
         text = note_text()
-        head, _sep, rest = text.partition("## 本轮习题\n\n")
+        head, _sep, rest = text.partition("## 🧪 本轮习题\n\n")
         table_end = rest.index("</table>") + len("</table>\n\n")
         table, remainder = rest[:table_end], rest[table_end:]
-        moved = head + table + "## 本轮习题\n\n" + remainder
+        moved = head + table + "## 🧪 本轮习题\n\n" + remainder
         self.assert_caught(moved, "日期标题后不要再直接放表格")
 
     def test_round_table_without_a_status_change_row_passes(self) -> None:
@@ -1454,7 +1486,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_inline_stacked_demos_in_menu_section_are_rejected(self) -> None:
         """文件级菜单小节的讲解要点同样不允许把多条例句串在一行。"""
         section = (
-            "## 对比 out west 和 in the west\n\n"
+            "## 🔄 对比 out west 和 in the west\n\n"
             "**讲解要点**：\n"
             "- 两条规则：Let's get takeout.（我们点外卖吧）"
             "He leaves the boxes by the door.（他把盒子留在门边。）\n"
@@ -1464,7 +1496,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_demos_as_indented_sub_bullets_pass(self) -> None:
         """例句逐条写成缩进子项、一句一行时校验通过。"""
         section = (
-            "## 对比 out west 和 in the west\n\n"
+            "## 🔄 对比 out west 和 in the west\n\n"
             "**讲解要点**：\n"
             "- 常可省 for 的动词：wait / sleep\n"
             "  - I waited twenty minutes.（我等了二十分钟）\n"
@@ -1481,7 +1513,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_backticked_example_in_menu_section_is_rejected(self) -> None:
         """文件级菜单小节的讲解要点同样不允许把整句例句包进反引号。"""
         section = (
-            "## 对比 out west 和 in the west\n\n"
+            "## 🔄 对比 out west 和 in the west\n\n"
             "**讲解要点**：\n"
             "- 方向短语作状语\n"
             "  - `She went out west.`（她往西边去了。）\n"
@@ -1554,10 +1586,10 @@ class NoteEntryPointTest(unittest.TestCase):
             notes = root / NOTES_DIR
             notes.mkdir()
             block = (
-                "## 基础信息\n\n"
+                "## 📋 基础信息\n\n"
                 + basic_block({})
-                + "\n\n# 2026-11-09 20:10 · 练习\n\n"
-                "## 本轮习题\n\n1. 造句\n\n"
+                + "\n\n# 🗓 2026-11-09 20:10 · 练习\n\n"
+                "## 🧪 本轮习题\n\n1. 造句\n\n"
                 "**题目**：造句\n\n"
                 "**我的答案**：test\n\n"
                 "**判定**：正确\n"
