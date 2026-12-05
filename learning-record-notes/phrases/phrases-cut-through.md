@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 22:28</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 22:30</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 22:39</td></tr>
 </table>
 
 ## 📘 讲解
@@ -86,5 +86,35 @@
   - <span class="noteTranslation">本：下次再要迟到，你提醒我一句，直接从这儿穿过去，别跟大路死磕。</span>
 - **Amy**：Deal. Now find a parking space before I start eating the bread in the car.
   - <span class="noteTranslation">艾米：成交。趁我还没开始啃车里的面包，赶紧找个车位。</span>
+
+</details>
+
+## 📖 读一个围绕「cut through」的小故事
+
+<details>
+<summary>故事原文 · 蛋糕迟到之前</summary>
+
+Maya had twelve minutes to get a birthday cake across town, and the main road was already a wall of red taillights. She knew the old quarter well enough to try something else. She turned into the lane behind the bakery and `cut through` the vegetable market, where the crowd opened just enough for her bike. By the time she reached the other side, the noise of the market had dropped away behind her.
+
+<p class="noteTranslation">玛雅只有十二分钟把一只生日蛋糕送到城另一头，而主干道已经堵成一整面红色尾灯。老城区她熟，知道还能试试别的路。她拐进面包店后面的小巷，从菜市场里直穿过去，人群刚好让出一条够她推车过去的缝。等她到另一头，市场的喧闹已经被甩在身后。</p>
+
+The next block was worse: a parade had closed the avenue. A guard waved her back twice, and the third time she stopped and asked. "You can `cut through` the hotel lobby," he said, pointing at a service door, "if you carry the box." She carried it, and the cold air of the lobby hit her face like water.
+
+<p class="noteTranslation">下一段更难走：游行把大道封了。保安两次挥手让她退回去，第三次她停下来问路。“你可以从酒店大堂穿过去，”他指着一扇员工通道的门说，“前提是蛋糕你自己抱着。”她抱着走，大堂的冷气扑到脸上，像被水泼了一下。</p>
+
+At the corner, the client called, talking fast about gate codes, floor numbers, and a surprise the birthday girl must not see. Maya let the words run for a few seconds, then asked one question. "Is the gate the blue one on Spring Street?" That single question `cut through` everything he had said. He laughed, said yes, and told her to hurry.
+
+<p class="noteTranslation">拐角处客户打来电话，语速飞快：门禁密码、楼层号，还有一件不能让寿星提前看见的惊喜。玛雅先让他说了几秒，然后只问一句：“是春街那个蓝色大门吗？”就这一句，他说的那一堆全被跳了过去，直奔重点。他笑了，说是，让她快点。</p>
+
+She arrived with forty seconds left. The birthday girl opened the door, saw the box, and screamed. Later, Maya told her dispatcher that the route was simple: when the city jams, don't sit in it — `cut through` something. The dispatcher wrote it down as if it were advice from a professional.
+
+<p class="noteTranslation">她到时只剩四十秒。寿星开门看见盒子，直接尖叫起来。后来玛雅跟调度员说，路线其实很简单：城市堵住的时候别坐在里面等，找点什么穿过去。调度员把它记了下来，像是在记一位老手的经验。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| `cut through` the vegetable market | 骑车从市场内部直穿过去，走最短的一条路 | go through 只说“经过”，丢掉抄近路、省时间的意思 |
+| `cut through` the hotel lobby | 借酒店大堂内部穿到另一条街 | cut across 是横穿一片开阔面，穿大堂不能用它 |
+| `cut through` everything he had said | 越过一堆零碎信息，直接抓住关键那一句 | go through 会读成“把话从头听到尾”，意思正好相反 |
+| `cut through` something | 把“直穿过去”当作避开拥堵的办法 | cut across 只描述横过一片面的方向，不含穿内部、穿障碍 |
 
 </details>
