@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 322,
+  "revision": 326,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -18,6 +18,30 @@
       "first_learned_at": "2026-11-15T11:06:53+08:00",
       "last_learned_at": "2026-11-15T11:06:53+08:00",
       "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:a-new-missing-one": {
+      "id": "grammar:a-new-missing-one",
+      "category": "grammar",
+      "key": "a-new-missing-one",
+      "status": "learning",
+      "title": "a new 后缺名词替代词 one",
+      "explanation": "a + 形容词后面必须还有一个名词充当中心词，形容词不能单独承担中心词；前面已经出现过 cup 这类名词时用 one 替代，写成 a new 句子就不完整了。",
+      "source": "Don't have a fit over a broken cup, I will get you a new.",
+      "example": "Don't have a fit over a broken cup — I'll get you a new one.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T16:03:12+08:00",
+      "last_learned_at": "2026-12-05T16:04:00+08:00",
+      "learned_count": 4,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -226,6 +250,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "comma-appositive-renaming"
+    },
+    "grammar:comma-splice-two-clauses": {
+      "id": "grammar:comma-splice-two-clauses",
+      "category": "grammar",
+      "key": "comma-splice-two-clauses",
+      "status": "learning",
+      "title": "两个独立句用逗号硬连（comma splice）",
+      "explanation": "两个各自能独立成句的分句不能只用逗号连接，要用句号、破折号、分号或连词标出句子边界；逗号只分隔句内成分，硬连会读成流水句。",
+      "source": "Don't have a fit over a broken cup, I will get you a new.",
+      "example": "Take the umbrella, or you'll get soaked.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T16:03:54+08:00",
+      "last_learned_at": "2026-12-05T16:03:54+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:compound-adjective-time-duration-before-noun": {
       "id": "grammar:compound-adjective-time-duration-before-noun",
