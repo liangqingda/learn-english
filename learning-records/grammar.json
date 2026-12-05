@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 326,
+  "revision": 327,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -435,6 +435,32 @@
       ],
       "first_learned_at": "2026-11-22T13:21:33+08:00",
       "last_learned_at": "2026-11-22T13:21:33+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:direction-left-countable-noun": {
+      "id": "grammar:direction-left-countable-noun",
+      "category": "grammar",
+      "key": "direction-left-countable-noun",
+      "status": "learning",
+      "title": "take / make a left 里 left 是可数名词，必须带冠词",
+      "explanation": "方位词 left / right 可以临时转成可数名词，表示“一次左转、一个左边的路口”，此时必须带限定词：a left、the first left、a sharp left、a quick right。结构是“轻动词 take / make + a + 方向名词 (+ turn)”，动词本身不表示转弯，真正的动作名义落在名词上。对照 turn left：这里 left 是副词，修饰 turn，所以不带冠词、也不能换成 a left。常见误用：make left（漏冠词，名词短语缺核心限定词）、turn to left（left 作副词时不需要 to）。",
+      "source": "make a left",
+      "example": "Take the first left after the bridge.（过桥后走第一个左转口）",
+      "tags": [
+        "article",
+        "noun-verb-pattern",
+        "word-class"
+      ],
+      "first_learned_at": "2026-12-05T21:45:14+08:00",
+      "last_learned_at": "2026-12-05T21:45:14+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

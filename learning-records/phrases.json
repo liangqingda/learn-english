@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 323,
+  "revision": 327,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1528,6 +1528,33 @@
         }
       ],
       "key": "lovely-day-to"
+    },
+    "phrases:make-a-left": {
+      "id": "phrases:make-a-left",
+      "category": "phrases",
+      "key": "make-a-left",
+      "status": "learning",
+      "title": "make a left：左转（美式给方向的固定说法）",
+      "explanation": "给方向、指路时说“左转”，美式口语用 make a left / take a left，字面是“做一个左转、取一个左转”。left 在这里是可数名词，必须有冠词 a；也可说 make a left turn，把 turn 补出来更明确。语域：美式口语，开车、打车、步行指路都常用，比中性的 turn left 更随口。变体与强度：take a left 在美式英语里最常见、最自然（Cambridge 标注 mainly US）；make a left 同为美式，略微更“下指令”；hang a left 是美式俚语，语气随意、带点玩笑；turn left 中性标准，书面与正式场合都用，英式英语也常用；bear left 是“顺着左边走”，不是 90 度左转。误用：不能说 make left（漏冠词），也不说 turn to left（应为 turn left 或 turn to the left）。",
+      "source": "make a left",
+      "example": "Make a left at the second light, and the station is on your right.（第二个红绿灯左转，车站就在你右手边）",
+      "tags": [
+        "direction",
+        "driving",
+        "fixed-expression",
+        "spoken-english"
+      ],
+      "first_learned_at": "2026-12-05T21:45:14+08:00",
+      "last_learned_at": "2026-12-05T21:45:14+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:make-a-pit-stop": {
       "id": "phrases:make-a-pit-stop",
