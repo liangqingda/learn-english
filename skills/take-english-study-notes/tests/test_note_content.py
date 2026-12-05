@@ -514,6 +514,50 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_menu_section(note_text(), section)
         self.assert_caught(text, "译文子项必须用")
 
+    def test_dialogue_turns_must_be_adjacent_without_blank_lines(self) -> None:
+        block = (
+            "<details><summary>场景对话原文 · 问路</summary>\n\n"
+            "- **Ann**：Where are you going?\n"
+            "  - <span class=\"noteTranslation\">安：你去哪儿？</span>\n\n"
+            "- **Ben**：Out west, past the river.\n"
+            "  - <span class=\"noteTranslation\">本：往西，过了河。</span>\n\n"
+            "- **Ann**：How far?\n"
+            "  - <span class=\"noteTranslation\">安：多远？</span>\n"
+            "- **Ben**：Two days on foot.\n"
+            "  - <span class=\"noteTranslation\">本：走路两天。</span>\n\n"
+            "</details>\n"
+        )
+        section = (
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
+            "**讲解要点**：\n- out west 表示往西边\n"
+            "  - She headed out west.（她往西边出发。）\n\n"
+            + block
+        )
+        text = with_menu_section(note_text(), section)
+        self.assert_caught(text, "台词列表必须紧凑相邻")
+
+    def test_dialogue_adjacent_turns_pass(self) -> None:
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            "- **Tom**：Where did she go?\n"
+            "  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
+            "- **Ann**：She headed out west.\n"
+            "  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
+            "- **Tom**：Out west? That is a long drive.\n"
+            "  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
+            "- **Ann**：It is, but she likes the quiet.\n"
+            "  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
+            "</details>\n"
+        )
+        section = (
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
+            "**讲解要点**：\n- out west 表示往西边\n"
+            "  - She headed out west.（她往西边出发。）\n\n"
+            + block
+        )
+        text = with_file_level_section(note_with_explanation(), section)
+        self.assertEqual(self.check(text), [])
+
     def test_round_section_with_explanation_points_is_rejected(self) -> None:
         """日期区块里的同名小节只写习题：重复写讲解要点必须被拦下。"""
         text = note_text() + (

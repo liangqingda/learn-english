@@ -637,6 +637,7 @@ DIALOGUE_TRANSLATION_SPAN_RE = re.compile(
 CJK_RE = re.compile(r"[一-鿿]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 DIALOGUE_SUB_BULLET_RE = re.compile(r"^(\s+)-\s+(.*)$")
+DIALOGUE_TURN_RE = re.compile(r"^- \*\*[^*]+\*\*：")
 DETAIL_TITLE_LINE_RE = re.compile(r"^\*\*.+\*\*\s*$")
 
 
@@ -670,6 +671,35 @@ def check_dialogue_translation_markup(add, line_no: int, block: dict) -> None:
                 line_no,
                 f"折叠块 `{block['summary']}` 的译文子项必须用 "
                 f"`<span class=\"{TRANSLATION_CLASS}\">…</span>` 包裹；当前子项：`{content}`",
+            )
+
+
+def _is_dialogue_list_line(line: str) -> bool:
+    return bool(DIALOGUE_TURN_RE.match(line.strip())) or bool(
+        DIALOGUE_SUB_BULLET_RE.match(line)
+    )
+
+
+def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
+    """台词列表必须紧凑：台词与译文子项相邻，中间不留空行。
+
+    列表项之间的空行会把列表变成松散列表（loose list），渲染器把每条台词
+    自动包进 `<p>`，与笔记里其他紧凑列表的排版不一致。
+    """
+    lines = block["body"].split("\n")
+    for index, raw in enumerate(lines):
+        if raw.strip() != "":
+            continue
+        previous = next((line for line in reversed(lines[:index]) if line.strip()), "")
+        following = next((line for line in lines[index + 1 :] if line.strip()), "")
+        if not previous.strip() or not following.strip():
+            continue  # 折叠块首 / 块尾的留白，不参与列表紧凑性判定
+        if _is_dialogue_list_line(previous) and _is_dialogue_list_line(following):
+            add(
+                line_no,
+                f"折叠块 `{block['summary']}` 的台词列表必须紧凑相邻：台词与译文子项之间"
+                "不要留空行（空行会把列表变成松散列表，台词被渲染器自动包进 `<p>`）；"
+                f"当前空行位于 `{previous.strip()[:24]}` 与 `{following.strip()[:24]}` 之间",
             )
 
 
@@ -855,7 +885,7 @@ def validate_menu_section(
             turns = [
                 line
                 for line in block["body"].split("\n")
-                if re.match(r"^- \*\*[^*]+\*\*：", line.strip())
+                if DIALOGUE_TURN_RE.match(line.strip())
             ]
             if len(turns) < 4:
                 add(
@@ -864,6 +894,7 @@ def validate_menu_section(
                     "等于这一段没有交付",
                 )
             check_dialogue_translation_markup(add, line_no, block)
+            check_dialogue_list_tight(add, line_no, block)
     if "小故事" in title:
         story_blocks = details_blocks(section_text, STORY_SUMMARY)
         if not story_blocks:
