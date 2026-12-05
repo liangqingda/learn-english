@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 319,
+  "revision": 321,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1052,6 +1052,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "go-sailing-activity-collocation"
+    },
+    "phrases:have-a-fit": {
+      "id": "phrases:have-a-fit",
+      "category": "phrases",
+      "key": "have-a-fit",
+      "status": "learning",
+      "title": "have a fit（大发脾气、情绪失控）",
+      "explanation": "have a fit 是口语固定搭配，意思是突然大发脾气、情绪失控；劝说或否定语境里等于“别炸”，如 Having a fit is not going to help。语气比 get angry 重得多，带夸张、戏剧化的色彩。fit 前必须有 a，不能说 have fit；美式口语里 throw a fit 意思相同、更强调当场发作；也可以说 have a fit about / over sth 说明发作的原因。另一层含义是身体上“一阵发作”（癫痫、咳嗽等），属医学语境，如 a fit of coughing。",
+      "source": "Having a fit is not going to help.",
+      "example": "Don't have a fit — I only borrowed your umbrella for an hour.",
+      "tags": [
+        "anger",
+        "idiom",
+        "informal"
+      ],
+      "first_learned_at": "2026-12-05T14:49:20+08:00",
+      "last_learned_at": "2026-12-05T14:49:20+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:have-sth-covered": {
       "id": "phrases:have-sth-covered",

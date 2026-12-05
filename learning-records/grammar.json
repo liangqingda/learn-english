@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 320,
+  "revision": 321,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -511,7 +511,7 @@
       "category": "grammar",
       "status": "learning",
       "title": "Gerund phrase as sentence subject",
-      "explanation": "When an action itself is the subject of a clause, use the gerund (-ing) form, not the bare infinitive. 'Sacrificing your personal life' functions as a singular subject, so the verb agrees as singular (is, not are). The whole gerund phrase carries its own object ('your personal life').",
+      "explanation": "当主语本身是一个动作时，用动名词（-ing）短语，不用裸不定式：说 Having a fit is not going to help，不能说 Have a fit is not going to help。动名词短语整体视为单数，谓语用 is / has / does，而不是 are。短语内部照常带自己的宾语或状语（having a fit、sacrificing your personal life），但整块仍是一个名词性成分，可以整体换成 it：Having a fit is not going to help → It is not going to help。",
       "source": "sacrificing your personal life is a pretty big price to pay",
       "example": "Working from home has both advantages and disadvantages.",
       "tags": [
@@ -520,8 +520,8 @@
         "subject-verb-agreement"
       ],
       "first_learned_at": "2026-09-28T08:03:44+08:00",
-      "last_learned_at": "2026-09-28T08:03:44+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-05T14:49:20+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
