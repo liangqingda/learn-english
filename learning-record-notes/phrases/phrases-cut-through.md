@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 22:28</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 22:39</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 22:40</td></tr>
 </table>
 
 ## 📘 讲解
@@ -114,7 +114,7 @@
 ## 📖 读一个围绕「cut through」的小故事
 
 <details>
-<summary>故事原文 · 蛋糕迟到之前</summary>
+<summary>故事原文 1 · 蛋糕迟到之前</summary>
 
 Maya had twelve minutes to get a birthday cake across town, and the main road was already a wall of red taillights. She knew the old quarter well enough to try something else. She turned into the lane behind the bakery and `cut through` the vegetable market, where the crowd opened just enough for her bike. By the time she reached the other side, the noise of the market had dropped away behind her.
 
@@ -138,5 +138,32 @@ She arrived with forty seconds left. The birthday girl opened the door, saw the 
 | `cut through` the hotel lobby | 借酒店大堂内部穿到另一条街 | cut across 是横穿一片开阔面，穿大堂不能用它 |
 | `cut through` everything he had said | 越过一堆零碎信息，直接抓住关键那一句 | go through 会读成“把话从头听到尾”，意思正好相反 |
 | `cut through` something | 把“直穿过去”当作避开拥堵的办法 | cut across 只描述横过一片面的方向，不含穿内部、穿障碍 |
+
+</details>
+
+<details>
+<summary>故事原文 2 · 暴雨天的一堂课</summary>
+
+The rain started before the last bell, and by four o'clock the main street was knee-deep. Chen, who taught English at the county middle school, stood at the gate counting heads: twelve students, one umbrella between them. The bus had stopped running an hour earlier. She looked at the brown water, then at the map on her phone, and decided they would not take the long way around.
+
+<p class="noteTranslation">雨在最后一节课下课铃前就下起来了，到四点，主街的水已经没过膝盖。县中学教英语的陈老师站在校门口数人头：十二个学生，一共就一把伞。公交一小时前就停运了。她看看浑黄的水，又看看手机上的地图，决定不绕那条远路。</p>
+
+The cultural center next door had a back gate that opened onto the road behind the school. Chen asked the guard, and he let them `cut through` the dark exhibition hall, past covered paintings and a sleeping cat. Water dripped from their sleeves onto the marble floor, and the guard pretended not to see. On the other side, the road was higher and dry enough to walk on.
+
+<p class="noteTranslation">隔壁文化馆有个后门，出去就是学校后面那条路。陈老师跟保安说了一声，保安就让他们从黑着灯的展厅里直穿过去，两旁是盖着布的画和一只睡着的猫。水顺着袖子滴在大理石地面上，保安只当没看见。到了另一头，路面高一些，干得能走人了。</p>
+
+Halfway home, the smallest boy stopped and said he couldn't see his shoes. A hardware shop still had its lights on, and the owner waved them in out of the rain. "Go on, `cut through` the back," she said, lifting the counter flap. They came out into a lane so narrow that the umbrellas had to be closed.
+
+<p class="noteTranslation">走到半路，最小的那个男孩停下来，说看不见自己的鞋了。一家五金店还亮着灯，老板娘招手让他们进来避雨。“从后面穿过去吧，”她一边说一边掀起柜台的挡板。他们出去是一条窄巷，窄得伞都得收起来。</p>
+
+On Monday, Chen put on the board the same long paragraph that had frightened them all term. "Don't read it word by word," she said. "`Cut through` it. Find the one sentence the writer actually cares about, and the rest will follow." The boy who had lost his shoes raised his hand and read that sentence aloud on the first try. Chen decided the flood had taught them something her lesson plan never could.
+
+<p class="noteTranslation">周一，陈老师把那篇让他们怕了一学期的长段落抄到黑板上。“别一个字一个字读，”她说，“从里面穿过去。找到作者真正在意的那一句，其余的会跟着清楚起来。”那个丢过鞋的男孩举手，第一次就把那句话念了出来。陈老师想，这场雨教给他们的东西，她的教案教不了。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| `cut through` the dark exhibition hall | 借文化馆内部穿到后门那条路，绕开积水的主街 | go through 只说“经过”，丢掉抄近路、避开积水的意思 |
+| `cut through` the back | 老板娘让他们从店面后头穿出去 | cut across 是横穿一片开阔面，穿一间店的后门不能用它 |
+| `cut through` it | 读长段落时越过字词，直奔作者真正在意的那一句 | go through 会读成“逐字读完”，意思正好相反 |
 
 </details>
