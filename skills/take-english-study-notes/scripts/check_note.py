@@ -652,11 +652,14 @@ def check_story_translation_markup(add, line_no: int, block: dict) -> None:
         if MENU_FIELD_RE.match(strip_leading_emoji(line)):
             in_points = True
             continue
-        if in_points and (not line or DETAIL_TITLE_LINE_RE.match(line)):
-            in_points = False
-            continue
+        # 要点区：顶层要点行与缩进例句子项都属于要点，直到出现叙事段、译文段或表格收尾。
         if in_points:
-            continue
+            if line.startswith("|") or STORY_TRANSLATION_P_RE.match(line):
+                in_points = False
+                continue
+            if STRUCTURED_LINE_RE.match(line) or not LATIN_RE.search(line):
+                continue
+            in_points = False
         if not line or line.startswith("|") or DETAIL_TITLE_LINE_RE.match(line):
             continue
         if not CJK_RE.search(line) or LATIN_RE.search(line):
@@ -694,6 +697,9 @@ def check_dialogue_translation_markup(add, line_no: int, block: dict) -> None:
         if MENU_FIELD_RE.match(strip_leading_emoji(stripped)):
             in_points = True
             continue
+        # 要点区结束：遇到台词轮次（`- **角色**：`），其后都是台词与译文子项。
+        if in_points and DIALOGUE_TURN_RE.match(stripped):
+            in_points = False
         if in_points and not stripped:
             in_points = False
             continue
@@ -745,6 +751,9 @@ def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
         if MENU_FIELD_RE.match(strip_leading_emoji(raw.strip())):
             in_points = True
             continue
+        # 要点区结束：遇到台词轮次（`- **角色**：`），其后都是台词与译文子项。
+        if in_points and DIALOGUE_TURN_RE.match(raw.strip()):
+            in_points = False
         if in_points and not raw.strip():
             in_points = False
             continue
@@ -2683,16 +2692,17 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     if seq_changed:
         fixes.append("同一天同一菜单项的习题小节按轮次补 ` - 01`、` - 02` 序号（单份不带后缀）")
 
-    indexed = apply_practice_index("\n".join(output).rstrip("\n") + "\n")
-    if indexed != "\n".join(output).rstrip("\n") + "\n":
-        fixes.append("按真实习题小节重建隐藏锚点与文件级索引块")
-        output = indexed.rstrip("\n").split("\n")
-
-    # 标题补标准图标：日期区块 🗓、固定标题 📋/📘/🧪、菜单项小节按关键词映射取图标
+    # 标题补标准图标：日期区块 🗓、固定标题 📋/📘/🧪、菜单项小节按关键词映射取图标。
+    # 先补图标再建索引，避免锚点重建后二次比较时漏掉图标补全这一修复记录。
     iconed = [_with_heading_icon(line) for line in output]
     if iconed != output:
         fixes.append(ICON_FIX_NOTE)
         output = iconed
+
+    indexed = apply_practice_index("\n".join(output).rstrip("\n") + "\n")
+    if indexed != "\n".join(output).rstrip("\n") + "\n":
+        fixes.append("按真实习题小节重建隐藏锚点与文件级索引块")
+        output = indexed.rstrip("\n").split("\n")
 
     result = "\n".join(output)
     if text.endswith("\n") or not text:
