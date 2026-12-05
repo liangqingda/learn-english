@@ -204,12 +204,12 @@ class NoteTemplateTest(unittest.TestCase):
                 "</table>\n"
             )
         return (
-            "## 📋 基础信息\n\n"
+            "## 基础信息\n\n"
             + table(basic, check_note.TEMPLATE["basic_rows"])
             + "\n"
-            "# 🗓 2026-11-07 12:00 · 复习\n"
+            "# 2026-11-07 12:00 · 复习\n"
             "\n"
-            "## 🧪 本轮习题\n\n"
+            "## 本轮习题\n\n"
             + table(round_values, check_note.TEMPLATE["round_rows"])
             + "\n"
             "### 1. 单项选择\n\n"
@@ -283,19 +283,19 @@ class MenuItemNoteTest(unittest.TestCase):
         marker = "\n# "
         index = text.index(marker)
         explain = (
-            "\n## 📘 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
+            "\n## 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
             "**举一反三**：\n\n- There is a price to pay.（总要付出代价。）\n"
         )
         return text[:index] + explain + ("\n" + section if section else "") + text[index:]
 
-    def item(self, label: str = "🎭 看一套围绕「a price to pay」的完整场景对话") -> str:
+    def item(self, label: str = "看一套围绕「a price to pay」的完整场景对话") -> str:
         return (
             f"## {label}\n\n"
-            "<details>\n"
-            "<summary>场景对话 · 地铁闸机前</summary>\n\n"
-            "**💡 讲解要点**：\n\n"
+            "**讲解要点**：\n\n"
             "- 要点 x\n"
             "  - 示例 y\n\n"
+            "<details>\n"
+            "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
             "- **A**：x\n"
             "- **B**：y\n"
             "- **A**：z\n"
@@ -305,11 +305,11 @@ class MenuItemNoteTest(unittest.TestCase):
             "</details>\n"
         )
 
-    def practice_points(self, label: str = "🧩 练习「a price to pay」的关键语法结构") -> str:
+    def practice_points(self, label: str = "练习「a price to pay」的关键语法结构") -> str:
         """讲解要点只写一次，留在文件级讲解区。"""
         return f"## {label}\n\n**讲解要点**：\n\n- 要点 x\n  - 示例 y\n"
 
-    def practice_questions(self, label: str = "🧩 练习「a price to pay」的关键语法结构") -> str:
+    def practice_questions(self, label: str = "练习「a price to pay」的关键语法结构") -> str:
         """菜单项下的练习与主习题共用同一套题目模板，题号在小节内从 1 重新开始。"""
         return (
             f"## {label}\n\n"
@@ -405,7 +405,7 @@ class MenuItemNoteTest(unittest.TestCase):
         self.assertTrue(any("不要加编号" in issue["message"] for issue in issues))
 
     def test_menu_item_before_questions_is_rejected(self) -> None:
-        text = self.base_note().replace("## 🧪 本轮习题\n\n", "## 🧪 本轮习题\n\n" + self.item() + "\n", 1)
+        text = self.base_note().replace("## 本轮习题\n\n", "## 本轮习题\n\n" + self.item() + "\n", 1)
         issues = self.check_text(text)
         self.assertTrue(any("没有任何 `### <n>. <题型>` 题目" in issue["message"] for issue in issues))
 
@@ -451,17 +451,13 @@ class MenuItemNoteTest(unittest.TestCase):
 
     def test_safe_fix_adds_fixed_heading_icons(self) -> None:
         """`--fix` 给固定标题补标准图标，重复跑不再改动，补完仍然通过校验。"""
-        # 夹具先回到无图标旧写法，由 --fix 现场补齐；固定标题图标映射见 note_icons.py。
-        text = self.with_explanation().replace("## 📋 基础信息", "## 基础信息", 1)
-        text = text.replace("## 📘 讲解", "## 讲解", 1)
-        text = text.replace("# 🗓 2026-11-07 12:00 · 复习", "# 2026-11-07 12:00 · 复习", 1)
-        text = text.replace("## 🧪 本轮习题", "## 本轮习题", 1)
+        text = self.with_explanation()
         fixed, fixes = check_note.apply_safe_fixes(text)
         self.assertIn("## 📋 基础信息", fixed)
         self.assertIn("## 📘 讲解", fixed)
         self.assertIn("## 🧪 本轮习题", fixed)
         self.assertIn("# 🗓 2026-11-07 12:00 · 复习", fixed)
-        self.assertTrue(any("补上图标" in item for item in fixes), fixes)
+        self.assertTrue(any("固定标题补上图标" in item for item in fixes), fixes)
         self.assertEqual(check_note.apply_safe_fixes(fixed), (fixed, []))
         self.assertEqual(self.check_text(fixed), [])
 
@@ -502,7 +498,7 @@ class MenuItemNoteTest(unittest.TestCase):
             "**讲解要点**：\n\n- 要点\n  - 示例\n"
         )
         issues = self.check_text(text)
-        self.assertTrue(any("场景对话" in issue["message"] for issue in issues))
+        self.assertTrue(any("场景对话原文" in issue["message"] for issue in issues))
 
 
     def story(self, sentence_count: int = 12, *, block: bool = True) -> str:
@@ -511,10 +507,7 @@ class MenuItemNoteTest(unittest.TestCase):
             for index in range(1, sentence_count + 1)
         )
         story_block = (
-            "<details>\n<summary>故事 · 代价</summary>\n\n"
-            "**💡 讲解要点**：\n\n"
-            "- 目标表达的落点\n"
-            "  - There is always a price to pay.（总要付出代价。）\n\n"
+            "<details>\n<summary>故事原文 · 代价</summary>\n\n"
             f"{body}\n\n<p class=\"noteTranslation\">第 1 段译文</p>\n\n"
             "| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
             "|---|---|---|\n"
@@ -523,7 +516,12 @@ class MenuItemNoteTest(unittest.TestCase):
             if block
             else ""
         )
-        return "## 📖 读一个围绕「a price to pay」的小故事\n\n" + story_block
+        return (
+            "## 读一个围绕「a price to pay」的小故事\n\n"
+            "**讲解要点**：\n\n"
+            "- 目标表达的落点\n  - There is always a price to pay.（总要付出代价。）\n\n"
+            + story_block
+        )
 
     def test_story_section_without_story_text_is_rejected(self) -> None:
         text = self.base_note() + "\n" + self.story(block=False)

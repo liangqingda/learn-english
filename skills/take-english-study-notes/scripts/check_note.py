@@ -618,11 +618,8 @@ def block_section_order(
 
 LEGACY_MENU_HEADING_RE = re.compile(r"^### \d+\.\s+菜单：")
 LEGACY_MENU_ITEM_RE = re.compile(r"^\d+\.\s|^菜单：")
-STORY_SUMMARY = "故事"
-DIALOGUE_SUMMARY = "场景对话"
-# 存量旧笔记的旧命名：本次不迁移，解析与校验一并兼容放行。
-LEGACY_STORY_SUMMARY = "故事原文"
-LEGACY_DIALOGUE_SUMMARY = "场景对话原文"
+STORY_SUMMARY = "故事原文"
+DIALOGUE_SUMMARY = "场景对话原文"
 STORY_SENTENCE_RE = re.compile(r"[A-Za-z][^.!?]*[.!?]")
 DETAILS_SUMMARY_RE = re.compile(r"<summary>\s*([^<]+?)\s*</summary>")
 STORY_TABLE_CELLS = ("故事里的位置", "当时想表达什么", "为什么不换别的表达")
@@ -646,20 +643,8 @@ DETAIL_TITLE_LINE_RE = re.compile(r"^\*\*.+\*\*\s*$")
 
 def check_story_translation_markup(add, line_no: int, block: dict) -> None:
     """故事块里的裸中文译文段必须独立成段并打 noteTranslation 标记。"""
-    in_points = False
     for raw in block["body"].split("\n"):
         line = raw.strip()
-        if MENU_FIELD_RE.match(strip_leading_emoji(line)):
-            in_points = True
-            continue
-        # 要点区：顶层要点行与缩进例句子项都属于要点，直到出现叙事段、译文段或表格收尾。
-        if in_points:
-            if line.startswith("|") or STORY_TRANSLATION_P_RE.match(line):
-                in_points = False
-                continue
-            if STRUCTURED_LINE_RE.match(line) or not LATIN_RE.search(line):
-                continue
-            in_points = False
         if not line or line.startswith("|") or DETAIL_TITLE_LINE_RE.match(line):
             continue
         if not CJK_RE.search(line) or LATIN_RE.search(line):
@@ -672,44 +657,11 @@ def check_story_translation_markup(add, line_no: int, block: dict) -> None:
             )
 
 
-def _dialogue_child_role(line: str) -> str:
-    """缩进子项的角色：要点例句（`points`）还是台词译文（`translation`）。
-
-    要点例句通常带英文例句（允许附中文释义）；纯中文、无英文的子项按台词译文处理。
-    要点区由调用方通过 `in_points` 判定；本函数只按子项内容归类。
-    仅用于译文 span 校验的兼容归类，紧凑性判定走 `_is_points_child`。
-    """
-    if MENU_CHILD_RE.match(line):
-        inner = DIALOGUE_SUB_BULLET_RE.match(line)
-        content = inner.group(2) if inner else line.strip()
-        if DIALOGUE_TRANSLATION_SPAN_RE.match(content):
-            return "translation"
-        if LATIN_RE.search(line):
-            return "points"
-    return "translation"
-
-
 def check_dialogue_translation_markup(add, line_no: int, block: dict) -> None:
     """对话块里的缩进译文子项必须用 noteTranslation span 包裹。"""
-    in_points = False
     for raw in block["body"].split("\n"):
-        stripped = raw.strip()
-        if MENU_FIELD_RE.match(strip_leading_emoji(stripped)):
-            in_points = True
-            continue
-        # 要点区结束：遇到台词轮次（`- **角色**：`），其后都是台词与译文子项。
-        if in_points and DIALOGUE_TURN_RE.match(stripped):
-            in_points = False
-        if in_points and not stripped:
-            in_points = False
-            continue
-        if in_points:
-            continue
         match = DIALOGUE_SUB_BULLET_RE.match(raw)
         if not match:
-            continue
-        # 要点区的例句子项允许裸中文释义，不参与译文 span 校验
-        if _dialogue_child_role(raw) == "points":
             continue
         content = match.group(2).strip()
         if not CJK_RE.search(content):
@@ -728,17 +680,6 @@ def _is_dialogue_list_line(line: str) -> bool:
     )
 
 
-def _is_points_child(line: str) -> bool:
-    """要点例句子项：缩进子项且属于要点例句（带英文），不是台词译文。"""
-    if not MENU_CHILD_RE.match(line):
-        return False
-    inner = DIALOGUE_SUB_BULLET_RE.match(line)
-    content = inner.group(2) if inner else line.strip()
-    if DIALOGUE_TRANSLATION_SPAN_RE.match(content):
-        return False
-    return bool(LATIN_RE.search(line))
-
-
 def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
     """台词列表必须紧凑：台词与译文子项相邻，中间不留空行。
 
@@ -746,28 +687,13 @@ def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
     自动包进 `<p>`，与笔记里其他紧凑列表的排版不一致。
     """
     lines = block["body"].split("\n")
-    in_points = False
     for index, raw in enumerate(lines):
-        if MENU_FIELD_RE.match(strip_leading_emoji(raw.strip())):
-            in_points = True
-            continue
-        # 要点区结束：遇到台词轮次（`- **角色**：`），其后都是台词与译文子项。
-        if in_points and DIALOGUE_TURN_RE.match(raw.strip()):
-            in_points = False
-        if in_points and not raw.strip():
-            in_points = False
-            continue
-        if in_points:
-            continue
         if raw.strip() != "":
             continue
         previous = next((line for line in reversed(lines[:index]) if line.strip()), "")
         following = next((line for line in lines[index + 1 :] if line.strip()), "")
         if not previous.strip() or not following.strip():
             continue  # 折叠块首 / 块尾的留白，不参与列表紧凑性判定
-        # 要点区的例句子项与台词之间允许留白，不按松散列表报错
-        if _is_points_child(previous):
-            continue
         if _is_dialogue_list_line(previous) and _is_dialogue_list_line(following):
             add(
                 line_no,
@@ -775,6 +701,7 @@ def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
                 "不要留空行（空行会把列表变成松散列表，台词被渲染器自动包进 `<p>`）；"
                 f"当前空行位于 `{previous.strip()[:24]}` 与 `{following.strip()[:24]}` 之间",
             )
+
 
 def count_story_sentences(block_text: str) -> int:
     """数出英文叙事句数。
@@ -789,10 +716,8 @@ def count_story_sentences(block_text: str) -> int:
 
 
 def story_sentences(section_text: str) -> int:
-    """数出第一个故事折叠块里的英文叙事句数（兼容旧调用）。"""
-    blocks = details_blocks(section_text, STORY_SUMMARY) or details_blocks(
-        section_text, LEGACY_STORY_SUMMARY
-    )
+    """数出第一个 `故事原文` 折叠块里的英文叙事句数（兼容旧调用）。"""
+    blocks = details_blocks(section_text, STORY_SUMMARY)
     return count_story_sentences(blocks[0]["body"]) if blocks else 0
 
 
@@ -866,7 +791,7 @@ def check_detail_titles(add, line_no: int, blocks: list[dict], base: str, label:
 
 
 def story_block_has_table(block_body: str) -> bool:
-    """收尾三列表必须折叠在同一个故事块内：块内先叙事与译文，再写表格。"""
+    """收尾三列表必须折叠在同一个 `故事原文` 块内：块内先叙事与译文，再写表格。"""
     return STORY_TABLE_HEADER in block_body
 
 
@@ -875,15 +800,12 @@ def validate_menu_section(
 ) -> None:
     """校验一个菜单项小节：讲解要点（首次记在讲解之后）+ 习题或原文。
 
-    - 文件级小节（`in_round_block=False`）：普通讲解小节必须有 `**讲解要点**：`；
-      场景对话 / 小故事小节的要点随段写进各折叠块内部，小节标题之下不要求共享要点。
+    - 文件级小节（`in_round_block=False`）：必须有 `**讲解要点**：`，正文是讲解与原文。
     - 日期区块内的小节：讲解已记在文件级，这里可以只放习题；两样都没有的空小节仍然报错。
     """
     lines = section_text.split("\n")
     q_positions = [k for k, line in enumerate(lines) if QUESTION_RE.match(line)]
     intro = lines[1:(q_positions[0] if q_positions else len(lines))]
-    # 场景对话 / 小故事小节：要点在折叠块内部，小节级 intro 里的 `**讲解要点**` 属于旧结构兼容。
-    is_dialogue_or_story = "场景对话" in title or "小故事" in title
     # `**讲解要点**：` 允许带行首 emoji（`📌 **讲解要点**：`），比对前先剥掉
     mfields = [
         m.group(1)
@@ -908,12 +830,7 @@ def validate_menu_section(
         and not q_positions
         and (INDEX_TITLE in section_text or "practice-index" in section_text)
     )
-    if (
-        not mfields
-        and (not in_round_block or not q_positions)
-        and not index_only_skeleton
-        and not is_dialogue_or_story
-    ):
+    if not mfields and (not in_round_block or not q_positions) and not index_only_skeleton:
         add(line_no, "每个菜单项必须有 `**讲解要点**：`，其下用列表逐条写要点")
     if not in_round_block and q_positions:
         add(
@@ -922,7 +839,7 @@ def validate_menu_section(
             "本小节只保留 `**讲解要点**：`",
         )
     if in_round_block:
-        # 日期区块只放习题：讲解要点、场景对话、故事原文都属于文件级讲解区
+        # 日期区块只放习题：讲解要点、场景对话原文、故事原文都属于文件级讲解区
         if "讲解要点" in mfields:
             add(
                 line_no,
@@ -931,17 +848,13 @@ def validate_menu_section(
             )
         if details_blocks(section_text, DIALOGUE_SUMMARY) or details_blocks(
             section_text, STORY_SUMMARY
-        ) or details_blocks(section_text, LEGACY_DIALOGUE_SUMMARY) or details_blocks(
-            section_text, LEGACY_STORY_SUMMARY
         ):
             add(
                 line_no,
                 "日期区块只放习题：场景对话 / 小故事原文要写在文件级讲解区，"
                 "不要放在日期区块里",
             )
-    # 新结构：要点随段写进折叠块内部；小节级 intro 里的 `**讲解要点**` 属于旧结构兼容，
-    # 仍按普通讲解小节校验其要点与例句子项。
-    if not index_only_skeleton and not (is_dialogue_or_story and not mfields):
+    if not index_only_skeleton:
         points = [
             line
             for line in intro
@@ -960,20 +873,15 @@ def validate_menu_section(
             check_backticked_examples(add, line_no, lines[1:])
     if "场景对话" in title:
         dialogue_blocks = details_blocks(section_text, DIALOGUE_SUMMARY)
-        legacy_dialogue_blocks = details_blocks(section_text, LEGACY_DIALOGUE_SUMMARY)
-        if not dialogue_blocks and not legacy_dialogue_blocks:
+        if not dialogue_blocks:
             add(
                 line_no,
-                "场景对话小节必须保留完整对话原文：`<details><summary>场景对话 · <标题></summary>` 不能省，"
+                "场景对话小节必须保留完整对话原文：`<details><summary>场景对话原文 · <标题></summary>` 不能省，"
                 "只写讲解要点不算完成",
             )
-        for base, label, blocks in (
-            (DIALOGUE_SUMMARY, "场景对话", dialogue_blocks),
-            (LEGACY_DIALOGUE_SUMMARY, "场景对话原文", legacy_dialogue_blocks),
-        ):
-            check_detail_numbering(add, line_no, blocks, base, label)
-            check_detail_titles(add, line_no, blocks, base, label)
-        for block in dialogue_blocks + legacy_dialogue_blocks:
+        check_detail_numbering(add, line_no, dialogue_blocks, DIALOGUE_SUMMARY, "场景对话原文")
+        check_detail_titles(add, line_no, dialogue_blocks, DIALOGUE_SUMMARY, "场景对话原文")
+        for block in dialogue_blocks:
             turns = [
                 line
                 for line in block["body"].split("\n")
@@ -989,20 +897,15 @@ def validate_menu_section(
             check_dialogue_list_tight(add, line_no, block)
     if "小故事" in title:
         story_blocks = details_blocks(section_text, STORY_SUMMARY)
-        legacy_story_blocks = details_blocks(section_text, LEGACY_STORY_SUMMARY)
-        if not story_blocks and not legacy_story_blocks:
+        if not story_blocks:
             add(
                 line_no,
-                "小故事小节必须保留完整故事原文：`<details><summary>故事 · <标题></summary>` 不能省，"
+                "小故事小节必须保留完整故事原文：`<details><summary>故事原文 · <标题></summary>` 不能省，"
                 "只写讲解要点不算完成",
             )
-        for base, label, blocks in (
-            (STORY_SUMMARY, "故事", story_blocks),
-            (LEGACY_STORY_SUMMARY, "故事原文", legacy_story_blocks),
-        ):
-            check_detail_numbering(add, line_no, blocks, base, label)
-            check_detail_titles(add, line_no, blocks, base, label)
-        for block in story_blocks + legacy_story_blocks:
+        check_detail_numbering(add, line_no, story_blocks, STORY_SUMMARY, "故事原文")
+        check_detail_titles(add, line_no, story_blocks, STORY_SUMMARY, "故事原文")
+        for block in story_blocks:
             sentence_count = count_story_sentences(block["body"])
             if sentence_count < 8:
                 add(
@@ -1017,15 +920,14 @@ def validate_menu_section(
                     "英文叙事与译文之后把表格写进同一个 `<details>` 块，放在块外等于这一段没有交付",
                 )
             check_story_translation_markup(add, line_no, block)
-        all_story_blocks = story_blocks + legacy_story_blocks
-        if all_story_blocks:
+        if story_blocks:
             inside_tables = sum(
-                block["body"].count(STORY_TABLE_HEADER) for block in all_story_blocks
+                block["body"].count(STORY_TABLE_HEADER) for block in story_blocks
             )
             if section_text.count(STORY_TABLE_HEADER) > inside_tables:
                 add(
                     line_no,
-                    "收尾三列表必须折叠进故事块内：表格不要留在 `</details>` 之后",
+                    "收尾三列表必须折叠进故事原文块内：表格不要留在 `</details>` 之后",
                 )
     section_opens = section_text.count("<details>")
     section_closes = section_text.count("</details>")
@@ -1035,7 +937,7 @@ def validate_menu_section(
             f"折叠块必须成对闭合：本小节 `<details>` {section_opens} 个、`</details>` {section_closes} 个，"
             "漏写闭合标签会把后面的小节整段折进上一个折叠块",
         )
-    if mfields and not (is_dialogue_or_story and not mfields) and not any(
+    if mfields and not any(
         STRUCTURED_LINE_RE.match(line.strip()) or line.strip().startswith("<table")
         for line in intro
     ):
@@ -1045,7 +947,7 @@ def validate_menu_section(
         )
 
 
-MENU_FIELD_RE = re.compile(r"^\*\*(?:\S+ )?(讲解要点|举一反三)\*\*：")
+MENU_FIELD_RE = re.compile(r"^\*\*(讲解要点|举一反三)\*\*：")
 MENU_CHILD_RE = re.compile(r"^(?:\s{2,}|\t)(?:[-*] |\d+\. )")
 NOTE_DIR_NAME = "learning-record-notes"
 NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper")
@@ -2692,17 +2594,16 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     if seq_changed:
         fixes.append("同一天同一菜单项的习题小节按轮次补 ` - 01`、` - 02` 序号（单份不带后缀）")
 
-    # 标题补标准图标：日期区块 🗓、固定标题 📋/📘/🧪、菜单项小节按关键词映射取图标。
-    # 先补图标再建索引，避免锚点重建后二次比较时漏掉图标补全这一修复记录。
-    iconed = [_with_heading_icon(line) for line in output]
-    if iconed != output:
-        fixes.append(ICON_FIX_NOTE)
-        output = iconed
-
     indexed = apply_practice_index("\n".join(output).rstrip("\n") + "\n")
     if indexed != "\n".join(output).rstrip("\n") + "\n":
         fixes.append("按真实习题小节重建隐藏锚点与文件级索引块")
         output = indexed.rstrip("\n").split("\n")
+
+    # 标题补标准图标：日期区块 🗓、固定标题 📋/📘/🧪、菜单项小节按关键词映射取图标
+    iconed = [_with_heading_icon(line) for line in output]
+    if iconed != output:
+        fixes.append(ICON_FIX_NOTE)
+        output = iconed
 
     result = "\n".join(output)
     if text.endswith("\n") or not text:

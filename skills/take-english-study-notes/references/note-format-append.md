@@ -30,48 +30,33 @@
      不要重试、不要手工补写。
 5. 追加菜单小节：**先判断这一项属于讲解区还是日期区块**（见「何时写、写到哪」）：
    - 讲解型（讲解要点、对比、场景对话、小故事）：用**文件级小节**命令，锁内把这一节插到 `## 讲解` 之后、所有日期区块之前。
-     场景对话 / 小故事小节的 `**讲解要点**` 不写在小节标题之下，而是随段写进每段折叠块内部（要点在前、本段原文在后），见
-     `references/note-format.md` 的「菜单项折叠块」。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-explain-section \
        --file learning-record-notes/<category>/<category>-<slug>.md \
        --content-file - --check <<'EOF'
      ## <菜单项原文>
-     <details>
-     <summary>场景对话 · <标题></summary>
-
-     💡 **讲解要点**：
-     - 本段表达规则或语用点
-       - 例句（译文）
-
-     - **角色**：台词…
-       - <span class="noteTranslation">角色：译文</span>
-     </details>
+     **讲解要点**：
+     - …
      EOF
      ```
      - 内容必须以 `## ` 开头、不能含一级标题；`appended_section: true` 表示已写入。
        `note.py sections --file <笔记>` 的 `explain_sections` 列出讲解区已有标题，写之前先看它就知道这一项是否已记录过。
        讲解要点要改、要补，都用同一个命令加 `--rewrite` 就地整节替换该小节（别的小节与日期区块不动），
        不要新建同名小节绕过去。这条规则对三类文件级小节一视同仁：带习题菜单项的 `**讲解要点**`、
-       场景对话小节（每段折叠块内的要点 + `场景对话 · <标题>` 原文）、小故事小节（每段折叠块内的要点 + `故事 · <标题>` 原文，收尾三列表也在块内）。
+       场景对话小节（要点 + `场景对话原文 · <标题>` 折叠块）、小故事小节（要点 + `故事原文 · <标题>` 折叠块，收尾三列表也在块内）。
        `--rewrite` 是整节替换，原有的场景对话 / 故事原文必须一并带上，漏掉已有原文的重写会被直接拒绝；
        只是再多一段原文时仍用 `append-explain-part` 追加，不做整节重写。
      - `duplicate: true`（同标题小节已存在）：说明这一项已经记录过，**不要按新内容再记录第二次**（返回里带同样的 `hint`）；
        确需修正或补充讲解要点时，改用上面那条 `--rewrite`。
-     - 同一个菜单项第二次出场景对话 / 小故事时，用 `append-explain-part` 往同一小节末尾追加一段原文（连同本段自己的要点）：
+     - 同一个菜单项第二次出场景对话 / 小故事时，用 `append-explain-part` 往同一小节末尾追加一段原文：
        命令会自动把第一段的 summary 改成 `<base> 1 · <标题>`，其余按顺序编号，标题逐段保留；缺标题的折叠块会被写入命令直接拒绝。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-explain-part \
        --file learning-record-notes/<category>/<category>-<slug>.md \
        --section "## <文件级小节标题>" --content-file - --check <<'EOF'
      <details>
-     <summary>场景对话 2 · 九点那间会议室</summary>
-
-     💡 **讲解要点**：
-     - 本段要点
-       - 例句（译文）
-
-     …本段台词或叙事…
+     <summary>场景对话原文 2 · 九点那间会议室</summary>
+     …
      </details>
      EOF
      ```
