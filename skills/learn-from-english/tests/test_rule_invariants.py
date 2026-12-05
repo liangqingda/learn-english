@@ -291,9 +291,6 @@ class MenuItemNoteTest(unittest.TestCase):
     def item(self, label: str = "看一套围绕「a price to pay」的完整场景对话") -> str:
         return (
             f"## {label}\n\n"
-            "**讲解要点**：\n\n"
-            "- 要点 x\n"
-            "  - 示例 y\n\n"
             "<details>\n"
             "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
             "- **A**：x\n"
@@ -464,9 +461,8 @@ class MenuItemNoteTest(unittest.TestCase):
     def test_point_without_child_example_is_rejected(self) -> None:
         text = (
             self.base_note()
-            + "\n## 看一套围绕「a price to pay」的完整场景对话\n\n"
-            "**讲解要点**：\n\n- 只有要点，没有示例\n\n"
-            "<details>\n<summary>场景对话原文 · 地铁闸机前</summary>\n\n- **A**：x\n\n</details>\n"
+            + "\n## 🔄 对比 out west 和 in the west\n\n"
+            "**讲解要点**：\n\n- 只有要点，没有示例\n"
         )
         issues = self.check_text(text)
         self.assertTrue(any("缩进子项" in issue["message"] for issue in issues))
@@ -518,8 +514,6 @@ class MenuItemNoteTest(unittest.TestCase):
         )
         return (
             "## 读一个围绕「a price to pay」的小故事\n\n"
-            "**讲解要点**：\n\n"
-            "- 目标表达的落点\n  - There is always a price to pay.（总要付出代价。）\n\n"
             + story_block
         )
 

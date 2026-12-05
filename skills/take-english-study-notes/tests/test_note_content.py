@@ -252,9 +252,6 @@ def story_block(
 def story_section(*parts: str) -> str:
     return (
         "## 📖 读一个围绕 out west 的小故事\n\n"
-        "**讲解要点**：\n"
-        "- out west 表示“往西边、在西边”\n"
-        "  - She headed out west.（她往西边出发。）\n\n"
         + "".join(parts)
     )
 
@@ -475,8 +472,6 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_menu_section(
             note_text(),
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
             "<details><summary>场景对话原文 · 问路</summary>\n\n"
             "- **Ann**：Where are you going?（你去哪儿？）\n"
             "- **Ben**：Out west, past the river.（往西，过了河。）\n"
@@ -507,8 +502,6 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         section = (
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
             + block
         )
         text = with_menu_section(note_text(), section)
@@ -529,8 +522,6 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         section = (
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
             + block
         )
         text = with_menu_section(note_text(), section)
@@ -551,8 +542,6 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         section = (
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
             + block
         )
         text = with_file_level_section(note_with_explanation(), section)
@@ -741,8 +730,6 @@ class NoteContentValidationTest(unittest.TestCase):
             with_file_level_section(
                 note_with_explanation(),
                 "## 🎭 看一套围绕「out west」的完整场景对话\n\n"
-                "**讲解要点**：\n\n- 场景里只说真实会说的话\n"
-                "  - She headed out west.（她往西边去了。）\n\n"
                 "<details>\n<summary>场景对话原文 · 车库门口</summary>\n\n"
                 "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
                 "- **Ann**：She headed out west.\n  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"

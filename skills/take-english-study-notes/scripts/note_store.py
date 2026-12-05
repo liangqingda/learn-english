@@ -746,6 +746,8 @@ def _strip_trailing_dividers(rounds: str) -> str:
 
 
 DETAIL_BASES = ("场景对话原文", "故事原文")
+# 纯展示小节标题关键词：这两类小节不写讲解要点，标题之下直接放原文折叠块。
+DETAIL_SECTION_KEYWORDS = ("场景对话", "小故事")
 DETAIL_SUMMARY_RE = re.compile(r"<summary>\s*([^<]+?)\s*</summary>")
 # 原文折叠块的 summary 写法：`<base>`、`<base> 2`、`<base> · 标题`、`<base> 2 · 标题`。
 # 标题是这一段原文自己的名字（如「五点十五分的卷帘门」），编号只在该节有多段原文时出现。
@@ -832,6 +834,16 @@ def _require_detail_titles(text: str) -> None:
             raise NoteError(
                 f"原文折叠块的标题太长（{len(title)} 字）：`{summary}`；"
                 f"标题是这一段场景的名字，控制在 {DETAIL_TITLE_MAX} 字以内"
+            )
+
+
+def _reject_points_in_detail_section(heading: str, body: str) -> None:
+    """场景对话 / 小故事小节不写讲解要点：新写入直接拒绝，存量旧笔记兼容放行。"""
+    if any(keyword in heading for keyword in DETAIL_SECTION_KEYWORDS):
+        if "**讲解要点**" in body:
+            raise NoteError(
+                "场景对话 / 小故事小节不写 `**讲解要点**：`：知识点规则已在顶部 `## 讲解` "
+                "讲过，标题之下直接放原文折叠块；补充点上提到顶部讲解栏目"
             )
 
 
@@ -1874,6 +1886,7 @@ class NoteStore:
                     "a note section cannot contain a level-1 heading; date blocks own those"
                 )
         _require_detail_titles(section)
+        _reject_points_in_detail_section(first, section)
         with self._exclusive_lock():
             existing = _normalize_text(self._read(target))
             if not existing:
@@ -1944,6 +1957,7 @@ class NoteStore:
         original = "\n".join(lines[section_start:section_end])
         replacement = _normalize_text(section)
         _require_detail_titles(replacement)
+        _reject_points_in_detail_section(first, replacement)
         dropped = []
         for base in DETAIL_BASES:
             kept = original.count(f"<summary>{base}")
@@ -2001,6 +2015,7 @@ class NoteStore:
         if not wanted.startswith("## "):
             raise NoteError("section heading must start with '## '")
         _require_detail_titles(part)
+        _reject_points_in_detail_section(wanted, part)
         target = self.resolve(path)
         with self._exclusive_lock():
             existing = _normalize_text(self._read(target))

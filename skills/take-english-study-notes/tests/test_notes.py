@@ -358,7 +358,7 @@ class NoteAppendTest(unittest.TestCase):
         self._note_with_explanation()
         result = self.store.append_explain_section(
             self.note,
-            "## 看一套围绕的完整场景对话\n\n**讲解要点**：\n- 一条要点\n",
+            "## 看一套围绕的完整场景对话\n\n",
         )
         self.assertEqual(result["section"], "## 🎭 看一套围绕的完整场景对话")
         self.assertIn("## 🎭 看一套围绕的完整场景对话", self.note.read_text(encoding="utf-8"))
@@ -379,7 +379,7 @@ class NoteAppendTest(unittest.TestCase):
         self._note_with_explanation()
         self.store.append_explain_section(
             self.note,
-            "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
+            "## 📖 读一个围绕 out west 的小故事\n\n"
             "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
@@ -398,7 +398,7 @@ class NoteAppendTest(unittest.TestCase):
         with self.assertRaises(NoteError) as caught:
             self.store.append_explain_section(
                 self.note,
-                "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n  - 示例\n\n"
+                "## 📖 读一个围绕 out west 的小故事\n\n"
                 "<details><summary>故事原文</summary>\n\nOne line.\n\n</details>\n",
             )
         self.assertIn("必须带上标题", str(caught.exception))
@@ -411,7 +411,7 @@ class NoteAppendTest(unittest.TestCase):
         self._note_with_explanation()
         self.store.append_explain_section(
             self.note,
-            "## 📖 读一个围绕 out west 的小故事\n\n**讲解要点**：\n- 一条要点\n\n"
+            "## 📖 读一个围绕 out west 的小故事\n\n"
             "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
@@ -489,8 +489,7 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append_explain_section(
             self.note,
             story_heading
-            + "\n\n**讲解要点**：\n- 旧的一条\n"
-            "  - There is a price to pay.（总要付出代价。）\n\n"
+            + "\n\n"
             "<details>\n<summary>故事原文 · 那条小路</summary>\n\nLine one. Line two.\n\n"
             "| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
             "|---|---|---|\n| 第 1 段 | 代价 | 固定搭配 |\n\n</details>\n\n",
@@ -498,7 +497,7 @@ class NoteAppendTest(unittest.TestCase):
         with self.assertRaises(NoteError) as caught:
             self.store.append_explain_section(
                 self.note,
-                story_heading + "\n\n**讲解要点**：\n- 新的一条\n",
+                story_heading + "\n\n",
                 rewrite=True,
             )
         self.assertIn("折叠块", str(caught.exception))
@@ -515,7 +514,7 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append_explain_section(
             self.note,
             heading
-            + "\n\n**讲解要点**：\n- 一条要点\n  - There is a price to pay.（总要付出代价。）\n\n"
+            + "\n\n"
             "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst story.\n"
             + table
             + "</details>\n",
@@ -531,7 +530,7 @@ class NoteAppendTest(unittest.TestCase):
             self.store.append_explain_section(
                 self.note,
                 heading
-                + "\n\n**讲解要点**：\n- 一条要点\n  - There is a price to pay.（总要付出代价。）\n\n"
+                + "\n\n"
                 "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst story.\n\n</details>\n"
                 + table,
                 rewrite=True,
@@ -551,22 +550,18 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append_explain_section(
             self.note,
             story_heading
-            + "\n\n**讲解要点**：\n- 旧的一条\n"
-            "  - There is a price to pay.（总要付出代价。）\n\n"
+            + "\n\n"
             + story_source,
         )
         result = self.store.append_explain_section(
             self.note,
             story_heading
-            + "\n\n**讲解要点**：\n- 旧的一条\n"
-            "  - There is a price to pay.（总要付出代价。）\n"
-            "- 补充的一条\n  - You pay the price for it.（你为此付出代价。）\n\n"
+            + "\n\n"
             + story_source,
             rewrite=True,
         )
         self.assertTrue(result["rewritten"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertIn("补充的一条", text)
         self.assertEqual(text.count(story_heading), 1)
         self.assertIn("<summary>故事原文 · 那条小路</summary>", text)
 

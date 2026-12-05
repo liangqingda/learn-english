@@ -800,7 +800,8 @@ def validate_menu_section(
 ) -> None:
     """校验一个菜单项小节：讲解要点（首次记在讲解之后）+ 习题或原文。
 
-    - 文件级小节（`in_round_block=False`）：必须有 `**讲解要点**：`，正文是讲解与原文。
+    - 文件级小节（`in_round_block=False`）：必须有 `**讲解要点**：`，正文是讲解与原文；
+      场景对话 / 小故事两类纯展示小节例外：标题之下直接放原文折叠块，不写要点。
     - 日期区块内的小节：讲解已记在文件级，这里可以只放习题；两样都没有的空小节仍然报错。
     """
     lines = section_text.split("\n")
@@ -812,6 +813,9 @@ def validate_menu_section(
         for line in intro
         if (m := MENU_FIELD_RE.match(strip_leading_emoji(line.strip())))
     ]
+    is_dialogue_section = "场景对话" in title
+    is_story_section = "小故事" in title
+    is_pure_display = is_dialogue_section or is_story_section
     if mfields and mfields[0] != "讲解要点":
         add(
             line_no,
@@ -830,7 +834,15 @@ def validate_menu_section(
         and not q_positions
         and (INDEX_TITLE in section_text or "practice-index" in section_text)
     )
-    if not mfields and (not in_round_block or not q_positions) and not index_only_skeleton:
+    if is_pure_display and "讲解要点" in mfields:
+        # 历史旧笔记里这两类小节带要点属于存量写法，兼容放行、不批量迁移；只拦新写入。
+        pass
+    if (
+        not mfields
+        and (not in_round_block or not q_positions)
+        and not index_only_skeleton
+        and not is_pure_display
+    ):
         add(line_no, "每个菜单项必须有 `**讲解要点**：`，其下用列表逐条写要点")
     if not in_round_block and q_positions:
         add(
@@ -854,7 +866,7 @@ def validate_menu_section(
                 "日期区块只放习题：场景对话 / 小故事原文要写在文件级讲解区，"
                 "不要放在日期区块里",
             )
-    if not index_only_skeleton:
+    if not index_only_skeleton and not is_pure_display:
         points = [
             line
             for line in intro
