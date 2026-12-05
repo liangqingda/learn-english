@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>1</td></tr>
 <tr><td>下次复习</td><td>2026-12-12 16:03</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 14:49</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 16:33</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 16:34</td></tr>
 </table>
 
 ## 📘 讲解
@@ -124,6 +124,43 @@
 
 - **Kevin**：Right. And Rosa — the second one will be straight. I'll check the shelf myself.
   - <span class="noteTranslation">凯文：好。还有，罗莎——第二个肯定是正的。架子我自己再查一遍。</span>
+
+</details>
+
+## 📖 读一个围绕「have a fit」的小故事
+
+💡 **讲解要点**：
+- 叙事里把 `have a fit` 放在失控的转折点，前后用具体动作托住，读者不必再补一句“她很生气”。
+  - My mother had a fit and walked out of the kitchen.（我妈当场炸了，摔门出了厨房）
+- 同一段叙事重复同一表达能形成呼应，第二次起靠语境换语气，可以带点玩笑。
+  - My sister asked whether Grandma would have a fit too.（妹妹问，外婆是不是也要发一通火）
+- 收尾用 nobody had a fit about anything 这类否定句，把“没有失控”写成与开头的对照。
+  - Nobody had a fit about anything that night.（那晚谁也没再为任何事炸）
+
+<details>
+<summary>故事原文 · 空调坏在高速上</summary>
+
+My parents and I were driving to my grandmother's house in the middle of July. The air conditioning died somewhere past the second toll booth. My father said it was just a fuse, and my mother said nothing at all, which is always worse.
+
+<p class="noteTranslation">七月中旬，我们一家开车去外婆家。过了第二个收费站没多久，空调就坏了。我爸说不过是保险丝的事，我妈却一个字没说——她这样反而更吓人。</p>
+
+By the third hour the car felt like an oven. My sister started crying, and I opened the window to let the hot air in, which helped nobody. My father kept tapping the dashboard as if the right rhythm could bring the cold back. Then my mother `had a fit`: she told him to pull over, got out, and stood in the shade of a billboard with her arms folded.
+
+<p class="noteTranslation">熬到第三个钟头，车里热得像烤箱。妹妹哭了起来，我摇下车窗放热风进来，谁也没因此好受一点。我爸一直敲仪表盘，好像敲对了节奏冷气就会回来。然后我妈当场炸了：她让他靠边停车，自己下去，站在广告牌的阴凉里抱着胳膊。</p>
+
+Nobody spoke for a while. My father found a service station two exits ahead, and we drove there with all four windows down. The mechanic took one look at the compressor and laughed. My sister asked whether Grandma would `have a fit` too if we arrived late, and my father said Grandma had been waiting three months, so yes, probably.
+
+<p class="noteTranslation">有一阵谁都没说话。我爸查到前面两个出口有个服务区，我们四个车窗全开着开过去。修车师傅看了一眼压缩机就笑了。妹妹问，要是我们到晚了，外婆是不是也要发一通火，我爸说外婆都等了三个月，八成是。</p>
+
+We ate cold noodles at the station while the car cooled down. My mother came back with ice cream for everyone and said she was sorry for the shouting. My father said he was sorry about the fuse. On the last stretch nobody `had a fit` about anything, and the wind through the windows was enough.
+
+<p class="noteTranslation">车在降温，我们在服务区吃了凉面。我妈回来时给每人带了冰淇淋，说她刚才不该吼。我爸说保险丝的事是他不对。最后一段路上，谁也没再为任何事发火，车窗灌进来的风就够了。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 第 2 段 my mother had a fit | 母亲在高温里彻底失控，不只是抱怨几句 | 换成 got angry 只剩情绪标签，写不出她下车、抱臂站在广告牌下那种当场发作的场面 |
+| 第 3 段 Grandma would have a fit too | 妹妹揣测外婆也会大发脾气，语气带着一点玩笑 | 换成 be upset 弱得不像外婆的性格，也丢掉一家人拿这事打趣的口吻 |
+| 第 4 段 nobody had a fit about anything | 收尾点明这一路再没人为小事炸过 | 换成 nobody complained 太平淡，和开头母亲的爆发对照不起来 |
 
 </details>
 
