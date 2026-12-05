@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>1</td></tr>
 <tr><td>下次复习</td><td>2026-12-12 16:03</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 14:49</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 16:04</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 16:12</td></tr>
 </table>
 
 ## 📘 讲解
@@ -47,6 +47,50 @@
 <!-- round-index -->
 - [2026-12-05 16:02 · 复习](#round-2026-12-05-1602)
 <!-- /round-index -->
+
+## 看一套围绕「have a fit」的完整场景对话
+
+💡 **讲解要点**：
+- 触发事件写在前面，`have a fit` 直接承接，不必再补一句“他很生气”。
+  - He's going to have a fit when he sees the bill.（他看到账单肯定要炸）
+  - Grandma had a fit when we told her about the move.（我们跟奶奶说搬家的事，她当场炸了）
+- 劝对方稳住用否定祈使句，比 You shouldn't … 更短、更像日常说话。
+  - Don't panic — we can still fix it.（别慌，我们还能补救）
+  - Don't have a fit over a bent fender.（别为个凹进去的挡泥板发火）
+- 口语里让步用 Let him / Let her 起句，短促有力，等于“随他炸”。
+  - Let him. It's only a hose.（随他，不就是根水管）
+
+<details>
+<summary>场景对话原文 · 洗衣机漏水那晚</summary>
+
+- **Anna**：The neighbor downstairs just called. Water's dripping through his ceiling.
+  - <span class="noteTranslation">安娜：楼下邻居刚打电话来，说水正从他家天花板往下滴。</span>
+
+- **Ben**：From our washing machine? I ran a load this morning.
+  - <span class="noteTranslation">本：我们洗衣机漏的？我今早才洗了一桶。</span>
+
+- **Anna**：The hose came loose. I put a bucket under it, but the floor's already soaked.
+  - <span class="noteTranslation">安娜：水管松了。我用桶接住了，可地板已经泡透了。</span>
+
+- **Ben**：All right, I'll call the landlord before he walks in and sees it himself.
+  - <span class="noteTranslation">本：行，趁房东还没自己进门看见，我先给他打电话。</span>
+
+- **Anna**：He's going to `have a fit`. He just replaced that floor in October.
+  - <span class="noteTranslation">安娜：他非炸不可。那地板他十月才换的。</span>
+
+- **Ben**：Let him. It's a twelve-dollar hose. Nobody died.
+  - <span class="noteTranslation">本：随他炸。一根十二美元的水管，又没出人命。</span>
+
+- **Anna**：You don't know him. Someone parked in his spot last month and he shouted for ten minutes.
+  - <span class="noteTranslation">安娜：你不了解他。上个月有人占了他的车位，他嚷了整整十分钟。</span>
+
+- **Ben**：Then I'll do the talking, and I'll offer to pay for the paint.
+  - <span class="noteTranslation">本：那我去跟他说，顺带提出油漆钱我们出。</span>
+
+- **Anna**：Just don't mention the bucket. It makes it sound like we knew.
+  - <span class="noteTranslation">安娜：就是别提那个桶。一提就好像我们早就知道会漏。</span>
+
+</details>
 
 # 🗓 2026-12-05 16:02 · 复习
 
