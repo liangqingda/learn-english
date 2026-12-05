@@ -745,12 +745,13 @@ def _strip_trailing_dividers(rounds: str) -> str:
     return "\n".join(lines).rstrip("\n")
 
 
-DETAIL_BASES = ("场景对话原文", "故事原文")
+DETAIL_BASES = ("场景对话", "故事", "场景对话原文", "故事原文")
 DETAIL_SUMMARY_RE = re.compile(r"<summary>\s*([^<]+?)\s*</summary>")
 # 原文折叠块的 summary 写法：`<base>`、`<base> 2`、`<base> · 标题`、`<base> 2 · 标题`。
 # 标题是这一段原文自己的名字（如「五点十五分的卷帘门」），编号只在该节有多段原文时出现。
+# 新结构 base 为 `场景对话` / `故事`；存量旧笔记保留 `场景对话原文` / `故事原文` 命名，解析时一并兼容。
 DETAIL_SUMMARY_PARTS_RE = re.compile(
-    r"^(?P<base>场景对话原文|故事原文)"
+    r"^(?P<base>场景对话原文|故事原文|场景对话|故事)"
     r"(?:\s+(?P<number>\d+))?"
     r"(?:\s*·\s*(?P<title>.*?))?"
     r"\s*$"
@@ -775,7 +776,7 @@ def detail_summary_parts(summary: str) -> tuple[str, int | None, str] | None:
     )
 
 ROUND_BLOCK_EXPLAINED = (
-    "日期区块只放习题：`{title}` 写的是讲解内容（讲解要点 / 场景对话原文 / 故事原文），"
+    "日期区块只放习题：`{title}` 写的是讲解内容（讲解要点 / 场景对话 / 故事原文），"
     "必须放在文件级讲解区（`## 讲解` 之后、所有日期区块之前）；日期区块里的同名小节只写 "
     "`### <n>. <题型>` 习题，不重复讲解"
 )
@@ -838,10 +839,11 @@ def _require_detail_titles(text: str) -> None:
 def _normalize_detail_summaries(text: str) -> str:
     """同一小节里只剩一段原文时不编号，出现第二段起按 1、2、3… 编号。
 
-    旧的单段原文写的是 ``<summary>故事原文 · 标题</summary>``，追加第二段时它要变成
-    ``故事原文 1 · 标题``，否则校验器会把两段都判成编号错位；标题原样保留。
+    单段原文写的是 ``<summary>故事 · 标题</summary>``（存量旧笔记为 ``故事原文 · 标题``），
+    追加第二段时它要变成 ``故事 1 · 标题``，否则校验器会把两段都判成编号错位；标题原样保留。
+    新旧两种 base 在同一小节内不会混用，各自独立编号。
     """
-    for base in DETAIL_BASES:
+    for base in ("场景对话", "故事", "场景对话原文", "故事原文"):
         while True:
             current = [
                 match
@@ -1753,7 +1755,7 @@ class NoteStore:
         日期区块里的小节只放习题，所以这里只在某一个小节里补写题目；同一菜单项再选一次
         应当另建带序号的同标题小节（` - 01` / ` - 02`），不并节；
         讲解要点、故事 / 对话原文再选一次时走 ``append_explain_part``，追加到文件级
-        讲解区里的同名小节（那里才会把 ``故事原文`` 自动改成 ``故事原文 1`` 再编号）。
+        讲解区里的同名小节（那里才会把 ``故事`` 自动改成 ``故事 1`` 再编号）。
         新增小节用 ``append_section``，这里只往既有小节末尾补一段，别的小节一字不动。
         """
         part = _normalize_text(content).strip("\n")
@@ -1980,8 +1982,9 @@ class NoteStore:
     ) -> dict[str, Any]:
         """往文件级小节末尾追加一段原文（同一菜单项第二次生成的故事 / 对话）。
 
-        小节里出现第二段原文时，第一段的 summary 自动从 ``故事原文`` 改成
-        ``故事原文 1``，其余段落按顺序编号。
+        小节里出现第二段原文时，第一段的 summary 自动从 ``故事`` 改成
+        ``故事 1``，其余段落按顺序编号（存量旧笔记的 ``故事原文`` 命名同理兼容）。
+        新追加的段连同本段自己的讲解要点一起写入折叠块内部。
         """
         part = _normalize_text(content).strip("\n")
         if not part:

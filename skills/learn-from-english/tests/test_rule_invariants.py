@@ -291,11 +291,11 @@ class MenuItemNoteTest(unittest.TestCase):
     def item(self, label: str = "看一套围绕「a price to pay」的完整场景对话") -> str:
         return (
             f"## {label}\n\n"
-            "**讲解要点**：\n\n"
+            "<details>\n"
+            "<summary>场景对话 · 地铁闸机前</summary>\n\n"
+            "**💡 讲解要点**：\n\n"
             "- 要点 x\n"
             "  - 示例 y\n\n"
-            "<details>\n"
-            "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
             "- **A**：x\n"
             "- **B**：y\n"
             "- **A**：z\n"
@@ -498,7 +498,7 @@ class MenuItemNoteTest(unittest.TestCase):
             "**讲解要点**：\n\n- 要点\n  - 示例\n"
         )
         issues = self.check_text(text)
-        self.assertTrue(any("场景对话原文" in issue["message"] for issue in issues))
+        self.assertTrue(any("场景对话" in issue["message"] for issue in issues))
 
 
     def story(self, sentence_count: int = 12, *, block: bool = True) -> str:
@@ -507,7 +507,10 @@ class MenuItemNoteTest(unittest.TestCase):
             for index in range(1, sentence_count + 1)
         )
         story_block = (
-            "<details>\n<summary>故事原文 · 代价</summary>\n\n"
+            "<details>\n<summary>故事 · 代价</summary>\n\n"
+            "**💡 讲解要点**：\n\n"
+            "- 目标表达的落点\n"
+            "  - There is always a price to pay.（总要付出代价。）\n\n"
             f"{body}\n\n<p class=\"noteTranslation\">第 1 段译文</p>\n\n"
             "| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
             "|---|---|---|\n"
@@ -516,12 +519,7 @@ class MenuItemNoteTest(unittest.TestCase):
             if block
             else ""
         )
-        return (
-            "## 读一个围绕「a price to pay」的小故事\n\n"
-            "**讲解要点**：\n\n"
-            "- 目标表达的落点\n  - There is always a price to pay.（总要付出代价。）\n\n"
-            + story_block
-        )
+        return "## 读一个围绕「a price to pay」的小故事\n\n" + story_block
 
     def test_story_section_without_story_text_is_rejected(self) -> None:
         text = self.base_note() + "\n" + self.story(block=False)

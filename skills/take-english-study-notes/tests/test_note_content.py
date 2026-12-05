@@ -234,6 +234,28 @@ STORY_TABLE = (
 DEFAULT_STORY_TITLE = "往西的那条路"
 
 
+def story_section(*parts: str) -> str:
+    # 新结构：小节标题之下不写共享要点，要点随段折叠在各自故事块内部。
+    return (
+        "## 📖 读一个围绕 out west 的小故事\n\n"
+        + "".join(parts)
+    )
+
+
+def story_points() -> str:
+    """一段故事块开头的本段讲解要点（要点 + 缩进例句子项）。"""
+    return (
+        "💡 **讲解要点**：\n"
+        "- out west 表示“往西边、在西边”\n"
+        "  - She headed out west.（她往西边出发。）\n\n"
+    )
+
+
+def dialogue_block(summary: str, body: str) -> str:
+    """一段场景对话折叠块：块内先写本段要点，再写台词。"""
+    return f"<details><summary>{summary}</summary>\n\n{story_points()}{body}</details>\n\n"
+
+
 def story_block(
     summary: str,
     sentences: str = STORY_SENTENCES,
@@ -241,22 +263,12 @@ def story_block(
     table: bool = True,
     title: str = DEFAULT_STORY_TITLE,
 ) -> str:
-    """一段故事原文折叠块：summary 按 `<base> [n] · <标题>` 拼。"""
+    """一段故事折叠块：summary 按 `<base> [n] · <标题>` 拼。"""
     body = f"{sentences}\n\n<p class=\"noteTranslation\">她在一个寒冷的早晨往西走。</p>\n\n"
     if table:
         body += STORY_TABLE + "\n"
     head = f"{summary} · {title}" if title else summary
-    return f"<details><summary>{head}</summary>\n\n{body}</details>\n\n"
-
-
-def story_section(*parts: str) -> str:
-    return (
-        "## 📖 读一个围绕 out west 的小故事\n\n"
-        "**讲解要点**：\n"
-        "- out west 表示“往西边、在西边”\n"
-        "  - She headed out west.（她往西边出发。）\n\n"
-        + "".join(parts)
-    )
+    return f"<details><summary>{head}</summary>\n\n{story_points()}{body}</details>\n\n"
 
 
 def with_menu_section(base: str, section: str) -> str:
@@ -383,18 +395,18 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_menu_section(
             note_text(),
             story_section(
-                story_block("故事原文 1"),
-                story_block("故事原文 2", "Only two sentences here. And another one."),
+                story_block("故事 1"),
+                story_block("故事 2", "Only two sentences here. And another one."),
             ),
         )
-        self.assert_caught(text, "折叠块 `故事原文 2 · 往西的那条路` 至少要有 8 句英文叙事")
+        self.assert_caught(text, "折叠块 `故事 2 · 往西的那条路` 至少要有 8 句英文叙事")
 
     def test_story_numbering_must_be_consecutive(self) -> None:
         text = with_menu_section(
             note_text(),
             story_section(
-                story_block("故事原文 1"),
-                story_block("故事原文 3"),
+                story_block("故事 1"),
+                story_block("故事 3"),
             ),
         )
         self.assert_caught(text, "第 2 段应写")
@@ -403,17 +415,17 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_menu_section(
             note_text(),
             story_section(
-                story_block("故事原文 1"),
-                story_block("故事原文 2", table=False),
+                story_block("故事 1"),
+                story_block("故事 2", table=False),
             ),
         )
-        self.assert_caught(text, "折叠块 `故事原文 2 · 往西的那条路` 内必须包含收尾三列表")
+        self.assert_caught(text, "折叠块 `故事 2 · 往西的那条路` 内必须包含收尾三列表")
 
     def test_story_table_outside_the_block_is_rejected(self) -> None:
-        """收尾三列表必须折叠进故事原文块内，留在块外要被拦下。"""
+        """收尾三列表必须折叠进故事块内，留在块外要被拦下。"""
         text = with_file_level_section(
             note_text(),
-            story_section(story_block("故事原文", table=False) + STORY_TABLE),
+            story_section(story_block("故事", table=False) + STORY_TABLE),
         )
         self.assert_caught(text, "表格不要留在")
 
@@ -421,35 +433,35 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_file_level_section(
             note_text(),
             story_section(
-                story_block("故事原文 1"),
-                story_block("故事原文 2"),
+                story_block("故事 1"),
+                story_block("故事 2"),
             ),
         )
         self.assertEqual(self.check(text), [])
 
     def test_single_story_block_must_not_be_numbered(self) -> None:
         text = with_file_level_section(
-            note_text(), story_section(story_block("故事原文 1"))
+            note_text(), story_section(story_block("故事 1"))
         )
         self.assert_caught(text, "不要编号")
 
     def test_single_story_block_without_number_passes(self) -> None:
         text = with_file_level_section(
-            note_text(), story_section(story_block("故事原文"))
+            note_text(), story_section(story_block("故事"))
         )
         self.assertEqual(self.check(text), [])
 
     def test_story_block_without_title_is_rejected(self) -> None:
         """每段原文都要有自己的标题：summary 只有 `故事原文` 时拦下。"""
         text = with_file_level_section(
-            note_text(), story_section(story_block("故事原文", title=""))
+            note_text(), story_section(story_block("故事", title=""))
         )
         self.assert_caught(text, "必须带上标题")
 
     def test_story_block_with_an_over_long_title_is_rejected(self) -> None:
         text = with_file_level_section(
             note_text(),
-            story_section(story_block("故事原文", title="一个长到完全不像标题的故事主题描述文字整整超过二十四个字符")),
+            story_section(story_block("故事", title="一个长到完全不像标题的故事主题描述文字整整超过二十四个字符")),
         )
         self.assert_caught(text, "标题太长")
 
@@ -458,8 +470,8 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_file_level_section(
             note_text(),
             story_section(
-                story_block("故事原文 1", title="先到的那班车"),
-                story_block("故事原文 2", title="后来那场雨"),
+                story_block("故事 1", title="先到的那班车"),
+                story_block("故事 2", title="后来那场雨"),
             ),
         )
         self.assertEqual(self.check(text), [])
@@ -467,7 +479,7 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_story_section_in_a_round_block_is_rejected(self) -> None:
         """小故事属于文件级讲解区：留在日期区块里必须被拦下。"""
         text = with_menu_section(
-            note_text(), story_section(story_block("故事原文"))
+            note_text(), story_section(story_block("故事"))
         )
         self.assert_caught(text, "日期区块只放习题")
 
@@ -475,10 +487,9 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_menu_section(
             note_text(),
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
-            "- **Ann**：Where are you going?（你去哪儿？）\n"
+            "<details><summary>场景对话 · 问路</summary>\n\n"
+            + story_points()
+            + "- **Ann**：Where are you going?（你去哪儿？）\n"
             "- **Ben**：Out west, past the river.（往西，过了河。）\n"
             "- **Ann**：How far?（多远？）\n"
             "- **Ben**：Two days on foot.（走路两天。）\n\n"
@@ -488,14 +499,15 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_story_translation_must_be_wrapped_in_translation_paragraph(self) -> None:
         bare_body = f"{STORY_SENTENCES}\n\n她在一个寒冷的早晨往西走。\n\n" + STORY_TABLE
-        block = f"<details><summary>故事原文 · 往西的那条路</summary>\n\n{bare_body}</details>\n\n"
+        block = f"<details><summary>故事 · 往西的那条路</summary>\n\n{story_points()}{bare_body}</details>\n\n"
         text = with_menu_section(note_text(), story_section(block))
         self.assert_caught(text, "中文译文必须独立成段并打弱化标记")
 
     def test_dialogue_translation_sub_bullet_must_be_wrapped_in_span(self) -> None:
         block = (
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
-            "- **Ann**：Where are you going?\n"
+            "<details><summary>场景对话 · 问路</summary>\n\n"
+            + story_points()
+            + "- **Ann**：Where are you going?\n"
             "  - 安：你去哪儿？\n"
             "- **Ben**：Out west, past the river.\n"
             "  - 本：往西，过了河。\n"
@@ -505,19 +517,15 @@ class NoteContentValidationTest(unittest.TestCase):
             "  - 本：走路两天。\n\n"
             "</details>\n"
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
-            + block
-        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
         text = with_menu_section(note_text(), section)
         self.assert_caught(text, "译文子项必须用")
 
     def test_dialogue_turns_must_be_adjacent_without_blank_lines(self) -> None:
         block = (
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
-            "- **Ann**：Where are you going?\n"
+            "<details><summary>场景对话 · 问路</summary>\n\n"
+            + story_points()
+            + "- **Ann**：Where are you going?\n"
             "  - <span class=\"noteTranslation\">安：你去哪儿？</span>\n\n"
             "- **Ben**：Out west, past the river.\n"
             "  - <span class=\"noteTranslation\">本：往西，过了河。</span>\n\n"
@@ -527,19 +535,15 @@ class NoteContentValidationTest(unittest.TestCase):
             "  - <span class=\"noteTranslation\">本：走路两天。</span>\n\n"
             "</details>\n"
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
-            + block
-        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
         text = with_menu_section(note_text(), section)
         self.assert_caught(text, "台词列表必须紧凑相邻")
 
     def test_dialogue_adjacent_turns_pass(self) -> None:
         block = (
-            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
-            "- **Tom**：Where did she go?\n"
+            "<details><summary>场景对话 · 车库门口</summary>\n\n"
+            + story_points()
+            + "- **Tom**：Where did she go?\n"
             "  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
             "- **Ann**：She headed out west.\n"
             "  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
@@ -549,12 +553,7 @@ class NoteContentValidationTest(unittest.TestCase):
             "  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
             "</details>\n"
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "**讲解要点**：\n- out west 表示往西边\n"
-            "  - She headed out west.（她往西边出发。）\n\n"
-            + block
-        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
         text = with_file_level_section(note_with_explanation(), section)
         self.assertEqual(self.check(text), [])
 
@@ -741,10 +740,9 @@ class NoteContentValidationTest(unittest.TestCase):
             with_file_level_section(
                 note_with_explanation(),
                 "## 🎭 看一套围绕「out west」的完整场景对话\n\n"
-                "**讲解要点**：\n\n- 场景里只说真实会说的话\n"
-                "  - She headed out west.（她往西边去了。）\n\n"
-                "<details>\n<summary>场景对话原文 · 车库门口</summary>\n\n"
-                "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
+                "<details>\n<summary>场景对话 · 车库门口</summary>\n\n"
+                + story_points()
+                + "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
                 "- **Ann**：She headed out west.\n  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
                 "- **Tom**：Out west? That is a long drive.\n  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
                 "- **Ann**：It is, but she likes the quiet.\n  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
