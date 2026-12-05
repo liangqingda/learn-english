@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>1</td></tr>
 <tr><td>下次复习</td><td>2026-12-12 16:03</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 14:49</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 16:12</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 16:33</td></tr>
 </table>
 
 ## 📘 讲解
@@ -61,7 +61,7 @@
   - Let him. It's only a hose.（随他，不就是根水管）
 
 <details>
-<summary>场景对话原文 · 洗衣机漏水那晚</summary>
+<summary>场景对话原文 1 · 洗衣机漏水那晚</summary>
 
 - **Anna**：The neighbor downstairs just called. Water's dripping through his ceiling.
   - <span class="noteTranslation">安娜：楼下邻居刚打电话来，说水正从他家天花板往下滴。</span>
@@ -89,6 +89,41 @@
 
 - **Anna**：Just don't mention the bucket. It makes it sound like we knew.
   - <span class="noteTranslation">安娜：就是别提那个桶。一提就好像我们早就知道会漏。</span>
+
+</details>
+
+<details>
+<summary>场景对话原文 2 · 蛋糕塌了那半小时</summary>
+
+- **Rosa**：Kevin, the top tier is sliding. Tell me that's not the Jensen cake.
+  - <span class="noteTranslation">罗莎：凯文，最上面那层在往下滑。你跟我说那不是詹森家的蛋糕。</span>
+
+- **Kevin**：It's the Jensen cake. The shelf tilted when I opened the door.
+  - <span class="noteTranslation">凯文：就是詹森家的。我开门的时候架子歪了。</span>
+
+- **Rosa**：Thirty minutes. They're picking it up in thirty minutes.
+  - <span class="noteTranslation">罗莎：半小时。他们半小时后就来取。</span>
+
+- **Kevin**：I can rebuild the top tier. The sponge is fine, it's just the frosting.
+  - <span class="noteTranslation">凯文：最上面那层我能重做。蛋糕坯没事，塌的只是奶油。</span>
+
+- **Rosa**：Fine? Look at it. Mrs. Jensen is going to `have a fit` — her daughter picked that design back in March.
+  - <span class="noteTranslation">罗莎：没事？你自己看看。詹森太太非炸不可——她女儿三月份就定下这个款式了。</span>
+
+- **Kevin**：Then let's give her something better. I'll do the piping by hand.
+  - <span class="noteTranslation">凯文：那就给她做个更好的。花边我手工挤。</span>
+
+- **Rosa**：Hand piping takes an hour. We have half of one.
+  - <span class="noteTranslation">罗莎：手工挤花要一个小时。我们只有半小时。</span>
+
+- **Kevin**：I'll call her, then. I'll say the first one cracked and we're making a second.
+  - <span class="noteTranslation">凯文：那我给她打电话。就说第一个裂了，我们正在做第二个。</span>
+
+- **Rosa**：Do it, and don't mention the shelf. I'll fix the hinge tonight.
+  - <span class="noteTranslation">罗莎：打吧，别提那个架子。铰链我今晚自己修。</span>
+
+- **Kevin**：Right. And Rosa — the second one will be straight. I'll check the shelf myself.
+  - <span class="noteTranslation">凯文：好。还有，罗莎——第二个肯定是正的。架子我自己再查一遍。</span>
 
 </details>
 
