@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 22:28</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 22:28</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 22:30</td></tr>
 </table>
 
 ## 📘 讲解
@@ -62,3 +62,29 @@
 - Cut through the courtyard — the gate on the other side is open.（从院子里穿过去，另一边的门开着）
 - The new manager cut through months of paperwork in one meeting.（新经理一次会议就理清了积压几个月的文件流程）
 - Her laugh cut through the noise of the party.（她的笑声穿透了聚会的喧闹）
+
+## 🎭 看一套围绕「cut through」的完整场景对话
+
+<details>
+<summary>场景对话原文 · 堵在晚高峰的两个人</summary>
+
+- **Amy**：We've been sitting here for ten minutes. The party started at seven.
+  - <span class="noteTranslation">艾米：咱们在这儿都堵了十分钟了，派对七点就开始了。</span>
+- **Ben**：The map says the next intersection is two kilometers away. We're not getting there by seven.
+  - <span class="noteTranslation">本：地图显示下一个路口还有两公里。七点肯定到不了。</span>
+- **Amy**：Then take the back street. We can `cut through` the supermarket parking lot and come out on King Street.
+  - <span class="noteTranslation">艾米：那就走后街。咱们可以穿过超市停车场，出来就是国王街。</span>
+- **Ben**：Is that allowed? There's a gate.
+  - <span class="noteTranslation">本：那儿能走吗？有个大门呢。</span>
+- **Amy**：It's open after six. My sister does it every day — saves her ten minutes.
+  - <span class="noteTranslation">艾米：六点以后就开。我姐天天从那儿走，一趟省十分钟。</span>
+- **Ben**：All right, hold on. Wow, that actually worked.
+  - <span class="noteTranslation">本：行，坐稳了。哇，还真管用。</span>
+- **Amy**：Told you. We'll be there before the appetizers.
+  - <span class="noteTranslation">艾米：早说了吧。开胃菜端上来之前准到。</span>
+- **Ben**：Next time we're running late, remind me we can just `cut through` here instead of fighting the main road.
+  - <span class="noteTranslation">本：下次再要迟到，你提醒我一句，直接从这儿穿过去，别跟大路死磕。</span>
+- **Amy**：Deal. Now find a parking space before I start eating the bread in the car.
+  - <span class="noteTranslation">艾米：成交。趁我还没开始啃车里的面包，赶紧找个车位。</span>
+
+</details>
