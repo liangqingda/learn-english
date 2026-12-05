@@ -66,7 +66,7 @@
 ## 🎭 看一套围绕「cut through」的完整场景对话
 
 <details>
-<summary>场景对话原文 · 堵在晚高峰的两个人</summary>
+<summary>场景对话原文 1 · 堵在晚高峰的两个人</summary>
 
 - **Amy**：We've been sitting here for ten minutes. The party started at seven.
   - <span class="noteTranslation">艾米：咱们在这儿都堵了十分钟了，派对七点就开始了。</span>
@@ -86,6 +86,28 @@
   - <span class="noteTranslation">本：下次再要迟到，你提醒我一句，直接从这儿穿过去，别跟大路死磕。</span>
 - **Amy**：Deal. Now find a parking space before I start eating the bread in the car.
   - <span class="noteTranslation">艾米：成交。趁我还没开始啃车里的面包，赶紧找个车位。</span>
+
+</details>
+
+<details>
+<summary>场景对话原文 2 · 展厅里的十五分钟</summary>
+
+- **Lena**：Where does this hallway even go? I've passed the same booth three times.
+  - <span class="noteTranslation">莉娜：这条走廊到底通向哪儿？同一个展位我都路过三回了。</span>
+- **Tom**：It loops back to the entrance. The coffee stand is on the other side, near Hall C.
+  - <span class="noteTranslation">汤姆：它绕回入口。咖啡摊在另一头，靠近 C 厅。</span>
+- **Lena**：Then let's `cut through` the main hall instead of walking around it.
+  - <span class="noteTranslation">莉娜：那咱们直接从主展厅穿过去，别绕着走。</span>
+- **Tom**：With these badges? They scan you at every door.
+  - <span class="noteTranslation">汤姆：带着这牌子？每道门都得刷卡。</span>
+- **Lena**：Only the exhibit doors. The side exit by the posters is open.
+  - <span class="noteTranslation">莉娜：只有展区的门要刷。海报旁边那个侧门是开着的。</span>
+- **Tom**：Fine. If a vendor grabs us, you handle it — you can `cut through` the sales pitch in one sentence.
+  - <span class="noteTranslation">汤姆：行。要是有展商拉住咱们，你来应付——你一句话就能把推销词跳过去。</span>
+- **Lena**：True. Last time I asked one question and the guy gave up.
+  - <span class="noteTranslation">莉娜：那倒是。上次我只问了一个问题，那人就不说了。</span>
+- **Tom**：See? Ten minutes. Coffee, then back before the keynote.
+  - <span class="noteTranslation">汤姆：你看，十分钟搞定。买完咖啡，主题演讲前赶回来。</span>
 
 </details>
 
