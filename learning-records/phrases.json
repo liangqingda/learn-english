@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 327,
+  "revision": 328,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -677,6 +677,33 @@
       ],
       "first_learned_at": "2026-11-18T07:12:18+08:00",
       "last_learned_at": "2026-11-18T07:12:18+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:cut-through": {
+      "id": "phrases:cut-through",
+      "category": "phrases",
+      "key": "cut-through",
+      "status": "learning",
+      "title": "cut through：直穿过去；越过障碍直达核心",
+      "explanation": "cut through 是「动词 + 介词」短语，字面是「从中间直穿过去」，宾语是被穿过的那片空间或那堆东西（the park、the alley、the traffic）。由这个动作引申出三层当代用法：① 抄近路穿过某处；② 在车流、人群这类密集物里快速穿行；③ 越过噪音、术语、官僚程序，直奔真正要紧的东西（cut through the noise、cut through the red tape）。它自带「不走弯路、省时间、直奔目标」的意味，比 go through 更有目的性。名词写法 cut-through 指「辨识度、穿透力」，多见于营销与品牌语境。",
+      "source": "cut through",
+      "example": "Let's cut through the park — it's faster than the main road.",
+      "tags": [
+        "collocation",
+        "metaphor",
+        "phrasal-verb",
+        "register"
+      ],
+      "first_learned_at": "2026-12-05T22:28:04+08:00",
+      "last_learned_at": "2026-12-05T22:28:04+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

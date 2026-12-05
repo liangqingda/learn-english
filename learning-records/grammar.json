@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 327,
+  "revision": 328,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1692,6 +1692,32 @@
       ],
       "first_learned_at": "2026-11-16T21:02:16+08:00",
       "last_learned_at": "2026-11-16T21:02:16+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:verb-prep-phrasal-object-after-prep": {
+      "id": "grammar:verb-prep-phrasal-object-after-prep",
+      "category": "grammar",
+      "key": "verb-prep-phrasal-object-after-prep",
+      "status": "learning",
+      "title": "「动词+介词」型短语的宾语只能放在介词之后",
+      "explanation": "cut through、look at、depend on、deal with 这类组合是「不及物动词 + 介词」，介词属于短语本身，宾语（名词或代词）一律跟在介词后面，不能插到动词和介词之间：说 cut through it，不说 cut it through。这一点和可分离短语动词（turn off、pick up、throw away）正好相反：名词宾语可以放中间也可以放后面（turn off the light / turn the light off），代词宾语却必须放中间（turn it off）。判断办法是查词典：标成动词加介词的组合不能拆，标成可分离短语动词的才允许拆。",
+      "source": "cut through",
+      "example": "We cut through the parking lot instead of walking around the building.",
+      "tags": [
+        "object-position",
+        "phrasal-verb",
+        "preposition"
+      ],
+      "first_learned_at": "2026-12-05T22:28:04+08:00",
+      "last_learned_at": "2026-12-05T22:28:04+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
