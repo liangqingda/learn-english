@@ -438,11 +438,16 @@ class MenuItemNoteTest(unittest.TestCase):
         )
         self.assertEqual(self.check_text(text), [])
 
-    def test_emoji_on_fixed_heading_is_still_rejected(self) -> None:
-        """固定标题不参与装饰：`## 📖 讲解` 直接提示固定标题不要加图标。"""
-        text = self.with_explanation() + "\n## 📖 讲解\n\n- 一段文字\n"
-        issues = self.check_text(text)
-        self.assertTrue(any("固定标题不要加图标" in issue["message"] for issue in issues), issues)
+    def test_emoji_on_fixed_headings_is_allowed(self) -> None:
+        """固定标题同样带图标：`## 📋 基础信息`、`## 📘 讲解`、`# 🗓 …`、`## 🧪 本轮习题` 是同一节。"""
+        text = (
+            self.with_explanation()
+            .replace("## 基础信息\n", "## 📋 基础信息\n", 1)
+            .replace("## 讲解\n", "## 📘 讲解\n", 1)
+            .replace("# 2026-11-07 12:00 · 复习", "# 🗓 2026-11-07 12:00 · 复习", 1)
+            .replace("## 本轮习题\n", "## 🧪 本轮习题\n", 1)
+        )
+        self.assertEqual(self.check_text(text), [])
 
     def test_point_without_child_example_is_rejected(self) -> None:
         text = (

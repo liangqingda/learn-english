@@ -40,7 +40,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from note_store import NoteStore, NoteError, _split_blocks, find_repo_root  # noqa: E402
-from note_store import RECORD_ID_ROW_RE, SYNCABLE_ROWS  # noqa: E402
+from note_store import LEAD_EMOJI_CLASS, RECORD_ID_ROW_RE, SYNCABLE_ROWS  # noqa: E402
 
 
 REPO_ROOT = find_repo_root(Path(__file__))
@@ -342,8 +342,13 @@ def handle_sections(args: argparse.Namespace) -> dict[str, Any]:
     result: dict[str, Any] = {"file": whole["file"]}
     result["record_id"] = whole["record_id"]
     # 写入方必须先确认文件级 `## 讲解` 存在；这里一次给出答案，省掉一次 grep
+    # 标题上的装饰图标（`## 📘 讲解`）不影响判断：与校验器一样先剥掉再比对
     result["has_explanation"] = bool(
-        re.search(r"^## 讲解\s*(?:<a .*?</a>)?\s*$", text, re.M)
+        re.search(
+            rf"^## (?:{LEAD_EMOJI_CLASS}\s*)?讲解\s*(?:<a .*?</a>)?\s*$",
+            text,
+            re.M,
+        )
     )
     result["explain_sections"] = whole.get("explain_sections", [])
     result["blocks"] = [

@@ -42,8 +42,13 @@ SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
+# 行首装饰性 emoji 的字符类：标题上的图标只做分区标识，解析时一律剥掉再比对。
+# 固定标题（`# 🗓 …` / `## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题`）也走这一套：
+# 写与不写图标是同一节，旧笔记不必批量补。
+LEAD_EMOJI_CLASS = "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
 HEADING_RE = re.compile(
-    rf"^# (?P<date>\d{{4}}-\d{{2}}-\d{{2}}) (?P<time>([01]\d|2[0-3]):[0-5]\d) · (?P<kind>复习|练习|套题)$"
+    rf"^# (?:{LEAD_EMOJI_CLASS}\s*)?"
+    rf"(?P<date>\d{{4}}-\d{{2}}-\d{{2}}) (?P<time>([01]\d|2[0-3]):[0-5]\d) · (?P<kind>复习|练习|套题)$"
 )
 RECORD_ID_ROW_RE = re.compile(r"<tr><td>记录 ID / 试卷 ID</td><td>(.*?)</td></tr>")
 UPDATED_ROW_RE = re.compile(r"<tr><td>笔记更新时间</td><td>[^<]*</td></tr>")
@@ -67,11 +72,15 @@ GENERATED_AT_ROW_RE = re.compile(
 )
 GENERATED_AT_STAMP_RE = re.compile(rf"^{STAMP_PATTERN}$")
 # 文件级「基础信息」折叠块：整份笔记唯一一份，只随第一个区块一起写入
-BASIC_HEAD_RE = re.compile(r"^## 基础信息\s*\n.*?(?=^# )", re.S | re.M)
+BASIC_HEAD_RE = re.compile(
+    rf"^## (?:{LEAD_EMOJI_CLASS}\s*)?基础信息\s*\n.*?(?=^# )", re.S | re.M
+)
+# 只认标题本身：创建笔记时「有没有 `## 📋 基础信息`」不能靠上面的整块正则
+BASIC_HEADING_RE = re.compile(rf"^## (?:{LEAD_EMOJI_CLASS}\s*)?基础信息\s*$", re.M)
 # 讲解是一个知识点唯一的一份说明，写成文件级小节，不参与轮次编号
 EXPLAIN_SECTION = "讲解"
 QUIZ_SECTION = "本轮习题"
-EXPLAIN_HEAD_RE = re.compile(r"^## 讲解\s*$", re.M)
+EXPLAIN_HEAD_RE = re.compile(rf"^## (?:{LEAD_EMOJI_CLASS}\s*)?讲解\s*$", re.M)
 
 
 CONTRACT_FILE_NAME = "contract.json"
@@ -267,7 +276,7 @@ def _split_block_sections(
         (
             index
             for index, chunk in enumerate(chunks)
-            if _section_text(chunk[0].strip()) == f"## {QUIZ_SECTION}"
+            if _heading_key(chunk[0].strip()) == f"## {QUIZ_SECTION}"
         ),
         None,
     )
@@ -305,18 +314,18 @@ def _section_text(line: str) -> str:
     return _split_inline_anchor(line.rstrip())[0].strip()
 
 
-# 标题行首的装饰性 emoji（`## 🎭 场景对话`）：只在比对时剥掉，落盘保留调用方写的原样。
-LEAD_EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
-)
+# 标题行首的装饰性 emoji（`## 🎭 场景对话`、`# 🗓 …`）：只在比对时剥掉，落盘保留调用方写的原样。
+LEAD_EMOJI_RE = re.compile(LEAD_EMOJI_CLASS)
 
 
 def _strip_leading_emoji(text: str) -> str:
     """剥掉行首装饰性 emoji 与其后的空格，`## 🎭 场景对话` → `## 场景对话`。"""
     prefix = ""
     body = text
-    if body.startswith("## "):
-        prefix, body = "## ", body[3:]
+    for mark in ("## ", "# "):
+        if body.startswith(mark):
+            prefix, body = mark, body[len(mark) :]
+            break
     body = body.lstrip()
     while True:
         match = LEAD_EMOJI_RE.match(body)
@@ -376,7 +385,7 @@ def _number_day_sections(
         if not stripped.startswith("## "):
             continue
         base, seq = _section_base(stripped)
-        if base == f"## {QUIZ_SECTION}" or seq is not None:
+        if _heading_key(base) == f"## {QUIZ_SECTION}" or seq is not None:
             continue
         key = _heading_key(base)
         taken = day.get(key, [])
@@ -593,7 +602,7 @@ def _round_entries(lines: list[str]) -> list[tuple[str, str]]:
         if date is None or not stripped.startswith("## "):
             continue
         base, _seq = _section_base(stripped)
-        if base != f"## {QUIZ_SECTION}":
+        if _heading_key(base) != f"## {QUIZ_SECTION}":
             continue
         entries[f"{date} {time}"] = kind
     labels = day_labels(sorted(entries.items()))
@@ -660,20 +669,20 @@ def apply_practice_index(text: str) -> str:
                 stamp = stamps.get(index)
                 # `## 本轮习题` 的锚点标的是这一轮开始的时间（与区块标题一致）；
                 # 只有带菜单项标题的习题小节才用表格里的 `生成时间`。
-                if stamp and base != f"## {QUIZ_SECTION}":
+                if stamp and _heading_key(base) != f"## {QUIZ_SECTION}":
                     date, time = stamp[:10], stamp[11:]
                 index += 1
                 if date and time:
                     anchor = (
                         round_anchor_id(date, time)
-                        if base == f"## {QUIZ_SECTION}"
+                        if _heading_key(base) == f"## {QUIZ_SECTION}"
                         else practice_anchor_id(date, time, _heading_key(base), seq)
                     )
                     out[-1] = f'{title} <a id="{anchor}"></a>'
                 continue
             out.append(title)
             index += 1
-            if base == f"## {EXPLAIN_SECTION}" and rounds:
+            if _heading_key(base) == f"## {EXPLAIN_SECTION}" and rounds:
                 pending = [
                     ROUND_INDEX_START,
                     *[f"- [{label}](#{anchor})" for label, anchor in rounds],
@@ -781,7 +790,7 @@ def _check_round_sections(block: str) -> None:
     in ``check_note.py``) is the only guard that actually holds.
     """
     for title, body in _sections(block):
-        if title == f"## {QUIZ_SECTION}":
+        if _heading_key(title) == f"## {QUIZ_SECTION}":
             continue
         if "**讲解要点**" in body or any(
             f"<summary>{base}" in body for base in DETAIL_BASES
@@ -923,11 +932,18 @@ def _next_free_heading(heading: str, existing: list[str]) -> str:
             latest = stamp
     candidate_stamp = max(requested, latest)
     taken = {item.strip() for item in existing}
+    # 判重按剥掉图标后的标题比：`# 🗓 …` 与 `# …` 是同一轮，只比字面会让同一分钟落两份；
+    # 同一分钟的不同 kind（复习后再练习）仍是两个合法的区块
+    taken_keys = {_heading_key(item.strip()) for item in existing}
+    # 改时间戳只换时间，调用方写在标题上的装饰图标原样保留（`# 🗓 2026-… · 复习`）
+    icon = ""
+    if lead := re.match(rf"^# ({LEAD_EMOJI_CLASS})\s*", heading):
+        icon = f"{lead.group(1)} "
     while True:
         candidate = (
-            f"# {candidate_stamp.strftime('%Y-%m-%d %H:%M')} · {match.group('kind')}"
+            f"# {icon}{candidate_stamp.strftime('%Y-%m-%d %H:%M')} · {match.group('kind')}"
         )
-        if candidate not in taken:
+        if candidate not in taken and _heading_key(candidate) not in taken_keys:
             return candidate
         candidate_stamp += timedelta(minutes=1)
 
@@ -971,7 +987,7 @@ def _bump_updated_at(text: str, when: datetime) -> str:
 
 
 HEADING_KIND_RE = re.compile(
-    rf"^# {STAMP_PATTERN} · (?P<kind>复习|练习|套题)$"
+    rf"^# (?:{LEAD_EMOJI_CLASS}\s*)?{STAMP_PATTERN} · (?P<kind>复习|练习|套题)$"
 )
 
 
@@ -1037,7 +1053,7 @@ def _note_index(text: str) -> dict[str, Any]:
             chunk.append(line)
             if line.startswith("## "):
                 current["sections"].append(_section_text(line))
-        elif line.startswith("## ") and _section_text(line) != "## 基础信息":
+        elif line.startswith("## ") and _heading_key(line) != "## 基础信息":
             # 文件级讲解区：`## 讲解` 与只讲解、不带习题的菜单小节
             explain_sections.append(_section_text(line))
     if current is not None:
@@ -1338,11 +1354,11 @@ class NoteStore:
                 "an explanation note cannot contain a date heading; reviews are "
                 "added later as `# <date> <time> · 复习` blocks"
             )
-        if f"## {EXPLAIN_SECTION}" not in normalized:
+        if not EXPLAIN_HEAD_RE.search(normalized):
             raise NoteError(
                 f"an explanation note must contain a file-level `## {EXPLAIN_SECTION}` section"
             )
-        if not update and "## 基础信息" not in normalized and not target.exists():
+        if not update and not BASIC_HEADING_RE.search(normalized) and not target.exists():
             raise NoteError(
                 "an explanation note must start with the file-level `## 基础信息` section"
             )

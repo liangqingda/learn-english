@@ -313,8 +313,16 @@ def load_template(path: Path | None = None) -> dict[str, object]:
 
 TEMPLATE = load_template()
 KIND_PATTERN = "|".join(TEMPLATE["kinds"])
+# 装饰性 emoji 的字符类：标题、讲解栏目标签前的图标不参与结构比对。
+# 校验前统一剥掉，`## 🎭 场景对话` 与 `## 场景对话` 才算同一个小节，固定标题
+# `## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题` / `# 🗓 …` 也按不带图标解析；
+# 正文里的 emoji（判定标记 ✅/⚠️/❌、正误对照）不在行首装饰位，不受影响。
+LEAD_EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
+)
 SECTION_RE = re.compile(
-    rf"^# (\d{{4}}-\d{{2}}-\d{{2}}) (\d{{2}}:\d{{2}}) · ({KIND_PATTERN})\s*$"
+    rf"^# (?:{LEAD_EMOJI_RE.pattern}\s*)?"
+    rf"(\d{{4}}-\d{{2}}-\d{{2}}) (\d{{2}}:\d{{2}}) · ({KIND_PATTERN})\s*$"
 )
 QUESTION_RE = re.compile(r"^### (\d+)\. " r"(\S.*?)\s*$")
 FIELD_RE = re.compile(r"^\*\*(题目|我的答案|判定)\*\*：")
@@ -395,14 +403,6 @@ def heading_without_anchor(line: str) -> str:
     return INLINE_ANCHOR_RE.sub("", line.rstrip()).strip()
 
 
-# 装饰性 emoji 的字符类：小节标题、讲解栏目标签前的图标不参与结构比对。
-# 校验前统一剥掉，`## 🎭 场景对话` 与 `## 场景对话` 才算同一个小节；
-# 正文里的 emoji（判定标记 ✅/⚠️/❌、正误对照）不在行首装饰位，不受影响。
-LEAD_EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\u2190-\u21FF\uFE0F\u200D]+"
-)
-
-
 def strip_leading_emoji(text: str) -> str:
     """剥掉行首的装饰性 emoji 与其后的空格：`## 🎭 场景对话` → `## 场景对话`。"""
     prefix = ""
@@ -421,6 +421,16 @@ def strip_leading_emoji(text: str) -> str:
 def section_key(title: str) -> str:
     """小节标题的结构比对键：去掉行首装饰性 emoji，保留 `## ` 前缀与 ` - NN` 后缀。"""
     return strip_leading_emoji(title.strip())
+
+
+def heading_title(line: str) -> str:
+    """`## …` 标题的比对名：剥掉行首装饰 emoji 与右侧锚点，`## 🧪 本轮习题` → `本轮习题`。
+
+    固定标题与菜单项标题走同一个比对名，这样 `## 📋 基础信息` 与 `## 基础信息`
+    是同一节，`## 🎭 场景对话` 的锚点也不会因为加不加图标而变。
+    """
+    match = SECTION2_RE.match(line)
+    return section_key(match.group(1).strip()) if match else ""
 
 
 INDEX_START = "<!-- practice-index -->"
@@ -447,7 +457,7 @@ def practice_entries(lines: list[str]) -> dict[str, list[tuple[str, str, str, st
         if not section or date is None:
             continue
         title = section.group(1).strip()
-        if title == QUIZ_SECTION:
+        if section_key(title) == QUIZ_SECTION:
             continue
         base, seq = split_section_seq(title)
         key = section_key(base)
@@ -487,7 +497,7 @@ def round_entries(lines: list[str]) -> list[tuple[str, str, str, int]]:
         section = SECTION2_RE.match(line)
         if not section or date is None:
             continue
-        if section.group(1).strip() != QUIZ_SECTION:
+        if section_key(section.group(1).strip()) != QUIZ_SECTION:
             continue
         anchor_match = INLINE_ANCHOR_RE.search(line.rstrip())
         anchor = anchor_match.group("id") if anchor_match else ""
@@ -556,7 +566,7 @@ def day_menu_sections(lines: list[str]) -> dict[tuple[str, str], list[tuple[str,
         if not section or current_date is None:
             continue
         title = section.group(1).strip()
-        if title == QUIZ_SECTION:
+        if section_key(title) == QUIZ_SECTION:
             continue
         base, seq = split_section_seq(title)
         stamp = stamps.get(index) or current_stamp
@@ -596,7 +606,7 @@ def block_section_order(
         if not section or current_start is None:
             continue
         title = section.group(1).strip()
-        if title == QUIZ_SECTION:
+        if section_key(title) == QUIZ_SECTION:
             continue
         base, seq = split_section_seq(title)
         stamp = stamps.get(index) or current_stamp
@@ -1036,23 +1046,6 @@ def check(path: Path) -> list[dict]:
 
     note_category = filename_category(path)
 
-    # 固定二级标题不参与装饰：`## 📖 讲解` 只会被当成菜单小节，这里给出对准的提示
-    fixed_sections = {
-        f"## {BASIC_SECTION}",
-        f"## {DEFAULT_EXPLAIN_SECTION}",
-        f"## {QUIZ_SECTION}",
-    }
-    for index, line in enumerate(lines):
-        if not line.startswith("## "):
-            continue
-        bare = heading_without_anchor(line)
-        plain = section_key(bare)
-        if plain in fixed_sections and plain != bare:
-            add(
-                index + 1,
-                f"固定标题不要加图标：应写成 `{plain}`；图标只用在讲解栏目、菜单项小节标题与正文要点上",
-            )
-
     # 1. 一级标题只允许日期区块：记录 ID 与知识点写在追踪表格里
     for i, line in enumerate(lines):
         if re.match(r"^# ", line) and not SECTION_RE.match(line):
@@ -1067,7 +1060,7 @@ def check(path: Path) -> list[dict]:
     explain_heads = [
         k
         for k, l in enumerate(head)
-        if SECTION2_RE.match(l) and SECTION2_RE.match(l).group(1).strip() == explain_section
+        if SECTION2_RE.match(l) and heading_title(l) == explain_section
     ]
     if not sections and not explain_heads:
         add(1, "缺少轮次区块标题，格式为 `# <YYYY-MM-DD HH:MM> · <复习|练习|套题>`；首次讲解写 `## 讲解` 小节")
@@ -1182,7 +1175,7 @@ def check(path: Path) -> list[dict]:
             index
             for index, line in enumerate(head)
             if SECTION2_RE.match(line)
-            and SECTION2_RE.match(line).group(1).strip() == DEFAULT_EXPLAIN_SECTION
+            and heading_title(line) == DEFAULT_EXPLAIN_SECTION
         ),
         None,
     )
@@ -1236,7 +1229,7 @@ def check(path: Path) -> list[dict]:
         title = SECTION2_RE.match(line)
         if not title:
             continue
-        base = title.group(1).strip()
+        base = section_key(title.group(1).strip())
         if base in (QUIZ_SECTION, DEFAULT_EXPLAIN_SECTION, BASIC_SECTION):
             continue
         block = index_block(lines, index + 1)
@@ -1295,7 +1288,7 @@ def check(path: Path) -> list[dict]:
     base_heads = [
         k
         for k, l in enumerate(head)
-        if SECTION2_RE.match(l) and SECTION2_RE.match(l).group(1).strip() == BASIC_SECTION
+        if SECTION2_RE.match(l) and heading_title(l) == BASIC_SECTION
     ]
     other_heads = [
         k
@@ -1519,7 +1512,7 @@ def check(path: Path) -> list[dict]:
         if pre_explain:
             add(pre_explain[0] + 1, "文件级菜单讲解小节必须写在 `## 讲解` 之后：讲解在前，菜单讲解在后")
         for k in [k for k in other_heads if k > explain_heads[0]]:
-            title = SECTION2_RE.match(head[k]).group(1).strip()
+            title = heading_title(head[k])
             span_end = next(
                 (j for j in range(k + 1, len(head)) if SECTION2_RE.match(head[j])), len(head)
             )
@@ -1539,7 +1532,7 @@ def check(path: Path) -> list[dict]:
                 k
                 for k, l in enumerate(body)
                 if SECTION2_RE.match(l)
-                and SECTION2_RE.match(l).group(1).strip() in ("追踪", "追踪信息", ROUND_SECTION, BASIC_SECTION)
+                and heading_title(l) in ("追踪", "追踪信息", ROUND_SECTION, BASIC_SECTION)
             ),
             None,
         )
@@ -1579,7 +1572,7 @@ def check(path: Path) -> list[dict]:
         # 本轮信息表写在 `## 本轮习题` 之下；带习题的菜单项小节各带一张三行表
         groups: list[tuple[int, str, int]] = []
         for gidx, k in enumerate(group_heads):
-            title = SECTION2_RE.match(body[k]).group(1).strip()
+            title = heading_title(body[k])
             g_end = group_heads[gidx + 1] if gidx + 1 < len(group_heads) else len(body)
             groups.append((k, title, g_end))
 
@@ -1714,10 +1707,10 @@ def check(path: Path) -> list[dict]:
             if gidx == 0 or g_title == QUIZ_SECTION:
                 continue
             line_no = start + g_start
-            # 标题允许用行首 emoji 做分区标识（`## 🎭 …`）：只在剥掉图标后的正文上查编号 / 前缀
+            # 标题可以带行首图标做分区标识（`## 🎭 …`）：只在剥掉图标后的正文上查编号 / 前缀
             plain_title = strip_leading_emoji(g_title)
             if plain_title in (QUIZ_SECTION, DEFAULT_EXPLAIN_SECTION, BASIC_SECTION):
-                # 固定标题被加了图标：上面已经报「固定标题不要加图标」，这里不再按菜单小节重复报一遍
+                # 固定标题不是菜单项小节：标题里带不带图标都归固定标题处理，不再按菜单小节校验
                 continue
             if plain_title in ("", "—"):
                 add(line_no, "菜单项必须写出用户实际选中的选项原文")
@@ -2293,7 +2286,7 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
         if re.match(rf"^# {STAMP_PATTERN} · 讲解$", line.strip())
     ]
     if legacy_explain and not any(
-        SECTION2_RE.match(line) and SECTION2_RE.match(line).group(1).strip() == str(TEMPLATE["explain_section"])
+        SECTION2_RE.match(line) and heading_title(line) == str(TEMPLATE["explain_section"])
         for line in lines
     ):
         body_lines: list[str] = []
@@ -2345,8 +2338,13 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     headings = [k for k, line in enumerate(lines) if line.startswith("# ") and SECTION_RE.match(line)]
     head_text = "\n".join(lines[: headings[0]]) if headings else "\n".join(lines)
     migrated_split = False
-    has_file_head = (
-        f"## {BASIC_SECTION}" in head_text or f"<summary>{BASIC_SECTION}</summary>" in head_text
+    has_file_head = bool(
+        re.search(
+            rf"^## (?:{LEAD_EMOJI_RE.pattern}\s*)?{re.escape(BASIC_SECTION)}\s*$",
+            head_text,
+            re.M,
+        )
+        or f"<summary>{BASIC_SECTION}</summary>" in head_text
     )
     if headings and not has_file_head:
         blocks = [

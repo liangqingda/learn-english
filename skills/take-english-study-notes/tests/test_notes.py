@@ -106,6 +106,39 @@ class NoteAppendTest(unittest.TestCase):
         self.assertIn("### 2. 翻译", text)
         self.assertLess(text.index("### 1. 翻译"), text.index("### 2. 翻译"))
 
+    def test_icons_on_fixed_headings_are_kept_and_indexed(self) -> None:
+        """固定标题带图标不影响解析：`## 📋 基础信息`、`## 📘 讲解`、`# 🗓 …`、`## 🧪 本轮习题` 照常挂锚点。"""
+        self.store.write_explanation(
+            self.note,
+            "## 📋 基础信息\n\n<table>\n</table>\n\n## 📘 讲解\n\n**错误机制**：\n\n- 讲解\n",
+        )
+        block = (
+            "# 🗓 2026-11-07 21:00 · 复习\n\n"
+            "## 🧪 本轮习题\n\n"
+            "### 1. 填空\n\n**题目**：She headed ____ west.\n\n"
+            "**我的答案**：out\n\n**判定**：✅ 正确\n\n"
+            "<details>\n<summary>知识点讲解</summary>\n\n"
+            "- **本题知识点**：out west 是方位短语\n- **规则与机制**：out 与 west 分写\n"
+            "- **英语的表达逻辑**：方向副词短语\n- **举一反三**：\n  - head out west\n"
+            "  - 示例二\n\n"
+            "</details>\n"
+        )
+        self.store.append(self.note, block)
+        text = self.note.read_text(encoding="utf-8")
+        self.assertIn('## 🧪 本轮习题 <a id="round-2026-11-07-2100"></a>', text)
+        self.assertIn("[2026-11-07 21:00 · 复习](#round-2026-11-07-2100)", text)
+
+    def test_icon_only_variant_of_the_same_round_still_gets_a_new_minute(self) -> None:
+        """`# 🗓 …` 与 `# …` 是同一轮：同一分钟再写一次要顺延，不落两份同时刻区块。"""
+        self.store.append(self.note, round_block("2026-11-07 21:00", body="第 1 轮"))
+        result = self.store.append(
+            self.note,
+            round_block("2026-11-07 21:00", body="第 2 轮").replace(
+                "# 2026-11-07 21:00", "# 🗓 2026-11-07 21:00", 1
+            ),
+        )
+        self.assertEqual(result["heading"], "# 🗓 2026-11-07 21:01 · 复习")
+
     def test_append_section_overwrites_caller_supplied_generated_time(self) -> None:
         """首次落盘时调用方手写的 `生成时间` 被落盘时刻覆盖，不保留手写值。"""
         self.store.append(self.note, round_block())
