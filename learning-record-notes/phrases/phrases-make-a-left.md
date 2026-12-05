@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-05 21:45</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-05 21:46</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-05 21:49</td></tr>
 </table>
 
 ## 📘 讲解
@@ -47,3 +47,37 @@
 - Make a left at the second light, and the station is on your right.（第二个红绿灯左转，车站就在你右手边）
 - Take the first left into Hope Street.（走第一个左转口进霍普街）
 - We hung a left at the end of the block.（我们在街区尽头往左一拐）
+
+## 🎭 看一套围绕「make a left」的完整场景对话
+
+<details>
+<summary>场景对话 · 错过路口的两个人</summary>
+
+💡 **讲解要点**：
+- `make a left` 是给方向的动词短语，left 在这里是可数名词，所以 a 不能省；常与 at the light / right after the crosswalk 这类地点状语连用
+  - Make a left at the light.（在红绿灯那儿左转）
+- 指路时用 you'll want to… 把指令说得委婉，听着像建议而不是命令
+  - You'll want to make a left up here.（前面这儿你得左转）
+- 换路口重来时说 `take a left`，与 `make a left` 同义，口语里更自然
+  - Take a left at the corner and we'll come back around.（路口左转，我们绕回来）
+- `My bad` 是美式口语里轻量的认错，比 I'm sorry 随意
+  - My bad — I meant the next light.（怪我，我说的是下一个灯）
+
+- **Ben**：Okay, the place is on Fifth Street. You'll want to `make a left` up here at the light.
+  - <span class="noteTranslation">本：行，那家店在第五街上。前面红绿灯那儿你得左转。</span>
+- **Maya**：This light? There's a bus in the left lane.
+  - <span class="noteTranslation">玛雅：这个灯？左转道上有个公交。</span>
+- **Ben**：Yeah, just get behind it. `Make a left` right after the crosswalk.
+  - <span class="noteTranslation">本：对，就跟它后面。过了人行横道马上左转。</span>
+- **Maya**：Okay, I'm in. Wait, this doesn't look like Fifth.
+  - <span class="noteTranslation">玛雅：好，进来了。等等，这不像第五街啊。</span>
+- **Ben**：Hmm. That was a one-way, actually. My bad — I meant the next light.
+  - <span class="noteTranslation">本：嗯……刚才那条其实是单行道。怪我，我说的是下一个灯。</span>
+- **Maya**：So what do I do now? Circle the block?
+  - <span class="noteTranslation">玛雅：那现在怎么办？绕一圈？</span>
+- **Ben**：Yeah, `take a left` at the corner and we'll come back around. It's two minutes.
+  - <span class="noteTranslation">本：对，路口左转，咱们绕回来。两分钟的事。</span>
+- **Maya**：Next time you navigate, I'm checking the map.
+  - <span class="noteTranslation">玛雅：下回你指路，我先自己看下地图。</span>
+
+</details>
