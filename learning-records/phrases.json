@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 321,
+  "revision": 322,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1434,6 +1434,30 @@
       "mastered_at": null,
       "review_history": []
     },
+    "phrases:learn-from-each-other": {
+      "id": "phrases:learn-from-each-other",
+      "category": "phrases",
+      "key": "learn-from-each-other",
+      "status": "learning",
+      "title": "learn from each other 不能省 from",
+      "explanation": "learn each other 会被读成“把彼此学会”；表示互相学习要用 learn from each other，用 from 标出来源。",
+      "source": "Learning english with your friends is very good, because you can learn each other.",
+      "example": "You can learn from each other when you study together.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T15:43:48+08:00",
+      "last_learned_at": "2026-12-05T15:43:48+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "phrases:lovely-day-to": {
       "id": "phrases:lovely-day-to",
       "category": "phrases",
@@ -1523,6 +1547,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "make-a-pit-stop"
+    },
+    "phrases:make-progress-in": {
+      "id": "phrases:make-progress-in",
+      "category": "phrases",
+      "key": "make-progress-in",
+      "status": "learning",
+      "title": "make progress 用 in 标方向，不用 over",
+      "explanation": "表示在某方面取得进展用 make progress in + 方面；over 表示覆盖或越过，不标进展的方向。",
+      "source": "Taking twenty minutes to learn english every morning will make progress over your oral.",
+      "example": "She has made great progress in her spoken English this term.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T15:43:48+08:00",
+      "last_learned_at": "2026-12-05T15:43:48+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:make-yourself-at-home": {
       "id": "phrases:make-yourself-at-home",

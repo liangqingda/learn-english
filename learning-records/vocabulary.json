@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 317,
+  "revision": 322,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -309,6 +309,30 @@
         }
       ],
       "key": "breeze-light-wind"
+    },
+    "vocabulary:capitalize-language-names": {
+      "id": "vocabulary:capitalize-language-names",
+      "category": "vocabulary",
+      "key": "capitalize-language-names",
+      "status": "learning",
+      "title": "语言名称首字母大写",
+      "explanation": "English、Chinese、Japanese 等语言名称是专有名词，出现在句中任何位置都首字母大写。",
+      "source": "Learning english with your friends is very good, because you can learn each other.",
+      "example": "Learning English with friends is more fun than studying alone.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T15:43:48+08:00",
+      "last_learned_at": "2026-12-05T15:43:48+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:casserole": {
       "id": "vocabulary:casserole",
@@ -1080,6 +1104,30 @@
       ],
       "first_learned_at": "2026-11-21T17:12:06+08:00",
       "last_learned_at": "2026-11-21T17:12:06+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:spoken-english-not-oral": {
+      "id": "vocabulary:spoken-english-not-oral",
+      "category": "vocabulary",
+      "key": "spoken-english-not-oral",
+      "status": "learning",
+      "title": "「英语口语」说 spoken English",
+      "explanation": "oral 是形容词（口头的），不能直接当名词用；指英语口语说 spoken English，口语能力说 speaking skills。",
+      "source": "Taking twenty minutes to learn english every morning will make progress over your oral.",
+      "example": "Spending twenty minutes reading English every morning will improve your spoken English quickly.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-05T15:43:48+08:00",
+      "last_learned_at": "2026-12-05T15:43:48+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

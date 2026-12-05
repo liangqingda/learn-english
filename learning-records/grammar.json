@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 321,
+  "revision": 322,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -509,7 +509,7 @@
     "grammar:gerund-as-subject": {
       "id": "grammar:gerund-as-subject",
       "category": "grammar",
-      "status": "learning",
+      "status": "familiar",
       "title": "Gerund phrase as sentence subject",
       "explanation": "当主语本身是一个动作时，用动名词（-ing）短语，不用裸不定式：说 Having a fit is not going to help，不能说 Have a fit is not going to help。动名词短语整体视为单数，谓语用 is / has / does，而不是 are。短语内部照常带自己的宾语或状语（having a fit、sacrificing your personal life），但整块仍是一个名词性成分，可以整体换成 it：Having a fit is not going to help → It is not going to help。",
       "source": "sacrificing your personal life is a pretty big price to pay",
@@ -522,14 +522,21 @@
       "first_learned_at": "2026-09-28T08:03:44+08:00",
       "last_learned_at": "2026-12-05T14:49:20+08:00",
       "learned_count": 2,
-      "mastery_score": 0.0,
-      "review_count": 0,
-      "high_score_streak": 0,
-      "last_reviewed_at": null,
-      "next_review_at": null,
+      "mastery_score": 10.0,
+      "review_count": 1,
+      "high_score_streak": 1,
+      "last_reviewed_at": "2026-12-05T15:43:48+08:00",
+      "next_review_at": "2027-01-04T15:43:48+08:00",
       "lapse_count": 0,
       "mastered_at": null,
-      "review_history": [],
+      "review_history": [
+        {
+          "score": 10.0,
+          "reviewed_at": "2026-12-05T15:43:48+08:00",
+          "previous_status": "learning",
+          "new_status": "familiar"
+        }
+      ],
       "key": "gerund-as-subject"
     },
     "grammar:get-down-to-preposition": {
