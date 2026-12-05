@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-25 07:27</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 📌 **核心含义**：
 - 外力让直立的东西倒下——碰倒、撞翻，是日常最常用的意思。

@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-26 07:56</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 📌 **核心含义**：
 - 铺路用的沥青，也指铺过沥青的那层路面。

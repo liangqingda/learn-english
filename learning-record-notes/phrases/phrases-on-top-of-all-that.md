@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-24 07:52</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 📌 **核心含义**：
 - 意为「在已经说过的这一切之外，还多一件」，把新情况叠到本来就够多的一堆事上。

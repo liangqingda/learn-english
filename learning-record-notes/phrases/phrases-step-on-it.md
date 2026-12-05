@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-12-04 09:01</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 📌 **核心含义**：
 - 催人「快点、加把劲、动作放快」，字面就是「踩上去」。
@@ -58,9 +58,9 @@
 - [2026-12-04 08:59 · 练习](#round-2026-12-04-0859)
 <!-- /round-index -->
 
-# 2026-12-04 08:59 · 练习
+# 🗓 2026-12-04 08:59 · 练习
 
-## 本轮习题 <a id="round-2026-12-04-0859"></a>
+## 🧪 本轮习题 <a id="round-2026-12-04-0859"></a>
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>

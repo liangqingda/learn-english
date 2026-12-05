@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-26 07:50</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 🧭 **语气与语域**：
 - 核心是把对方看重的东西降格：意思是“不过是”，不是“仅仅”，带不服气和祛魅。

@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-22 20:48</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 📌 **核心含义**：
 - serve 表示把饭菜或饮料端给、供应给别人：可以是端上桌、分给客人，也可以指餐厅或酒店供应某类食物。
@@ -279,9 +279,9 @@ By ten the hall was quiet and the chairs were stacked against the wall. Nina sat
 - [2026-11-22 20:47 · 复习](#practice-2026-11-22-2047-ab5825b9)
 <!-- /practice-index -->
 
-# 2026-11-22 11:53 · 复习
+# 🗓 2026-11-22 11:53 · 复习
 
-## 本轮习题 <a id="round-2026-11-22-1153"></a>
+## 🧪 本轮习题 <a id="round-2026-11-22-1153"></a>
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>

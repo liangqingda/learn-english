@@ -9,14 +9,14 @@
 取不到时返回 `tracking_skipped`，不阻断写入。
 
 1. 用 heredoc 把本轮区块通过标准输入传给命令，**不要**先写固定路径的临时文件（如 `/tmp/note-block.md`）；
-   确需文件时用 `mktemp`。区块第一行必须是 `# <YYYY-MM-DD HH:MM> · <复习|练习|套题>`，一个区块只能有一个标题行。
+   确需文件时用 `mktemp`。区块第一行必须是 `# 🗓 <YYYY-MM-DD HH:MM> · <复习|练习|套题>`，一个区块只能有一个标题行。
    `· 讲解` 不是合法区块：讲解写文件级 `## 讲解` 小节（见下一条）。
 2. 追加：
    ```bash
    python3 skills/take-english-study-notes/scripts/note.py append \
      --file learning-record-notes/<category>/<category>-<slug>.md \
      --content-file - --check <<'EOF'
-   # <YYYY-MM-DD HH:MM> · 复习
+   # 🗓 <YYYY-MM-DD HH:MM> · 复习
    …本轮区块全文…
    EOF
    ```
@@ -101,9 +101,9 @@
 7. 讲解笔记用讲解命令创建（只有 `基础信息 + ## 讲解`，没有日期区块；后续复习再 `append` 追加）：
    ```bash
    python3 skills/take-english-study-notes/scripts/note.py explain      --file learning-record-notes/<category>/<category>-<slug>.md      --content-file - --check <<'EOF'
-   ## 基础信息
+   ## 📋 基础信息
    …追踪表…
-   ## 讲解
+   ## 📘 讲解
    **英文原文**：…
    EOF
    ```

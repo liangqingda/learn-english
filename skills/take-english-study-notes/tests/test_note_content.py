@@ -19,6 +19,15 @@ import check_note  # noqa: E402
 
 NOTES_DIR = "learning-record-notes"
 
+# 固定标题的标准图标（`## 📋 基础信息`）只是装饰：比较两个版本是否"只换了位置"时先剥掉
+HEADING_ICON_RE = re.compile(r"^(#+)\s+[^\w\u4e00-\u9fff]+\s*")
+
+
+def without_heading_icons(source: str) -> list[str]:
+    """逐行剥掉标题行首图标，让"是否只有位置变化"的比较不受图标补齐影响。"""
+    stripped = re.sub(r' <a id="[^"]*"></a>', "", source)
+    return [HEADING_ICON_RE.sub(r"\1 ", line).rstrip() for line in stripped.splitlines()]
+
 
 def basic_block(values: dict[str, str]) -> str:
     """文件顶部的「基础信息」折叠块：整个文件唯一一份。"""
@@ -656,8 +665,8 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         self.assert_caught(text, "`生成时间` 不得早于轮次标题时间")
 
-    def test_fix_reports_nothing_on_an_valid_note(self) -> None:
-        """合规文件再跑 `--fix` 必须零修复：标题行右侧的锚点不能被当成序号的一部分。"""
+    def test_fix_reports_nothing_but_the_icon_pass_on_an_valid_note(self) -> None:
+        """合规文件只补固定标题图标，且补完再跑 `--fix` 零修复：锚点不能被当成序号的一部分。"""
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation() + menu_practice(),
@@ -668,8 +677,14 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         self.assertEqual(self.check_raw(text), [])
         fixed, fixes = check_note.apply_safe_fixes(text)
-        self.assertEqual(fixes, [])
-        self.assertEqual(fixed, text)
+        self.assertEqual(fixes, [check_note.ICON_FIX_NOTE])
+        self.assertEqual(check_note.apply_safe_fixes(fixed), (fixed, []))
+        self.assertEqual(self.check_raw(fixed), [])
+        # 除图标外一字未动
+        self.assertEqual(
+            [line for line in without_heading_icons(fixed) if line.strip()],
+            [line for line in without_heading_icons(text) if line.strip()],
+        )
 
     def test_index_block_sits_after_the_explanation(self) -> None:
         """`复习历史：` 与索引块都落在讲解内容之后、小节末尾，不再挡在正文前面。"""
@@ -1194,18 +1209,16 @@ class NoteContentValidationTest(unittest.TestCase):
         fixed, fixes = check_note.apply_safe_fixes(moved)
         self.assertIn("把日期标题下的轮次信息表移到 `## 本轮习题` 之下", fixes)
         self.assertEqual(self.check(fixed), [])
-        quiz_at = fixed.index("## 本轮习题")
+        quiz_at = fixed.index("## 🧪 本轮习题")
         table_at = fixed.index('<table style="border-collapse', quiz_at)
         first_question = fixed.index("### 1.", quiz_at)
         self.assertLess(quiz_at, table_at)
         self.assertLess(table_at, first_question)
-        # 只剩位置变了：去掉隐藏锚点与空行后逐行相等
-        normalize = lambda source: [
-            line.replace(" ", "")
-            for line in __import__("re").sub(r' <a id="[^"]*"></a>', "", source).splitlines()
-            if line.strip()
-        ]
-        self.assertEqual(sorted(normalize(fixed)), sorted(normalize(moved)))
+        # 只剩位置（与固定标题图标）变了：去掉隐藏锚点与空行后逐行相等
+        self.assertEqual(
+            sorted(line for line in without_heading_icons(fixed) if line.strip()),
+            sorted(line for line in without_heading_icons(moved) if line.strip()),
+        )
 
     def test_block_sections_must_be_newest_first(self) -> None:
         """同一区块内菜单项小节按落盘时间倒序：旧的在前会被拦下，`--fix` 重排到新的在前。"""
@@ -1227,12 +1240,10 @@ class NoteContentValidationTest(unittest.TestCase):
         older_at = fixed.index(f"{base_title} - 01")
         newer_at = fixed.index(f"{base_title} - 02")
         self.assertLess(newer_at, older_at)
-        normalize = lambda source: [
-            line.replace(" ", "")
-            for line in re.sub(r' <a id="[^"]*"></a>', "", source).splitlines()
-            if line.strip()
-        ]
-        self.assertEqual(sorted(normalize(fixed)), sorted(normalize(text)))
+        self.assertEqual(
+            sorted(line for line in without_heading_icons(fixed) if line.strip()),
+            sorted(line for line in without_heading_icons(text) if line.strip()),
+        )
 
     def test_all_mode_walks_the_default_notes_directory(self) -> None:
         import io

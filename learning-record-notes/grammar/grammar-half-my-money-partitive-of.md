@@ -1,4 +1,4 @@
-## 基础信息
+## 📋 基础信息
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
@@ -10,7 +10,7 @@
 <tr><td>笔记更新时间</td><td>2026-11-24 07:25</td></tr>
 </table>
 
-## 讲解
+## 📘 讲解
 
 ⚙️ **语法机制**：
 - half、all、both、most 这类量词后接「限定词 + 名词」时，of 可以省略，`half my money` 与 `half of my money` 等价

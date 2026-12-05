@@ -449,6 +449,18 @@ class MenuItemNoteTest(unittest.TestCase):
         )
         self.assertEqual(self.check_text(text), [])
 
+    def test_safe_fix_adds_fixed_heading_icons(self) -> None:
+        """`--fix` 给固定标题补标准图标，重复跑不再改动，补完仍然通过校验。"""
+        text = self.with_explanation()
+        fixed, fixes = check_note.apply_safe_fixes(text)
+        self.assertIn("## 📋 基础信息", fixed)
+        self.assertIn("## 📘 讲解", fixed)
+        self.assertIn("## 🧪 本轮习题", fixed)
+        self.assertIn("# 🗓 2026-11-07 12:00 · 复习", fixed)
+        self.assertTrue(any("固定标题补上图标" in item for item in fixes), fixes)
+        self.assertEqual(check_note.apply_safe_fixes(fixed), (fixed, []))
+        self.assertEqual(self.check_text(fixed), [])
+
     def test_point_without_child_example_is_rejected(self) -> None:
         text = (
             self.base_note()

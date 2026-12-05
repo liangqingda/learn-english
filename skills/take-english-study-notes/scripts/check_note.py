@@ -383,6 +383,10 @@ QUIZ_SECTION = "本轮习题"
 BASE_SECTION = "基础信息"  # 旧版追踪信息的二级标题，迁移时删掉
 BASIC_SECTION = "基础信息"
 ROUND_SECTION = "本轮信息"
+# 固定标题的标准图标（`## 📋 基础信息` / `## 📘 讲解` / `## 🧪 本轮习题` / `# 🗓 …`）：
+# 新写的照模板带，`--fix` 也用它把旧笔记补到同一套，写与不写都不影响解析
+FIXED_HEADING_ICONS = {"基础信息": "📋", "讲解": "📘", "本轮习题": "🧪"}
+ICON_FIX_NOTE = "给固定标题补上图标（📋 基础信息 / 📘 讲解 / 🧪 本轮习题 / 🗓 日期区块）"
 TRACKING_SUMMARY = "追踪信息"  # 旧版轮次折叠块的 summary，迁移时改成 ROUND_SECTION
 SECTION2_RE = re.compile(
     r'^## (?!#|追踪)(\S.*?)(?:\s+<a id="(?:practice|round)-[^"]+"></a>)?\s*$'
@@ -2211,6 +2215,26 @@ def reorder_block_sections(lines: list[str]) -> tuple[list[str], bool]:
     return output, changed
 
 
+def _with_fixed_heading_icon(line: str) -> str:
+    """给固定标题补上标准图标：`## 讲解` → `## 📘 讲解`、`# 2026-… · 复习` → `# 🗓 …`。
+
+    只补这四类固定标题，菜单项标题、题干和其他行一律不动；已带图标的原样返回，
+    所以重复跑 `--fix` 是幂等的。
+    """
+    stripped = line.strip()
+    if stripped.startswith("## "):
+        anchor = INLINE_ANCHOR_RE.search(stripped)
+        body = stripped[: anchor.start()] if anchor else stripped
+        tail = stripped[anchor.start() :] if anchor else ""
+        title = section_key(body)
+        name = title[3:] if title.startswith("## ") else title
+        icon = FIXED_HEADING_ICONS.get(name)
+        return f"## {icon} {name}{tail}" if icon else line
+    if SECTION_RE.match(stripped) and not LEAD_EMOJI_RE.match(stripped[2:]):
+        return f"# 🗓 {stripped[2:]}"
+    return line
+
+
 def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     """只修无争议项；任何会改变语义或版式取舍的问题都留给调用方。"""
     fixes: list[str] = []
@@ -2546,6 +2570,12 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     if indexed != "\n".join(output).rstrip("\n") + "\n":
         fixes.append("按真实习题小节重建隐藏锚点与文件级索引块")
         output = indexed.rstrip("\n").split("\n")
+
+    # 固定标题补标准图标：`## 基础信息` / `## 讲解` / `## 本轮习题` / `# <时间> · 复习`
+    iconed = [_with_fixed_heading_icon(line) for line in output]
+    if iconed != output:
+        fixes.append(ICON_FIX_NOTE)
+        output = iconed
 
     result = "\n".join(output)
     if text.endswith("\n") or not text:
