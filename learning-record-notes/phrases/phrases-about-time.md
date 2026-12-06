@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 17:54</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 17:56</td></tr>
 </table>
 
 ## 📘 讲解
@@ -133,7 +133,7 @@
 ## 📖 读一个围绕「it's about time」的小故事
 
 <details>
-<summary>故事原文 · 默瑟街的歪招牌</summary>
+<summary>故事原文 1 · 默瑟街的歪招牌</summary>
 
 The shop on Mercer Street had carried the same sign for thirty years, and for the last five of them the sign had hung crooked. Anders had promised his father he would fix it "one day," and one day had never come. He worked in the city, forty minutes away, and the shop was something he walked through on holidays, coffee in hand, while his father bent over someone else's watch.
 
@@ -156,5 +156,36 @@ They took the sign down on a Sunday and had it straight again by evening. Anders
 | 彼得罗娃太太把面包卷往柜台上一放时说的 it's about time | 十几年没露面的儿子终于回来接手，埋怨里带着松了口气 | 说 it's time 只是报时间，丢掉"早就该来"这层责问；说 at last 只讲时间点，没有对"该做而没做"的评价 |
 | 父亲指着歪招牌说的 it's about time we fixed that | 这牌子拖了五年，自己也有份，语气是承认而不是指责 | 说 we should fix that 变成提建议，等于把"拖了五年"这件事放掉 |
 | 老人听说儿子辞了城里工作之后的最后一句 | 等的就是这一天，说得轻，分量却最重 | 换成 finally 只是叙述顺序，换成 good 更像评价事情本身，都不是在说"你早该如此" |
+
+</details>
+
+<details>
+<summary>故事原文 2 · 罗恩街的水龙头</summary>
+
+The tap at the far end of the Rowan Street garden had been dry since the first week of June. Rose had called the council three times and written twice. Each time a woman with a pleasant voice told her the work order was "in the queue." The queue, as far as anyone could tell, ran to October. By the middle of August the tomato vines had begun to curl at the edges, and people carried water from home in plastic bottles with the labels still on.
+
+<p class="noteTranslation">罗恩街花园最里头那个水龙头，从六月第一个星期起就没出过水。罗斯给市政打过三次电话，写过两封信。每次都是一个声音好听的女人告诉她，工单"在排队"。这队排到哪儿谁也说不清，反正看着要到十月。到八月中，番茄藤的叶边已经开始卷了，大伙儿从家里拎水来，瓶子上的标签都没撕。</p>
+
+On the eighteenth, the radio said three days of forty degrees were coming. Rose stood at the gate that evening with her hands on the railing and counted what would go first: the beans, then the courgettes, then the young pear tree the school had planted in spring. Then she went inside and came out with a torch and a notebook.
+
+<p class="noteTranslation">十八号那天，收音机说接下来三天四十度。傍晚罗斯扶着栏杆站在园门口，一样样数着先扛不住的是什么：豆角，然后是西葫芦，再然后是学校春天栽下的那棵小梨树。她回屋拿了手电和本子出来。</p>
+
+Some of the cost was already on the ground. Two rows of beans had gone brown in July, and nobody had pulled them up. The paint on the tap's pipe had flaked off in a long strip, and the handle turned with nothing behind it. Mrs. Okafor had stopped coming in June, and her plot had gone to grass. "`It's about time` they answered a letter," Rose said to nobody in particular, and put the notebook back in her pocket.
+
+<p class="noteTranslation">有些代价已经落在地上了。两排豆角七月就枯了，一直没人拔。水龙头管子上的漆掉了一长条，把手转得动，里头却什么都没有。奥卡福太太六月起就不来了，她那块地已经长成了草。"这信早该回了。"罗斯对着空气说了一句，把本子塞回口袋。</p>
+
+On Thursday morning Rose took her grandson's toolbox out of the garage. She walked to the hardware shop on the corner and bought a brass valve with the money she kept in a jam jar. Deacon from number nine found her on her knees in the wet grass at noon. "`It's about time` somebody did something," he said, and knelt down on the other side. They worked without talking for forty minutes, while the shadow of the fence moved across the path.
+
+<p class="noteTranslation">周四早上，罗斯从车库里搬出孙子的工具箱。她走到街角的五金店，用果酱罐里攒的钱买了一个黄铜阀门。九号的迪肯中午过来，看见她跪在湿草地上。"早该有人管了，"他说完，在另一边也跪下来。两人四十分钟没说话，栅栏的影子慢慢爬过小路。</p>
+
+At ten past two the water came out brown, then clear, then cold. Someone cheered from the gate. Rose washed her hands and sat on the bench with her shoes off. That evening a card appeared on the notice board, written in marker: "Do not wait for the council." Deacon added a line underneath: "`It's about time` we said that out loud." Rose added nothing, but she left the toolbox by the shed, where anyone could reach it.
+
+<p class="noteTranslation">两点十分，水流出来，先是黄的，然后清了，然后是凉的。门口有人喊了一声。罗斯洗了手，脱了鞋坐在长椅上。晚上，告示板上多了一张卡片，马克笔写的："别等市政。"迪肯在下面添了一行："这话早该说出来了。"罗斯什么也没加，但她把工具箱留在了棚子边上，谁伸手都能够到。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 罗斯对着空气说的 it's about time they answered a letter | 四个月的推脱之后，怨气已经到了嘴边 | 说 they should answer 是提要求，等于还在等对方动作；这句是把"早就该"的账先记上 |
+| 迪肯跪下来时说的 it's about time somebody did something | 评价的是这件事——终于有人动手了，也带一点自嘲，因为自己一直没动 | 说 well done 变成单纯夸奖，丢掉"拖太久"这层 |
+| 告示板上迪肯添的那行 it's about time we said that out loud | 从埋怨别人转成说我们自己，重点落在该改的是习惯 | 换成 finally 只剩时间顺序，换成 good idea 变成附和，都没有"早该如此"的自我要求 |
 
 </details>
