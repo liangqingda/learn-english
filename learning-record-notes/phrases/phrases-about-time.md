@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 17:37</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 17:54</td></tr>
 </table>
 
 ## 📘 讲解
@@ -97,6 +97,36 @@
   - <span class="noteTranslation">乔什：行，我认。吃完我就去搬。</span>
 - **Ruth**：See that you do. Now sit down before your nephew forgets your face.
   - <span class="noteTranslation">露丝：说到做到。赶紧坐下，别让你外甥把你的脸都忘了。</span>
+
+</details>
+
+<details>
+<summary>场景对话原文 3 · 鼓凳还空着</summary>
+
+- **Sam**：That's the third time I've tuned this thing tonight.
+  - <span class="noteTranslation">萨姆：这琴我今晚都调第三回了。</span>
+- **Mia**：He's not picking up. I've called him four times.
+  - <span class="noteTranslation">米娅：他不接。我打了四回。</span>
+- **Sam**：Doors open at eight thirty. We still haven't run the second song.
+  - <span class="noteTranslation">萨姆：八点半开门。第二首我们还没走一遍。</span>
+- **Theo**：Sorry, sorry — the bus never came, so I walked from the bridge.
+  - <span class="noteTranslation">西奥：抱歉抱歉——公交一直不来，我从桥那边走过来的。</span>
+- **Mia**：`It's about time`. We've been standing here since seven.
+  - <span class="noteTranslation">米娅：总算来了。我们从七点就站在这儿。</span>
+- **Theo**：I know. Here, this one's yours, no sugar.
+  - <span class="noteTranslation">西奥：我知道。给，这杯你的，不加糖。</span>
+- **Mia**：I don't want coffee, Theo. I want forty minutes back.
+  - <span class="noteTranslation">米娅：我不要咖啡，西奥。我要那四十分钟回来。</span>
+- **Sam**：Easy. He's here now. Let's start from the top.
+  - <span class="noteTranslation">萨姆：消消气。人都到了。咱们从头来一遍。</span>
+- **Theo**：Wait — the snare head's gone. That's why I was late; I stopped to buy a new one.
+  - <span class="noteTranslation">西奥：等等——军鼓皮裂了。我迟到就是为这个，路上停下来买新的。</span>
+- **Mia**：Then say that when you walk in. `It's about time` you told us things before we ask.
+  - <span class="noteTranslation">米娅：那你进门就说。你早该在我们问之前把事儿说清楚。</span>
+- **Theo**：Fair. From now on, I text the group chat the second something goes wrong.
+  - <span class="noteTranslation">西奥：行。以后一出岔子我立刻在群里发消息。</span>
+- **Sam**：Good. Second song, from the chorus — and somebody tell the sound guy we're running late.
+  - <span class="noteTranslation">萨姆：好。第二首，从副歌开始——谁去跟调音师说一声我们晚了。</span>
 
 </details>
 
