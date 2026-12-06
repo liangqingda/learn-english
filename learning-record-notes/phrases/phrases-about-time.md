@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 17:25</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 17:37</td></tr>
 </table>
 
 ## 📘 讲解
@@ -49,7 +49,7 @@
 ## 🎭 看一套围绕「it's about time」的完整场景对话
 
 <details>
-<summary>场景对话原文 · 迟到两小时的水管工</summary>
+<summary>场景对话原文 1 · 迟到两小时的水管工</summary>
 
 - **Nina**：The leak started at seven this morning. I've had a bucket under the sink ever since.
   - <span class="noteTranslation">尼娜：早上七点就开始漏水了，我从那会儿起一直拿桶在下面接着。</span>
@@ -71,6 +71,32 @@
   - <span class="noteTranslation">尼娜：这话你跟我房东说去。我从春天就开始提了。</span>
 - **Ray**：I'll put it in writing. There — that should hold for now.
   - <span class="noteTranslation">雷：我给他写个书面说明。好了——这样先能顶住。</span>
+
+</details>
+
+<details>
+<summary>场景对话原文 2 · 生日蛋糕快化了</summary>
+
+- **Emma**：The cake's been out since four. Mum's been pretending not to check the window.
+  - <span class="noteTranslation">艾玛：蛋糕四点就摆出来了。妈一直装作没往窗外看。</span>
+- **Josh**：I know, I know. The bridge was closed and my phone died.
+  - <span class="noteTranslation">乔什：我知道，我知道。桥封了，手机也没电了。</span>
+- **Emma**：You could have called from a payphone. Oh wait — those don't exist anymore.
+  - <span class="noteTranslation">艾玛：你本可以用公用电话打一个。哦对——那玩意儿早没了。</span>
+- **Josh**：Ha. Where's Mum?
+  - <span class="noteTranslation">乔什：呵。妈呢？</span>
+- **Ruth**：Right here. `It's about time` you walked in. Your nephew's been asking about you since lunch.
+  - <span class="noteTranslation">露丝：就在这儿。你可算进门了。你外甥从中午就在问舅舅什么时候来。</span>
+- **Josh**：I'm sorry, Mum. Really.
+  - <span class="noteTranslation">乔什：对不起，妈。真的。</span>
+- **Ruth**：Don't tell me. Tell the cake — it's been sitting in the sun for two hours.
+  - <span class="noteTranslation">露丝：别跟我说，去跟蛋糕说——它在太阳底下坐了两个钟头。</span>
+- **Emma**：Also, `it's about time` someone took those chairs down from the attic. That was supposed to be your job in June.
+  - <span class="noteTranslation">艾玛：还有，那些椅子早该有人从阁楼搬下来了。六月就说好归你干。</span>
+- **Josh**：Fair. I'll do it after we eat.
+  - <span class="noteTranslation">乔什：行，我认。吃完我就去搬。</span>
+- **Ruth**：See that you do. Now sit down before your nephew forgets your face.
+  - <span class="noteTranslation">露丝：说到做到。赶紧坐下，别让你外甥把你的脸都忘了。</span>
 
 </details>
 
