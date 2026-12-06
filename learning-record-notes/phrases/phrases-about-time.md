@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 17:56</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 21:23</td></tr>
 </table>
 
 ## 📘 讲解
@@ -77,36 +77,44 @@
 <details>
 <summary>场景对话原文 2 · 生日蛋糕快化了</summary>
 
-- **Emma**：The cake's been out since four. Mum's been pretending not to check the window.
-  - <span class="noteTranslation">艾玛：蛋糕四点就摆出来了。妈一直装作没往窗外看。</span>
-- **Josh**：I know, I know. The bridge was closed and my phone died.
-  - <span class="noteTranslation">乔什：我知道，我知道。桥封了，手机也没电了。</span>
-- **Emma**：You could have called from a payphone. Oh wait — those don't exist anymore.
-  - <span class="noteTranslation">艾玛：你本可以用公用电话打一个。哦对——那玩意儿早没了。</span>
-- **Josh**：Ha. Where's Mum?
-  - <span class="noteTranslation">乔什：呵。妈呢？</span>
-- **Ruth**：Right here. `It's about time` you walked in. Your nephew's been asking about you since lunch.
-  - <span class="noteTranslation">露丝：就在这儿。你可算进门了。你外甥从中午就在问舅舅什么时候来。</span>
-- **Josh**：I'm sorry, Mum. Really.
-  - <span class="noteTranslation">乔什：对不起，妈。真的。</span>
-- **Ruth**：Don't tell me. Tell the cake — it's been sitting in the sun for two hours.
-  - <span class="noteTranslation">露丝：别跟我说，去跟蛋糕说——它在太阳底下坐了两个钟头。</span>
-- **Emma**：Also, `it's about time` someone took those chairs down from the attic. That was supposed to be your job in June.
-  - <span class="noteTranslation">艾玛：还有，那些椅子早该有人从阁楼搬下来了。六月就说好归你干。</span>
-- **Josh**：Fair. I'll do it after we eat.
-  - <span class="noteTranslation">乔什：行，我认。吃完我就去搬。</span>
-- **Ruth**：See that you do. Now sit down before your nephew forgets your face.
-  - <span class="noteTranslation">露丝：说到做到。赶紧坐下，别让你外甥把你的脸都忘了。</span>
+- **Emma**：It's twenty to six. My son's birthday cake has been out there since four, and we still don't have any ice.
+  - <span class="noteTranslation">艾玛：差二十分六点。我儿子的生日蛋糕四点就摆外头了，冰块到现在还没影儿。</span>
+- **Josh**：The bridge was shut. My phone died somewhere near the roundabout.
+  - <span class="noteTranslation">乔什：桥封了。手机在环岛那边就没电了。</span>
+- **Emma**：There's a phone at the garage. You've driven past it a hundred times.
+  - <span class="noteTranslation">艾玛：加油站有电话，你从那儿过了一百回了。</span>
+- **Josh**：I know. I just wanted to get here.
+  - <span class="noteTranslation">乔什：我知道。我就是急着往回赶。</span>
+- **Ruth**：Well, `it's about time` you got here. Your nephew has asked for you six times since lunch.
+  - <span class="noteTranslation">露丝：你可算到了。你侄子从午饭起问了你六回。</span>
+- **Josh**：Sorry, Mum. I'm really sorry.
+  - <span class="noteTranslation">乔什：妈，对不起，真对不起。</span>
+- **Ruth**：Don't say it to me. Look at the cream — it's running down the side of the box.
+  - <span class="noteTranslation">露丝：别光跟我说。你看看那奶油，顺着盒子边都流下来了。</span>
+- **Josh**：I'll take it inside. Two minutes in the freezer and it'll hold.
+  - <span class="noteTranslation">乔什：我拿屋里去。冷冻室放两分钟就能定住。</span>
+- **Emma**：And the ice? The corner shop shuts at six.
+  - <span class="noteTranslation">艾玛：那冰块呢？转角那家店六点就关门了。</span>
+- **Josh**：Then there's no ice. Ten minutes in the freezer, and I'll cut the cake myself.
+  - <span class="noteTranslation">乔什：那就没冰块了。冷冻室放十分钟，蛋糕我来切。</span>
+- **Emma**：`It's about time` somebody in this family did something instead of talking about it.
+  - <span class="noteTranslation">艾玛：这个家总算有人肯动手了，别光站在那儿说。</span>
+- **Ruth**：Ten minutes. Then we sing, and you wash up.
+  - <span class="noteTranslation">露丝：十分钟。然后我们唱歌，碗归你洗。</span>
+- **Josh**：Ten minutes. `It's about time` I stopped being the one who's always late.
+  - <span class="noteTranslation">乔什：十分钟。我这老是迟到的毛病，也早该改改了。</span>
+- **Ruth**：Start by getting that cake off the table before your nephew sees it.
+  - <span class="noteTranslation">露丝：先把蛋糕从桌上端下去，别让你侄子瞧见。</span>
 
 </details>
 
 <details>
 <summary>场景对话原文 3 · 鼓凳还空着</summary>
 
-- **Sam**：That's the third time I've tuned this thing tonight.
-  - <span class="noteTranslation">萨姆：这琴我今晚都调第三回了。</span>
-- **Mia**：He's not picking up. I've called him four times.
-  - <span class="noteTranslation">米娅：他不接。我打了四回。</span>
+- **Sam**：That's the third time I've tuned this kick drum tonight.
+  - <span class="noteTranslation">萨姆：这底鼓我今晚都调第三回了。</span>
+- **Mia**：Theo's not picking up. I've called him four times.
+  - <span class="noteTranslation">米娅：西奥不接电话。我打了四回。</span>
 - **Sam**：Doors open at eight thirty. We still haven't run the second song.
   - <span class="noteTranslation">萨姆：八点半开门。第二首我们还没走一遍。</span>
 - **Theo**：Sorry, sorry — the bus never came, so I walked from the bridge.
