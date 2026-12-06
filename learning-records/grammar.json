@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 329,
+  "revision": 330,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -828,7 +828,7 @@
       "id": "grammar:its-about-time-past-tense-clause",
       "category": "grammar",
       "key": "its-about-time-past-tense-clause",
-      "status": "learning",
+      "status": "familiar",
       "title": "It's about time + 从句用一般过去式（虚拟过去）",
       "explanation": "It's about time / It's high time / It's time (that) 后面的从句用一般过去式，表示现在或将来早该发生的事，属虚拟过去（unreal past）：形式是过去，所指是现在。这个过去式不表示过去发生的事，只表示说话人认为「本该如此而还没有」的距离感。be 动词在正式书面里用 were。口语里偶尔能听到现在时，但考试与正式写作按过去式。",
       "source": "It's about time you showed up.",
@@ -840,6 +840,37 @@
       ],
       "first_learned_at": "2026-12-06T17:19:34+08:00",
       "last_learned_at": "2026-12-06T17:19:34+08:00",
+      "learned_count": 1,
+      "mastery_score": 8.0,
+      "review_count": 1,
+      "high_score_streak": 1,
+      "last_reviewed_at": "2026-12-06T18:33:43+08:00",
+      "next_review_at": "2026-12-13T18:33:43+08:00",
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [
+        {
+          "score": 8.0,
+          "reviewed_at": "2026-12-06T18:33:43+08:00",
+          "previous_status": "learning",
+          "new_status": "familiar"
+        }
+      ]
+    },
+    "grammar:its-time-clause-be-were": {
+      "id": "grammar:its-time-clause-be-were",
+      "category": "grammar",
+      "key": "its-time-clause-be-were",
+      "status": "learning",
+      "title": "It's time 从句的 be 动词正式书面用 were",
+      "explanation": "It's about time / It's high time / It's time (that) 的从句用虚拟过去；从句谓语是 be 动词时，正式书面语一律用 were，不随主语人称和数变成 was，因为 were 在这里是虚拟语式的标记，而非普通过去时陈述。",
+      "source": "It's about time this old printer was replaced.",
+      "example": "It's about time this old printer were replaced.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-06T18:33:43+08:00",
+      "last_learned_at": "2026-12-06T18:33:43+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
