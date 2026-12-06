@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>—</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-11-23 07:45</td></tr>
-<tr><td>笔记更新时间</td><td>2026-11-24 07:52</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 21:38</td></tr>
 </table>
 
 ## 📘 讲解
@@ -26,7 +26,7 @@
 - 固定框架是 `on top of + 指代成分`，指代位可填 all that / all this / everything (else) / it all / that。
 - 整体作句子状语，通常放在句首并接逗号，也可由 and 引出，收在列举的最后一件。
 - 不加冠词：说 on top of all that，不说 on the top of all that。
-- all that 已经自带指代，后面不能再接名词。
+- all that 已经自带指代，后面不能再接名词，也不接从句。
 - all 不单独收尾，需要 it 或 everything 承接，写成 on top of it all / on top of everything。
 
 🕰 **历史文化背景**：
@@ -83,14 +83,6 @@
 
 ## 🎭 看一套围绕「on top of all that」的完整场景对话
 
-💡 **讲解要点**：
-- 说完一两件倒霉事之后，用 on top of all that 收最后一件，等于把新情况再叠到已经够多的一堆事上。
-  - The fridge broke, the wifi died, and on top of all that, the water got cut off.（冰箱坏了，网断了，更糟的是还停水了）
-- 它天然占清单式抱怨的末位，前面已经列过两三件，后面接的那件往往最让人泄气。
-  - I lost my wallet and missed the bus; on top of all that, it started to rain.（我丢了钱包，还错过了公交，更倒霉的是还下起雨来）
-- 正式场合不用它，同一位置换 in addition to that 或 to make matters worse。
-  - To make matters worse, the landlord never showed up.（更糟的是，房东根本没露面）
-
 <details>
 <summary>场景对话原文 · 搬家日电梯停了</summary>
 
@@ -106,8 +98,8 @@
   - <span class="noteTranslation">艾米：房东还攥着我的钥匙呢，搬家的车也晚了两小时。</span>
 - **Ben**：Ouch. And `on top of all that`, it's pouring.
   - <span class="noteTranslation">本：哎哟。更绝的是外头还下着大雨。</span>
-- **Amy**：Right? And `on top of all that`, the internet guy says he can't come until Thursday.
-  - <span class="noteTranslation">艾米：是吧？而且装网的人说周四之前来不了。</span>
+- **Amy**：Right? `On top of all that`, I'm starting to think the old place wasn't that bad.
+  - <span class="noteTranslation">艾米：是吧？这么一堆事凑一块儿，我倒觉得老房子也没那么差了。</span>
 - **Ben**：Okay, boxes first, complaints later. Grab the door for me.
   - <span class="noteTranslation">本：行，先搬箱子，抱怨回头再说。帮我扶着门。</span>
 - **Amy**：You're a lifesaver. Dinner's on me.
@@ -118,12 +110,6 @@
 </details>
 
 ## 📖 读一个围绕「on top of all that」的小故事
-
-💡 **讲解要点**：
-- 故事把接连不断的意外串成一条线，每个转折都用 on top of all that 把新麻烦叠到已经够多的一堆上。
-  - The tire blew, we lost the map, and on top of all that, the phone died.（轮胎爆了，地图丢了，更糟的是手机也没电了）
-- 它只引出一件新事：后面直接接逗号和主句，不接名词、也不带从句。
-  - On top of all that, the bus never came.（除此之外，公交一直没来）
 
 <details>
 <summary>故事原文 · 去海边的周六</summary>
@@ -136,9 +122,9 @@ Halfway there, my daughter announced that she had left the bag with everyone's s
 
 <p class="noteTranslation">走到一半，女儿说她把装泳衣的包落在家里了。我们只能在加油站买了两套新的，价钱翻了一倍。海滩的停车场满了，我们停在一英里外，走过去的。更糟的是，风起来了，沙子打在腿上像小石子。</p>
 
-We finally sat down with our sandwiches and a thermos of tea. `On top of all that`, a seagull took my son's hot dog right out of his hand, bun and all. My wife laughed until she had to sit down on the sand. Then she dropped her phone in the wet sand.
+We finally sat down with our sandwiches and a thermos of tea. A seagull took my son's hot dog right out of his hand, bun and all. My wife laughed until she had to sit down on the sand. "`On top of all that`," she said, wiping her eyes, "we're going to remember this one." Then she dropped her phone in the wet sand.
 
-<p class="noteTranslation">我们总算坐下，三明治和一保温壶茶都摆开了。偏偏这时候，一只海鸥把我儿子的热狗整只叼走了，连面包都没留下。我妻子笑得在沙地上坐了下去。紧接着，她把手机掉进了湿沙子里。</p>
+<p class="noteTranslation">我们总算坐下，三明治和一保温壶茶都摆开了。一只海鸥把我儿子的热狗整只叼走了，连面包都没留下。我妻子笑得在沙地上坐了下去，擦着眼睛说：“这么一堆事凑一块儿，这趟我们肯定记得住。”紧接着，她把手机掉进了湿沙子里。</p>
 
 By three o'clock the sky opened. We ran for the car under the umbrella I had packed for "just in case". `On top of all that`, the tide came in and soaked the blanket we had left by the water. My son looked up and said, "Best beach day ever." I couldn't argue with him — we were all laughing in the rain.
 
@@ -147,7 +133,7 @@ By three o'clock the sky opened. We ran for the car under the umbrella I had pac
 | 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
 |---|---|---|
 | 第 2 段 the wind picked up | 泳衣、停车、步行三件糟心事已经说完，再补一件天气上的麻烦 | 换成 also 只是并列，丢掉「又多一刀」的递进；in addition to that 太书面，与抱怨的口吻不合 |
-| 第 3 段 a seagull took my son's hot dog | 野餐时刻本该缓一口气，偏偏又来一件荒诞的倒霉事 | 换成 what's worse 更强调「更糟」，但丢掉「在已有清单之上再叠一层」的字面结构；用 then 只剩时间顺序 |
+| 第 3 段妻子那句 we're going to remember this one | 倒霉事不再一件件数下去，改用一句认命式的话把这一串收住 | 换成 after all that 是事后回顾的总结，丢掉「事情还在往上叠」的进行感；用 anyway 会把话头岔开 |
 | 第 4 段 the tide came in | 淋雨跑车已经够狼狈，再补涨潮泡了毯子 | 用 then 会变成单纯的时间顺序，读者听不到「还来一件」的口气 |
 
 </details>

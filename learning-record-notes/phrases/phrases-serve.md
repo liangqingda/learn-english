@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>5</td></tr>
 <tr><td>下次复习</td><td>2026-11-25 11:53</td></tr>
 <tr><td>笔记生成时间</td><td>2026-11-22 11:53</td></tr>
-<tr><td>笔记更新时间</td><td>2026-11-22 20:48</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 21:38</td></tr>
 </table>
 
 ## 📘 讲解
@@ -24,6 +24,7 @@
 - 双宾结构：`serve someone something`，如 serve each guest a cup of tea。
 - 介词结构：`serve something to someone`，接受者用 to，不用 for。
 - `for + 人` 只表示「为某人准备、替某人安排」，不表示端到对方手里。
+- 双宾更紧凑；`serve something to someone` 把食物推到句末、更醒目，叙事里两种可交替用，看要突出谁。
 - 供应时段用 `serve + 食物 + from … to …`，不需要再加时间介词。
 - 提供服务不说 serve service，用 provide、offer 或 give service。
 - 表示负责某事用 `be responsible for + 名词或动名词`，没有 be served for 这种说法。
@@ -66,12 +67,6 @@
 <!-- /practice-index -->
 
 ## 🎭 看一套围绕「serve 端上、供应（食物与饮料）」的完整场景对话
-
-💡 **讲解要点**：
-- 餐饮语境里 serve 的接受者用 to 引出，双宾结构同样成立，语域中性、服务场合通用。
-  - We serve tea and coffee to every guest.（我们给每位客人供应茶和咖啡）
-- 供应时段用 `serve + 食物 + from … to …`，时间起止直接挂在 serve 后面，不加额外介词。
-  - The hotel serves breakfast from seven to ten.（酒店七点到十点供应早餐）
 
 <details>
 <summary>场景对话原文 1 · 早餐时段的实习生</summary>
@@ -136,13 +131,6 @@
 </details>
 
 ## 📖 读一个围绕「serve 端上、供应（食物与饮料）」的小故事
-
-💡 **讲解要点**：
-- 双宾与 to 结构在同一段叙事里可以交替使用，前者更紧凑，后者把食物推到句末更醒目。
-  - Tom served the fishermen their coffee.（汤姆给渔民们端上了咖啡）
-  - Tom served a bowl of hot soup to the little girl.（汤姆给小女孩端了一碗热汤）
-- 供应时段与供应对象可以同时出现在一个句子里，`from … to …` 修饰的是供应时间。
-  - They serve breakfast from seven to eleven.（他们七点到十一点供应早餐）
 
 <details>
 <summary>故事原文 1 · 海边小馆重开张</summary>
