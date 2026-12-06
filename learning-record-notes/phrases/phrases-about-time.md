@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 21:23</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 21:27</td></tr>
 </table>
 
 ## 📘 讲解
@@ -111,30 +111,34 @@
 <details>
 <summary>场景对话原文 3 · 鼓凳还空着</summary>
 
-- **Sam**：That's the third time I've tuned this kick drum tonight.
-  - <span class="noteTranslation">萨姆：这底鼓我今晚都调第三回了。</span>
-- **Mia**：Theo's not picking up. I've called him four times.
-  - <span class="noteTranslation">米娅：西奥不接电话。我打了四回。</span>
-- **Sam**：Doors open at eight thirty. We still haven't run the second song.
-  - <span class="noteTranslation">萨姆：八点半开门。第二首我们还没走一遍。</span>
-- **Theo**：Sorry, sorry — the bus never came, so I walked from the bridge.
-  - <span class="noteTranslation">西奥：抱歉抱歉——公交一直不来，我从桥那边走过来的。</span>
-- **Mia**：`It's about time`. We've been standing here since seven.
-  - <span class="noteTranslation">米娅：总算来了。我们从七点就站在这儿。</span>
-- **Theo**：I know. Here, this one's yours, no sugar.
-  - <span class="noteTranslation">西奥：我知道。给，这杯你的，不加糖。</span>
-- **Mia**：I don't want coffee, Theo. I want forty minutes back.
-  - <span class="noteTranslation">米娅：我不要咖啡，西奥。我要那四十分钟回来。</span>
-- **Sam**：Easy. He's here now. Let's start from the top.
-  - <span class="noteTranslation">萨姆：消消气。人都到了。咱们从头来一遍。</span>
-- **Theo**：Wait — the snare head's gone. That's why I was late; I stopped to buy a new one.
-  - <span class="noteTranslation">西奥：等等——军鼓皮裂了。我迟到就是为这个，路上停下来买新的。</span>
-- **Mia**：Then say that when you walk in. `It's about time` you told us things before we ask.
-  - <span class="noteTranslation">米娅：那你进门就说。你早该在我们问之前把事儿说清楚。</span>
-- **Theo**：Fair. From now on, I text the group chat the second something goes wrong.
-  - <span class="noteTranslation">西奥：行。以后一出岔子我立刻在群里发消息。</span>
-- **Sam**：Good. Second song, from the chorus — and somebody tell the sound guy we're running late.
-  - <span class="noteTranslation">萨姆：好。第二首，从副歌开始——谁去跟调音师说一声我们晚了。</span>
+- **Mia**：It's twenty to eight. The stool's still empty.
+  - <span class="noteTranslation">米娅：差二十分八点，鼓凳还空着。</span>
+- **Sam**：I've tuned this kick drum three times waiting for him.
+  - <span class="noteTranslation">萨姆：等他这会儿，底鼓我都调三回了。</span>
+- **Mia**：Fourth call. Straight to voicemail.
+  - <span class="noteTranslation">米娅：第四通了，直接进语音信箱。</span>
+- **Theo**：（拎着纸袋进门）Sorry. Sorry — I'm here.
+  - <span class="noteTranslation">西奥：（拎着纸袋进门）抱歉抱歉，我到了。</span>
+- **Mia**：`It's about time`. We've been set up since seven.
+  - <span class="noteTranslation">米娅：可算来了。我们七点就把家伙都摆好了。</span>
+- **Theo**：The snare head split this afternoon. I went to the shop across the bridge, and the bus back never came, so I walked.
+  - <span class="noteTranslation">西奥：下午军鼓皮裂了。我去桥那边店里买，回来的车一直不来，我走着回来的。</span>
+- **Mia**：You knew that at four. One text would have done it.
+  - <span class="noteTranslation">米娅：四点你就知道了。发条消息能有多难。</span>
+- **Theo**：My phone died on the bus. The charger's at home.
+  - <span class="noteTranslation">西奥：手机在车上就没电了。充电器搁家里了。</span>
+- **Mia**：Of course it is.
+  - <span class="noteTranslation">米娅：就知道是这样。</span>
+- **Sam**：`It's about time` that snare got replaced anyway — it's been dead since March.
+  - <span class="noteTranslation">萨姆：话说这鼓皮早该换了，三月起就没声儿了。</span>
+- **Theo**：Same size as the old one. I checked twice.
+  - <span class="noteTranslation">西奥：跟旧的一个型号，我核了两遍。</span>
+- **Mia**：Fine. Put it on.
+  - <span class="noteTranslation">米娅：行吧，装上。</span>
+- **Sam**：Second song, from the chorus. We run it once, then the doors open at eight thirty.
+  - <span class="noteTranslation">萨姆：第二首，从副歌走一遍，八点半开门。</span>
+- **Theo**：Three minutes. `It's about time` I started carrying a spare.
+  - <span class="noteTranslation">西奥：三分钟。我早该在鼓包里备一张了。</span>
 
 </details>
 
