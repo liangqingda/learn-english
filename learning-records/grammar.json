@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 328,
+  "revision": 329,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -814,6 +814,32 @@
       ],
       "first_learned_at": "2026-11-18T20:55:34+08:00",
       "last_learned_at": "2026-11-18T20:55:34+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:its-about-time-past-tense-clause": {
+      "id": "grammar:its-about-time-past-tense-clause",
+      "category": "grammar",
+      "key": "its-about-time-past-tense-clause",
+      "status": "learning",
+      "title": "It's about time + 从句用一般过去式（虚拟过去）",
+      "explanation": "It's about time / It's high time / It's time (that) 后面的从句用一般过去式，表示现在或将来早该发生的事，属虚拟过去（unreal past）：形式是过去，所指是现在。这个过去式不表示过去发生的事，只表示说话人认为「本该如此而还没有」的距离感。be 动词在正式书面里用 were。口语里偶尔能听到现在时，但考试与正式写作按过去式。",
+      "source": "It's about time you showed up.",
+      "example": "It's high time the city fixed that bridge.（这桥早该修了。）",
+      "tags": [
+        "clause-pattern",
+        "subjunctive",
+        "unreal-past"
+      ],
+      "first_learned_at": "2026-12-06T17:19:34+08:00",
+      "last_learned_at": "2026-12-06T17:19:34+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

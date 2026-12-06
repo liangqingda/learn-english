@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 328,
+  "revision": 329,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -176,6 +176,33 @@
         }
       ],
       "key": "a-wide-range-of"
+    },
+    "phrases:about-time": {
+      "id": "phrases:about-time",
+      "category": "phrases",
+      "key": "about-time",
+      "status": "learning",
+      "title": "it's about time：总算、早该如此",
+      "explanation": "独立成句时表示「总算……了、早该如此」，同时带埋怨和松一口气的评价。about 取「大约、将近」义，字面是「时间差不多到了」，实际重点是「比我等的晚」。可后接 that 从句（常省略），也可单用 It's about time!。与中性陈述 it's time 不同，它自带催促与不满；比 it's high time 语气轻。字面义「关于时间」只出现在 about 后接名词时，如 It's about time travel.。",
+      "source": "It's about time",
+      "example": "It's about time you showed up — we've been waiting for an hour.（你可算来了，我们都等了一个小时。）",
+      "tags": [
+        "idiom",
+        "phrase",
+        "register",
+        "time-expression"
+      ],
+      "first_learned_at": "2026-12-06T17:19:34+08:00",
+      "last_learned_at": "2026-12-06T17:19:34+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:after-all-means-in-spite-of-everything": {
       "id": "phrases:after-all-means-in-spite-of-everything",
