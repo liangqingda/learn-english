@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-06 17:18</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-06 17:24</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-06 17:25</td></tr>
 </table>
 
 ## 📘 讲解
@@ -71,5 +71,34 @@
   - <span class="noteTranslation">尼娜：这话你跟我房东说去。我从春天就开始提了。</span>
 - **Ray**：I'll put it in writing. There — that should hold for now.
   - <span class="noteTranslation">雷：我给他写个书面说明。好了——这样先能顶住。</span>
+
+</details>
+
+## 📖 读一个围绕「it's about time」的小故事
+
+<details>
+<summary>故事原文 · 默瑟街的歪招牌</summary>
+
+The shop on Mercer Street had carried the same sign for thirty years, and for the last five of them the sign had hung crooked. Anders had promised his father he would fix it "one day," and one day had never come. He worked in the city, forty minutes away, and the shop was something he walked through on holidays, coffee in hand, while his father bent over someone else's watch.
+
+<p class="noteTranslation">默瑟街那家铺子，同一块招牌挂了三十年，最近五年还一直是歪的。安德斯答应过父亲"总有一天"把它修好，而那个"总有一天"从来没到过。他在四十分钟车程外的城里上班，这家铺子只是他过节时路过的地方——他手里端着咖啡，父亲则弯着腰，对付别人的表。</p>
+
+Then his father fell in March, and the shop stayed shut for eleven days. On the twelfth morning Anders came down with the keys, and Mrs. Petrov from the bakery next door followed him in. "`It's about time`," she said, and put a paper bag of rolls on the counter. "The whole street has been waiting to see who would show up."
+
+<p class="noteTranslation">三月，父亲摔了一跤，铺子关了十一天。第十二天早上，安德斯拿着钥匙下了楼，隔壁面包店的彼得罗娃太太跟着他进了门。"总算来了，"她说，把一纸袋面包卷放在柜台上。"整条街都在等，看谁会露面。"</p>
+
+His father came back in June, thinner and slower, and stood at the counter without saying anything. Then he pointed at the sign above the window. "`It's about time` we fixed that," he said. "You said that in 2019," Anders said. "I know," his father said. "I was waiting for you to mean it."
+
+<p class="noteTranslation">六月，父亲回来了，人瘦了，动作也慢了，站在柜台后面好一会儿没出声。然后他指了指窗子上方的招牌。"这块牌子，早该修了。" "2019 年你就说过，"安德斯说。"我知道，"父亲说，"我一直在等你当真。"</p>
+
+They took the sign down on a Sunday and had it straight again by evening. Anders stayed through the summer, learning to open the backs of watches and to hold a screwdriver the way his father held it. In September he told the city job he was not coming back, and his father nodded as if he had been told the weather. "`It's about time`," the old man said, quietly, and went back to his bench.
+
+<p class="noteTranslation">一个周日，他们把招牌摘下来，到傍晚就重新挂正了。安德斯留过了整个夏天，学着打开表壳，学着像父亲那样握螺丝刀。九月，他告诉城里那家公司他不回去了，父亲点点头，像是听了一句天气预报。"总算，"老人轻声说，然后回到工作台前。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 彼得罗娃太太把面包卷往柜台上一放时说的 it's about time | 十几年没露面的儿子终于回来接手，埋怨里带着松了口气 | 说 it's time 只是报时间，丢掉"早就该来"这层责问；说 at last 只讲时间点，没有对"该做而没做"的评价 |
+| 父亲指着歪招牌说的 it's about time we fixed that | 这牌子拖了五年，自己也有份，语气是承认而不是指责 | 说 we should fix that 变成提建议，等于把"拖了五年"这件事放掉 |
+| 老人听说儿子辞了城里工作之后的最后一句 | 等的就是这一天，说得轻，分量却最重 | 换成 finally 只是叙述顺序，换成 good 更像评价事情本身，都不是在说"你早该如此" |
 
 </details>
