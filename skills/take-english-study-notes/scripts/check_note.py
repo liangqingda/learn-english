@@ -625,6 +625,15 @@ DETAILS_SUMMARY_RE = re.compile(r"<summary>\s*([^<]+?)\s*</summary>")
 STORY_TABLE_CELLS = ("故事里的位置", "当时想表达什么", "为什么不换别的表达")
 STORY_TABLE_HEADER = "| " + " | ".join(STORY_TABLE_CELLS) + " |"
 
+# 长度与节奏的参考区间：只写进 `advisories`，不参与 ok 判定。
+# 这些数字是「写得够不够」的代理指标，一旦变成门槛就会被凑数：四段写透了的故事要凑到
+# 五段只能注水。所以块落到区间外时由作者在回复里说明原因，而不是为了过检拆段、加句。
+STORY_PARAGRAPH_RANGE = (5, 6)
+STORY_SENTENCE_RANGE = (18, 28)
+STORY_WORD_RANGE = (350, 550)
+STORY_TABLE_ROW_RANGE = (3, 4)
+DIALOGUE_TURN_RANGE = (8, 16)
+
 # 译文弱化标记：故事译文段用 <p class="noteTranslation">…</p>，对话译文子项用
 # <span class="noteTranslation">…</span>；视觉样式由看板统一提供，笔记不写行内 style。
 TRANSLATION_CLASS = "noteTranslation"
@@ -795,6 +804,63 @@ def story_block_has_table(block_body: str) -> bool:
     return STORY_TABLE_HEADER in block_body
 
 
+def english_narrative_paragraphs(block_body: str) -> list[str]:
+    """取回故事块里的英文叙事段：跳过译文段、表格、标题行与 HTML 片段。"""
+    paragraphs: list[str] = []
+    for chunk in re.split(r"\n\s*\n", block_body):
+        text = chunk.strip()
+        if not text or text.startswith(
+            ("<p class=", "|", "<summary", "<table", "<tr", "<colgroup", "<details", "<!--")
+        ):
+            continue
+        if DETAIL_TITLE_LINE_RE.match(text):
+            continue
+        if not re.search(r"[A-Za-z]{3,}", text):
+            continue
+        paragraphs.append(text)
+    return paragraphs
+
+
+def count_english_words(text: str) -> int:
+    """数英文词数：撇号、连字符算同一个词。"""
+    return len(re.findall(r"[A-Za-z][A-Za-z'’\-]*", text))
+
+
+def story_translation_paragraphs(block_body: str) -> int:
+    return sum(
+        1
+        for line in block_body.split("\n")
+        if STORY_TRANSLATION_P_RE.match(line.strip())
+    )
+
+
+def dialogue_turns(block_body: str) -> int:
+    return sum(
+        1 for line in block_body.split("\n") if DIALOGUE_TURN_RE.match(line.strip())
+    )
+
+
+def dialogue_translated_turns(block_body: str) -> int:
+    """带 `noteTranslation` 译文的台词条数。"""
+    count = 0
+    for line in block_body.split("\n"):
+        match = DIALOGUE_SUB_BULLET_RE.match(line)
+        if match and DIALOGUE_TRANSLATION_SPAN_RE.match(match.group(2).strip()):
+            count += 1
+    return count
+
+
+def story_table_rows(block_body: str) -> int:
+    """收尾三列表的数据行数：去掉表头行与分隔行。"""
+    rows = [
+        line.strip()
+        for line in block_body.split("\n")
+        if line.strip().startswith("|")
+    ]
+    data = [line for line in rows if not re.match(r"^\|[\s\-:|]+\|$", line)]
+    return max(len(data) - 1, 0)
+
+
 def validate_menu_section(
     add, line_no: int, title: str, section_text: str, *, in_round_block: bool
 ) -> None:
@@ -905,6 +971,13 @@ def validate_menu_section(
                     f"折叠块 `{block['summary']}` 至少要有 4 句台词（当前 {len(turns)} 句）：对话被截断或只写了开场白，"
                     "等于这一段没有交付",
                 )
+            translated = dialogue_translated_turns(block["body"])
+            if translated < len(turns):
+                add(
+                    line_no,
+                    f"折叠块 `{block['summary']}` 有 {len(turns)} 句台词，只写了 {translated} 条译文："
+                    "每句台词下面都要紧跟一条中文译文的缩进子项",
+                )
             check_dialogue_translation_markup(add, line_no, block)
             check_dialogue_list_tight(add, line_no, block)
     if "小故事" in title:
@@ -930,6 +1003,14 @@ def validate_menu_section(
                     line_no,
                     f"折叠块 `{block['summary']}` 内必须包含收尾三列表（`{STORY_TABLE_HEADER}`）："
                     "英文叙事与译文之后把表格写进同一个 `<details>` 块，放在块外等于这一段没有交付",
+                )
+            paragraphs = english_narrative_paragraphs(block["body"])
+            translated = story_translation_paragraphs(block["body"])
+            if paragraphs and translated < len(paragraphs):
+                add(
+                    line_no,
+                    f"折叠块 `{block['summary']}` 有 {len(paragraphs)} 段英文叙事，只写了 {translated} 段译文："
+                    "每个英文段后面都要紧跟一行中文译文",
                 )
             check_story_translation_markup(add, line_no, block)
         if story_blocks:
@@ -2162,6 +2243,49 @@ def missing_notes_report(root: Path) -> dict[str, Any]:
     }
 
 
+def advisories(path: Path) -> list[dict]:
+    """长度与节奏的体检报告：只报告，不参与 `ok` 判定。
+
+    句数、词数、段数、轮数、表格行数是「写得够不够」的代理指标，一旦当成门槛就会被凑数：
+    四段写透了的故事要凑到五段只能注水，三句话就够的对话会被人为拉长。所以这里只把实测值
+    与参考区间并排列出来，落到区间外由作者在回复里说明原因，而不是为了过检拆段、加句。
+    """
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    notes: list[dict] = []
+    for base in (STORY_SUMMARY, DIALOGUE_SUMMARY):
+        for block in details_blocks(text, base):
+            body = block["body"]
+            paragraphs = english_narrative_paragraphs(body) if base == STORY_SUMMARY else []
+            if base == STORY_SUMMARY:
+                metrics = (
+                    ("段数", len(paragraphs), STORY_PARAGRAPH_RANGE),
+                    ("句数", count_story_sentences(body), STORY_SENTENCE_RANGE),
+                    ("词数", count_english_words(" ".join(paragraphs)), STORY_WORD_RANGE),
+                    ("表格数据行", story_table_rows(body), STORY_TABLE_ROW_RANGE),
+                )
+            else:
+                metrics = (("轮数", dialogue_turns(body), DIALOGUE_TURN_RANGE),)
+            for metric, value, (low, high) in metrics:
+                if low <= value <= high:
+                    continue
+                notes.append(
+                    {
+                        "section": block["summary"],
+                        "metric": metric,
+                        "value": value,
+                        "range": [low, high],
+                        "message": (
+                            f"`{block['summary']}` 的{metric}为 {value}，参考区间 {low}–{high}："
+                            "落在区间外不算错，但要在回复里说明这一段为什么更短或更长"
+                            "（例如两个节拍合在一段里交代完了）"
+                        ),
+                    }
+                )
+    return notes
+
+
 def all_note_paths() -> list[Path]:
     """Every note file: one level of category directories, plus any flat file still awaiting migration."""
     notes_dir = repo_root() / NOTE_DIR_NAME
@@ -2641,6 +2765,7 @@ def main(argv: list[str]) -> int:
                         "ok": True,
                         "checked": [],
                         "issues": [],
+                        "advisories": [],
                         "missing_notes": missing_notes_report(repo_root()),
                     },
                     ensure_ascii=False,
@@ -2650,7 +2775,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
 
-    report: dict = {"ok": True, "checked": [], "issues": []}
+    report: dict = {"ok": True, "checked": [], "issues": [], "advisories": []}
     if args.fix:
         report["fixed"] = []
     if args.all:
@@ -2670,6 +2795,15 @@ def main(argv: list[str]) -> int:
         for issue in check(path):
             report["ok"] = False
             report["issues"].append({"file": str(path), **issue})
+        report["advisories"].extend(
+            {"file": str(path), **item} for item in advisories(path)
+        )
+    if report["advisories"]:
+        report["advisory_count"] = len(report["advisories"])
+        report["advisory_note"] = (
+            "advisories 是长度与节奏的体检报告：参考区间不是门槛，落在区间外不影响 ok，"
+            "但要在回复里说明这一段为什么更短或更长"
+        )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ok"] else 1
 

@@ -547,6 +547,39 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_file_level_section(note_with_explanation(), section)
         self.assertEqual(self.check(text), [])
 
+    def test_story_paragraph_without_translation_is_rejected(self) -> None:
+        """每段英文叙事后面都要紧跟一行中文译文：缺一段就是少交付一段。"""
+        block = (
+            "<details><summary>故事原文 · 往西的那条路</summary>\n\n"
+            "Lin walked out west on a cold morning. She carried a torch and a map. "
+            "The trail bent west after the river.\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">她在一个寒冷的早晨往西走。</p>\n\n'
+            "Rain started before noon. She found the camp near the old mill. "
+            "Nobody was waiting there. She lit the torch anyway. "
+            "By night the rain stopped. She headed out west again at dawn.\n\n"
+            + STORY_TABLE
+            + "</details>\n\n"
+        )
+        text = with_menu_section(note_text(), story_section(block))
+        self.assert_caught(text, "段英文叙事，只写了 1 段译文")
+
+    def test_dialogue_turn_without_translation_is_rejected(self) -> None:
+        """每句台词下面都要有中文译文子项：漏一条译文就是漏一句。"""
+        translation = check_note.TRANSLATION_CLASS
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            "- **Tom**：Where did she go?\n"
+            f'  - <span class="{translation}">汤姆：她去哪了？</span>\n'
+            "- **Ann**：She headed out west.\n"
+            f'  - <span class="{translation}">安：她往西边去了。</span>\n'
+            "- **Tom**：Out west? That is a long drive.\n"
+            "- **Ann**：It is, but she likes the quiet.\n\n"
+            "</details>\n"
+        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
+        text = with_file_level_section(note_with_explanation(), section)
+        self.assert_caught(text, "只写了 2 条译文")
+
     def test_round_section_with_explanation_points_is_rejected(self) -> None:
         """日期区块里的同名小节只写习题：重复写讲解要点必须被拦下。"""
         text = note_text() + (
@@ -1370,6 +1403,40 @@ class NoteContentValidationTest(unittest.TestCase):
             self.assertEqual(report["missing_notes"]["count"], 1)
             self.assertEqual(report["missing_notes"]["records"], ["errors:out-east"])
             self.assertEqual(report["missing_notes"]["by_category"], {"errors": 1})
+
+    def test_length_metrics_are_advisories_never_issues(self) -> None:
+        """句数、词数、段数只进 advisories：短小但完整的故事不该被判成 invalid。"""
+        import io
+        import json
+        import os
+        from contextlib import redirect_stdout
+        from unittest import mock
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "learning-records").mkdir()
+            notes = root / NOTES_DIR / "errors"
+            notes.mkdir(parents=True)
+            (notes / "errors-out-west.md").write_text(
+                apply_practice_index(
+                    with_file_level_section(
+                        note_with_explanation(), story_section(story_block("故事原文"))
+                    )
+                ),
+                encoding="utf-8",
+            )
+            buffer = io.StringIO()
+            with mock.patch.dict(os.environ, {"LEARN_ENGLISH_REPO_ROOT": str(root)}):
+                with redirect_stdout(buffer):
+                    code = check_note.main(["check_note.py", "--all"])
+            report = json.loads(buffer.getvalue())
+            self.assertEqual(code, 0)
+            self.assertTrue(report["ok"])
+            self.assertEqual(report["issues"], [])
+            metrics = {item["metric"] for item in report["advisories"]}
+            self.assertEqual(metrics, {"段数", "句数", "词数", "表格数据行"})
+            self.assertEqual(report["advisory_count"], len(report["advisories"]))
+            self.assertTrue(all("不算错" in item["message"] for item in report["advisories"]))
 
     def test_missing_notes_sample_covers_every_category(self) -> None:
         """`errors` 记录占多数时，取样按分类轮流来，别的分类不能被字母序挤没。"""
