@@ -204,12 +204,12 @@ class NoteTemplateTest(unittest.TestCase):
                 "</table>\n"
             )
         return (
-            "## 基础信息\n\n"
+            "## 📋 基础信息\n\n"
             + table(basic, check_note.TEMPLATE["basic_rows"])
             + "\n"
-            "# 2026-11-07 12:00 · 复习\n"
+            "# 🗓 2026-11-07 12:00 · 复习\n"
             "\n"
-            "## 本轮习题\n\n"
+            "## 🧪 本轮习题\n\n"
             + table(round_values, check_note.TEMPLATE["round_rows"])
             + "\n"
             "### 1. 单项选择\n\n"
@@ -283,30 +283,32 @@ class MenuItemNoteTest(unittest.TestCase):
         marker = "\n# "
         index = text.index(marker)
         explain = (
-            "\n## 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
+            "\n## 📘 讲解\n\n**错误机制**：\n\n- 一条机制\n\n"
             "**举一反三**：\n\n- There is a price to pay.（总要付出代价。）\n"
         )
         return text[:index] + explain + ("\n" + section if section else "") + text[index:]
 
-    def item(self, label: str = "看一套围绕「a price to pay」的完整场景对话") -> str:
+    def item(self, label: str = "🎭 看一套围绕「a price to pay」的完整场景对话") -> str:
+        """场景对话小节：每句台词都带一条中文译文子项，标题带菜单项的图标。"""
+        turns = [("A", "x"), ("B", "y"), ("A", "z"), ("B", "w"), ("A", "v"), ("B", "u")]
+        body = "".join(
+            f'- **{speaker}**：{line}\n'
+            f'  - <span class="noteTranslation">{speaker}：译文</span>\n'
+            for speaker, line in turns
+        )
         return (
             f"## {label}\n\n"
             "<details>\n"
             "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
-            "- **A**：x\n"
-            "- **B**：y\n"
-            "- **A**：z\n"
-            "- **B**：w\n"
-            "- **A**：v\n"
-            "- **B**：u\n\n"
+            f"{body}\n"
             "</details>\n"
         )
 
-    def practice_points(self, label: str = "练习「a price to pay」的关键语法结构") -> str:
+    def practice_points(self, label: str = "🧩 练习「a price to pay」的关键语法结构") -> str:
         """讲解要点只写一次，留在文件级讲解区。"""
         return f"## {label}\n\n**讲解要点**：\n\n- 要点 x\n  - 示例 y\n"
 
-    def practice_questions(self, label: str = "练习「a price to pay」的关键语法结构") -> str:
+    def practice_questions(self, label: str = "🧩 练习「a price to pay」的关键语法结构") -> str:
         """菜单项下的练习与主习题共用同一套题目模板，题号在小节内从 1 重新开始。"""
         return (
             f"## {label}\n\n"
@@ -402,7 +404,7 @@ class MenuItemNoteTest(unittest.TestCase):
         self.assertTrue(any("不要加编号" in issue["message"] for issue in issues))
 
     def test_menu_item_before_questions_is_rejected(self) -> None:
-        text = self.base_note().replace("## 本轮习题\n\n", "## 本轮习题\n\n" + self.item() + "\n", 1)
+        text = self.base_note().replace("## 🧪 本轮习题\n\n", "## 🧪 本轮习题\n\n" + self.item() + "\n", 1)
         issues = self.check_text(text)
         self.assertTrue(any("没有任何 `### <n>. <题型>` 题目" in issue["message"] for issue in issues))
 
@@ -435,26 +437,29 @@ class MenuItemNoteTest(unittest.TestCase):
         )
         self.assertEqual(self.check_text(text), [])
 
-    def test_emoji_on_fixed_headings_is_allowed(self) -> None:
-        """固定标题同样带图标：`## 📋 基础信息`、`## 📘 讲解`、`# 🗓 …`、`## 🧪 本轮习题` 是同一节。"""
-        text = (
-            self.with_explanation()
-            .replace("## 基础信息\n", "## 📋 基础信息\n", 1)
-            .replace("## 讲解\n", "## 📘 讲解\n", 1)
-            .replace("# 2026-11-07 12:00 · 复习", "# 🗓 2026-11-07 12:00 · 复习", 1)
-            .replace("## 本轮习题\n", "## 🧪 本轮习题\n", 1)
-        )
-        self.assertEqual(self.check_text(text), [])
+    def plain_headings(self, text: str) -> str:
+        """去掉固定标题的图标：用它验证校验器会报缺图标、`--fix` 又会补回来。"""
+        for icon_heading, plain in (
+            ("## 📋 基础信息", "## 基础信息"),
+            ("## 📘 讲解", "## 讲解"),
+            ("## 🧪 本轮习题", "## 本轮习题"),
+            ("# 🗓 2026-11-07 12:00 · 复习", "# 2026-11-07 12:00 · 复习"),
+        ):
+            text = text.replace(icon_heading, plain)
+        return text
 
-    def test_safe_fix_adds_fixed_heading_icons(self) -> None:
-        """`--fix` 给固定标题补标准图标，重复跑不再改动，补完仍然通过校验。"""
-        text = self.with_explanation()
+    def test_missing_heading_icons_are_reported_and_fixed(self) -> None:
+        """固定标题必须带图标：缺图标被报出来，`--fix` 补齐后校验通过且重复跑不再改动。"""
+        text = self.plain_headings(self.with_explanation())
+        issues = self.check_text(text)
+        self.assertTrue(any("标题缺少图标" in issue["message"] for issue in issues), issues)
+
         fixed, fixes = check_note.apply_safe_fixes(text)
         self.assertIn("## 📋 基础信息", fixed)
         self.assertIn("## 📘 讲解", fixed)
         self.assertIn("## 🧪 本轮习题", fixed)
         self.assertIn("# 🗓 2026-11-07 12:00 · 复习", fixed)
-        self.assertTrue(any("固定标题补上图标" in item for item in fixes), fixes)
+        self.assertIn(check_note.ICON_FIX_NOTE, fixes)
         self.assertEqual(check_note.apply_safe_fixes(fixed), (fixed, []))
         self.assertEqual(self.check_text(fixed), [])
 
@@ -513,7 +518,7 @@ class MenuItemNoteTest(unittest.TestCase):
             else ""
         )
         return (
-            "## 读一个围绕「a price to pay」的小故事\n\n"
+            "## 📖 读一个围绕「a price to pay」的小故事\n\n"
             + story_block
         )
 

@@ -184,8 +184,8 @@ class ReviewRoundTest(unittest.TestCase):
         self.assertTrue(payload["note"]["explain_written"])
         self.assertTrue(payload["check_ok"])
         note = (self.repo / NOTE_FILE).read_text(encoding="utf-8")
-        self.assertIn("## 讲解", note)
-        self.assertIn("## 本轮习题", note)
+        self.assertIn("## 📘 讲解", note)
+        self.assertIn("## 🧪 本轮习题", note)
         self.assertTrue(payload["menu"]["options"])
 
     def test_repeating_the_same_round_is_reported_as_duplicate(self) -> None:
@@ -229,7 +229,7 @@ class ReviewRoundTest(unittest.TestCase):
         answer = json.loads(second.stdout)
         self.assertTrue(answer["note"]["explain_sections"][0]["duplicate"])
         note = (self.repo / NOTE_FILE).read_text(encoding="utf-8")
-        self.assertEqual(note.count("## 对比 out west 与 west"), 1)
+        self.assertEqual(note.count("## 🔄 对比 out west 与 west"), 1)
         self.assertEqual(
             note.count("They drove out west.（他们往西开去了）"), 1,
             "讲解要点只能有一份，重复选中不追加",
@@ -252,7 +252,7 @@ class ReviewRoundTest(unittest.TestCase):
         answer = json.loads(second.stdout)
         self.assertEqual(answer["note"]["explain_parts"][0]["title"], "## 对比 out west 与 west")
         note = (self.repo / NOTE_FILE).read_text(encoding="utf-8")
-        self.assertEqual(note.count("## 对比 out west 与 west"), 1)
+        self.assertEqual(note.count("## 🔄 对比 out west 与 west"), 1)
         self.assertIn("We headed out west.（我们往西出发了）", note)
 
     def test_explain_parts_refuses_a_fragment_that_carries_a_heading(self) -> None:
