@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 331,
+  "revision": 332,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -495,6 +495,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "do-you-think-we-can"
+    },
+    "grammar:dont-missing-main-verb": {
+      "id": "grammar:dont-missing-main-verb",
+      "category": "grammar",
+      "key": "dont-missing-main-verb",
+      "status": "learning",
+      "title": "don't 后面缺实义动词，只留了 more 一类状语",
+      "explanation": "don't / doesn't / didn't 只是助动词，必须跟一个实义动词；中文“别更多/别太多”里的“别”不能单独接比较级或副词，要补上被否定的那个动词，如 don't add too much。",
+      "source": "Add a little bit of milk, don't more.",
+      "example": "Add a little bit of milk, but don't add too much.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T07:45:52+08:00",
+      "last_learned_at": "2026-12-08T07:45:52+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:drive-object-up-by-amount": {
       "id": "grammar:drive-object-up-by-amount",

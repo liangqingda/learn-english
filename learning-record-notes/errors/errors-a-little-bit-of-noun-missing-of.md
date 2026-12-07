@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 07:25</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 07:46</td></tr>
 </table>
 
 ## 📘 讲解
@@ -95,6 +95,11 @@
   - Sprinkle a little bit of pepper on top.（上面撒一点点胡椒）
 - 语气与语域：`a smidge of` 最随意，多在北美口语里出现；`a touch of` 偏描述风味与书面；`a bit of` 中性口语
   - Just a smidge of cream, please.（就来一点点奶油）
+
+复习历史：
+<!-- practice-index -->
+- [2026-12-08 07:46 · 复习](#practice-2026-12-08-0746-563d8cf5)
+<!-- /practice-index -->
 
 # 🗓 2026-12-07 22:57 · 复习
 
@@ -280,5 +285,190 @@
 - **举一反三**：
   - Just a little bit of sugar, please. It's a little bit sweet already.（只要一点点糖，已经有点甜了）
   - I need a little bit of quiet. The street is a little bit noisy.（我需要一点安静，这条街有点吵）
+
+</details>
+
+## 📚 扩展「a little bit 后接名词时漏 of」相关词汇和搭配 <a id="practice-2026-12-08-0746-563d8cf5"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-08 07:46</td></tr>
+<tr><td>本轮得分</td><td>8 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 1 处错误</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：The recipe says to add ____ cinnamon and stir for a minute.
+- A. a few
+- B. a little bit of
+- C. a little bit
+- D. a bit of a
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit of + 不可数名词`
+- **规则与机制**：
+  - `cinnamon` 是不可数名词，量词短语与它之间必须有 `of`
+  - `a few` 只接可数名词复数
+  - `a bit of a` 接可数名词单数，用来评价人或事
+- **英语的表达逻辑**：
+  - 不可数名词没有复数形态，只能靠“量词短语 + of”来计量
+  - 可数名词复数的量词走 `a few`，两条路互不通用
+- **举一反三**：
+  - Add a little bit of ginger to the soup.（往汤里加一点点姜）
+  - We need a little bit of flour for the sauce.（这酱汁我们需要一点点面粉）
+
+</details>
+
+### 2. 填空
+
+**题目**：There's just a ____ of lemon in the sauce — you can barely taste it, but it's there.
+
+**我的答案**：bit
+
+**判定**：✅ 正确（a bit of 也能用；描述隐约尝得出的风味时，a touch of 更贴切）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a bit of`、`a touch of`、`a hint of` 三者的分工
+- **规则与机制**：
+  - `a bit of` 是中性口语的通用替换，任何不可数名词都能接
+  - `a touch of` 偏描述风味、颜色或特质，强调“隐约带一点”
+  - `a hint of` 比 `a touch of` 更书面，程度更淡
+- **英语的表达逻辑**：
+  - 英语的“一点点”不是一个词，而是一组按用途分工的量词短语
+  - 越具体的场景越倾向选专门的搭配，通用搭配在任何场景都不会错，只是不够精准
+- **举一反三**：
+  - There's a touch of ginger in the dressing.（酱汁里带一点点姜味）
+  - I could hear a hint of irritation in her voice.（我听得出来她语气里有点不耐烦）
+
+</details>
+
+### 3. 改错
+
+**题目**：She gave me a few advice before the meeting.
+
+**我的答案**：She gave me a little bit of advice before the meeting.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`advice` 是不可数名词
+- **规则与机制**：
+  - `advice` 没有复数形态，不能用 `a few` 计量
+  - 要计量时写成 `a little bit of advice` 或 `a piece of advice`
+- **英语的表达逻辑**：
+  - 英语把抽象名词划进不可数一类，计量单位要另外造出来
+  - `a few` 只管能数出个体的事物，抽象名词不在其中
+- **举一反三**：
+  - He gave me a little bit of advice about the contract.（他给了我一点关于合同的建议）
+  - She offered a piece of advice that I still remember.（她给过一条我至今记得的建议）
+
+</details>
+
+### 4. 语境判断
+
+**题目**：食谱里要写“一小撮盐”，下面哪种说法最贴切？
+- A. a touch of salt
+- B. a pinch of salt
+- C. a shred of salt
+- D. a few salt
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：烹饪场景里的量词分工
+- **规则与机制**：
+  - `a pinch of` 指拇指和食指捏起来的一小撮，用于盐、糖、香料这类固体调料
+  - `a dash of` 用于液体调料，如醋、酱油、牛奶
+  - `a shred of` 多用于证据、希望这类抽象或纤维状事物，不能用于盐
+- **英语的表达逻辑**：
+  - 烹饪动词与量词是固定搭配关系，选错量词读起来就像外行写的食谱
+  - 量词的选择由被量东西的形态决定：粉粒状捏、液体倒、风味带
+- **举一反三**：
+  - Add a pinch of black pepper before serving.（上桌前捏一小撮黑胡椒）
+  - A dash of soy sauce is enough for this dish.（这道菜一点点酱油就够了）
+
+</details>
+
+### 5. 翻译
+
+**题目**：往汤里再加一点点牛奶，别倒太多。
+
+**我的答案**：Add a little bit of milk, don't more.
+
+**判定**：⚠️ 部分正确（数量结构正确；后半句 don't 后面缺实义动词）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit of + 不可数名词` 与否定祈使句
+- **规则与机制**：
+  - `milk` 不可数，写成 `a little bit of milk`，`of` 不能省
+  - “别倒太多”要还原成被否定的动作：`don't pour too much`
+- **英语的表达逻辑**：
+  - 英语的否定祈使句是从肯定祈使句加 `don't` 变来的，动词必须留在原位
+  - 中文的“别”可以单独跟程度词，英语不行
+- **举一反三**：
+  - Add a little bit of cream, but don't stir it too long.（加一点点奶油，但别搅太久）
+  - Put in a little bit of salt, and don't taste it yet.（放一点点盐，先别尝）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：否定祈使句里助动词与实义动词的搭配
+- **为什么错**：
+  - `don't` 只是助动词，后面必须跟实义动词，`more` 是副词，撑不起这个位置
+  - 中文“别太多”压缩掉了动作，英语不能照搬这个压缩
+- **英语的表达逻辑**：
+  - 英语的否定标记挂在助动词上，动作始终要由实义动词承担
+  - 遇到“别 + 程度”的中文，先补出到底是“别加”“别倒”还是“别放”
+- **正确表达**：Add a little bit of milk, but don't add too much.（往汤里再加一点点牛奶，但别加太多）
+- **举一反三**：
+  - Sprinkle a little bit of sugar on top, but don't add too much.（上面撒一点点糖，但别加太多）
+  - Use a little bit of oil, and don't heat it too long.（放一点点油，别烧太久）
+
+</details>
+
+### 6. 综合运用
+
+**题目**：你在教朋友做煎蛋。
+- ① 说这锅现在有点热
+- ② 说先放一点点黄油进去
+
+**我的答案**：
+- ① The pot is a little bit hot.
+- ② Add a little bit of butter first.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：同一量词短语在形容词前与名词前的两种形态
+- **规则与机制**：
+  - 形容词前：`a little bit + 形容词`，不加 `of`
+  - 不可数名词前：`a little bit of + 名词`，必须加 `of`
+- **英语的表达逻辑**：
+  - `of` 只在把量词和名词接起来时出现
+  - 形容词已经能直接跟在量词短语后面，不需要介词搭桥
+- **举一反三**：
+  - The pan is a little bit hot, so turn the heat down.（锅有点热了，火关小点）
+  - Melt a little bit of butter in the pan first.（先在锅里化一点点黄油）
 
 </details>
