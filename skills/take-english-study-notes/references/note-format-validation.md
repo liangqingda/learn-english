@@ -61,7 +61,8 @@ python3 skills/take-english-study-notes/scripts/note.py check learning-record-no
 四段写透的故事要凑到五段只能注水，三句话就够的对话会被人为拉长。块落在区间外时不返工拆段加句，
 而是在回复里用一句话说明这一段为什么更短或更长（例如两个节拍合在一段里交代完了）——`advisories` 的 `message` 就是这句提示。
 节拍是否成立、解释之后是否真有追问、两次出现是不是同一个言语行为，校验器判断不了，留人工判断；
-把这类质量判断写成机械计数，只会换来人为了过检而注水。
+冷读测试同样在这一侧：开场是否把人物关系、地点、已持续多久与此刻的紧迫交代清楚，指代与场景专名有没有落下锚点，
+开场两句有没有堆上行业名词，这些都读得出来、数不出来，写成机械计数只会换来人为了过检而注水。
 
 `advisories` 与 `missing_notes` 同一档：`check --all` 的返回里多一节 `advisories`（每条含 `section`、`metric`、`value`、`range`、`message`）
 与 `advisory_count`，`ok` 与退出码都不受影响；`note.py` 的写入结果把同一份报告放在 `check` 里，`note_status` 仍只看 `ok`。
