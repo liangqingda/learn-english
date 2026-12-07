@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-07 23:02</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 07:25</td></tr>
 </table>
 
 ## 📘 讲解
@@ -75,6 +75,26 @@
   - <span class="noteTranslation">瑞恩：谢谢。现在去把桌子摆上，趁爸还没回来，不然他一进门就问晚饭在哪。</span>
 
 </details>
+
+## 📚 扩展「a little bit 后接名词时漏 of」相关词汇和搭配
+
+💡 **讲解要点**：
+- 同一个“一点点”，英语按被修饰的成分分两条路：名词走 `a little bit of + 不可数名词`，形容词、副词和比较级直接跟 `a little bit`
+  - Add a little bit of sugar.（加一点点糖）
+  - The sauce is a little bit sweet.（这酱汁有点甜）
+- 可数与不可数在这里分叉：可数名词复数换成 `a few`，不可数名词才用 `a little bit of`
+  - We need a few tomatoes for the salad.（沙拉我们要几个西红柿）
+  - We need a little bit of tomato paste.（我们需要一点点番茄酱）
+- 近义搭配按用途分工：`a pinch of` 指手指捏起来的固体调料，`a dash of` 指液体调料，`a touch of` 指风味或特质，`a bit of` 是口语里的通用替换
+  - Add a pinch of salt to the boiling water.（往滚水里捏一小撮盐）
+  - Pour in a dash of vinegar.（倒一点点醋进去）
+  - There's a touch of lemon in the sauce.（酱汁里带一点点柠檬味）
+  - Could I have a bit of milk?（能给我一点牛奶吗）
+- 常用动词可以直接接这一结构：`add`、`put in`、`stir in`、`sprinkle`、`use`、`need`、`take`
+  - Stir in a little bit of butter.（拌进一点点黄油）
+  - Sprinkle a little bit of pepper on top.（上面撒一点点胡椒）
+- 语气与语域：`a smidge of` 最随意，多在北美口语里出现；`a touch of` 偏描述风味与书面；`a bit of` 中性口语
+  - Just a smidge of cream, please.（就来一点点奶油）
 
 # 🗓 2026-12-07 22:57 · 复习
 
