@@ -4,8 +4,9 @@
 ## 从笔记相对路径学习知识点
 
 用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径，形如
-`learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`（也接受带仓库根前缀的写法，以及迁移前的平铺写法
-`learning-record-notes/errors-before-begin-gerund-or-clause.md`，它按文件名前缀解析到同一个笔记文件）时，直接以这条笔记
+`learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`（也接受带仓库根前缀的写法、迁移前的平铺写法
+`learning-record-notes/errors-before-begin-gerund-or-clause.md`（按文件名前缀解析到同一个笔记文件），以及标熟归档路径
+`learning-record-notes/mastered/errors-before-begin-gerund-or-clause.md`）时，直接以这条笔记
 对应的知识点为目标开始一轮学习，不再弹初始菜单、也不要用户重发“复习”。这条路径本身就是复习触发，不走
 `AGENTS.md` 的工程语境豁免，不要当成文件操作去回答。
 

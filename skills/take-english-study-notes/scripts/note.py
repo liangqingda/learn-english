@@ -13,8 +13,13 @@
     python3 skills/take-english-study-notes/scripts/note.py sync --file <note.md> [--check]
     python3 skills/take-english-study-notes/scripts/note.py sections --file <note.md> [--heading "<# ...>"] [--section "## <小节标题>"]
     python3 skills/take-english-study-notes/scripts/note.py list [--record <id>]
+    python3 skills/take-english-study-notes/scripts/note.py master --file <note.md>
+    python3 skills/take-english-study-notes/scripts/note.py restore --file <note.md>
     python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
     python3 skills/take-english-study-notes/scripts/note.py check learning-record-notes/<category>/<category>-<slug>.md
+
+`master` / `restore` 只在 `learning-record-notes/mastered/` 与分类目录之间挪文件：文件名保留原分类前缀，
+正文、记录 ID 与复习索引都不动；分类目录见 `learning-record-notes/README.md`。
 
 `write` 是整篇写入（编辑器场景）：候选正文先落盘再校验，校验不过立刻回滚到保存前的版本，
 仓库里不会留下被拒的稿子。写入全程在 `learning-record-notes/.notes.lock` 排他锁内完成，
@@ -370,6 +375,16 @@ def handle_list(args: argparse.Namespace) -> dict[str, Any]:
     return {"notes": store().list_notes(args.record)}
 
 
+def handle_master(args: argparse.Namespace) -> dict[str, Any]:
+    """把一篇笔记挪进标熟归档目录；只挪文件，正文与记录都不动。"""
+    return store().set_mastered(args.file, mastered=True)
+
+
+def handle_restore(args: argparse.Namespace) -> dict[str, Any]:
+    """把一篇标熟笔记挪回它的分类目录。"""
+    return store().set_mastered(args.file, mastered=False)
+
+
 CHECK_COMMANDS = ("check", "validate")
 
 
@@ -484,6 +499,18 @@ def build_parser() -> argparse.ArgumentParser:
     listing = subparsers.add_parser("list", help="list notes, optionally filtered by record id")
     listing.add_argument("--record", help="only notes tracking this record id")
     listing.set_defaults(handler=handle_list)
+
+    master = subparsers.add_parser(
+        "master", help="move one note into the mastered archive (learning-record-notes/mastered/)"
+    )
+    master.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    master.set_defaults(handler=handle_master)
+
+    restore = subparsers.add_parser(
+        "restore", help="move one mastered note back to its category directory"
+    )
+    restore.add_argument("--file", required=True, help="learning-record-notes/mastered/<category>-<slug>.md")
+    restore.set_defaults(handler=handle_restore)
 
     return parser
 

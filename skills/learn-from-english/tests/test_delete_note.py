@@ -121,6 +121,20 @@ class NoteDeletionTest(unittest.TestCase):
         self.assertFalse(result["record"]["mastered"])
         self.assertNotIn("errors:demo", self.records.records())
 
+    def test_delete_note_from_the_mastered_archive_removes_record_too(self) -> None:
+        """标熟归档的笔记也能删：分类取文件名前缀，记录照常一起删。"""
+        self.records.upsert(payload("errors", "demo"))
+        note = self.write_note(
+            "learning-record-notes/mastered/errors-demo.md", note_text("errors:demo")
+        )
+
+        result = self.deletions.delete("learning-record-notes/mastered/errors-demo.md")
+
+        self.assertFalse(note.exists())
+        self.assertEqual(result["record_id"], "errors:demo")
+        self.assertEqual(result["record"]["file"], "learning-records/errors.json")
+        self.assertNotIn("errors:demo", self.records.records())
+
     def test_delete_note_can_keep_the_record(self) -> None:
         """只删 Markdown：记录留在库里，之后还能继续复习这个知识点。"""
         self.records.upsert(payload("errors", "demo"))
@@ -366,6 +380,20 @@ class DeleteCliTest(unittest.TestCase):
         result = json.loads(completed.stdout)
         self.assertEqual(
             result["note_file"], "learning-record-notes/errors/errors-cli.md"
+        )
+
+    def test_delete_record_reports_a_mastered_note_it_leaves_behind(self) -> None:
+        """笔记标熟归档后也要报出来：删记录不该悄悄留下一份没人认领的 md。"""
+        archived = self.root / "learning-record-notes/mastered/errors-cli.md"
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        self.note.rename(archived)
+
+        completed = self.run_cli("delete-record", "--id", "errors:cli")
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        result = json.loads(completed.stdout)
+        self.assertEqual(
+            result["note_file"], "learning-record-notes/mastered/errors-cli.md"
         )
 
     def test_delete_note_strict_turns_a_record_failure_into_a_non_zero_exit(self) -> None:

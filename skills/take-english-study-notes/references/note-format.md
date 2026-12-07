@@ -53,6 +53,8 @@
 - 笔记按分类分目录存放：`learning-record-notes/<category>/<category>-<slug>.md`，目录名必须等于文件名前缀
   （`errors/errors-out-west.md`、`paper/paper-cet6-xxx.md`）。目录与文件名前缀不一致、或直接放在
   `learning-record-notes/` 根下都会被校验器拒绝；`categories.json` 与 `README.md` 留在根目录。
+  标熟归档目录 `mastered/` 是唯一例外：它不是分类，里面的笔记保留原分类前缀（`mastered/errors-out-west.md`），
+  只由 `note.py master` / `note.py restore` 进出，手工 `mv` 不算数。
 - 文件名不带日期：`learning-record-notes/<category>/<category>-<slug>.md`。`category` 只能取 `learning-record-notes/categories.json`
   里声明的键（现有 `vocabulary`、`phrases`、`grammar`、`usage`、`errors`；套题用 `paper`）；一轮练习即使实质考查 ≥2 个分类，
   也只写「锚点记录」所在的分类——锚点取本轮错得最多、

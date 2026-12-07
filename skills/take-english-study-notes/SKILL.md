@@ -39,6 +39,8 @@ python3 skills/take-english-study-notes/scripts/note.py replace        --file le
 python3 skills/take-english-study-notes/scripts/note.py sections       --file learning-record-notes/<category>/<category>-<slug>.md [--heading "<# ...>"] [--section "## <小节标题>"]
 python3 skills/take-english-study-notes/scripts/note.py sync           --file learning-record-notes/<category>/<category>-<slug>.md [--check]
 python3 skills/take-english-study-notes/scripts/note.py list           [--record <id>]
+python3 skills/take-english-study-notes/scripts/note.py master         --file learning-record-notes/<category>/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py restore        --file learning-record-notes/mastered/<category>-<slug>.md
 python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 ```
 

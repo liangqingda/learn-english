@@ -223,6 +223,21 @@ class LearningRecordsTest(unittest.TestCase):
 
         self.assertIn("usage:note-bound-record", self.service.records())
 
+    def test_recategorize_refuses_while_a_mastered_note_exists(self) -> None:
+        """标熟只是挪了位置：笔记还在，改分类前同样要先处理它。"""
+        self.service.upsert(payload("usage", "mastered-note-record"))
+        note_path = (
+            self.store.repo_root
+            / "learning-record-notes"
+            / "mastered"
+            / "usage-mastered-note-record.md"
+        )
+        note_path.parent.mkdir(parents=True, exist_ok=True)
+        note_path.write_text("记录 ID usage:mastered-note-record\n", encoding="utf-8")
+
+        with self.assertRaises(RecordError):
+            self.service.recategorize("usage:mastered-note-record", "phrases")
+
     def test_review_errors_follow_their_declared_knowledge_category(self) -> None:
         self.service.upsert(payload("grammar", "present-perfect-review-target"))
         spelling = payload("vocabulary", "receive-spelling")

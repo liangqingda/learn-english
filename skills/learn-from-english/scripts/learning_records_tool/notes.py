@@ -22,6 +22,8 @@ from .service import RecordService
 
 
 NOTES_DIR = "learning-record-notes"
+# 标熟归档目录：里面的笔记保留原分类前缀（`mastered/errors-x.md`），删除时按前缀认分类。
+MASTERED_DIR_NAME = "mastered"
 NOTE_SUFFIX = ".md"
 
 # 「基础信息」表里的记录行：`<tr><td>记录 ID / 试卷 ID</td><td>errors:foo</td></tr>`
@@ -30,9 +32,17 @@ RECORD_ID_RE = re.compile(r"记录 ID[^<]{0,40}</td>\s*<td>\s*([^<]*?)\s*</td>")
 RECORD_ID_FORMAT_RE = re.compile(r"([a-z]+):([a-z0-9]+(?:-[a-z0-9]+)*)")
 
 
-def note_path_for_record(repo_root: Path | str, category: str, key: str) -> Path:
-    """记录对应的笔记路径：``learning-record-notes/<category>/<category>-<key>.md``。"""
-    return Path(repo_root) / NOTES_DIR / category / f"{category}-{key}{NOTE_SUFFIX}"
+def note_path_candidates(
+    repo_root: Path | str, category: str, key: str
+) -> tuple[Path, Path]:
+    """一条记录的笔记可能在的两个位置：分类目录与标熟归档目录。
+
+    只读探测（删记录时报「笔记还留着」、改分类前确认没有笔记）要看全两处：
+    标熟只是把文件挪进 ``mastered/``，文件名前缀仍是原分类，记录与它的对应关系不变。
+    """
+    filename = f"{category}-{key}{NOTE_SUFFIX}"
+    notes_dir = Path(repo_root) / NOTES_DIR
+    return notes_dir / category / filename, notes_dir / MASTERED_DIR_NAME / filename
 
 
 def record_id_from_text(text: str) -> str:
@@ -83,16 +93,25 @@ class NoteDeletionService:
             raise RecordError(f"note must live under {NOTES_DIR}/: {note}")
         if path.suffix != NOTE_SUFFIX:
             raise RecordError(f"note must be a {NOTE_SUFFIX} file: {note}")
-        category = path.parent.name
         categories = self.categories()
-        if category not in categories:
+        directory = path.parent.name
+        if directory == MASTERED_DIR_NAME:
+            # 标熟归档目录不是分类：分类取文件名前缀
+            category = path.name.split("-", 1)[0]
+            if category not in categories:
+                raise RecordError(
+                    f"note file name must start with a known category: {path.name}"
+                )
+        elif directory not in categories:
             raise RecordError(
-                f"note directory must be one of: {', '.join(categories)}: {note}"
+                f"note directory must be one of: {', '.join(categories)} or {MASTERED_DIR_NAME}: {note}"
             )
-        if not path.name.startswith(f"{category}-"):
-            raise RecordError(
-                f"note file name must start with `{category}-`: {path.name}"
-            )
+        else:
+            category = directory
+            if not path.name.startswith(f"{category}-"):
+                raise RecordError(
+                    f"note file name must start with `{category}-`: {path.name}"
+                )
         if not path.is_file():
             raise RecordError(f"note does not exist: {note}")
         return path
@@ -112,7 +131,9 @@ class NoteDeletionService:
         宁可留着记录并说明原因，也不能顺着一个错 ID 删掉别人的知识点。
         """
         category = self.record_category(record_id)
-        if category is None or category != path.parent.name:
+        # 分类以文件名前缀为准：标熟归档目录（`mastered/`）本身不是分类
+        file_category = path.name.split("-", 1)[0]
+        if category is None or category != file_category:
             return None
         # record_category 已经确认过 `<category>:<key>` 的形态，这里直接取 key
         key = record_id.split(":", 1)[1]

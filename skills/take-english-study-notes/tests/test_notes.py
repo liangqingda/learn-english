@@ -1845,6 +1845,130 @@ def install_stub_record_store(repo: Path, tracking: dict) -> None:
     )
 
 
+class NoteMasteryTest(unittest.TestCase):
+    """标熟归档：只挪文件，文件名保留原分类前缀，正文与路径引用都不变。"""
+
+    def setUp(self) -> None:
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.repo = Path(self.directory.name)
+        self.store = NoteStore(self.repo)
+        self.note = self.repo / "learning-record-notes" / "errors" / "errors-out-west.md"
+        self.note.parent.mkdir(parents=True, exist_ok=True)
+        self.note.write_text(
+            block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
+            encoding="utf-8",
+        )
+        self.archived = (
+            self.repo / "learning-record-notes" / "mastered" / "errors-out-west.md"
+        )
+
+    def test_master_moves_the_file_and_keeps_the_category_prefix(self) -> None:
+        before = self.note.read_text(encoding="utf-8")
+
+        result = self.store.set_mastered(
+            "learning-record-notes/errors/errors-out-west.md"
+        )
+
+        self.assertTrue(result["moved"])
+        self.assertEqual(
+            result["file"], "learning-record-notes/mastered/errors-out-west.md"
+        )
+        self.assertFalse(self.note.exists())
+        # 只挪位置，正文一个字节不动
+        self.assertEqual(self.archived.read_text(encoding="utf-8"), before)
+
+    def test_a_mastered_note_stays_in_the_archive_when_written_again(self) -> None:
+        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+
+        # 拿分类目录的规范路径再写一次：解析到标熟目录那一份，不在分类目录另起副本
+        self.store.append(
+            "learning-record-notes/errors/errors-out-west.md", round_block()
+        )
+
+        self.assertFalse(self.note.exists())
+        self.assertIn("第 1 轮", self.archived.read_text(encoding="utf-8"))
+
+    def test_restore_moves_the_note_back_to_its_category_directory(self) -> None:
+        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+
+        result = self.store.set_mastered(
+            "learning-record-notes/mastered/errors-out-west.md", mastered=False
+        )
+
+        self.assertTrue(result["moved"])
+        self.assertEqual(
+            result["file"], "learning-record-notes/errors/errors-out-west.md"
+        )
+        self.assertTrue(self.note.is_file())
+        self.assertFalse(self.archived.exists())
+
+    def test_mastering_twice_is_a_no_op(self) -> None:
+        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+
+        again = self.store.set_mastered(
+            "learning-record-notes/mastered/errors-out-west.md"
+        )
+
+        self.assertFalse(again["moved"])
+        self.assertTrue(self.archived.is_file())
+
+    def test_a_second_copy_in_the_category_directory_is_refused(self) -> None:
+        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+        self.note.write_text(
+            block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
+            encoding="utf-8",
+        )
+
+        with self.assertRaises(NoteError):
+            self.store.resolve("learning-record-notes/errors/errors-out-west.md")
+
+    def test_validator_accepts_the_archive_and_still_rejects_a_made_up_directory(
+        self,
+    ) -> None:
+        import check_note  # noqa: PLC0415
+
+        self.assertEqual(
+            check_note.check_filename(
+                self.repo / "learning-record-notes" / "mastered" / "errors-out-west.md"
+            ),
+            [],
+        )
+        stray = check_note.check_filename(
+            self.repo / "learning-record-notes" / "mastered2" / "errors-out-west.md"
+        )
+        self.assertTrue(stray)
+        mismatched = check_note.check_filename(
+            self.repo / "learning-record-notes" / "mastered" / "grammar-out-west.md"
+        )
+        # 标熟目录不承载分类，前缀写 grammar 也只是语法笔记，不再报「目录名不等于前缀」
+        self.assertEqual(mismatched, [])
+
+    def test_cli_master_writes_the_new_path(self) -> None:
+        environment = dict(os.environ, LEARN_ENGLISH_REPO_ROOT=str(self.repo))
+
+        completed = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "master",
+                "--file",
+                "learning-record-notes/errors/errors-out-west.md",
+            ],
+            capture_output=True,
+            text=True,
+            env=environment,
+            check=False,
+        )
+
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        payload = json.loads(completed.stdout)
+        self.assertTrue(payload["moved"])
+        self.assertEqual(
+            payload["file"], "learning-record-notes/mastered/errors-out-west.md"
+        )
+
+
 def result_order(text: str) -> list[str]:
     """日期区块的落盘顺序：只取日期时间，标题上的 🗓 图标不参与比较。"""
     return [

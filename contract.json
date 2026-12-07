@@ -1,5 +1,5 @@
 {
-  "contractVersion": 2,
+  "contractVersion": 3,
   "python": "python3",
   "skillsDir": "skills",
   "notesDir": "learning-record-notes",
@@ -18,6 +18,10 @@
     "deleteRecord": {
       "script": "skills/learn-from-english/scripts/learning_records.py",
       "args": ["delete-record"]
+    },
+    "masterNote": {
+      "script": "skills/take-english-study-notes/scripts/note.py",
+      "args": ["master"]
     }
   }
 }

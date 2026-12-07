@@ -12,7 +12,7 @@ from typing import Any
 from .cache import DEFAULT_MAX_AGE_SECONDS, get_snapshot, git_head
 from .menu import annotate_writes
 from .models import CATEGORIES, STATUSES, RecordError, record_id
-from .notes import NoteDeletionService, note_path_for_record
+from .notes import NoteDeletionService, note_path_candidates
 from .papers import PAPER_STATUSES, PaperService
 from .round_flow import finish_round
 from .service import RecordService
@@ -109,10 +109,19 @@ def handle_delete_record(args: argparse.Namespace) -> dict[str, Any]:
     result: dict[str, Any] = {**deleted, "deleted": True}
     key = deleted.get("key")
     if key:
-        # 路径规则只由 notes 模块给，别在这里再拼一遍
-        note_path = note_path_for_record(REPO_ROOT, deleted["category"], key)
-        if note_path.is_file():
-            result["note_file"] = note_path.relative_to(REPO_ROOT).as_posix()
+        # 路径规则只由 notes 模块给，别在这里再拼一遍；标熟归档的同一篇也要认出来
+        note_file = next(
+            (
+                candidate
+                for candidate in note_path_candidates(
+                    REPO_ROOT, deleted["category"], key
+                )
+                if candidate.is_file()
+            ),
+            None,
+        )
+        if note_file is not None:
+            result["note_file"] = note_file.relative_to(REPO_ROOT).as_posix()
     return result
 
 

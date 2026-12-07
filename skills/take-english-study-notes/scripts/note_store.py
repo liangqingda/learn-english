@@ -34,6 +34,9 @@ class NoteError(Exception):
 
 
 NOTES_DIR_NAME = "learning-record-notes"
+# 标熟归档目录：笔记挪进来后保留原分类前缀（`mastered/errors-xxx.md`），
+# 记录 ID、复习索引与按路径引用都不变；它不是分类，不进 `categories.json`。
+MASTERED_DIR_NAME = "mastered"
 LOCK_FILE_NAME = ".notes.lock"
 # 笔记按分类分目录存放（`learning-record-notes/errors/errors-xxx.md`），目录名就是文件名前缀；
 # 分类键本身由 `learning-record-notes/categories.json` 定义、由 `check_note.py` 校验，
@@ -1137,12 +1140,16 @@ class NoteStore:
             )
         parent = candidate.parent
         if parent.name and parent.parent == notes_dir:
-            if parent.name != category:
+            if parent.name == MASTERED_DIR_NAME:
+                # 已标熟归档：就地读写，不再搬回分类目录
+                target = candidate
+            elif parent.name != category:
                 raise NoteError(
                     f"note {candidate.name} belongs in {NOTES_DIR_NAME}/{category}/, "
                     f"not {NOTES_DIR_NAME}/{parent.name}/"
                 )
-            target = candidate
+            else:
+                target = candidate
         elif parent == notes_dir:
             # 旧版平铺路径：落到分类目录里（若旧文件还在，稍后随写入迁移）
             target = notes_dir / category / candidate.name
@@ -1154,24 +1161,35 @@ class NoteStore:
             raise NoteError("refusing to write through a symbolic link")
         if target.exists() and not target.is_file():
             raise NoteError(f"note path is not a regular file: {path}")
+        archived = notes_dir / MASTERED_DIR_NAME / candidate.name
         legacy = notes_dir / candidate.name
-        if not target.exists() and legacy.is_file() and not legacy.is_symlink():
-            # 一次性升级：旧平铺文件在第一次被引用时移进分类目录。
-            # 另一个会话可能刚移过，取不到旧文件就当作已迁移。
-            target.parent.mkdir(parents=True, exist_ok=True)
-            try:
-                os.replace(legacy, target)
-            except FileNotFoundError:
-                pass
+        if target.parent.name != MASTERED_DIR_NAME:
+            # 同一篇已标熟：只认标熟目录那一份，防止写入在分类目录里另起一份副本
+            if archived.is_file() and not archived.is_symlink():
+                if target.exists():
+                    raise NoteError(
+                        f"note {candidate.name} exists twice "
+                        f"({self.relative(target)} and {self.relative(archived)}); "
+                        "remove one of them first"
+                    )
+                return archived
+            if not target.exists() and legacy.is_file() and not legacy.is_symlink():
+                # 一次性升级：旧平铺文件在第一次被引用时移进分类目录。
+                # 另一个会话可能刚移过，取不到旧文件就当作已迁移。
+                target.parent.mkdir(parents=True, exist_ok=True)
+                try:
+                    os.replace(legacy, target)
+                except FileNotFoundError:
+                    pass
         return target
 
     def relative(self, target: Path) -> str:
-        category = (
-            target.parent.name
-            if target.parent.parent == self.notes_dir.resolve()
-            else filename_category(target.name) or ""
-        )
-        return f"{NOTES_DIR_NAME}/{category}/{target.name}"
+        """Path relative to the note directory, keeping the directory it really lives in."""
+        notes_dir = self.notes_dir.resolve()
+        parts = [NOTES_DIR_NAME]
+        if target.parent.parent == notes_dir:
+            parts.append(target.parent.name)
+        return "/".join([*parts, target.name])
 
     # -- locking and atomic publication ---------------------------------
     @contextmanager
@@ -2241,3 +2259,47 @@ class NoteStore:
 
     def check(self, path: str, *, fix: bool = False) -> dict[str, Any]:
         return self._validator_report(self.resolve(path), fix=fix)
+
+    def set_mastered(self, path: str, mastered: bool = True) -> dict[str, Any]:
+        """把一篇笔记挪进 / 挪出标熟归档目录 `learning-record-notes/mastered/`。
+
+        只挪文件、不改正文：文件名保留原分类前缀（`mastered/errors-xxx.md`），
+        记录 ID、复习索引与按路径引用都不变。目标位置已有同名文件时拒绝，
+        不覆盖另一份笔记；已经在目标位置时按「没有移动」返回，重复点也不出错。
+        """
+        target = self.resolve(path)
+        category = filename_category(target.name)
+        if category is None:
+            raise NoteError(f"note file name has no category prefix: {target.name}")
+        wanted_dir = self.notes_dir / (MASTERED_DIR_NAME if mastered else category)
+        wanted = wanted_dir / target.name
+        with self._exclusive_lock():
+            if target.parent == wanted_dir:
+                return {
+                    "ok": True,
+                    "moved": False,
+                    "mastered": mastered,
+                    "file": self.relative(target),
+                }
+            if not target.is_file():
+                raise NoteError(f"note does not exist: {self.relative(target)}")
+            if wanted.exists():
+                raise NoteError(
+                    f"cannot move {self.relative(target)}: "
+                    f"{self.relative(wanted)} already exists"
+                )
+            wanted_dir.mkdir(parents=True, exist_ok=True)
+            os.replace(target, wanted)
+            for directory in {target.parent, wanted.parent}:
+                descriptor = os.open(directory, os.O_RDONLY)
+                try:
+                    os.fsync(descriptor)
+                finally:
+                    os.close(descriptor)
+        return {
+            "ok": True,
+            "moved": True,
+            "mastered": mastered,
+            "from": self.relative(target),
+            "file": self.relative(wanted),
+        }

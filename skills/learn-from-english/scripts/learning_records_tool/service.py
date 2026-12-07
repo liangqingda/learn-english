@@ -376,7 +376,7 @@ class RecordService:
         必写栏都要跟着变（`usage` 要「语气与语域」，`phrases` 要「核心含义」），
         所以目标位置或原位置只要有笔记文件就拒绝写入，交给调用方先处理笔记。
         """
-        from .notes import note_path_for_record  # 局部导入，避免 notes ↔ service 循环
+        from .notes import note_path_candidates  # 局部导入，避免 notes ↔ service 循环
 
         stripped = identifier.partition(":")[0]
         if not stripped:
@@ -390,13 +390,16 @@ class RecordService:
             (stripped, current_key),
             (category, target_key),
         ):
-            probe = note_path_for_record(self.store.repo_root, probe_category, probe_key)
-            if probe.is_file():
-                raise RecordError(
-                    f"note file exists for {probe_category}:{probe_key} "
-                    f"({probe.relative_to(self.store.repo_root).as_posix()}); "
-                    "handle the note before recategorizing the record"
-                )
+            # 分类目录与标熟归档目录都要看：标熟笔记的前缀跟着记录走，同样不能放着不管
+            for probe in note_path_candidates(
+                self.store.repo_root, probe_category, probe_key
+            ):
+                if probe.is_file():
+                    raise RecordError(
+                        f"note file exists for {probe_category}:{probe_key} "
+                        f"({probe.relative_to(self.store.repo_root).as_posix()}); "
+                        "handle the note before recategorizing the record"
+                    )
 
         def operation(database: dict[str, Any]) -> dict[str, Any]:
             record = database["records"].get(identifier)
