@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 07:46</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 07:51</td></tr>
 </table>
 
 ## 📘 讲解
@@ -100,6 +100,44 @@
 <!-- practice-index -->
 - [2026-12-08 07:46 · 复习](#practice-2026-12-08-0746-563d8cf5)
 <!-- /practice-index -->
+
+## 📖 读一个围绕「a little bit 的词汇与搭配」的小故事
+
+<details>
+<summary>故事原文 · 灶台边的配方卡</summary>
+
+The Golden Pot stood on the corner of Willow Street, and for eleven years its tomato soup had kept the same five tables busy every lunchtime. On a Tuesday in March, Mei's mother went into hospital for a small operation, and Mei opened the restaurant alone for the first time. The recipe card was propped against the coffee grinder, written in her mother's sloping hand: tomatoes, onion, one spoon of sugar, `a little bit of salt`. Mei had made the soup four times that morning, and every batch had come out close, but not right.
+
+<p class="noteTranslation">金锅餐馆开在柳树街的拐角，十一年里，那锅番茄汤让同样的五张桌子每到午饭就坐满。三月的一个周二，梅的母亲因为一个小手术住了院，梅第一次一个人开张。配方卡斜靠在磨豆机边上，是母亲歪斜的字迹：番茄、洋葱、一勺糖、一点点盐。那天早上她已经煮了四遍，每一遍都接近，却都不对。</p>
+
+At half past twelve the door swung open and Mr. Tan took his usual seat by the window. He had ordered the same bowl every Tuesday since Mei was in primary school. She carried it over, set it down, and stepped back with her hands behind her. He lifted the spoon, took one mouthful, and put it back in the bowl without a word.
+
+<p class="noteTranslation">十二点半，门被推开，谭先生坐到窗边他惯常的位置。从梅上小学起，他每个周二都点同一碗汤。她端过去，放下，两手背在身后退开一步。他舀起一勺，吃了一口，一句话没说就把勺子放回了碗里。</p>
+
+Behind her, three more tables were waiting, and the wall phone kept ringing with her aunt asking about the operation. Mei went back to the pot and stared into it. "A little bit" was all the card said. Her mother had never measured anything in front of her — she only pinched, poured, and tasted.
+
+<p class="noteTranslation">她身后还有三桌在等，墙上那部电话一直响，是姑妈打来问手术的事。梅回到锅边，盯着锅里看。卡片上写的全部内容就是"一点点"。母亲从没在她面前量过任何东西，她只是捏、倒、尝。</p>
+
+She started over from the pot. She took `a pinch of salt` between her thumb and forefinger, let it fall in, stirred, and tasted. Still flat. Then she reached for the vinegar and tipped `a dash of vinegar` into a spoon first, never straight into the pot, the way her mother always insisted, and the soup sharpened.
+
+<p class="noteTranslation">她从锅里重新来一遍。拇指和食指捏起一小撮盐，撒进去，搅了搅，尝一口，还是没味儿。接着她伸手去拿醋，先把一点点醋倒进勺子里，从不直接往锅里倒，这是母亲一贯坚持的做法，这一回汤的味道一下就清楚了。</p>
+
+Then she remembered the lemon. She grated `a touch of lemon` zest over the surface, three short strokes and no more, and the smell changed before the taste did. When she tried it again she almost laughed out loud: this was the soup of her childhood, and it had taken one pinch, one dash, one touch — three separate measures, each doing a different job.
+
+<p class="noteTranslation">然后她想起了柠檬。她在汤面上擦了一点点柠檬皮，短短三下就停手，味道还没变，气味先变了。再尝一口，她差点笑出声：这就是小时候那锅汤，而它只用了捏一下、倒一点、擦三下，三个量各管一件事。</p>
+
+She carried a fresh bowl to the window table. Mr. Tan looked at her, then at the steam coming off the surface, and took his time. "This is the one," he said, and went back to his newspaper. That evening Mei copied the measures onto a clean card and gave each one its own name and its own reason: pinch for salt, dash for vinegar, touch for lemon. Her mother would be home on Friday, and by then the card would be hers as well.
+
+<p class="noteTranslation">她重新端了一碗到窗边。谭先生看看她，又看看汤面升起的热气，慢慢喝。 "就是这个味道，"他说完，低头继续看报纸。那天晚上，梅把这几样量抄到一张干净的卡片上，给每一种写下名字和用途：盐用捏，醋用倒，柠檬用擦。母亲周五就出院，到那时，这张卡片也该归她了。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 配方卡上的 `a little bit of salt` | 母亲留给她的笼统用量 | 换成精确克数就不再是母亲的手法，那一行本来就是让人凭手感去试 |
+| 拇指与食指之间的 `a pinch of salt` | 用手指捏起来的极小量固体 | 换成 `a little bit of` 就丢了"捏"这个动作，站在灶台前无从照做 |
+| 先倒进勺里的 `a dash of vinegar` | 液体调料的少量 | 换成 `a pinch of` 就变成捏固体，动作与形态对不上 |
+| 汤面上擦过的 `a touch of lemon` | 只带气味、几乎尝不出量的风味 | 换成 `a bit of` 只剩数量，丢掉了"带一点味道"这层意思 |
+
+</details>
 
 # 🗓 2026-12-07 22:57 · 复习
 
