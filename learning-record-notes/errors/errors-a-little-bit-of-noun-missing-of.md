@@ -1,0 +1,230 @@
+## 📋 基础信息
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>记录 ID / 试卷 ID</td><td>errors:a-little-bit-of-noun-missing-of</td></tr>
+<tr><td>目标知识点</td><td>a little bit 后接名词时缺少 of</td></tr>
+<tr><td>累计复习次数</td><td>2</td></tr>
+<tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
+<tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-07 22:59</td></tr>
+</table>
+
+## 📘 讲解
+
+🧨 **错误机制**：
+- `a little bit` 后面可以直接跟形容词、副词或比较级
+  - 直接接名词的写法在英语里不成立
+- 后面要接名词时，必须先用 `of` 把名词组成介词短语，`of` 不能省
+- 错法是把 `a little bit` 当 `a little` 用，直接贴在名词前
+  - ❌ He has a little bit good fortune recently. → ✅ He's had a little bit of good luck recently.（他最近运气不错）
+- 判定 `of` 是否出现的唯一依据：后面是名词就要 `of`，后面是形容词、副词或比较级就不要 `of`
+
+🔍 **为什么错**：
+- `a little` 可以直接接不可数名词，`a little bit` 不行，它的名词宾语只能走 `of` 这条路
+  - ✅ We have a little time.（我们有一点时间）
+  - ✅ We have a little bit of time.（我们有一点点时间）
+  - ❌ We have a little bit time.
+
+✅ **正确表达**：
+- `a little bit of + 不可数名词` 表示一点点某物
+  - Add a little bit of salt.（加一点点盐）
+- `a little bit + 形容词 / 副词 / 比较级` 表示有点…
+  - It's a little bit cold outside.（外面有点冷）
+  - Could you come a little bit later?（你能晚一点来吗）
+
+🧱 **举一反三**：
+- I need a little bit of help with this form.（这张表我需要人帮一点忙）
+- She's a little bit worried about the results.（她对结果有点担心）
+
+复习历史：
+<!-- round-index -->
+- [2026-12-07 22:57 · 复习](#round-2026-12-07-2257)
+<!-- /round-index -->
+
+# 🗓 2026-12-07 22:57 · 复习
+
+## 🧪 本轮习题 <a id="round-2026-12-07-2257"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-07 22:57</td></tr>
+<tr><td>分类 · 状态变化</td><td>errors · learning → familiar</td></tr>
+<tr><td>本轮得分</td><td>10 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 1 处错误</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：There's still ____ juice in the bottle, so you don't need to open a new one.
+- A. a few
+- B. a little bit of
+- C. a little bits of
+- D. a bit of a
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit of + 不可数名词`
+- **规则与机制**：
+  - `a little bit of` 后面必须接不可数名词，`of` 不能省
+  - `a few` 只接可数名词复数，不能接不可数名词
+  - `a bit of a` 后面接可数名词单数，表示“有点…的一个人或一件事”
+- **英语的表达逻辑**：
+  - 英语把“量”和“名词”分两层表达，量词短语先出现，再用 `of` 把量与名词连起来
+  - 名词前的 `of` 不是可选装饰，而是结构的必需部分
+- **举一反三**：
+  - There's a little bit of cheese left in the fridge.（冰箱里还剩一点点奶酪）
+  - We still have a little bit of time before the train leaves.（火车开之前我们还有一点时间）
+
+</details>
+
+### 2. 填空
+
+**题目**：You look ____ nervous — take a deep breath before you go in.
+
+**我的答案**：a little bit
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit` 修饰形容词时不加 `of`
+- **规则与机制**：
+  - 后面是形容词或比较级时，`a little bit` 直接贴在形容词前，不能插 `of`
+  - `of` 只在后面接名词时出现
+- **英语的表达逻辑**：
+  - 形容词本身已经是谓语的一部分或补语，不需要介词再把它和量词连起来
+  - 只有名词需要一个介词来承接量
+- **举一反三**：
+  - The room feels a little bit damp after the rain.（雨后房间有点潮）
+  - I'm a little bit tired, but I can still drive.（我有点累，但还能开车）
+
+</details>
+
+### 3. 改错
+
+**题目**：He gave me a little bit advice before the interview.
+
+**我的答案**：He gave me a little bit of advice before the interview.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit` 与不可数名词之间必须补 `of`
+- **规则与机制**：
+  - `advice` 是不可数名词，前面用 `a little bit of`
+  - `a little bit` 直接贴名词就是漏了介词，属于结构缺失，不是省略
+- **英语的表达逻辑**：
+  - 可数名词靠数词计数，不可数名词靠“量词短语 + of”计量
+  - `of` 就是计量和名词之间的连接件
+- **举一反三**：
+  - She passed on a little bit of information about the schedule.（她透露了一点关于日程的消息）
+  - I picked up a little bit of Spanish while I was there.（我在那儿的时候学了一点西班牙语）
+
+</details>
+
+### 4. 语境判断
+
+**题目**：下面哪种情况中，这个数量表达后面必须加 `of`？
+- A. 后面直接跟形容词，如 `tired`
+- B. 后面跟不可数名词，如 `rice`
+- C. 后面跟可数名词复数，如 `apples`
+- D. 后面跟动词原形，如 `go`
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`of` 的出现条件
+- **规则与机制**：
+  - 后面是不可数名词 → 必须加 `of`
+  - 后面是形容词或比较级 → 不加 `of`
+  - 后面是可数名词复数 → 该换 `a few`，不是加不加 `of` 的问题
+- **英语的表达逻辑**：
+  - 判断先看词性再看数量：名词走 `of` 路径，形容词走直接修饰路径
+  - 两条路不能混用
+- **举一反三**：
+  - We need a little bit of rice for the soup.（这锅汤我们需要一点点米）
+  - The soup tastes a little bit salty.（这汤喝着有点咸）
+
+</details>
+
+### 5. 翻译
+
+**题目**：这锅汤只要再加一点点盐就够了。
+
+**我的答案**：The soup only need a little bit of salt.
+
+**判定**：⚠️ 部分正确（数量结构写对，谓语漏了第三人称单数的 -s）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`a little bit of + 不可数名词` 在完整句中的位置
+- **规则与机制**：
+  - `salt` 不可数，写成 `a little bit of salt`，`of` 不能省
+  - 数量短语作宾语时放在谓语动词之后，`only` 放在实义动词之前
+- **英语的表达逻辑**：
+  - 英语把“只要一点点”拆成限制词 `only` 与量词短语两部分，分别落在动词前后
+  - 中文的“只要”不能整块搬过去
+- **举一反三**：
+  - This soup needs a little bit of pepper.（这锅汤需要加一点点胡椒）
+  - We only use a little bit of oil when we cook.（我们做饭只放一点点油）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：一般现在时的主谓一致
+- **为什么错**：
+  - `The soup` 是第三人称单数主语，一般现在时的实义动词必须加 `-s`，`need` 要写成 `needs`
+  - 主语后面跟了 `only` 也不改变主语的单复数，动词照样跟着主语变
+- **英语的表达逻辑**：
+  - 英语的谓语动词要和主语在人称与数上保持一致
+  - 这个标记落在动词词尾，不落在量词短语上
+- **正确表达**：The soup only needs a little bit of salt.（这锅汤只需要再加一点点盐）
+- **举一反三**：
+  - The sauce needs a little bit of sugar.（这酱汁需要加一点点糖）
+  - This recipe calls for a little bit of butter.（这个食谱需要一点点黄油）
+
+</details>
+
+### 6. 综合运用
+
+**题目**：你在咖啡店点单，店员问你要加多少牛奶；你还想顺口提一句今天有点冷。
+- ① 告诉他只要一点点牛奶
+- ② 说一句今天有点冷
+
+**我的答案**：
+- ① I want a little bit of milk.
+- ② It's a little bit cold.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：同一量词短语在名词前与形容词前的两种形态
+- **规则与机制**：
+  - 接名词：`a little bit of + 不可数名词`
+  - 接形容词：`a little bit + 形容词`，不加 `of`
+- **英语的表达逻辑**：
+  - 一句话里的同一个量词短语，会因为后面接的成分词性不同而换形态
+  - 这不是两种表达，而是同一条规则的两个出口
+- **举一反三**：
+  - Just a little bit of sugar, please. It's a little bit sweet already.（只要一点点糖，已经有点甜了）
+  - I need a little bit of quiet. The street is a little bit noisy.（我需要一点安静，这条街有点吵）
+
+</details>

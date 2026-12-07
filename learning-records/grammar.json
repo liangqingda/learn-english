@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 330,
+  "revision": 331,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1725,6 +1725,30 @@
       ],
       "first_learned_at": "2026-11-21T21:18:09+08:00",
       "last_learned_at": "2026-11-21T21:18:09+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:third-person-singular-verb-s": {
+      "id": "grammar:third-person-singular-verb-s",
+      "category": "grammar",
+      "key": "third-person-singular-verb-s",
+      "status": "learning",
+      "title": "一般现在时第三人称单数主语漏掉谓语 -s",
+      "explanation": "一般现在时里主语是第三人称单数（the soup、he、this recipe 等）时，实义动词要加 -s/-es；主语是复数或 I/you 时才用原形。",
+      "source": "The soup only need a little bit of salt.",
+      "example": "The soup only needs a little bit of salt.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-07T22:57:50+08:00",
+      "last_learned_at": "2026-12-07T22:57:50+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

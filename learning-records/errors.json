@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 320,
+  "revision": 331,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -62,7 +62,7 @@
     "errors:a-little-bit-of-noun-missing-of": {
       "id": "errors:a-little-bit-of-noun-missing-of",
       "category": "errors",
-      "status": "learning",
+      "status": "familiar",
       "title": "a little bit 后接名词时缺少 of",
       "explanation": "a little bit 修饰不可数名词时须用 a little bit of + 名词，不能把 a little bit 直接贴到名词前；recently 常与现在完成时搭配，口语中 luck 比 good fortune 更自然。",
       "source": "He has a little bit good fortune recently.",
@@ -73,11 +73,11 @@
       "first_learned_at": "2026-11-01T18:49:37+08:00",
       "last_learned_at": "2026-11-15T11:18:58+08:00",
       "learned_count": 2,
-      "mastery_score": 7.0,
-      "review_count": 1,
-      "high_score_streak": 0,
-      "last_reviewed_at": "2026-11-15T10:52:55+08:00",
-      "next_review_at": "2026-11-18T10:52:55+08:00",
+      "mastery_score": 10.0,
+      "review_count": 2,
+      "high_score_streak": 1,
+      "last_reviewed_at": "2026-12-07T22:57:50+08:00",
+      "next_review_at": "2027-01-06T22:57:50+08:00",
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": [
@@ -86,6 +86,12 @@
           "reviewed_at": "2026-11-15T10:52:55+08:00",
           "previous_status": "learning",
           "new_status": "learning"
+        },
+        {
+          "score": 10.0,
+          "reviewed_at": "2026-12-07T22:57:50+08:00",
+          "previous_status": "learning",
+          "new_status": "familiar"
         }
       ],
       "key": "a-little-bit-of-noun-missing-of"
