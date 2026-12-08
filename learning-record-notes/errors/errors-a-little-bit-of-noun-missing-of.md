@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:58</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 21:15</td></tr>
 </table>
 
 ## 📘 讲解
@@ -45,7 +45,7 @@
 ## 🎭 看一套围绕「a little bit 后接名词时漏 of」的完整场景对话
 
 <details>
-<summary>场景对话原文 · 厨房里的那勺盐</summary>
+<summary>场景对话原文 1 · 厨房里的那勺盐</summary>
 
 - **Ryan**：Chloe, before you touch that pot — the soup is already done.
   - <span class="noteTranslation">瑞恩：（把汤勺搁在灶台边）克洛伊，你手先别碰那锅汤，汤已经做好了。</span>
@@ -73,6 +73,44 @@
   - <span class="noteTranslation">克洛伊：（尝了一口，把盐罐推到台面那头）行，你说得对，够了。我不再碰盐了。</span>
 - **Ryan**：Thank you. Now set the table before Dad gets home and starts asking where dinner is.
   - <span class="noteTranslation">瑞恩：谢谢。现在去把桌子摆上，趁爸还没回来，不然他一进门就问晚饭在哪。</span>
+
+</details>
+
+<details>
+<summary>场景对话原文 2 · 两百张标签</summary>
+
+- **Wei**：Lin, don't tape that box yet — the courier's van is already at the gate, and he doesn't come back a second time.
+  - <span class="noteTranslation">老魏：小林，那箱先别封，快递的车已经在门口了，他不会再来第二趟。</span>
+- **Lin**：Only the labels are left, Mr. Wei. Three weeks in, and this is the first batch where the English ones are mine.
+  - <span class="noteTranslation">小林：就剩标签了，魏师傅。来这儿三个星期，这批是我头一回自己打英文标签。</span>
+- **Wei**："Apply `a little bit glue` on both edges." You typed this one?
+  - <span class="noteTranslation">老魏：（从一沓里抽出一张，读着读着停住）"Apply a little bit glue on both edges." 这张是你打的？</span>
+- **Lin**：I did. It's one sheet out of two hundred, and their QC reads the spec sheet, not the sticker on the box.
+  - <span class="noteTranslation">小林：是我打的。两百张里就这一张，再说他们质检看的是规格单，不是箱子上的贴纸。</span>
+- **Wei**：Then read it with their QC's eyes. `a little bit` can't sit straight in front of a thing; it needs `of` to hold the noun — `a little bit of glue`. Without it the line reads like it was translated word for word, and on a contract batch that's exactly what they photograph and send back.
+  - <span class="noteTranslation">老魏：那就用他们质检的眼睛读一遍。`a little bit` 不能直接贴在名词前头，得有 `of` 把名词接住——`a little bit of glue`。少了它，这行字读着就像逐字翻出来的，合同批次里，人家最爱拍的就是这种。</span>
+- **Lin**：But yesterday you said "the glue is a little bit thick" — no `of` in that one, and you said it was fine.
+  - <span class="noteTranslation">小林：可昨天你说"the glue is a little bit thick"，那句里没 `of`，你还说没毛病。</span>
+- **Wei**：Because `thick` is not a thing, it's how the thing is. `a little bit` goes straight onto an adjective, an adverb or a comparative — a little bit thick, a little bit later, a little bit too much. `of` only shows up when a noun comes after it.
+  - <span class="noteTranslation">老魏：因为 `thick` 不是个东西，它是东西的样子。`a little bit` 直接跟形容词、副词、比较级：a little bit thick、a little bit later、a little bit too much。后面换成名词，才轮到 `of` 出面。</span>
+- **Lin**：So glue is something I can pick up, and that's why it takes `of`; thick is only how it feels, and that's why it doesn't. That's the whole rule?
+  - <span class="noteTranslation">小林：那胶是能拿在手里的东西，所以要 `of`；thick 只是它的手感，所以不要。整条规则就这个？</span>
+- **Wei**：That's the whole rule. What bothers me was never the rule, though. It's that you typed two hundred of these at one in the morning.
+  - <span class="noteTranslation">老魏：就这个。（把那张纸在桌面上按平）不过我烦的从来不是规则。是你凌晨一点打了两百张。</span>
+- **Lin**：I typed them at one because the order sheet landed on my desk at ten at night. You didn't say a word about the hour then.
+  - <span class="noteTranslation">小林：我一点打，是因为单子晚上十点才到我桌上。（眼睛盯着那沓纸）那会儿你一个字没提时间。</span>
+- **Wei**：Fair. I handed it over late and then stood here complaining about how late you worked.
+  - <span class="noteTranslation">老魏：（顿住，然后点了一下头）这话对。单子是我给晚了，回头又站这儿嫌你干得晚。</span>
+- **Lin**：So the whole batch has to go again?
+  - <span class="noteTranslation">小林：那这整批都要重打？</span>
+- **Wei**：Again — and read every line out loud before you start the run. The ear catches a missing `of` faster than the eye does. Try the first line yourself.
+  - <span class="noteTranslation">老魏：重打。开印前每一行都念出声，耳朵抓漏掉的 `of` 比眼睛快。第一行你自己念一遍。</span>
+- **Lin**："Apply `a little bit of glue` to both edges." … It comes out like a finished sentence now.
+  - <span class="noteTranslation">小林：（照着屏幕念）"Apply a little bit of glue to both edges."……现在读出来是句整话了。</span>
+- **Wei**：Then run it. And Lin — this trade asks for `a little bit of patience`; the speed comes after.
+  - <span class="noteTranslation">老魏：那就开印。还有，小林，这行活儿要的是一点点耐性，快是后面的事。</span>
+- **Lin**：Then tomorrow's sheet goes on my desk before six, and I'll read it while it's still light.
+  - <span class="noteTranslation">小林：（按下打印，又从托盘里抽出单子放到老魏桌上）那明天的单子六点前放我桌上，我趁天还亮着看。</span>
 
 </details>
 
