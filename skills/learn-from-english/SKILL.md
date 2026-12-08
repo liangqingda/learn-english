@@ -1,6 +1,6 @@
 ---
 name: learn-from-english
-description: 当用户发送英文单词、短语、句子、段落、对话、标题、引用、英文错误信息，或者中英文混合内容时，帮助用户从真实输入中学习英语；只要消息中出现任何英文内容，无论多么简短，都触发本 Skill，包括单独的英文单词如 hello 或单个英文字母。唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `learning-record-notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时，交给 practice-learning-records；其中 practice 是无菜单直出题入口，笔记路径与记录 ID 都是直指单个知识点的无菜单入口。解释含义、语境、语法、词汇、搭配、语气、发音和自然表达；讲解单词或短语时必须说明有助于理解当代用法的历史、地域或文化背景与来源，没有值得展开的特定背景时也要明确说明。在当前英语学习对话中，当用户回复数字选择上一轮的学习选项时，也使用本 Skill。
+description: 当用户发送英文单词、短语、句子、段落、对话、标题、引用、英文错误信息，或者中英文混合内容时，帮助用户从真实输入中学习英语；只要消息中出现任何英文内容，无论多么简短，都触发本 Skill，包括单独的英文单词如 hello 或单个英文字母。唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `learning-record-notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时，交给 practice-learning-records；其中 practice 是无菜单直出题入口，记录 ID 直指单条知识点并直接出题，笔记路径只打开该知识点的后续菜单、不出题。解释含义、语境、语法、词汇、搭配、语气、发音和自然表达；讲解单词或短语时必须说明有助于理解当代用法的历史、地域或文化背景与来源，没有值得展开的特定背景时也要明确说明。在当前英语学习对话中，当用户回复数字选择上一轮的学习选项时，也使用本 Skill。
 ---
 
 # 从英语输入中学习
@@ -11,7 +11,7 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 
 先去除用户消息的首尾空白。只要消息中含有任何英文内容——单词、短语、句子、段落、混合内容，甚至单独的英文单词如 `hello` 或单个英文字母——就使用本 Skill 讲解，不因输入过短而转交或跳过。
 
-唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），仅为一条复习笔记的相对路径（形如 `learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`，可带反引号或引号），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`，可带反引号或引号）时，立即停止本 Skill，改用 `practice-learning-records`；此类输入不属于本 Skill 的讲解范围。其中 review、hi 打开复习初始菜单，practice 则跳过菜单、直接从综合复习范围随机抽一条记录出题，笔记路径与记录 ID 则跳过菜单、直接对那一个知识点出题。**这条笔记路径与记录 ID 检查先于下面的工程语境判断**：整条只是笔记路径或记录 ID 时按复习处理，不要当成文件操作或查询。另一类不进入教学的是工程语境：消息是代码块、文件路径、shell 或 Git 命令、`repo`/`skill`/`commit`/`test`/`API` 这类标识符，或带 `#dev` 前缀时，按仓库根目录 `AGENTS.md` 的「Engineering-context exemption」处理该工程任务，不产出英语讲解。凡出现其它英文内容，即使伴随中文“你好”“复习”，也仍按本 Skill 处理，把其中的英语作为学习材料。
+唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），仅为一条复习笔记的相对路径（形如 `learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`，可带反引号或引号），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`，可带反引号或引号）时，立即停止本 Skill，改用 `practice-learning-records`；此类输入不属于本 Skill 的讲解范围。其中 review、hi 打开复习初始菜单，practice 则跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 则跳过菜单、直接对那一条记录出题，笔记路径则跳过初始菜单、只展示该知识点的后续菜单而不出题。**这条笔记路径与记录 ID 检查先于下面的工程语境判断**：整条只是笔记路径或记录 ID 时按复习处理，不要当成文件操作或查询。另一类不进入教学的是工程语境：消息是代码块、文件路径、shell 或 Git 命令、`repo`/`skill`/`commit`/`test`/`API` 这类标识符，或带 `#dev` 前缀时，按仓库根目录 `AGENTS.md` 的「Engineering-context exemption」处理该工程任务，不产出英语讲解。凡出现其它英文内容，即使伴随中文“你好”“复习”，也仍按本 Skill 处理，把其中的英语作为学习材料。
 
 ## 完成核心流程
 
@@ -120,7 +120,7 @@ python3 skills/learn-from-english/scripts/learning_records.py delete-note --note
 - `delete-note` 是默认入口：删笔记并顺着笔记「基础信息」里的 `记录 ID` 一起删记录。路径必须在 `learning-record-notes/` 下、目录必须是 `categories.json` 的分类或标熟归档目录 `mastered/`（后者按文件名前缀认分类）、文件名必须以 `<category>-` 开头，否则直接拒绝；先删 md，md 删不掉（权限、占用）就整件事不做并报错；记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。用户要求“只删笔记、记录留着”时给它加 `--keep-record`：md 照删，记录原样留在库里、之后仍可继续复习，返回值里 `record_kept: true` 表示确实保留了一条本来会被删掉的记录（没有记录 ID 的笔记为 `false`）；要求“只删记录、笔记留着”时加 `--keep-note`：md 不动，找不到这条记录或记录 ID 不属于这篇笔记都直接报错；两个一起写等于什么都不删，会被拒绝。
 - 两个命令都走记录库事务，不要用 `git restore`、手工回退分类文件或直接删 JSON 代替。删除是写操作：成功后才按仓库根目录 `AGENTS.md` 的提交约定提交。
 
-**已掌握记录自动删除**：mastered 记录被抽查时，连续第 3 次 10 分会删掉这条**记录**，笔记 md 保留（之后仍可按笔记路径练习，只是不再有记录可写）。完整口径（连击怎么数、`review-round` 为什么会返回 `note_skipped`、记录没了怎么按笔记路径练习）只在 `skills/practice-learning-records/SKILL.md` 的「删除记录与笔记」与 `references/note-path-entry.md` 维护；这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记还在，并如实说明。
+**已掌握记录自动删除**：mastered 记录被抽查时，连续第 3 次 10 分会删掉这条**记录**，笔记 md 保留（之后仍可用笔记路径打开这个知识点的菜单，只是不再有记录可写）。完整口径（连击怎么数、`review-round` 为什么会返回 `note_skipped`、记录没了怎么按笔记路径打开菜单）只在 `skills/practice-learning-records/SKILL.md` 的「删除记录与笔记」与 `references/note-path-entry.md` 维护；这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记还在，并如实说明。
 
 ## 根据输入选择讲解方式
 

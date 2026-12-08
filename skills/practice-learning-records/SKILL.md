@@ -1,6 +1,6 @@
 ---
 name: practice-learning-records
-description: 从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `learning-record-notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或知识点记录 ID 直接学习那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `learning-record-notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，笔记路径与记录 ID 都跳过菜单、直接对那一个知识点出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。除 review、hi、practice、笔记路径与记录 ID 之外的英文输入（含 hello 等单词）一律由 learn-from-english 讲解，本 Skill 不拦截其它英文触发词。
+description: 从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `learning-record-notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或其知识点记录 ID 找到那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `learning-record-notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 跳过菜单、直接对那一条记录出题，笔记路径跳过初始菜单、只打开该知识点的后续菜单而不出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。除 review、hi、practice、笔记路径与记录 ID 之外的英文输入（含 hello 等单词）一律由 learn-from-english 讲解，本 Skill 不拦截其它英文触发词。
 ---
 
 # 复习英语学习记录
@@ -19,13 +19,14 @@ description: 从规范学习记录中选择到期或低分知识点开展复习�
 | 某个写操作失败，要决定重试还是放弃 | `references/failure-recovery.md` |
 | 用户回复最近菜单里的数字、要按 option `kind` 分派 | `references/menu-dispatch.md` |
 | 一轮练习（`starter-practice` / `practice: true` 的 `follow-up-learning` / 错题聚类练习）计分并只写笔记 | `references/practice-scoring.md` |
-| 用户整条消息只是一条复习笔记的相对路径，或一条知识点记录 ID | `references/note-path-entry.md`（共用步骤）、`references/record-id-entry.md`（记录 ID 的定位差异） |
+| 用户整条消息只是一条复习笔记的相对路径 | `references/note-path-entry.md`（定位知识点、只给菜单） |
+| 用户整条消息只是一条知识点记录 ID | `references/record-id-entry.md`（定位差异，仍照常出题） |
 
 只走普通复习、练习计分、写笔记和给菜单的轮次不读这些文件。
 
 ## 打开复习菜单
 
-收到触发词“你好”或“复习”（中文，去除首尾空白后仅为此二者），或单独的英文单词 review、hi（去除首尾空白后仅为此内容，忽略大小写）时运行下面的初始菜单；消息仅为一条复习笔记相对路径时按「从笔记相对路径学习知识点」直接开始那一轮，不弹初始菜单；消息为单独的英文单词 practice 时按「practice 直接随机出题」直接开始一轮，同样不弹初始菜单：
+收到触发词“你好”或“复习”（中文，去除首尾空白后仅为此二者），或单独的英文单词 review、hi（去除首尾空白后仅为此内容，忽略大小写）时运行下面的初始菜单；消息为单独的英文单词 practice 时按「practice 直接随机出题」直接开始一轮，同样不弹初始菜单（笔记相对路径只打开该知识点的后续菜单，见下一节）：
 
 ```bash
 python3 skills/learn-from-english/scripts/learning_records.py menu --context initial
@@ -50,13 +51,13 @@ python3 skills/learn-from-english/scripts/learning_records.py next-review --path
 3. 用户作答后按「评分与协调记录」评分，把评分、本轮笔记与后续菜单用一次 `review-round` 提交（见「会话效率」），再按「评分后的回复」输出得分行、判定表格与后续菜单；此后与普通复习完全一致。
 4. 返回 `record: null` 时说明当前没有可抽的 `learning` 记录，不编造知识点，改为运行初始菜单。
 
-## 从笔记相对路径学习知识点
+## 从笔记相对路径打开菜单
 
-用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径时，直接以该笔记对应的知识点开一轮学习：不弹初始菜单、不领取 claim、不把这条路径当成文件操作。定位记录、出题、评分与补写占位讲解的步骤见 `references/note-path-entry.md`。
+用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径时，只定位它对应的知识点并展示后续菜单：不弹初始菜单、不出题、不判分、不领取 claim、不写笔记，也不把这条路径当成文件操作。定位 `record_id`、取 `title`、菜单命令与记录缺失时的出口见 `references/note-path-entry.md`。
 
 ## 从知识点记录 ID 学习知识点
 
-用户消息（去掉首尾空白、可带反引号或引号）整条只是一条 `<category>:<key>` 形态的记录 ID（形如 `phrases:not-any-more-in-negative`）时，同样直接对那条记录开一轮学习：不弹初始菜单、不领取 claim、不把它当成查询命令去回答。定位记录、推算它对应的笔记文件、记录缺失时的出口见 `references/record-id-entry.md`，出题、评分、写笔记与补写讲解一律按 `references/note-path-entry.md` 的共用步骤执行。
+用户消息（去掉首尾空白、可带反引号或引号）整条只是一条 `<category>:<key>` 形态的记录 ID（形如 `phrases:not-any-more-in-negative`）时，直接对那条记录开一轮学习：不弹初始菜单、不领取 claim、不把它当成查询命令去回答。定位记录、推算它对应的笔记文件、记录缺失时的出口见 `references/record-id-entry.md`，出题、评分、写笔记与补写讲解按本文件「开展普通复习」「评分与协调记录」「生成本轮学习笔记」执行。
 
 ## 会话效率
 
@@ -242,11 +243,11 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 - `python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"`：只删记录（learning 与 mastered 都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`。用户明确说“删掉这条知识点、但笔记留着”时用它。
 - `python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "learning-record-notes/<category>/<category>-<slug>.md"`：删这篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 一起删记录，是用户说“删掉某篇笔记／某条知识点”时的默认入口。路径必须在 `learning-record-notes/` 下、目录必须在 `categories.json` 的分类里、文件名必须以 `<category>-` 开头；先删 md，md 删不掉就整件事不做并把原因说出来；笔记里的记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`，不要顺着错 ID 删别人的知识点；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。要是用户只想删笔记、把这条记录留在复习库，加 `--keep-record`（`record_kept: true` 表示确实保留了一条）；只想删记录、把笔记留作练习材料，加 `--keep-note`；两个不能一起写。
 
-**已掌握记录自动删除**：mastered 记录被抽查（`complete-review`，含 `review-round` 的 `review` 段）时，脚本自己维护 `mastered_ten_streak`：本次 10 分就 +1，不是 10 分就清零；连击达到 3 次时把记录从 `mastered-learning-records/` 删除——**只删记录，笔记 md 原样保留**（之后仍可按笔记路径练习这个知识点，见 `references/note-path-entry.md`，只是不再有记录可写）。进入 mastered 的那一次 10 分同样计入连击、记作第 1 次，所以正常节奏是入档后再连做 2 轮满分（连续 3 次 10 分）就退出记录库。
+**已掌握记录自动删除**：mastered 记录被抽查（`complete-review`，含 `review-round` 的 `review` 段）时，脚本自己维护 `mastered_ten_streak`：本次 10 分就 +1，不是 10 分就清零；连击达到 3 次时把记录从 `mastered-learning-records/` 删除——**只删记录，笔记 md 原样保留**（之后仍可用笔记路径打开这个知识点的菜单，见 `references/note-path-entry.md`，只是不再有记录可写）。进入 mastered 的那一次 10 分同样计入连击、记作第 1 次，所以正常节奏是入档后再连做 2 轮满分（连续 3 次 10 分）就退出记录库。
 
 - 返回 `deleted: true` 且带 `deleted_record`（`id` / `category` / `key` / `title` / `ten_streak` / `file`）；没有 `note` 字段，笔记不在这一步被改动。
 - `review-round` 已经自动处理：本轮带了 `note` 段时，命中的那次不再按记录口径补区块，返回 `note_skipped: {"reason": "record-auto-deleted", ...}`（没带 `note` 段就不出现该字段）；此时文件原样留着，不要补写笔记、不要重建 `## 讲解`。
-- 记录已删时本轮照常给得分行与判定表格，并在表格后加一句说明：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可按笔记路径练习；后续菜单照常生成。
+- 记录已删时本轮照常给得分行与判定表格，并在表格后加一句说明：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可用笔记路径打开该知识点的菜单；后续菜单照常生成。
 - 笔记 md 保留在原处：不要再删它、不要把它移出 `learning-record-notes/`，也不要因为记录没了就把它当孤儿清理。
 
 ## 评分后的回复
