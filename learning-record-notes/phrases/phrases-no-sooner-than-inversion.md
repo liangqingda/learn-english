@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:20</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:24</td></tr>
 </table>
 
 ## 📘 讲解
@@ -124,35 +124,35 @@
 ## 🎭 看一套围绕「no sooner ... than 相关词汇与搭配」的完整场景对话
 <details>
 <summary>场景对话原文 · 四十份牛肉没进冷库</summary>
-- **Chef Lin**：（掀开冷库门看了一眼，又关上）`No sooner` did we unlock the back door `than` the cold room turned out empty. Forty portions of beef, Mia, and the wedding is at six.
+- **Chef Lin**：(glances into the cold room and shuts it again) `No sooner` did we unlock the back door `than` the cold room turned out empty. Forty portions of beef, Mia, and the wedding is at six.
   - <span class="noteTranslation">林师傅：（掀开冷库门看了一眼，又关上）后门刚一开锁，冷库就是空的。四十份牛肉，米娅，婚宴六点开席。</span>
-- **Mia**：（手里还捏着验货单）I called the supplier at nine. The truck was supposed to be here at ten thirty.
+- **Mia**：(still holding the delivery slip) I called the supplier at nine. The truck was supposed to be here at ten thirty.
   - <span class="noteTranslation">米娅：（手里还捏着验货单）九点我给供货商打过电话，车说好十点半到。</span>
 - **Chef Lin**：It's eleven forty. So either the truck is lost, or nobody over there picked up the phone. Which one do you plan to tell the bride?
   - <span class="noteTranslation">林师傅：现在十一点四十。要么车走丢了，要么那边根本没人接电话。你打算跟新娘说哪一种？</span>
-- **Mia**：Neither.（拨号，把听筒压在一只耳朵上）It's ringing.
+- **Mia**：Neither. (dialing, receiver pressed to one ear) It's ringing.
   - <span class="noteTranslation">米娅：哪种都不说。（拨号，把听筒压在一只耳朵上）在响。</span>
-- **Chef Lin**：（把毛巾往台面上一放）`No sooner` had we signed the contract with them `than` the cheap cuts started coming. I should have seen it.
+- **Chef Lin**：(drops the towel on the counter) `No sooner` had we signed the contract with them `than` the cheap cuts started coming. I should have seen it.
   - <span class="noteTranslation">林师傅：（把毛巾往台面上一放）跟他们合同刚一签，便宜部位肉就开始往这儿送。我早该看出苗头。</span>
-- **Mia**：（对着电话）Yes, this is the Riverside Bistro. Where is our order?（停顿）Nobody told me you changed drivers.
+- **Mia**：(on the phone) Yes, this is the Riverside Bistro. Where is our order? (pauses) Nobody told me you changed drivers.
   - <span class="noteTranslation">米娅：（对着电话）对，这里是河畔小馆。我们的货呢？（停顿）没人跟我说你们换了司机。</span>
-- **Chef Lin**：A new driver. Of course.（用毛巾擦手）And our beef is in his van somewhere on the ring road.
+- **Chef Lin**：A new driver. Of course. (wiping his hands on the towel) And our beef is in his van somewhere on the ring road.
   - <span class="noteTranslation">林师傅：新司机。当然。（用毛巾擦手）我们的牛肉就在他车上，堵在环路上哪个角落。</span>
-- **Mia**：（挂断，把手机扣在台面上）He took the wrong exit. He says twenty minutes.
+- **Mia**：(hangs up and sets the phone face-down on the counter) He took the wrong exit. He says twenty minutes.
   - <span class="noteTranslation">米娅：（挂断，把手机扣在台面上）他下错出口了。他说二十分钟到。</span>
-- **Chef Lin**：Twenty minutes means no time to rest the meat.（指了一下灶台）`No sooner` will it come through that door `than` it has to hit the pan, and it will be tough as shoe leather.
+- **Chef Lin**：Twenty minutes means no time to rest the meat. (nods toward the stove) `No sooner` will it come through that door `than` it has to hit the pan, and it will be tough as shoe leather.
   - <span class="noteTranslation">林师傅：二十分钟就意味着肉没时间醒。（指了一下灶台）它刚从那扇门进来，就得下锅，那肉老得像鞋底皮。</span>
-- **Mia**：（声音低下去）You think I should have asked for the driver's name.
+- **Mia**：(her voice dropping) You think I should have asked for the driver's name.
   - <span class="noteTranslation">米娅：（声音低下去）你是觉得我该问司机的名字。</span>
-- **Chef Lin**：I think when a supplier swaps a driver, somebody on our side is supposed to hear about it.（停了停）That somebody is you.
+- **Chef Lin**：I think when a supplier swaps a driver, somebody on our side is supposed to hear about it. (pauses) That somebody is you.
   - <span class="noteTranslation">林师傅：我是觉得，供货商换司机的时候，我们这边得有人知道。（停了停）那个人就是你。</span>
-- **Mia**：（点头）Fine. That's on me. I'll call the butcher on the corner — he owes us a favour.
+- **Mia**：(nods) Fine. That's on me. I'll call the butcher on the corner — he owes us a favour.
   - <span class="noteTranslation">米娅：（点头）行，这账算我头上。我去打街角那家肉铺的电话——他欠我们一个人情。</span>
-- **Chef Lin**：（把座机往她那边推）Do it. And from Monday, you confirm the driver's name, not just the time.
+- **Chef Lin**：(pushes the landline toward her) Do it. And from Monday, you confirm the driver's name, not just the time.
   - <span class="noteTranslation">林师傅：（把座机往她那边推）打。还有，从周一起，你要确认司机叫什么，不光确认几点到。</span>
-- **Mia**：（已经按下号码）`No sooner` said `than` done.
+- **Mia**：(already pressing the number) `No sooner` said `than` done.
   - <span class="noteTranslation">米娅：（已经按下号码）说办就办。</span>
-- **Chef Lin**：（转身去开火）Good. Now find me a pan that fits forty portions.
+- **Chef Lin**：(turns back to the stove) Good. Now find me a pan that fits forty portions.
   - <span class="noteTranslation">林师傅：（转身去开火）好。现在给我找一口装得下四十份的锅。</span>
 </details>
 

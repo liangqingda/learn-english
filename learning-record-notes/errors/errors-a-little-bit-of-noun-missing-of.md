@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 07:51</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:25</td></tr>
 </table>
 
 ## 📘 讲解
@@ -47,7 +47,7 @@
 <details>
 <summary>场景对话原文 · 厨房里的那勺盐</summary>
 
-- **Ryan**：（把汤勺搁在灶台边）Chloe, before you touch that pot — the soup is already done.
+- **Ryan**：(sets the ladle down beside the stove) Chloe, before you touch that pot — the soup is already done.
   - <span class="noteTranslation">瑞恩：（把汤勺搁在灶台边）克洛伊，你手先别碰那锅汤，汤已经做好了。</span>
 - **Chloe**：I'm not going to ruin it. It just needs `a little bit of salt`, that's all.
   - <span class="noteTranslation">克洛伊：我又不会给你搞砸。就是得再加一点点盐，就这样。</span>
@@ -57,19 +57,19 @@
   - <span class="noteTranslation">克洛伊：那是两周前的事了，还是另一锅。你就老翻这个。</span>
 - **Ryan**：Because you never taste first. You go straight for the salt jar.
   - <span class="noteTranslation">瑞恩：因为你从来不先尝，直接就去够盐罐。</span>
-- **Chloe**：（舀一勺吹了吹，尝了一口）Okay — it's close, but it's still flat. Something's missing.
+- **Chloe**：(spoons a little, blows on it, tastes) Okay — it's close, but it's still flat. Something's missing.
   - <span class="noteTranslation">克洛伊：（舀一勺吹了吹，尝了一口）行吧，味道挺近了，可还是没劲儿。差那么一点东西。</span>
 - **Ryan**：Missing what? Say it out loud, so I know how much you're planning to add.
   - <span class="noteTranslation">瑞恩：差什么？你直接说出来，我才知道你到底打算加多少。</span>
 - **Chloe**：Fine — one pinch. I'll put it in the spoon first, and you can watch me.
   - <span class="noteTranslation">克洛伊：好，一撮。我先放勺子里，你盯着我放。</span>
-- **Ryan**：（叹气）Go on then. Put `a little bit of it` in, and let me taste before you touch anything else.
+- **Ryan**：(sighs) Go on then. Put `a little bit of it` in, and let me taste before you touch anything else.
   - <span class="noteTranslation">瑞恩：（叹气）那你放吧。就放一点点进去，别的先别动，我得先尝。</span>
-- **Chloe**：（撒进去，搅了搅）See? That's already better. Maybe just `a little bit more`.
+- **Chloe**：(sprinkles it in and stirs) See? That's already better. Maybe just `a little bit more`.
   - <span class="noteTranslation">克洛伊：（撒进去，搅了搅）看吧？这就好多了。也许再来一点点就行。</span>
 - **Ryan**：No — taste it yourself first. This is exactly where it went wrong last time.
   - <span class="noteTranslation">瑞恩：不行，你自己先尝。上次就是栽在这一步。</span>
-- **Chloe**：（尝了一口，把盐罐推到台面那头）Okay, you're right. It's enough. I'm done with the salt.
+- **Chloe**：(tastes a bite, pushes the salt jar to the far end of the counter) Okay, you're right. It's enough. I'm done with the salt.
   - <span class="noteTranslation">克洛伊：（尝了一口，把盐罐推到台面那头）行，你说得对，够了。我不再碰盐了。</span>
 - **Ryan**：Thank you. Now set the table before Dad gets home and starts asking where dinner is.
   - <span class="noteTranslation">瑞恩：谢谢。现在去把桌子摆上，趁爸还没回来，不然他一进门就问晚饭在哪。</span>
