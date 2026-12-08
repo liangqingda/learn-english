@@ -295,7 +295,7 @@ def _knowledge_point_options(
             _option(
                 "pinned-review",
                 "▶️",
-                f"重新复习「{target}」这一条知识点",
+                f"复习「{target}」这一条知识点",
                 "popular",
                 append_count=False,
                 kind="pinned-review",

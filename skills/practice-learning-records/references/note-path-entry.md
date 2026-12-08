@@ -23,7 +23,7 @@
    python3 skills/learn-from-english/scripts/learning_records.py menu --context review-complete --focus "<title>" --pinned-record "<record_id>"
    ```
 
-   这一份菜单只装该知识点自己的动作：重做这一条知识点、5 个跟进方向、场景对话、小故事；复习库级别的入口
+   这一份菜单只装该知识点自己的动作：复习这一条知识点、5 个跟进方向、场景对话、小故事；复习库级别的入口
    为什么不在这里，见仓库根目录 `AGENTS.md` 的英语学习菜单一节。脚本已按这个范围生成，不要自己补回。
    记录已不在库中时改用下一节的命令。
    不加 `--has-answer-errors`（本轮没有任何作答），也不加 `--current-exercise-explained`。
