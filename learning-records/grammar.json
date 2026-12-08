@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 341,
+  "revision": 342,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -116,6 +116,54 @@
       ],
       "first_learned_at": "2026-11-18T20:15:43+08:00",
       "last_learned_at": "2026-11-18T20:15:43+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:as-soon-as-clause-past-tense": {
+      "id": "grammar:as-soon-as-clause-past-tense",
+      "category": "grammar",
+      "key": "as-soon-as-clause-past-tense",
+      "status": "learning",
+      "title": "as soon as 从句要与主句一起用一般过去时",
+      "explanation": "主句说过去的事时，as soon as 引导的时间从句也要用一般过去时，动词不能留原形；中文的“一听到”对应 heard，不是 hear。",
+      "source": "He called me as soon as he hear the message.",
+      "example": "He called me as soon as he heard the news.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:17:06+08:00",
+      "last_learned_at": "2026-12-08T17:17:06+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:at-once-adverb-not-conjunction": {
+      "id": "grammar:at-once-adverb-not-conjunction",
+      "category": "grammar",
+      "key": "at-once-adverb-not-conjunction",
+      "status": "learning",
+      "title": "at once 是副词短语，不能当连词引导从句",
+      "explanation": "at once 意为“立刻”，只能作状语，不能把一个从句连到主句上。要连接“刚一……就……”的两个动作，用 the minute / the moment / as soon as 这类真正的连词；想保留 at once 就得把两句分开写。",
+      "source": "At once I saw her face at the door, I knew something had gone wrong.",
+      "example": "The minute I saw her face at the door, I knew something had gone wrong.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:17:06+08:00",
+      "last_learned_at": "2026-12-08T17:17:06+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

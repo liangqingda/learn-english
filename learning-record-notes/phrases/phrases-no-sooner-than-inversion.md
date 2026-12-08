@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:10</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:17</td></tr>
 </table>
 
 ## 📘 讲解
@@ -115,6 +115,11 @@
 - 固定说法 `No sooner said than done` 表示“说到就做、说干就干”，用于答应别人之后立即行动，不做字面翻译
   - "Could you grab me a coffee?" "Done already — here you go."（“能帮我拿杯咖啡吗？”“已经好了，给你。”）
 - 语域：`no sooner ... than` 与倒装式 `hardly ... when` 多见于书面叙事、新闻与故事；日常口语更常说 `as soon as`、`the moment`、`right after`
+
+复习历史：
+<!-- practice-index -->
+- [2026-12-08 17:17 · 复习](#practice-2026-12-08-1717-6da82f53)
+<!-- /practice-index -->
 
 # 🗓 2026-12-08 16:59 · 复习
 
@@ -381,5 +386,216 @@
 - **举一反三**：
   - The alarms went off at once.（所有警报同时响了）
   - We all stood up at the same time.（我们同时站了起来）
+
+</details>
+
+## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配 <a id="practice-2026-12-08-1717-6da82f53"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-08 17:17</td></tr>
+<tr><td>本轮得分</td><td>6 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 2 处错误（另有 1 题未作答）</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：____ had the announcement ended when the questions started pouring in.
+- A. Hardly
+- B. No sooner
+- C. As soon as
+- D. Immediately
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`hardly ... when ...` 的倒装与连词
+- **规则与机制**：
+  - `hardly` 是否定性副词，置首时主句部分倒装：`hardly + had + 主语 + 过去分词 + when + 从句`
+  - 连词固定为 `when`，与 `no sooner ... than` 的 `than` 不能互换
+  - `as soon as` 与 `immediately` 都不能摆在 had 前面构成这种倒装
+- **英语的表达逻辑**：
+  - 英语把“几乎来不及”压缩成一个置首的否定副词，倒装是配合它的语序标记
+- **举一反三**：
+  - Hardly had she opened the door when the phone rang.（她刚一开门，电话就响了）
+  - Scarcely had the meeting begun when the lights went out.（会议刚开始，灯就灭了）
+
+</details>
+
+### 2. 填空
+
+**题目**：The train had ____ (pull) out of the station before he reached the platform.
+
+**我的答案**：pulled
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`pull out` 的搭配与过去分词形式
+- **规则与机制**：
+  - 列车出站是 `pull out of + 地点`，进站是 `pull in`，靠 out / in 区分方向
+  - `had` 后面接过去分词，`pull` 的过去分词是 `pulled`
+- **英语的表达逻辑**：
+  - 英语用同一个小品词给同一个动词换方向，动词本身不变形，方向全由 out / in 承担
+- **举一反三**：
+  - The train pulled in five minutes late.（火车晚点五分钟进站）
+  - The bus pulled out before I found my seat.（我还没找到座位，车就开走了）
+
+</details>
+
+### 3. 单项选择
+
+**题目**：____ I saw her face at the door, I knew something had gone wrong.
+- A. The minute
+- B. Minute
+- C. At once
+- D. No sooner
+
+**我的答案**：C
+
+**判定**：❌ 错误
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：时间名词 `the minute` 作连词
+- **规则与机制**：
+  - `the minute`、`the moment`、`the instant` 可以直接引导时间从句，后面接完整句子
+  - 这类结构不倒装，主句与从句都用一般过去时
+  - 光秃秃的 `minute` 没有限定词，不能这样用
+- **英语的表达逻辑**：
+  - 英语把“那一分钟”整个名词短语当作连接词，用名词本身表达“就在那一刻”
+- **举一反三**：
+  - The minute the bell rang, the pupils stood up.（铃一响，学生就站起来了）
+  - The instant he saw the bill, he reached for his wallet.（他一看到账单就去掏钱包）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：`at once` 的词性与连接功能
+- **为什么错**：
+  - `at once` 是副词短语“立刻”，只能作状语，不能引导从句
+  - 要连接两个动作，得用 `the minute`、`as soon as` 这类连词，或者写成两个句子再用 and 带 `at once`
+- **英语的表达逻辑**：
+  - 能放在句首不等于能当连词，英语的连接词是一小类封闭词，副词短语进不去
+- **正确表达**：The minute I saw her face at the door, I knew something had gone wrong.
+- **举一反三**：
+  - The moment the lights went down, the audience fell silent.（灯一暗，观众就安静了）
+  - As soon as the results came out, she called home.（成绩一出来，她就给家里打了电话）
+
+</details>
+
+### 4. 翻译
+
+**题目**：他一听到消息就给我打了电话。
+
+**我的答案**：He called me as soon as he hear the message.
+
+**判定**：⚠️ 部分正确（连词选对，从句时态没跟上）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：用 `as soon as` 或 `the moment` 表达“一……就……”，并保持两句时态一致
+- **规则与机制**：
+  - `as soon as` 引导时间从句，主句与从句说的是同一段过去，两边都用一般过去时
+  - 中文的“一听到”对应 `heard`，不能留原形 `hear`
+  - 消息写成 `the news` 或 `the message` 都不影响结构
+- **英语的表达逻辑**：
+  - 中文靠“一……就……”标时间关系，英语靠连词加时态，时态必须跟着主句落在过去
+- **举一反三**：
+  - He called me the moment he heard the news.（他一听到消息就给我打了电话）
+  - As soon as the film ended, everyone headed for the exit.（电影一结束，大家就往外走）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：时间从句里的时态一致
+- **为什么错**：
+  - 主句 `called` 是过去时，`as soon as` 从句的 `hear` 却留了原形，前后时态断开
+  - 从句要写 `heard`，与主句一起落在过去
+- **英语的表达逻辑**：
+  - 英语的时态是整句层面的要求，从句不会因为“刚刚发生”就退回原形
+- **正确表达**：He called me as soon as he heard the news.
+- **举一反三**：
+  - She left as soon as she heard the news.（她一听到消息就走了）
+  - As soon as I saw the message, I replied.（我一看到消息就回了）
+
+</details>
+
+### 5. 语境判断
+
+**题目**：选出最适合使用 No sooner said than done 的场合
+- A. 同事随口说想喝咖啡，你两分钟后把咖啡放到他桌上
+- B. 答应了同事带咖啡，却拖到下周才带来
+- C. 你在会上宣布一项要三个月才能干完的活
+- D. 朋友请你帮忙搬家，你说自己实在去不了
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`No sooner said than done` 的语用
+- **规则与机制**：
+  - 这句话用于“说了就办、马上就办成”，说话时事情已经办完或正在立刻办
+  - 它不用于拖延、不用于宣布长期任务、也不用于拒绝
+- **英语的表达逻辑**：
+  - 英语习语常把“说”与“做”压进一个比较结构，用 `than` 表示两者之间几乎没有间隔
+- **举一反三**：
+  - "Could you pass me the salt?" "No sooner said than done."（“把盐递给我好吗？”“马上就办。”）
+  - He asked for a chair, and one appeared at once — no sooner said than done.（他要一把椅子，椅子立刻就到了）
+
+</details>
+
+### 6. 造句
+
+**题目**：用 in a matter of minutes 或 within seconds 写一句话，表达下面场景：演出票刚一开售就被抢光了。
+
+**我的答案**：不会
+
+**判定**：⚠️ 未作答
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`sell out` 与极短时间短语的搭配
+- **规则与机制**：
+  - 票、库存卖完用 `sell out`，主语是票本身，不带宾语
+  - 表示“在极短时间内”用 `in a matter of + 时间` 或 `within + 时间`，介词固定
+  - 两个成分可以同时出现：`The tickets sold out within seconds.`
+- **英语的表达逻辑**：
+  - 英语用“容器式”介词把一段时间包起来，强调事件在这段区间内完成，而不是强调持续多久
+- **举一反三**：
+  - The tickets sold out within seconds.（票几秒钟就卖光了）
+  - The whole stock was gone in a matter of minutes.（整批库存在几分钟内就没了）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：用 `sell out` 加时间短语写完整句
+- **为什么答不出**：
+  - 卡在“抢光”该用哪个动词：`sell out` 是不及物搭配，主语必须是被卖的票
+  - 也卡在时间短语的介词上：`in a matter of minutes`、`within seconds` 都是固定搭配，不能换 `at` 或 `after`
+- **英语的表达逻辑**：
+  - 先定主语（票），再选不及物搭配 `sell out`，最后用 `in` 或 `within` 把时间装进去，三步各管一段结构
+- **正确表达**：The tickets sold out within seconds.
+- **举一反三**：
+  - The tickets sold out in a matter of minutes.（票几分钟就卖光了）
+  - The first batch sold out on the day it went on sale.（第一批开售当天就卖光了）
 
 </details>
