@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:58</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 18:12</td></tr>
 </table>
 
 ## 📘 讲解
@@ -123,7 +123,7 @@
 
 ## 🎭 看一套围绕「no sooner ... than 相关词汇与搭配」的完整场景对话
 <details>
-<summary>场景对话原文 · 四十份牛肉没进冷库</summary>
+<summary>场景对话原文 1 · 四十份牛肉没进冷库</summary>
 - **Chef Lin**：`No sooner` did we unlock the back door `than` the cold room turned out empty. Forty portions of beef, Mia, and the wedding is at six.
   - <span class="noteTranslation">林师傅：（掀开冷库门看了一眼，又关上）后门刚一开锁，冷库就是空的。四十份牛肉，米娅，婚宴六点开席。</span>
 - **Mia**：I called the supplier at nine. The truck was supposed to be here at ten thirty.
@@ -154,6 +154,40 @@
   - <span class="noteTranslation">米娅：（已经按下号码）说办就办。</span>
 - **Chef Lin**：Good. Now find me a pan that fits forty portions.
   - <span class="noteTranslation">林师傅：（转身去开火）好。现在给我找一口装得下四十份的锅。</span>
+</details>
+
+<details>
+<summary>场景对话原文 2 · 沙发下不了五楼</summary>
+- **Dana**：（把最后一箱书顶到门口，直起腰喘气）`No sooner` did the lift give out `than` the movers stopped answering their phone. It's twenty past one, Kevin, and the new girl moves in at three.
+  - <span class="noteTranslation">戴娜：（把最后一箱书顶到门口，直起腰喘气）电梯刚坏，搬家的人就不接电话了。现在一点二十，凯文，新房客三点就搬进来。</span>
+- **Kevin**：（从窗口往下看）The van's still not down there. I told them ten — I've been hauling boxes since eight.
+  - <span class="noteTranslation">凯文：（从窗口往下看）楼下车还没来。我跟他们说的是十点——我从八点就开始往下搬箱子了。</span>
+- **Dana**：Five flights, every box. And the repairman says Thursday at the earliest.
+  - <span class="noteTranslation">戴娜：五层楼，每一箱。修电梯的说最早周四。</span>
+- **Kevin**：（把箱子放下）Then we carry. But not the sofa — that thing is not going down those stairs.
+  - <span class="noteTranslation">凯文：（把箱子放下）那就搬。但沙发不行——那玩意儿下不了楼梯。</span>
+- **Dana**：The sofa goes with you. I wrote it in August: the room comes empty.
+  - <span class="noteTranslation">戴娜：沙发跟你一起走。我八月就写清楚了：房间要腾空。</span>
+- **Kevin**：I paid two hundred for it. I'm not leaving it on the pavement.
+  - <span class="noteTranslation">凯文：我花两百买的。我不会把它扔在人行道上。</span>
+- **Dana**：`No sooner` had I promised the new girl an empty room `than` you started measuring that sofa. You knew it wouldn't fit.
+  - <span class="noteTranslation">戴娜：我刚跟新房客保证房间是空的，你就开始量那张沙发。你早知道它进不了楼道。</span>
+- **Kevin**：（揉了揉脖子）I measured it because the stairwell door is narrow. I was looking for a way, not hiding it.
+  - <span class="noteTranslation">凯文：（揉了揉脖子）我量是因为楼道门窄。我是在找办法，不是在瞒你。</span>
+- **Dana**：And?（抱着手臂靠在门框上）
+  - <span class="noteTranslation">戴娜：那找到了吗？（抱着手臂靠在门框上）</span>
+- **Kevin**：There isn't one. Unless the window frame comes out.
+  - <span class="noteTranslation">凯文：没有。除非把窗框拆了。</span>
+- **Dana**：（笑了一声，不是好笑）Take the window frame out. That's a hundred and fifty, and it comes out of my deposit.
+  - <span class="noteTranslation">戴娜：（笑了一声，不是好笑）拆窗框。一百五，从我的押金里扣。</span>
+- **Kevin**：（安静了几秒）The guy downstairs said he'd buy it. Fifty, cash, today.
+  - <span class="noteTranslation">凯文：（安静了几秒）楼下那位说他想买。五十，现金，今天。</span>
+- **Dana**：Then call him before the van gets here, because the driver won't wait.（把手机塞给他）And from now on, you measure first, pay after.
+  - <span class="noteTranslation">戴娜：那就在车来之前给他打电话，司机不会等。（把手机塞给他）还有，以后先量尺寸，再付钱。</span>
+- **Kevin**：（已经按下号码）`No sooner` said `than` done — that's not how sofas work. Give me two minutes.
+  - <span class="noteTranslation">凯文：（已经按下号码）说办就办——沙发可不吃这套。给我两分钟。</span>
+- **Dana**：（搬起一箱书往门口走）Two minutes. After that I'm dragging it down the stairs myself.
+  - <span class="noteTranslation">戴娜：（搬起一箱书往门口走）两分钟。过了两分钟我自己把它拖下去。</span>
 </details>
 
 # 🗓 2026-12-08 16:59 · 复习
