@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 18:12</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 18:13</td></tr>
 </table>
 
 ## 📘 讲解
@@ -188,6 +188,37 @@
   - <span class="noteTranslation">凯文：（已经按下号码）说办就办——沙发可不吃这套。给我两分钟。</span>
 - **Dana**：（搬起一箱书往门口走）Two minutes. After that I'm dragging it down the stairs myself.
   - <span class="noteTranslation">戴娜：（搬起一箱书往门口走）两分钟。过了两分钟我自己把它拖下去。</span>
+</details>
+
+## 📖 读一个围绕「no sooner ... than 部分倒装」的小故事
+<details>
+<summary>故事原文 · 最后二十碗面</summary>
+On the last morning of Lucky Noodle, the gas burner died at six forty, twenty minutes before the dough was ready. Lin had promised the nursing home twenty bowls by noon, the same promise he had kept every winter for eleven years. His son Wei was already pulling the counter apart for the renovation that started on Monday. In the cold room there was half a bag of flour, one crate of eggs, and nothing else. The handwritten order hung on the fridge door: twenty lines in a nurse's careful hand.
+
+<p class="noteTranslation">幸运面馆最后一个营业日的早上，燃气灶在六点四十熄了火，比面团备好还早二十分钟。林师傅答应过养老院中午前送二十碗面，这个承诺他连着十一个冬天没断过。儿子小伟已经在拆柜台，装修队周一就进场。冷柜里只剩半袋面粉、一筐鸡蛋，别的什么都没有。那张手写的订单贴在冰箱门上：二十行字，是护士一笔一画写的。</p>
+
+He called the repair shop at seven. `No sooner` had he put the phone down `than` it rang again — the same shop, pushing his visit to four in the afternoon. Four o'clock was two hours after the bowls were supposed to arrive. Wei wiped his hands and said the honest thing: call the nursing home and cut the order to ten. Lin looked at the fridge door and did not answer.
+
+<p class="noteTranslation">七点他给维修店打了电话。电话刚放下又响起来——还是那家店，把他上门的时间推到了下午四点。四点是二十碗面该送到之后两个小时。小伟擦了擦手，说了句实在话：给养老院打电话，把订单砍到十碗。林师傅看着冰箱门，没吭声。</p>
+
+At nine he tried the second burner anyway. `No sooner` did the first handful of noodles hit the water `than` the flame coughed, flared, and dropped to a blue whisper. He lifted the pot off, but half of it had already gone soft. That was one bowl lost, then two more when the colander slipped. The nurse rang at ten to ask whether the van was still coming, and Lin heard himself promise noon again.
+
+<p class="noteTranslation">九点他还是试了第二个灶眼。第一把面刚下水，火苗就咳了一声，窜了一下，缩成一小簇蓝。他把锅端下来，可已经有一半泡软了。先是一碗没了，接着漏勺一滑，又少了两碗。十点护士打来问车还来不来，林师傅听见自己又答应了一遍中午。</p>
+
+The turn came from next door. Old Tang, who ran the barbecue stall in the alley, rolled his spare gas cylinder through the back door without being asked, and his nephew carried the hose. `No sooner` had the cylinder been hooked up `than` the water came back to a rolling boil, and Lin's hands remembered the work. They cooked in three pots at once, Wei counting bowls out loud, Tang's nephew running them to the van in a laundry basket lined with a towel.
+
+<p class="noteTranslation">转机来自隔壁。巷子里摆烧烤摊的老唐没等人开口，就把备用的煤气罐从后门推了进来，他侄子扛着管子。罐子刚接好，水就重新翻开了花，林师傅的手也记起了这活儿怎么干。三口锅一起煮，小伟大声数碗，老唐的侄子用垫了毛巾的洗衣篮一趟趟往车上送。</p>
+
+Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for them at the gate. The renovation started on Monday as planned, and the old burner went out with the rubble. Wei had already ordered a new one, but Lin hung the burned-out pot on the wall above the new counter, and when Wei asked why, Lin said the kitchen owed the alley a favour. Then he added that the first bowl from the new shop would go to Tang, free of charge. “`No sooner` said `than` done,” Wei said, and went out to buy a second gas cylinder before the shop had even reopened.
+
+<p class="noteTranslation">二十碗面在十一点五十二分送到，还冒着热气，护士长在门口签了字。周一装修照计划开工，那只旧灶跟着建筑垃圾一起清走了。小伟早就订了新灶，可林师傅把烧坏的锅挂在新柜台上方的墙上；小伟问为什么，他说这间厨房欠巷子一个人情。又说新店开张第一碗面给老唐，不收钱。“说办就办。”小伟说完就出门去买第二个煤气罐——店还没重新开门。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 第二段「电话刚放下又响起来」 | 刚报修就被推后，一句里说清倒霉的巧合 | as soon as 也能交代先后，但 no sooner ... than 把「紧接着就出岔子」的意外感顶到句首，读起来带抱怨；过去完成时 had put 又保住「先挂电话、后接到电话」的时间线 |
+| 第三段「第一把面刚下水」 | 第二次尝试还是失败，坏运气连着来 | 换成 hardly ... when 意思接近，但 hardly 更书面；这里用一般过去时 did ... than，因为两个动作几乎同时发生，没有「更早」那一层 |
+| 第四段「罐子刚接好」 | 转折点：邻居的煤气罐一到，锅立刻开了 | 被动 had been hooked up 让「谁接的」退到后面，「刚接好就沸腾」成为句子重心；用 the moment 能说通，但少了「刚好赶上」的紧迫感 |
+| 第五段儿子那句「说办就办」 | 答应马上动手，带点自家人的玩笑口气 | 这是固定习语，硬改回 no sooner had ... than 的从句结构，反而丢掉「说办就办」这层现成说法 |
 </details>
 
 # 🗓 2026-12-08 16:59 · 复习
