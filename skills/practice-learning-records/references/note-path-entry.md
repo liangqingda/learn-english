@@ -24,7 +24,7 @@
    ```
 
    不加 `--has-answer-errors`（本轮没有任何作答），也不加 `--current-exercise-explained`。
-   严格按返回的 `options` 顺序、`label` 原文和 `group` 展示，不自行增加、删除、改名、重排或估算数量；编号规则与 SKILL.md「打开复习菜单」一致。
+   严格按返回的 `options` 顺序与 `label` 原文平铺展示（这条入口不显示 `Popular Menus` / `Other Menus` 分组标题，编号与 emoji 规则见仓库根目录 `AGENTS.md` 的英语学习菜单一节），不自行增加、删除、改名、重排或估算数量。
 4. 回复只给两样东西：一行标题点明知识点（用第 2 步取到的 `title`），紧跟第 3 步生成的菜单。不列笔记路径、
    `record_id`、分类状态、复习次数这类表格，也不单独声明“本轮没有出题、没有计分”——菜单里没有题面已经说明了这一点；
    同理不要泄露任何题面或答案方向。菜单项被选中后按「处理数字选择」正常分派（`continue-review`、`follow-up-learning`、
