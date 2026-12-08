@@ -2297,6 +2297,59 @@ def advisories(path: Path) -> list[dict]:
                         ),
                     }
                 )
+    notes.extend(summary_only_sections(text))
+    return notes
+
+
+def summary_only_sections(text: str) -> list[dict]:
+    """文件级讲解型小节只剩 `**讲解要点**` 时给出体检项：摘要顶替了正文。
+
+    校验器看不到聊天，无法知道这一轮展示了几块正文，只能判断一个代理事实：摘要之前有没有
+    正文块。骨架小节（纯习题、没有要点）、`## 讲解`、场景对话与小故事三类不参与；日期区块里
+    带锚点的习题小节也不参与。历史笔记里的存量写法只报告、不升级成 issue，否则没补正文的旧
+    笔记会一直卡住 `ok`，而正文内容已经无法据实重建。
+    """
+    sections: list[tuple[str, list[str]]] = []
+    title: str | None = None
+    body: list[str] = []
+    for line in text.split("\n"):
+        if line.startswith("## "):
+            if title is not None:
+                sections.append((title, body))
+            title, body = line, []
+        elif title is not None:
+            body.append(line)
+    if title is not None:
+        sections.append((title, body))
+
+    notes: list[dict] = []
+    for raw_title, body in sections:
+        if INLINE_ANCHOR_RE.search(raw_title):
+            continue
+        name = heading_title(raw_title.rstrip())
+        if name in {"讲解", "基础信息", "本轮习题"}:
+            continue
+        display = heading_without_anchor(raw_title)
+        if "场景对话" in name or "小故事" in name:
+            continue
+        if "**讲解要点**" not in "\n".join(body):
+            continue
+        summary_at = next(k for k, l in enumerate(body) if "**讲解要点**" in l)
+        before = body[:summary_at]
+        if any(line.strip() for line in before):
+            continue
+        notes.append(
+            {
+                "section": display,
+                "metric": "讲解正文块",
+                "value": 0,
+                "message": (
+                    f"`{display}` 的 `**讲解要点**` 之前没有任何正文块：这一节可能是摘要顶替正文。"
+                    "聊天里展示过表格 / 清单 / 正误对照时，先把正文补齐再留摘要；"
+                    "本轮只出题、确实没有讲解正文时，这条不算错，可忽略"
+                ),
+            }
+        )
     return notes
 
 
@@ -2815,8 +2868,8 @@ def main(argv: list[str]) -> int:
     if report["advisories"]:
         report["advisory_count"] = len(report["advisories"])
         report["advisory_note"] = (
-            "advisories 是长度与节奏的体检报告：参考区间不是门槛，落在区间外不影响 ok，"
-            "但要在回复里说明这一段为什么更短或更长"
+            "advisories 是体检报告（篇幅、节奏与正文块数）：参考区间与块数提示都不是门槛，"
+            "落在区间外或多出一条「摘要顶替正文」提示都不影响 ok，但要在回复里说明原因"
         )
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ok"] else 1

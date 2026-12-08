@@ -1404,6 +1404,40 @@ class NoteContentValidationTest(unittest.TestCase):
             self.assertEqual(report["missing_notes"]["records"], ["errors:out-east"])
             self.assertEqual(report["missing_notes"]["by_category"], {"errors": 1})
 
+    def test_summary_only_section_is_reported_without_failing(self) -> None:
+        """只剩 `**讲解要点**` 的小节：ok 不变，但体检报告要指出摘要顶替了正文。"""
+        section = (
+            "\n## 📚 扩展「out west」相关词汇和搭配\n\n"
+            "💡 **讲解要点**：\n"
+            "- 一条要点\n"
+            "  - She headed out west.（她往西边出发。）\n"
+        )
+        text = with_file_level_section(note_text(), section)
+        self.assertEqual(self.check(text), [])
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "errors-out-west.md"
+            path.write_text(apply_practice_index(text), encoding="utf-8")
+            items = check_note.advisories(path)
+        body_items = [item for item in items if item["metric"] == "讲解正文块"]
+        self.assertEqual(len(body_items), 1)
+        self.assertIn("摘要顶替正文", body_items[0]["message"])
+
+    def test_body_before_summary_is_not_reported(self) -> None:
+        """摘要前面有正文块时不报这条体检项：正文先落、摘要后抽才是目标形状。"""
+        section = (
+            "\n## 📚 扩展「out west」相关词汇和搭配\n\n"
+            "| 表达 | 语域 |\n|---|---|\n| out west | 中性 |\n\n"
+            "💡 **讲解要点**：\n"
+            "- 一条要点\n"
+            "  - She headed out west.（她往西边出发。）\n"
+        )
+        text = with_file_level_section(note_text(), section)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "errors-out-west.md"
+            path.write_text(apply_practice_index(text), encoding="utf-8")
+            metrics = [item["metric"] for item in check_note.advisories(path)]
+            self.assertNotIn("讲解正文块", metrics)
+
     def test_length_metrics_are_advisories_never_issues(self) -> None:
         """句数、词数、段数只进 advisories：短小但完整的故事不该被判成 invalid。"""
         import io
