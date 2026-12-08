@@ -1,5 +1,5 @@
 {
-  "contractVersion": 3,
+  "contractVersion": 4,
   "python": "python3",
   "skillsDir": "skills",
   "notesDir": "learning-record-notes",
@@ -9,19 +9,33 @@
   "commands": {
     "writeNote": {
       "script": "skills/take-english-study-notes/scripts/note.py",
-      "args": ["write"]
+      "args": [
+        "write"
+      ]
     },
     "deleteNote": {
       "script": "skills/learn-from-english/scripts/learning_records.py",
-      "args": ["delete-note"]
+      "args": [
+        "delete-note"
+      ]
     },
     "deleteRecord": {
       "script": "skills/learn-from-english/scripts/learning_records.py",
-      "args": ["delete-record"]
+      "args": [
+        "delete-record"
+      ]
     },
     "masterNote": {
       "script": "skills/take-english-study-notes/scripts/note.py",
-      "args": ["master"]
+      "args": [
+        "master"
+      ]
+    },
+    "restoreNote": {
+      "script": "skills/take-english-study-notes/scripts/note.py",
+      "args": [
+        "restore"
+      ]
     }
   }
 }

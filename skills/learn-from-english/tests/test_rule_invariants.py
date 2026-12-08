@@ -573,7 +573,7 @@ class RepoContractTest(unittest.TestCase):
 
     def test_version_and_skeleton(self) -> None:
         contract = self.contract()
-        self.assertEqual(contract["contractVersion"], 3)
+        self.assertEqual(contract["contractVersion"], 4)
         self.assertEqual(contract["python"], "python3")
         self.assertEqual(contract["skillsDir"], "skills")
         self.assertEqual(contract["notesDir"], "learning-record-notes")
@@ -598,12 +598,14 @@ class RepoContractTest(unittest.TestCase):
         delete_command = commands["deleteNote"]
         delete_record_command = commands["deleteRecord"]
         master_command = commands["masterNote"]
+        restore_command = commands["restoreNote"]
 
         for command in (
             write_command,
             delete_command,
             delete_record_command,
             master_command,
+            restore_command,
         ):
             self.assertTrue(
                 (REPO_ROOT / command["script"]).is_file(), command["script"]
@@ -613,6 +615,7 @@ class RepoContractTest(unittest.TestCase):
         note_commands = set(note.build_parser()._subparsers._group_actions[0].choices)
         self.assertIn(write_command["args"][0], note_commands)
         self.assertIn(master_command["args"][0], note_commands)
+        self.assertIn(restore_command["args"][0], note_commands)
 
         record_commands = set(build_parser()._subparsers._group_actions[0].choices)
         self.assertIn(delete_command["args"][0], record_commands)
