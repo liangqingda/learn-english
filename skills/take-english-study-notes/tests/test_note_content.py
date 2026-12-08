@@ -547,6 +547,55 @@ class NoteContentValidationTest(unittest.TestCase):
         text = with_file_level_section(note_with_explanation(), section)
         self.assertEqual(self.check(text), [])
 
+    def test_dialogue_turn_with_parenthesized_cue_is_rejected(self) -> None:
+        """动作 / 语气提示只写在中文译文子项里：英文台词行挂括号必须被拦下。"""
+        translation = check_note.TRANSLATION_CLASS
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            "- **Tom**：（放下工具箱）Where did she go?\n"
+            f'  - <span class="{translation}">汤姆：（放下工具箱）她去哪了？</span>\n'
+            "- **Ann**：She headed out west.\n"
+            f'  - <span class="{translation}">安：她往西边去了。</span>\n'
+            "- **Tom**：Out west? That is a long drive.\n"
+            f'  - <span class="{translation}">汤姆：往西边？那可不近。</span>\n'
+            "- **Ann**：It is, but she likes the quiet.\n"
+            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>\n\n'
+            "</details>\n"
+        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
+        text = with_file_level_section(note_with_explanation(), section)
+        self.assert_caught(text, "英文台词行不能带括号提示")
+
+    def test_dialogue_turn_with_english_parenthetical_passes(self) -> None:
+        """英文自身的括注（`(I think)` 这类）是自然口语，不属于「提示」，不能误伤。"""
+        translation = check_note.TRANSLATION_CLASS
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            "- **Tom**：Where did she go?\n"
+            f'  - <span class="{translation}">汤姆：她去哪了？</span>\n'
+            "- **Ann**：She headed out west, past the mill (I think).\n"
+            f'  - <span class="{translation}">安：她往西边去了，好像过了磨坊。</span>\n'
+            "- **Tom**：Out west? That is a long drive.\n"
+            f'  - <span class="{translation}">汤姆：往西边？那可不近。</span>\n'
+            "- **Ann**：It is, but she likes the quiet.\n"
+            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>\n\n'
+            "</details>\n"
+        )
+        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
+        text = with_file_level_section(note_with_explanation(), section)
+        self.assertEqual(self.check(text), [])
+
+    def test_duplicate_file_level_sections_are_rejected(self) -> None:
+        """同一菜单项在讲解区只留一节：两节同名小节必须被拦下。"""
+        section = (
+            "## 📚 扩展 out west 的词组\n\n"
+            "💡 **讲解要点**：\n\n"
+            "- 方向词组后面不接介词\n"
+            "  - They drove out west at dawn.（他们天亮时往西开去。）\n"
+        )
+        text = with_file_level_section(note_with_explanation(), section + "\n" + section)
+        self.assert_caught(text, "两个同名小节")
+
     def test_story_paragraph_without_translation_is_rejected(self) -> None:
         """每段英文叙事后面都要紧跟一行中文译文：缺一段就是少交付一段。"""
         block = (

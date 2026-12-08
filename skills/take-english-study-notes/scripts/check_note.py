@@ -648,6 +648,11 @@ LATIN_RE = re.compile(r"[A-Za-z]")
 DIALOGUE_SUB_BULLET_RE = re.compile(r"^(\s+)-\s+(.*)$")
 DIALOGUE_TURN_RE = re.compile(r"^- \*\*[^*]+\*\*：")
 DETAIL_TITLE_LINE_RE = re.compile(r"^\*\*.+\*\*\s*$")
+# 英文台词行里的括号提示：全角括号一律算提示，半角括号只在括号内是中文时才算
+DIALOGUE_FULLWIDTH_PAREN_RE = re.compile(r"（[^）]*）")
+DIALOGUE_HALFWIDTH_CJK_PAREN_RE = re.compile(r"\([^)]*[一-鿿][^)]*\)")
+# 行内代码里的括号属于语言内容本身（`have (got) to`），判台词括号前先剥掉
+INLINE_CODE_RE = re.compile(r"`[^`]*`")
 
 
 def check_story_translation_markup(add, line_no: int, block: dict) -> None:
@@ -687,6 +692,31 @@ def _is_dialogue_list_line(line: str) -> bool:
     return bool(DIALOGUE_TURN_RE.match(line.strip())) or bool(
         DIALOGUE_SUB_BULLET_RE.match(line)
     )
+
+
+def check_dialogue_turn_without_parens(add, line_no: int, block: dict) -> None:
+    """英文台词行不挂括号提示：动作与语气提示只写在下面的中文译文子项里。
+
+    写在英文行里，读者会以为括号内容是台词的一部分。校验只拦「提示形状」的括号：
+    全角括号一律算（英文里不用全角），半角括号只在括号内是中文时才算——
+    `She left at six (I think).` 这类英文自身的括注属于自然口语，留给人工判断。
+    行内代码里的括号属于语言内容本身（`have (got) to`），先剥掉再判，避免误伤。
+    """
+    for raw in block["body"].split("\n"):
+        line = raw.strip()
+        if not DIALOGUE_TURN_RE.match(line):
+            continue
+        plain = INLINE_CODE_RE.sub("", line)
+        if not (
+            DIALOGUE_FULLWIDTH_PAREN_RE.search(plain)
+            or DIALOGUE_HALFWIDTH_CJK_PAREN_RE.search(plain)
+        ):
+            continue
+        add(
+            line_no,
+            f"折叠块 `{block['summary']}` 的英文台词行不能带括号提示："
+            f"动作与语气提示只写进下方中文译文子项；当前台词：`{line[:40]}`",
+        )
 
 
 def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
@@ -980,6 +1010,7 @@ def validate_menu_section(
                 )
             check_dialogue_translation_markup(add, line_no, block)
             check_dialogue_list_tight(add, line_no, block)
+            check_dialogue_turn_without_parens(add, line_no, block)
     if "小故事" in title:
         story_blocks = details_blocks(section_text, STORY_SUMMARY)
         if not story_blocks:
@@ -1656,8 +1687,18 @@ def check(path: Path) -> list[dict]:
         pre_explain = [k for k in other_heads if k < explain_heads[0]]
         if pre_explain:
             add(pre_explain[0] + 1, "文件级菜单讲解小节必须写在 `## 讲解` 之后：讲解在前，菜单讲解在后")
+        seen_titles: dict[str, int] = {}
         for k in [k for k in other_heads if k > explain_heads[0]]:
             title = heading_title(head[k])
+            if title in seen_titles:
+                add(
+                    k + 1,
+                    f"讲解区出现了两个同名小节「{title}」：同一菜单项的原文只留一节。"
+                    "重复写入的整节删掉；场景对话 / 小故事再补一段时用 `append-explain-part` "
+                    "追加到既有小节，不要另起一节同名小节",
+                )
+            else:
+                seen_titles[title] = k
             span_end = next(
                 (j for j in range(k + 1, len(head)) if SECTION2_RE.match(head[j])), len(head)
             )
