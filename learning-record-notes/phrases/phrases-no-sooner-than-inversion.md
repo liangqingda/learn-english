@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 18:14</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 18:27</td></tr>
 </table>
 
 ## 📘 讲解
@@ -188,6 +188,38 @@
   - <span class="noteTranslation">凯文：（已经按下号码）说办就办——沙发可不吃这套。给我两分钟。</span>
 - **Dana**：Two minutes. After that I'm dragging it down the stairs myself.
   - <span class="noteTranslation">戴娜：（搬起一箱书往门口走）两分钟。过了两分钟我自己把它拖下去。</span>
+</details>
+
+<details>
+<summary>场景对话原文 3 · 转诊单上的四十分钟</summary>
+- **Dr. Feng**：`No sooner` did I get the machine working `than` it went dark again. And your dog has been carrying that lump since last night — I can feel it under his ribs.
+  - <span class="noteTranslation">冯医生：（把片子往灯箱上一按，又摘下来）这机器我刚修好，就又黑屏了。你这狗从昨晚起就揣着那个硬块——我摸得到，就在肋骨下面。</span>
+- **Owen**：He ate something on the beach yesterday. He's been throwing up since two this morning.
+  - <span class="noteTranslation">欧文：（蹲在诊疗台边，扶着狗的脖子）他昨天在海滩上吃了什么东西。凌晨两点就开始吐。</span>
+- **Dr. Feng**：Then we don't have all day. The nearest clinic with a working X-ray is forty minutes away.
+  - <span class="noteTranslation">冯医生：那我们可没有一整天。有能用的 X 光机的最近一家诊所，在四十分钟外。</span>
+- **Owen**：Forty minutes there, forty back. He can't do that.
+  - <span class="noteTranslation">欧文：去四十分钟，回来四十分钟。他受不了。</span>
+- **Dr. Feng**：`No sooner` did I mention the X-ray `than` you decided he can't travel. Let me finish. I can still feel where the thing sits. If it's a stone, we wait. If it's plastic, we don't.
+  - <span class="noteTranslation">冯医生：我刚提一句 X 光，你就认定他经不起跑。（把手套往上拉的声响）让我把话说完。那东西在哪儿我还摸得出来。是石子，就等着；是塑料，就不能等。</span>
+- **Owen**：It was a wrapper. A sandwich wrapper, I think.
+  - <span class="noteTranslation">欧文：是个包装纸。三明治的包装纸，我猜。</span>
+- **Dr. Feng**：Then it's plastic, and plastic doesn't move on its own. He's steady now. By nine tonight he won't be.
+  - <span class="noteTranslation">冯医生：那就是塑料，塑料不会自己往下走。（按了按狗的腹部）他现在还稳。到今晚九点就稳不住了。</span>
+- **Owen**：So what am I supposed to do — drive him forty minutes with a broken air conditioner?
+  - <span class="noteTranslation">欧文：（抬起头）那你要我怎么办——车里空调还是坏的，开四十分钟？</span>
+- **Dr. Feng**：You take him in my car. My shift ends at three, and the keys are in my bag.
+  - <span class="noteTranslation">冯医生：（把一张转诊单推过来）你坐我的车带他去。我三点下班，钥匙在我包里。</span>
+- **Owen**：You'd do that? You don't even know his name.
+  - <span class="noteTranslation">欧文：（看了她一会儿）你愿意？你连他叫什么都不知道。</span>
+- **Dr. Feng**：Then tell me on the way. His name, and whether he's insured — the other clinic asks both at the desk.
+  - <span class="noteTranslation">冯医生：（把狗从台上抱起来）那路上告诉我。他叫什么，有没有保险——那边前台两样都要问。</span>
+- **Owen**：Biscuit. And no insurance.
+  - <span class="noteTranslation">欧文：（抓起项圈和牵引绳）比斯吉。没有保险。（跟着她往门口走）</span>
+- **Dr. Feng**：`No sooner` am I back `than` that machine gets a service contract. Write it down.
+  - <span class="noteTranslation">冯医生：（在门口停住，回头冲前台）我一回来，就给那台机器签维保合同。记下来。</span>
+- **Owen**：Doctor — nine o'clock, right?
+  - <span class="noteTranslation">欧文：（在门外回头）医生——九点是吧？（门在两人身后合上）</span>
 </details>
 
 ## 📖 读一个围绕「no sooner ... than 部分倒装」的小故事
@@ -482,7 +514,7 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
   - 多部电话同时响起是时间上的重合，用 `at once`、`at the same time` 才自然
 - **英语的表达逻辑**：
   - 英语把“同时”和“一起”分成两个概念：前者看时间点重合，后者看人是否结伴
-- **正确表达**：All the phones rang at the same time.（所有电话同时响了）
+- **正确表达**：All the phones rang at the same time.
 - **举一反三**：
   - The alarms went off at once.（所有警报同时响了）
   - We all stood up at the same time.（我们同时站了起来）
