@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:00</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:04</td></tr>
 </table>
 
 ## 📘 讲解
@@ -56,6 +56,28 @@
 <!-- round-index -->
 - [2026-12-08 16:59 · 复习](#round-2026-12-08-1659)
 <!-- /round-index -->
+
+## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配
+
+💡 **讲解要点**：
+- 同一个“刚一……就……”有两条路：否定性副词置首倒装，或用时间名词、副词直接连句，意思相同、结构完全不同
+  - `no sooner / hardly / scarcely + had + 主语 + 过去分词 + than / when`
+  - `the moment / the instant / the minute / as soon as + 从句`
+- 倒装只属于否定性副词置首这一路：`no sooner`、`hardly`、`scarcely`、`barely` 放在句首才把 had 提前，放回句中就不倒装
+  - Hardly had the train pulled out when the phone rang.（火车刚一开走，电话就响了）
+  - The train had hardly pulled out when the phone rang.（火车刚开走，电话就响了）
+- 时间名词 `the moment`、`the instant`、`the minute` 本身就能当连词用，后面直接接从句，不带 that、也不能倒装
+  - The moment the ceremony was over, the guests made for the buffet.（仪式刚一结束，客人就奔向自助餐台）
+- 副词 `immediately`、`instantly`、`right away` 也能表达“立刻”，但它们是状语，不连接两个动作，需要另起一句或用 and 连接
+  - He heard the news and immediately called me.（他一听到消息就立刻给我打了电话）
+- 与该结构高频共现的动作搭配按场景分工：`blow a whistle`、`ring a bell`、`go off`、`pull out`、`touch down`、`come down`、`break down`、`sell out`，依次对应哨声、铃声、警报、列车、飞机、幕布、设备与票
+  - The alarm went off seconds after the door opened.（门开几秒后警报就响了）
+  - The tickets sold out in a matter of minutes.（票在几分钟内就卖光了）
+- 表示“极短时间内”的量词短语固定用 in：`in a matter of minutes`、`within seconds`、`on the spot`
+  - The whole hall emptied within seconds.（整个大厅几秒钟内就空了）
+- 固定说法 `No sooner said than done` 表示“说到就做、说干就干”，用于答应别人之后立即行动，不做字面翻译
+  - "Could you grab me a coffee?" "Done already — here you go."（“能帮我拿杯咖啡吗？”“已经好了，给你。”）
+- 语域：`no sooner ... than` 与倒装式 `hardly ... when` 多见于书面叙事、新闻与故事；日常口语更常说 `as soon as`、`the moment`、`right after`
 
 # 🗓 2026-12-08 16:59 · 复习
 
