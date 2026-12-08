@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 21:15</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 21:19</td></tr>
 </table>
 
 ## 📘 讲解
@@ -142,7 +142,7 @@
 ## 📖 读一个围绕「a little bit 的词汇与搭配」的小故事
 
 <details>
-<summary>故事原文 · 灶台边的配方卡</summary>
+<summary>故事原文 1 · 灶台边的配方卡</summary>
 
 The Golden Pot stood on the corner of Willow Street, and for eleven years its tomato soup had kept the same five tables busy every lunchtime. On a Tuesday in March, Mei's mother went into hospital for a small operation, and Mei opened the restaurant alone for the first time. The recipe card was propped against the coffee grinder, written in her mother's sloping hand: tomatoes, onion, one spoon of sugar, `a little bit of salt`. Mei had made the soup four times that morning, and every batch had come out close, but not right.
 
@@ -174,6 +174,42 @@ She carried a fresh bowl to the window table. Mr. Tan looked at her, then at the
 | 拇指与食指之间的 `a pinch of salt` | 用手指捏起来的极小量固体 | 换成 `a little bit of` 就丢了"捏"这个动作，站在灶台前无从照做 |
 | 先倒进勺里的 `a dash of vinegar` | 液体调料的少量 | 换成 `a pinch of` 就变成捏固体，动作与形态对不上 |
 | 汤面上擦过的 `a touch of lemon` | 只带气味、几乎尝不出量的风味 | 换成 `a bit of` 只剩数量，丢掉了"带一点味道"这层意思 |
+
+</details>
+
+<details>
+<summary>故事原文 2 · 湖边的租车招牌</summary>
+
+The bike stand at the north end of the lake had been Grandpa Zhou's for thirty-one years: a wooden counter, a hand pump chained to one leg, and a row of blue bicycles that had each been repainted at least twice. Every winter the same Singaporean teacher, Mr. Lim, rented number seven for a week and paid in cash. The stand had never needed English until this year, when a tour group of forty was due at eight the next morning and Grandpa Zhou asked his granddaughter Nian, home for the winter break, to paint the rental rules on the board in both languages that afternoon.
+
+<p class="noteTranslation">湖最北头的租车摊是周爷爷的，一守三十一年：一张木柜台，打气筒用铁链拴在柜腿上，一排蓝色自行车每辆都至少重刷过两遍。每年冬天，新加坡来的林老师都要租七号车一个星期，付现金。这摊子本来用不上英文，直到今年——明早八点要来一个四十人的旅行团，周爷爷把放寒假回家的孙女念叫来，让她下午把租车须知中英文都刷到牌子上。</p>
+
+Nian started at four and worked until the light went, copying the Chinese lines she had grown up reading: no riding on the grass, bicycles back before dark, air in the tires first. On the last line Grandpa Zhou held the lamp for her, and she dipped the brush twice and wrote: `Add a little bit air before you ride.` The paint went on thick and bright; she stepped back, read the whole board aloud, and her grandfather, who could not read a word of it, nodded at the rhythm.
+
+<p class="noteTranslation">念从四点写到天光散尽，把她从小看到大的那几行中文照抄上去：草坪上不许骑，天黑前还车，骑之前先打气。写到最后一行时爷爷替她举着灯，她蘸了两下笔："Add a little bit air before you ride." 油漆刷得又厚又亮，她退开两步把整块牌子念了一遍，爷爷一个英文字都不认得，只听那节奏就点了头。</p>
+
+At seven, Mr. Lim came up the path for his evening walk, stopped in front of the board and took off his glasses. "You painted this?" he asked. "It's clear enough, but that last line reads like it came out of a translation app. `a little bit air` — we'd say `a little bit of air`." He tapped the word with one finger and left a small print in the paint that was still soft.
+
+<p class="noteTranslation">七点，林老师照例沿小路散步过来，在牌子前站住，把眼镜摘了。"这是你刷的？"他问，"意思倒是清楚，可最后一行像翻译软件出来的口气。'a little bit air'——我们会说 'a little bit of air'。"他伸出一根手指点了点那个词，在还没干透的漆上留了个小印子。</p>
+
+The tour group was due at eight the next morning, and that print would still be there at eight unless the line came off. Nian found sandpaper in the toolbox and worked the last line down to bare wood while Grandpa Zhou held the lamp and said nothing; the bare patch looked like a hole in the board. It took her forty minutes and two sheets of sandpaper, and the whole time she could hear the tap of Mr. Lim's finger.
+
+<p class="noteTranslation">旅行团明早八点到，可只要那行字还留着，八点那个指印就还在。念在工具箱里翻出砂纸，蹲着把最后一行磨到见白木，周爷爷举着灯一言不发；磨秃的那一块看着像牌子上破了个洞。她用了四十分钟、两张砂纸，这四十分钟里耳朵里一直是林老师手指点漆的声响。</p>
+
+Mr. Lim had not gone home. He came back with a folded receipt in his hand and explained the rule the way he explained it to his own students: `a little bit` sits straight on how something feels — a little bit soft, a little bit cold — but the moment a thing comes after it, `of` has to stand in between: `a little bit of air`, `a little bit of oil`. Nian listened with the sandpaper still in her fist, said the two lines out loud, and heard the difference.
+
+<p class="noteTranslation">林老师没回家。他攥着一张叠好的收据回来，像给自己学生讲题那样把规则讲了一遍：`a little bit` 可以直接搭在"什么感觉"上——a little bit soft、a little bit cold——可后面一旦换成实实在在的东西，中间就得让 `of` 顶上：`a little bit of air`、`a little bit of oil`。念捏着砂纸听完，把这两句念出声，听出了差别。</p>
+
+At nine she repainted the line with the smallest brush in the shop, letter by letter, and pinned a card behind the counter in her own hand: `a little bit of air` — but `a little bit soft`. "Thirty Chinese characters and not one mistake," she told Mr. Lim the next morning, "and `a little bit air` still hung over the lake for an hour and a half." The forty tourists arrived at eight, read the board and walked on; Mr. Lim photographed the card behind the counter, and the next winter the first thing he asked was whether the paint had held.
+
+<p class="noteTranslation">九点，她用摊上最小的一支笔把那行字重刷了一遍，一个字母一个字母地写，又在柜台后面钉了张自己写的卡片：`a little bit of air`——可 `a little bit soft`。"我写三十个汉字一个错没有，"第二天早上她跟林老师说，"倒让 'a little bit air' 在湖边挂了整整一个半钟头。"四十个游客准时到了，看完牌子就走；林老师把柜台后那张卡片拍了下来，到了第二年冬天，他开口第一句就问那块牌子的漆掉没掉。</p>
+
+| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |
+|---|---|---|
+| 牌子上那行 `a little bit air` | 她想把"骑之前先打点气"写成一条英文须知 | 换成正解 `a little bit of air` 就没有这场返工，故事起不来；`air` 是实实在在的东西，缺的正是那个 `of` |
+| 林老师说的 `a little bit of air` | 指出这行字读起来像翻译软件 | 换成 `a little more air` 是另一条规则（比较级），绕开了她真正缺的那一处 |
+| 第二天她自嘲时又说的 `a little bit air` | 拿自己招牌上的错开自己的玩笑 | 这里必须保留错形；一旦说对，自嘲就没有落点了 |
+| 柜台卡片上并排的 `a little bit of air` 和 `a little bit soft` | 把两条分支钉在一起留给下一个人看 | 只写一条记不住分界；并排摆出来，才知道 `of` 什么时候出场 |
 
 </details>
 
