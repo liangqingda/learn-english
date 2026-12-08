@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-08 17:04</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:10</td></tr>
 </table>
 
 ## 📘 讲解
@@ -59,6 +59,43 @@
 
 ## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配
 
+**同一组「刚一……就……」的几种说法**
+
+| 表达 | 是否倒装 | 连词 | 常见语域 |
+|---|---|---|---|
+| `no sooner ... than ...` | 句首倒装 | than | 书面叙事、新闻 |
+| `hardly / scarcely / barely ... when ...` | 句首倒装 | when | 书面叙事 |
+| `the moment / the instant / the minute + 从句` | 不倒装 | 本身即连词 | 中性 |
+| `as soon as + 从句` | 不倒装 | 无 | 通用口语 |
+| `immediately / instantly / right away` | 状语，不连接两句 | 无 | 中性 |
+
+**高频动作搭配按场景分工**
+
+| 场景 | 搭配 | 例句 |
+|---|---|---|
+| 哨声 | `blow a whistle` | The referee blew the whistle and play stopped.（裁判吹了哨，比赛停了下来） |
+| 铃声 | `ring` | The bell rang as she pushed the door open.（她一推门，铃声就响了） |
+| 警报 | `go off` | The alarm went off seconds after the door opened.（门开几秒后警报就响了） |
+| 列车 | `pull out` / `pull in` | The train pulled out before I reached the platform.（我还没到站台，火车就开走了） |
+| 飞机 | `touch down` / `take off` | The plane touched down ten minutes late.（飞机晚了十分钟落地） |
+| 幕布 | `come down` | The curtain came down and the hall went quiet.（幕布落下，大厅静了下来） |
+| 设备 | `break down` | The lift broke down on the way up.（电梯上楼时坏了） |
+| 票 | `sell out` | The tickets sold out in a matter of minutes.（票几分钟就卖光了） |
+
+**极短时间短语**
+
+| 短语 | 用法 |
+|---|---|
+| `in a matter of minutes` | 介词固定用 in，后接一段时间 |
+| `within seconds` | 强调“在几秒之内” |
+| `on the spot` | 当场、立刻，多指当场处理 |
+
+**一个错点一行对照**
+
+✅ Hardly had the train pulled out when the phone rang.（火车刚一开走，电话就响了）
+
+❌ Hardly had the train pulled out than the phone rang.（hardly 配的是 when，不是 than）
+
 💡 **讲解要点**：
 - 同一个“刚一……就……”有两条路：否定性副词置首倒装，或用时间名词、副词直接连句，意思相同、结构完全不同
   - `no sooner / hardly / scarcely + had + 主语 + 过去分词 + than / when`
@@ -70,7 +107,7 @@
   - The moment the ceremony was over, the guests made for the buffet.（仪式刚一结束，客人就奔向自助餐台）
 - 副词 `immediately`、`instantly`、`right away` 也能表达“立刻”，但它们是状语，不连接两个动作，需要另起一句或用 and 连接
   - He heard the news and immediately called me.（他一听到消息就立刻给我打了电话）
-- 与该结构高频共现的动作搭配按场景分工：`blow a whistle`、`ring a bell`、`go off`、`pull out`、`touch down`、`come down`、`break down`、`sell out`，依次对应哨声、铃声、警报、列车、飞机、幕布、设备与票
+- 与该结构高频共现的动作搭配按场景分工：哨声、铃声、警报、列车、飞机、幕布、设备与票各有固定动词，不能互换
   - The alarm went off seconds after the door opened.（门开几秒后警报就响了）
   - The tickets sold out in a matter of minutes.（票在几分钟内就卖光了）
 - 表示“极短时间内”的量词短语固定用 in：`in a matter of minutes`、`within seconds`、`on the spot`
