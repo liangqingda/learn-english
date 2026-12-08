@@ -6,6 +6,7 @@
 只把对最近一轮菜单的纯数字或纯数字路径回复解释为菜单选择。始终根据 option 的 `kind` 分派，不根据 `label` 或 `id` 猜测行为；有 `action` 时按其中的 command 和参数调用 CLI，option ID 只用于稳定身份和父子关系：
 
 - `review-path`：运行 action 指定的 `next-review --path <path>`。
+- `pinned-review`：运行 `next-review --id <option.record_id> --claim-owner <owner>`，只抽这一条记录——包括已标熟、已掌握的那条，不按调度排序改抽别题；服务端用记录自身的状态与分类选取。命令报 `record does not exist` 时说明这条记录已退出复习库（已掌握记录连击三次 10 分会被自动删除），改为给下一菜单，不编造替代题；返回 `record: null` 表示这条记录正被别的会话领取，说明后保持当前菜单。评分照常走 `review-round` 的 `review` 段。
 - `continue-review`：运行 `next-review --random`。
 - `familiar-review`：按 action 运行 `next-review --status familiar`。
 - `mastered-review`：按 action 运行 `next-review --status mastered --random`，把它作为已掌握知识点的随机抽查；评分照常走 `review-round` 的 `review` 段。已掌握记录连续第 3 次 10 分时脚本会自动删除这条记录（返回 `deleted: true`；本轮带 `note` 段时另返回 `note_skipped: record-auto-deleted`），笔记 md 保留、不补写、不删除，照常输出得分行、判定表格与后续菜单。

@@ -158,6 +158,48 @@ class MenuInvariantTest(unittest.TestCase):
         icons = [option["icon"] for option in explained["options"]]
         self.assertNotIn("🧩", icons)
 
+    def test_note_path_menu_keeps_only_the_knowledge_point_actions(self) -> None:
+        """A menu opened from one note must not offer library-wide draws."""
+        record = next(
+            item for item in self.service.records().values() if item["category"] == "phrases"
+        )
+        menu = build_menu(
+            self.service.records(),
+            "review-complete",
+            focus=record["title"],
+            pinned_record=record,
+        )
+        options = menu["options"]
+        self.assertEqual(
+            [option["kind"] for option in options],
+            ["pinned-review", "follow-up-directions", "scenario-dialogue", "focus-story"],
+        )
+        self.assertEqual(
+            options[0]["action"], {"command": "next-review", "id": record["id"]}
+        )
+        self.assertTrue(options[0]["writes"])
+        for option in options[1:]:
+            self.assertEqual(option["group"], "other")
+
+    def test_focus_only_menu_without_a_record_drops_the_review_entry(self) -> None:
+        """The note survives a mastered auto-delete; the menu still opens."""
+        menu = build_menu(
+            self.service.records(), "review-complete", focus="help yourself", focus_only=True
+        )
+        kinds = [option["kind"] for option in menu["options"]]
+        self.assertEqual(kinds, ["follow-up-directions", "scenario-dialogue", "focus-story"])
+
+    def test_next_review_pins_the_named_record(self) -> None:
+        record_id = "phrases:phrases-item"
+        result = self.service.next_review(record_id=record_id, claim_owner="pin-owner")
+        self.assertEqual(result["record"]["id"], record_id)
+        self.assertFalse(result["resumed"])
+        self.service.release_claim(
+            record_id,
+            claim_owner="pin-owner",
+            claim_token=result["record"]["review_claim"]["token"],
+        )
+
 
 class NoteTemplateTest(unittest.TestCase):
     def test_validator_reads_the_same_template(self) -> None:

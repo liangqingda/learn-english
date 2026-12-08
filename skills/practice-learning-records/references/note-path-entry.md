@@ -17,18 +17,21 @@
 2. 用返回的 `record_id` 取 `title` 作为菜单焦点：`learning_records.py list --category <category> --brief` 按 id 精确筛出
    `title`、`status`；要确认记录→笔记的对应关系再跑 `learning_records.py snapshot --record <record_id>`（命中缓存时可能滞后于刚建的笔记，
    `record_file: null` 不代表文件不存在，以用户给的路径和第 1 步的 `record_id` 为准）。这些查询都不增加学习或复习次数。
-3. 展示菜单，焦点用第 2 步取到的 `title`：
+3. 展示这个知识点自己的菜单：焦点用第 2 步取到的 `title`，记录用第 1 步的 `record_id`：
 
    ```bash
-   python3 skills/learn-from-english/scripts/learning_records.py menu --context review-complete --focus "<title>"
+   python3 skills/learn-from-english/scripts/learning_records.py menu --context review-complete --focus "<title>" --pinned-record "<record_id>"
    ```
 
+   这一份菜单只装该知识点自己的动作：重做这一条知识点、5 个跟进方向、场景对话、小故事；复习库级别的入口
+   为什么不在这里，见仓库根目录 `AGENTS.md` 的英语学习菜单一节。脚本已按这个范围生成，不要自己补回。
+   记录已不在库中时改用下一节的命令。
    不加 `--has-answer-errors`（本轮没有任何作答），也不加 `--current-exercise-explained`。
    严格按返回的 `options` 顺序与 `label` 原文平铺展示（这条入口不显示 `Popular Menus` / `Other Menus` 分组标题，编号与 emoji 规则见仓库根目录 `AGENTS.md` 的英语学习菜单一节），不自行增加、删除、改名、重排或估算数量。
 4. 回复只给两样东西：一行标题点明知识点（用第 2 步取到的 `title`），紧跟第 3 步生成的菜单。不列笔记路径、
    `record_id`、分类状态、复习次数这类表格，也不单独声明“本轮没有出题、没有计分”——菜单里没有题面已经说明了这一点；
-   同理不要泄露任何题面或答案方向。菜单项被选中后按「处理数字选择」正常分派（`continue-review`、`follow-up-learning`、
-   `scenario-dialogue`、`focus-story`、`status` 等各自开启自己的动作）。
+   同理不要泄露任何题面或答案方向。菜单项被选中后按「处理数字选择」正常分派（`pinned-review`、`follow-up-learning`、
+   `scenario-dialogue`、`focus-story` 等各自开启自己的动作）。
 5. 这一轮不产生笔记区块：不写日期区块、不更新 `累计复习次数` / `下次复习`，也不做笔记校验。
 
 ## 记录已不在库中时
@@ -36,7 +39,8 @@
 已掌握记录连续三次 10 分后记录被自动删除，笔记 md 保留（这是设计好的状态，不是数据损坏）。用户再发这条笔记路径时：
 
 - 照旧只给菜单：第 2 步查不到记录，就从笔记正文取焦点——`## 讲解` 的栏目标题、或 `记录 ID` 行之后的 `目标知识点` 值；
-  仍然跑 `menu --context review-complete --focus "<焦点>"`，不报「定位不到知识点」，也不凭空补一份记录里没有的讲解。
+  仍然跑 `menu --context review-complete --focus "<焦点>" --focus-only`（记录没了就没有可 pin 的对象），不报「定位不到知识点」，
+  也不凭空补一份记录里没有的讲解。
 - 仍然**不领取 claim**、不出题、不写 `review` 段、不写笔记区块：没有记录可写，硬写会报 `record does not exist`。
 - 回复照第 4 步只给标题与菜单，只多一句该知识点已退出复习库（记录已删）、笔记保留、之后这条路径只用来打开菜单、
   不再更新记录——这是对第 4 步的唯一增补，不要顺势展开状态表格。

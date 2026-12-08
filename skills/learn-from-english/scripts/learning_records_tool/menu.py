@@ -277,6 +277,39 @@ def _with_dynamic_other_options(
     return options
 
 
+def _knowledge_point_options(
+    focus: str | None,
+    *,
+    pinned_record: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """Menu scoped to one knowledge point: only that record's own next actions.
+
+    The note-path entry opens this one, because a library-wide draw (random
+    review, familiar, mastered, exam paper) answers a question the user did not
+    ask when they pointed at a single note.
+    """
+    options: list[dict[str, Any]] = []
+    if pinned_record is not None:
+        target = _focus_label(focus or pinned_record.get("title"))
+        options.append(
+            _option(
+                "pinned-review",
+                "▶️",
+                f"重新复习「{target}」这一条知识点",
+                "popular",
+                append_count=False,
+                kind="pinned-review",
+                focus=target,
+                record_id=pinned_record["id"],
+                action={"command": "next-review", "id": pinned_record["id"]},
+            )
+        )
+    options.append(_follow_up_group(focus))
+    options.append(_scenario_option(focus))
+    options.append(_story_option(focus))
+    return options
+
+
 def _initial_options(
     counts: dict[str, Any],
     *,
@@ -556,6 +589,8 @@ def build_menu(
     grammar_explained: bool = False,
     availability_counts: dict[str, Any] | None = None,
     paper_options: list[dict[str, Any]] | None = None,
+    focus_only: bool = False,
+    pinned_record: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     if context not in {"initial", "review-complete", "learn"}:
         raise RecordError(f"invalid menu context: {context}")
@@ -584,7 +619,9 @@ def build_menu(
             _option("starter-practice", "📝", "做一组日常英语基础练习", "other", kind="starter-practice"),
         )
         return {"state": "empty", "context": context, "counts": counts, "options": options}
-    if context == "initial":
+    if focus_only or pinned_record is not None:
+        options = _knowledge_point_options(focus, pinned_record=pinned_record)
+    elif context == "initial":
         options = _initial_options(
             counts,
             focus=focus,

@@ -1178,6 +1178,8 @@ class RecordService:
         current_exercise_explained: bool = False,
         has_answer_errors: bool = False,
         grammar_explained: bool = False,
+        focus_only: bool = False,
+        pinned_record: str | None = None,
     ) -> dict[str, Any]:
         records = self.records()
         now = datetime.now().astimezone()
@@ -1224,6 +1226,7 @@ class RecordService:
                 )["title"]
         from .papers import PaperService
 
+        pinned = records.get(pinned_record) if pinned_record else None
         result = build_menu(
             records,
             context,
@@ -1233,6 +1236,8 @@ class RecordService:
             grammar_explained=grammar_explained,
             availability_counts=availability_counts,
             paper_options=PaperService(self.store).menu_options(),
+            focus_only=focus_only or pinned is not None,
+            pinned_record=pinned,
         )
         result["options"] = annotate_writes(list(result.get("options", [])))
         return result
@@ -1271,7 +1276,15 @@ class RecordService:
         randomize: bool = False,
         due_only: bool = False,
         claim_owner: str | None = None,
+        record_id: str | None = None,
     ) -> dict[str, Any]:
+        """Select one record to review.
+
+        ``record_id`` pins the draw to that one record (used by the
+        knowledge-point menu): its own status and category replace the
+        schedule filters, so a mastered record can be reviewed on purpose
+        instead of only through a random sample.
+        """
         selected_categories = list(categories)
         if path:
             selected_categories.extend(self._categories_for_path(path))
@@ -1282,6 +1295,15 @@ class RecordService:
 
         def operation(database: dict[str, Any], claims: dict[str, Any]) -> dict[str, Any]:
             records = database["records"]
+            effective_status = status
+            if record_id is not None:
+                pinned_record = records.get(record_id)
+                if pinned_record is None:
+                    raise RecordError(f"record does not exist: {record_id}")
+                effective_status = pinned_record["status"]
+                pinned_categories = [pinned_record["category"]]
+            else:
+                pinned_categories = list(selected_categories)
             claim_index = claims.setdefault("claims", {})
             for identifier, claim in list(claim_index.items()):
                 record = records.get(identifier)
@@ -1311,8 +1333,9 @@ class RecordService:
                 for identifier, claim in claim_index.items()
                 if claim.get("owner") == owner
                 and identifier in records
-                and records[identifier]["status"] == status
-                and records[identifier]["category"] in selected_categories
+                and records[identifier]["status"] == effective_status
+                and records[identifier]["category"] in pinned_categories
+                and (record_id is None or identifier == record_id)
             ]
             if resumable:
                 identifier, claim = min(resumable, key=lambda item: item[0])
@@ -1320,16 +1343,17 @@ class RecordService:
                     claim["token"] = uuid.uuid4().hex
                 claim.setdefault("review_count", int(records[identifier].get("review_count", 0)))
                 return {
-                    "status": status,
+                    "status": effective_status,
                     "record": {**records[identifier], "review_claim": claim},
                     "resumed": True,
                 }
             candidates = [
                 record
                 for record in records.values()
-                if record["status"] == status
-                and record["category"] in selected_categories
+                if record["status"] == effective_status
+                and record["category"] in pinned_categories
                 and record["id"] not in claim_index
+                and (record_id is None or record["id"] == record_id)
             ]
             overdue = [record for record in candidates if review_priority(record, now)[0] == 0]
             new_items = [record for record in candidates if review_priority(record, now)[0] == 1]
@@ -1376,7 +1400,7 @@ class RecordService:
                 }
                 claim_index[selected["id"]] = claim
                 selected = {**selected, "review_claim": claim}
-            return {"status": status, "record": selected, "resumed": False}
+            return {"status": effective_status, "record": selected, "resumed": False}
 
         return self.store.review_claims_transaction(operation)
 

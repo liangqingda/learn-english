@@ -246,6 +246,8 @@ def handle_menu(args: argparse.Namespace) -> dict[str, Any]:
         current_exercise_explained=args.current_exercise_explained,
         has_answer_errors=args.has_answer_errors,
         grammar_explained=args.grammar_explained,
+        focus_only=args.focus_only,
+        pinned_record=args.pinned_record,
     )
 
 
@@ -257,6 +259,7 @@ def handle_next_review(args: argparse.Namespace) -> dict[str, Any]:
         randomize=args.random,
         due_only=args.due_only,
         claim_owner=args.claim_owner,
+        record_id=args.record_id,
     )
 
 
@@ -543,6 +546,15 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="learn context only: drop the generic grammar-entry option",
     )
+    menu.add_argument(
+        "--focus-only",
+        action="store_true",
+        help="keep only the knowledge point's own actions (note-path entry)",
+    )
+    menu.add_argument(
+        "--pinned-record",
+        help="record id this menu is scoped to; also adds the pinned review option",
+    )
     menu.set_defaults(handler=handle_menu)
 
     next_review = subparsers.add_parser("next-review", help="select a scheduled record")
@@ -557,6 +569,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--mastered", action="store_const", const="mastered", dest="status"
     )
     next_review.add_argument("--random", action="store_true")
+    next_review.add_argument(
+        "--id",
+        dest="record_id",
+        help="pin the draw to this record instead of the schedule",
+    )
     next_review.add_argument("--due-only", action="store_true")
     next_review.add_argument("--claim-owner")
     next_review.set_defaults(handler=handle_next_review)
