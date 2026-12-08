@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 329,
+  "revision": 333,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1107,6 +1107,28 @@
       "review_history": [],
       "key": "go-sailing-activity-collocation"
     },
+    "phrases:hardly-when-for-immediate-sequence": {
+      "id": "phrases:hardly-when-for-immediate-sequence",
+      "category": "phrases",
+      "key": "hardly-when-for-immediate-sequence",
+      "status": "learning",
+      "title": "hardly … when 表示刚一……就……",
+      "explanation": "hardly 与 when 搭配，no sooner 与 than 搭配。",
+      "source": "Hardly had I put my phone away than it started ringing.",
+      "example": "Hardly had I put my phone away when it started ringing.",
+      "tags": [],
+      "first_learned_at": "2026-12-08T16:47:57+08:00",
+      "last_learned_at": "2026-12-08T16:47:57+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "phrases:have-a-fit": {
       "id": "phrases:have-a-fit",
       "category": "phrases",
@@ -1783,14 +1805,21 @@
       "first_learned_at": "2026-11-16T20:45:02+08:00",
       "last_learned_at": "2026-11-16T20:45:02+08:00",
       "learned_count": 1,
-      "mastery_score": 0.0,
-      "review_count": 0,
+      "mastery_score": 2.5,
+      "review_count": 1,
       "high_score_streak": 0,
-      "last_reviewed_at": null,
-      "next_review_at": null,
+      "last_reviewed_at": "2026-12-08T16:47:57+08:00",
+      "next_review_at": "2026-12-09T16:47:57+08:00",
       "lapse_count": 0,
       "mastered_at": null,
-      "review_history": []
+      "review_history": [
+        {
+          "score": 2.5,
+          "reviewed_at": "2026-12-08T16:47:57+08:00",
+          "previous_status": "learning",
+          "new_status": "learning"
+        }
+      ]
     },
     "phrases:not-any-more-in-negative": {
       "id": "phrases:not-any-more-in-negative",

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 332,
+  "revision": 333,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -116,6 +116,28 @@
       ],
       "first_learned_at": "2026-11-18T20:15:43+08:00",
       "last_learned_at": "2026-11-18T20:15:43+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:auxiliary-inversion-after-initial-negative-adverbial": {
+      "id": "grammar:auxiliary-inversion-after-initial-negative-adverbial",
+      "category": "grammar",
+      "key": "auxiliary-inversion-after-initial-negative-adverbial",
+      "status": "learning",
+      "title": "否定性状语置于句首时的部分倒装",
+      "explanation": "no sooner 置于句首时，把助动词 had 放到主语前。",
+      "source": "No sooner I had scrubed windows than it began to rain.",
+      "example": "No sooner had I cleaned the windows than it began to rain.",
+      "tags": [],
+      "first_learned_at": "2026-12-08T16:47:57+08:00",
+      "last_learned_at": "2026-12-08T16:47:57+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

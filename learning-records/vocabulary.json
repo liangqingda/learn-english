@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 322,
+  "revision": 333,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -928,6 +928,28 @@
       "mastered_at": null,
       "review_history": [],
       "key": "review-core-meaning"
+    },
+    "vocabulary:scrub-scrubbed-spelling": {
+      "id": "vocabulary:scrub-scrubbed-spelling",
+      "category": "vocabulary",
+      "key": "scrub-scrubbed-spelling",
+      "status": "learning",
+      "title": "scrub 的过去式和过去分词写作 scrubbed",
+      "explanation": "scrub 加 -ed 时双写词尾 b。",
+      "source": "No sooner I had scrubed windows than it began to rain.",
+      "example": "I scrubbed the windows before it rained.",
+      "tags": [],
+      "first_learned_at": "2026-12-08T16:47:57+08:00",
+      "last_learned_at": "2026-12-08T16:47:57+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:searing": {
       "id": "vocabulary:searing",
