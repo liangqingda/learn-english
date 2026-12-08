@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 320,
+  "revision": 341,
   "category": "usage",
   "records": {
     "usage:cannot-vs-cant": {
@@ -302,6 +302,30 @@
       ],
       "first_learned_at": "2026-12-04T09:00:10+08:00",
       "last_learned_at": "2026-12-04T09:00:10+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "usage:together-vs-at-once-simultaneous": {
+      "id": "usage:together-vs-at-once-simultaneous",
+      "category": "usage",
+      "key": "together-vs-at-once-simultaneous",
+      "status": "learning",
+      "title": "多件事同时发生用 at once / at the same time，不用 together",
+      "explanation": "together 强调“结伴、一起做同一件事”，主语通常是有意为之的人；多部电话、多个警报同时响是时间点重合，用 at once 或 at the same time 才自然。",
+      "source": "all phones rang together",
+      "example": "All the phones rang at the same time.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:01:35+08:00",
+      "last_learned_at": "2026-12-08T17:01:35+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

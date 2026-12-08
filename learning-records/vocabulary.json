@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 333,
+  "revision": 341,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -267,6 +267,30 @@
       ],
       "first_learned_at": "2026-11-21T21:18:09+08:00",
       "last_learned_at": "2026-11-21T21:18:09+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:break-down-for-machine-failure": {
+      "id": "vocabulary:break-down-for-machine-failure",
+      "category": "vocabulary",
+      "key": "break-down-for-machine-failure",
+      "status": "learning",
+      "title": "设备故障用 break down，不用 ruin",
+      "explanation": "break down 指机器、车辆、系统停止运转，不及物；ruin 是及物动词“毁坏某物”，要带宾语且强调造成破坏，不能表示设备自己坏掉。",
+      "source": "the elevator ruined",
+      "example": "The lift broke down just as we reached the top floor.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:01:35+08:00",
+      "last_learned_at": "2026-12-08T17:01:35+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
@@ -928,6 +952,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "review-core-meaning"
+    },
+    "vocabulary:rise-past-form-rose": {
+      "id": "vocabulary:rise-past-form-rose",
+      "category": "vocabulary",
+      "key": "rise-past-form-rose",
+      "status": "learning",
+      "title": "rise 的过去式是 rose（不规则动词）",
+      "explanation": "rise 是不及物不规则动词，过去式 rose、过去分词 risen；rase 不是英语单词。raise 才是“举起、提高”，过去式 raised，且必须带宾语。",
+      "source": "the whole audience rase to their feet",
+      "example": "No sooner had the curtain come down than the whole audience rose to their feet.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:01:35+08:00",
+      "last_learned_at": "2026-12-08T17:01:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:scrub-scrubbed-spelling": {
       "id": "vocabulary:scrub-scrubbed-spelling",

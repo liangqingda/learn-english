@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 333,
+  "revision": 341,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1110,6 +1110,30 @@
       "mastered_at": null,
       "review_history": []
     },
+    "grammar:out-of-missing-preposition": {
+      "id": "grammar:out-of-missing-preposition",
+      "category": "grammar",
+      "key": "out-of-missing-preposition",
+      "status": "learning",
+      "title": "walk out of + 地点：out 后接名词必须带 of",
+      "explanation": "out 是副词，后面接名词地点要用 out of；名词短语内部还要有冠词或限定词，写成 out of the office，不能省略成 out office。",
+      "source": "boss had walked out office",
+      "example": "She walked out of the office without a word.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:01:35+08:00",
+      "last_learned_at": "2026-12-08T17:01:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "grammar:parallel-predicate-tense-person-agreement": {
       "id": "grammar:parallel-predicate-tense-person-agreement",
       "category": "grammar",
@@ -1248,6 +1272,30 @@
         }
       ],
       "key": "past-perfect-before-past-reference"
+    },
+    "grammar:past-perfect-passive-missing-been": {
+      "id": "grammar:past-perfect-passive-missing-been",
+      "category": "grammar",
+      "key": "past-perfect-passive-missing-been",
+      "status": "learning",
+      "title": "过去完成时的被动语态漏掉 been",
+      "explanation": "had + 过去分词 是主动语态；主语是动作承受者时必须写 had been + 过去分词，been 不能省，否则句子读起来是主语在发出动作。",
+      "source": "No sooner had the book carried upstairs",
+      "example": "No sooner had the last box of books been carried upstairs than the lift broke down.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-08T17:01:35+08:00",
+      "last_learned_at": "2026-12-08T17:01:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:plural-subject-base-form": {
       "id": "grammar:plural-subject-base-form",

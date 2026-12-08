@@ -1,0 +1,326 @@
+## 📋 基础信息
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>记录 ID / 试卷 ID</td><td>phrases:no-sooner-than-inversion</td></tr>
+<tr><td>目标知识点</td><td>no sooner ... than：刚一……就……（部分倒装）</td></tr>
+<tr><td>累计复习次数</td><td>3</td></tr>
+<tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
+<tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-08 17:00</td></tr>
+</table>
+
+## 📘 讲解
+
+📌 **核心含义**：
+- `no sooner ... than ...` 表示刚做完一件事，另一件事紧跟着发生，两件事之间几乎没有间隔。
+- 中文常译作“刚一……就……”，句子里不再出现“然后”“才”这类过渡词。
+  - No sooner had the bell rung than the pupils rushed out.（铃声刚一响，学生们就冲了出去）
+
+🤝 **结构与搭配**：
+- 句式骨架是 `no sooner + had + 主语 + 过去分词 + than + 主语 + 一般过去时`，两个时态各管一件事。
+- no sooner 放在句首时，主句只做部分倒装：把 had 提到主语前面，实义动词仍是过去分词。
+  - ✅ No sooner had he arrived than the meeting began.（他刚到，会议就开始了）
+  - ❌ No sooner he had arrived than the meeting began.（句首 no sooner 后没有把 had 提前）
+- 倒装只发生在主句，than 从句是普通陈述句，语序不变。
+  - ❌ No sooner had the meeting started than did the manager's phone ring.
+  - ✅ No sooner had the meeting started than the manager's phone rang.（会议刚开始，经理的手机就响了）
+- than 从句用一般过去时，不用过去完成时，也不用进行时。
+  - ❌ No sooner had the rain stopped than the children had run outside.
+  - ✅ No sooner had the rain stopped than the children ran outside.（雨刚一停，孩子们就跑到了外面）
+- no sooner 留在句中时主句不倒装，写成 `主语 + had no sooner + 过去分词 + than ...`。
+  - He had no sooner hung up than the phone rang again.（他刚挂断电话，铃声又响了起来）
+- 主语是动作承受者时，主句用过去完成时的被动 `had been + 过去分词`。
+  - No sooner had the boxes been carried upstairs than the lift broke down.（箱子刚搬上楼，电梯就坏了）
+
+🔀 **容易混淆**：
+- 同义结构是 `hardly / scarcely ... when ...`，倒装方式相同，但连词只能是 when。
+  - Hardly had the referee blown the whistle when the fans stormed the pitch.（裁判刚吹哨，球迷就冲进了球场）
+- 两套结构不能混搭：no sooner 配 than，hardly 与 scarcely 配 when。
+  - ❌ No sooner had he sat down when the phone rang.
+  - ❌ Hardly had he sat down than the phone rang.
+- `as soon as` 和 `the moment` 也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
+  - As soon as the shop opened, the first customer walked in.（店一开门，第一个顾客就走了进来）
+
+🎯 **使用场景与语气**：
+- 多用在书面叙述、新闻、故事里交代“紧接着发生”，语气偏强调，带一点戏剧感。
+- 日常口语更常说 as soon as 或 the moment，`no sooner ... than` 说出来会显得用力。
+- 与 `hardly ... when` 相比，no sooner 更强调“间隔极短”，hardly 更强调“勉强、几乎来不及”。
+
+🧱 **举一反三**：
+- No sooner had the sun set than the temperature dropped.（太阳刚一落山，气温就降了下来）
+- No sooner had she opened the letter than her hands started shaking.（她刚一拆开信，手就开始发抖）
+- No sooner had the store opened than people started queuing outside.（店刚一开门，人们就在外面排起了队）
+
+复习历史：
+<!-- round-index -->
+- [2026-12-08 16:59 · 复习](#round-2026-12-08-1659)
+<!-- /round-index -->
+
+# 🗓 2026-12-08 16:59 · 复习
+
+## 🧪 本轮习题 <a id="round-2026-12-08-1659"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-08 17:00</td></tr>
+<tr><td>本轮得分</td><td>6 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 6 处错误（另有 1 题未作答）</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：No sooner had the wheels of the plane touched the runway ____ the passengers began to clap.
+- A. than
+- B. when
+- C. then
+- D. while
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`no sooner ... than ...` 的连词固定为 `than`
+- **规则与机制**：
+  - `no sooner` 引出先发生的动作，`than` 引出紧接着发生的动作，两者是一套固定的框式结构
+  - `than` 在这里不表比较，只是这个结构的固定零件，不能按“比”去理解
+  - `when` 只属于 hardly、scarcely 那一套，`then`、`while` 都不参与这个结构
+- **英语的表达逻辑**：
+  - 英语把“刚做完”这件事推到句首，再用 `than` 直接接结果，句子自带一种急促感
+- **举一反三**：
+  - No sooner had the bus pulled in than the doors opened.（公交车刚一进站，车门就开了）
+  - No sooner had the shop opened than the first customer walked in.（店刚一开门，第一个顾客就走了进来）
+
+</details>
+
+### 2. 填空
+
+**题目**：No sooner had the curtain come down than the whole audience ____ (rise) to their feet.
+
+**我的答案**：rase
+
+**判定**：⚠️ 部分正确（结构对，动词形式写错）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`than` 从句用一般过去时
+- **规则与机制**：
+  - 主句用过去完成交代先发生的动作，`than` 从句用一般过去时交代后发生的动作，时态形成先后差
+  - 从句不用过去完成时，也不用来表示“正在”的进行时，因为它讲的是紧跟着发生的那一件事
+- **英语的表达逻辑**：
+  - 两件事的先后靠时态自己体现，读者不需要 `and then` 也能看出顺序
+- **举一反三**：
+  - No sooner had the guests arrived than the dinner was served.（客人一到，晚饭就上桌了）
+  - No sooner had the sun set than the temperature dropped.（太阳刚一落山，气温就降了下来）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：`rise` 的过去式
+- **为什么错**：
+  - `rase` 不是英语单词，是把 `rise` 的过去式 `rose` 记混成了另一个拼法
+  - `rise` 是不及物动词，过去式 `rose`、过去分词 `risen`；`raise` 才是“举起、提高”，过去式 `raised`，而且它需要宾语
+- **英语的表达逻辑**：
+  - 不规则动词的过去式不能靠加 -ed 推出来，`rise` 走的是 `rose` / `risen` 这一组
+- **正确表达**：No sooner had the curtain come down than the whole audience rose to their feet.
+- **举一反三**：
+  - The audience rose as soon as the conductor appeared.（指挥一出现，观众就站了起来）
+  - Prices rose again in the spring.（春天价格又涨了）
+
+</details>
+
+### 3. 改错
+
+**题目**：No sooner had the meeting started than did the manager's phone ring.
+
+**我的答案**：No sooner had the meeting started than the manager's phone rang.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：只有主句倒装，`than` 从句保持正常语序
+- **规则与机制**：
+  - 句首的 `no sooner` 只把主句的 `had` 提到主语之前，倒装范围到 `than` 为止
+  - `than` 从句是普通陈述句，主语在前、谓语在后，不需要助动词提前
+- **英语的表达逻辑**：
+  - 倒装是主句为了强调“刚一”做的局部调整，从句只补充后一件事，不参与强调
+- **举一反三**：
+  - No sooner had the train stopped than the doors slid open.（火车刚一停下，车门就滑开了）
+  - No sooner had the film begun than the projector broke down.（电影刚开始，放映机就坏了）
+
+</details>
+
+### 4. 翻译
+
+**题目**：我们刚把最后一箱书搬上楼，电梯就坏了。
+
+**我的答案**：No sooner had the book carried upstairs than the elevator ruined.
+
+**判定**：❌ 错误
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`no sooner ... than ...` 的完整结构与语态
+- **规则与机制**：
+  - 两件事都要落进这套框式结构，先发生的用过去完成，后发生的用一般过去时
+  - 主语是动作承受者时，主句用 `had been + 过去分词` 的过去完成被动
+  - “电梯坏了”是设备停止运转，用 `break down`
+- **英语的表达逻辑**：
+  - 中文只说“搬上楼”，英语要由主语决定语态：书是被搬的一方，动词就得走被动
+- **举一反三**：
+  - No sooner had the windows been closed than the storm hit.（窗户刚一关上，暴风雨就来了）
+  - No sooner had the tickets been sold out than people started asking for more.（票刚一卖完，就有人来问还有没有）
+
+</details>
+
+<details>
+<summary>错题讲解 1</summary>
+
+- **考点**：过去完成时的被动语态 `had been + 过去分词`
+- **为什么错**：
+  - `the book carried` 是主动语态，读起来像“书搬了别的东西”；书是承受动作的一方，必须补上 `been`
+  - 过去完成只解决“更早发生”，被动还要另外加 `be` 的过去分词形式，两件事要同时写出来
+- **英语的表达逻辑**：
+  - 英语的语态由主语与动词的关系决定，不看中文句子里有没有“被”字
+- **正确表达**：No sooner had the last box of books been carried upstairs than the lift broke down.
+- **举一反三**：
+  - No sooner had the report been finished than the deadline was moved.（报告刚一写完，截止日期就改了）
+  - No sooner had the old bridge been repaired than a truck hit it again.（老桥刚一修好，又被一辆卡车撞了）
+
+</details>
+
+<details>
+<summary>错题讲解 2</summary>
+
+- **考点**：设备故障用 `break down`
+- **为什么错**：
+  - `ruin` 是及物动词“把某物毁掉”，需要宾语，而且指造成破坏
+  - 电梯自己停止运转是 `break down`，主语就是机器本身，不带宾语
+- **英语的表达逻辑**：
+  - 英语把“机器停摆”当成一个不及物动作，出问题的是机器，不是被谁弄坏
+- **正确表达**：The lift broke down just as we reached the top floor.
+- **举一反三**：
+  - My laptop broke down in the middle of the meeting.（我的笔记本开会开到一半就坏了）
+  - The heater breaks down every winter.（这台取暖器每年冬天都坏）
+
+</details>
+
+### 5. 改写
+
+**题目**：用 Hardly 开头改写，句意不变：No sooner had the referee blown the final whistle than the fans stormed onto the pitch.
+
+**我的答案**：不会
+
+**判定**：⚠️ 未作答
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`hardly ... when ...` 与 `no sooner ... than ...` 的对应改写
+- **规则与机制**：
+  - 两套结构意思相同、倒装方式相同，区别只在连词：`no sooner` 配 `than`，`hardly` 配 `when`
+  - 改写时主句的 `had + 主语 + 过去分词` 原样保留，只换句首词和连词
+- **英语的表达逻辑**：
+  - 英语用不同的“负向副词 + 连词”组合表达同一种“几乎来不及”的时间关系，换结构就是换搭配，不是换意思
+- **举一反三**：
+  - Hardly had she sat down when the phone rang.（她刚一坐下，电话就响了）
+  - Scarcely had the sun come up when the workers set off.（太阳刚一出来，工人们就出发了）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：`hardly ... when ...` 的完整改写
+- **为什么答不出**：
+  - 两套结构只在连词上不同，改写时容易只换句首词、忘了把 `than` 一并换成 `when`
+  - 也可能卡在 `hardly` 的位置上，不确定倒装要不要跟着变
+- **英语的表达逻辑**：
+  - `hardly` 与 `no sooner` 都表“刚一”，倒装一样，搭配不同：`hardly` 后面接 `when` 引出的从句
+- **正确表达**：Hardly had the referee blown the final whistle when the fans stormed onto the pitch.
+- **举一反三**：
+  - Hardly had the lights gone down when the audience fell silent.（灯光刚一暗下来，观众就安静了）
+  - Scarcely had he opened the door when the dog ran out.（他刚一开门，狗就跑了出去）
+
+</details>
+
+### 6. 造句
+
+**题目**：用英语写一句话表达下面场景（要求体现“刚一……就……”）：老板刚走出办公室，所有电话同时响了。
+
+**我的答案**：No sooner boss had walked out office than all phones rang together.
+
+**判定**：❌ 错误
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：句首 `no sooner` 触发主句部分倒装
+- **规则与机制**：
+  - 句首放 `no sooner` 时，主句写成 `had + 主语 + 过去分词`，把 `had` 提到主语前面
+  - 如果不想倒装，`no sooner` 必须留在句中：`主语 + had no sooner + 过去分词 + than ...`
+  - 倒装是整句的语序调整，主语前的限定词、动词后的介词都不跟着省
+- **英语的表达逻辑**：
+  - 英语靠“助动词提前”这一个动作标记强调，主语和实义动词的位置不动，读者因此一眼能看出哪件事被强调
+- **举一反三**：
+  - No sooner had the boss stepped out than every phone started ringing.（老板刚一出去，所有电话就都响了起来）
+  - No sooner had the meeting ended than people headed for the door.（会议刚一结束，大家就往门口走）
+
+</details>
+
+<details>
+<summary>错题讲解 1</summary>
+
+- **考点**：句首 `no sooner` 后的部分倒装
+- **为什么错**：
+  - `boss had walked` 是正常语序，句首 `no sooner` 要求把 `had` 提到主语前，写成 `had the boss walked`
+  - 主语 `boss` 前还缺限定词，指“那位老板”要写 `the boss`
+- **英语的表达逻辑**：
+  - 倒装只搬助动词，主语仍留在原位；限定词属于名词短语内部，倒装不会替它补上
+- **正确表达**：No sooner had the boss walked out of the office than all the phones rang at once.
+- **举一反三**：
+  - No sooner had the teacher turned round than the class went quiet.（老师刚一转身，全班就安静了）
+  - No sooner had the door closed than the phone started ringing.（门刚一关上，电话就响了）
+
+</details>
+
+<details>
+<summary>错题讲解 2</summary>
+
+- **考点**：`out of + 地点`，以及可数名词前的限定词
+- **为什么错**：
+  - `out` 是副词，后面接名词地点必须用 `out of`，写成 `walked out of the office`
+  - 具体的办公室、具体的电话都要带限定词：`the office`、`all the phones`
+- **英语的表达逻辑**：
+  - 英语的名词短语必须交代“哪一个”，限定词与介词都属于句子的固定零件，不能因为句子倒装就省略
+- **正确表达**：No sooner had the boss walked out of the office than all the phones rang at once.
+- **举一反三**：
+  - She walked out of the room without a word.（她一句话没说就走出了房间）
+  - All the lights in the hall went out at once.（大厅里所有的灯同时灭了）
+
+</details>
+
+<details>
+<summary>错题讲解 3</summary>
+
+- **考点**：多件事同时发生用 `at once` 或 `at the same time`
+- **为什么错**：
+  - `together` 强调“结伴、一起做同一件事”，主语通常是有意为之的人
+  - 多部电话同时响起是时间上的重合，用 `at once`、`at the same time` 才自然
+- **英语的表达逻辑**：
+  - 英语把“同时”和“一起”分成两个概念：前者看时间点重合，后者看人是否结伴
+- **正确表达**：All the phones rang at the same time.（所有电话同时响了）
+- **举一反三**：
+  - The alarms went off at once.（所有警报同时响了）
+  - We all stood up at the same time.（我们同时站了起来）
+
+</details>
