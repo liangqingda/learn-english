@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 341,
+  "revision": 343,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -191,6 +191,32 @@
       ],
       "first_learned_at": "2026-11-21T18:50:47+08:00",
       "last_learned_at": "2026-11-21T18:50:47+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:bearer": {
+      "id": "vocabulary:bearer",
+      "category": "vocabulary",
+      "key": "bearer",
+      "status": "learning",
+      "title": "bearer：携带、持有某物的人",
+      "explanation": "bearer 是动词 bear（携带、承担）加 -er 构成的施事名词，指“拿着、带着某物的人／物”，引申为不记名票据的持有人（bearer bond、payable to the bearer）。高频搭配：bearer of good news（报喜的人）、bearer of bad news（带来坏消息的人）、standard-bearer（掌旗人，比喻某个主张的代表人物）、torch-bearer（持火炬者，比喻传承者）。构词上 -er 直接贴动词原形，不写成 bearor，也不用 -ing 形式；重音落在第一个音节 /ˈberər/，-er 弱读成 /ɚ/。",
+      "source": "ring bearer",
+      "example": "At the door I could tell from his face that he was the bearer of bad news.",
+      "tags": [
+        "register",
+        "suffix-er",
+        "word-formation"
+      ],
+      "first_learned_at": "2026-12-08T21:12:33+08:00",
+      "last_learned_at": "2026-12-08T21:12:33+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

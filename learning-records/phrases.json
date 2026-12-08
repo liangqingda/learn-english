@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 335,
+  "revision": 343,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2106,6 +2106,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "review-common-collocations"
+    },
+    "phrases:ring-bearer": {
+      "id": "phrases:ring-bearer",
+      "category": "phrases",
+      "key": "ring-bearer",
+      "status": "learning",
+      "title": "ring bearer：婚礼上捧着戒指的小男孩",
+      "explanation": "ring bearer 是西式婚礼仪式队伍里的固定角色：一名小男孩（通常 3–8 岁，多为新郎或新娘的侄子、外甥或朋友家的孩子）捧着一只戒指枕（ring pillow），沿通道走到新人面前，把戒指交上去。戒指一般不用他戴在手上，而是系在枕头上，到台前由伴郎或主婚人取下。bearer 由动词 bear（携带）加 -er 构成，字面就是“持戒者”。大写 Ring-bearer 是《指环王》里对持戒人（Frodo）的专称，与婚礼无关。婚礼语境里这个位置只能说 ring bearer，不能换成 ring holder、ring boy；成年亲友保管戒指的角色是 best man（伴郎），不是 ring bearer。",
+      "source": "ring bearer",
+      "example": "Our nephew was the ring bearer, and he carried the rings on a little pillow.",
+      "tags": [
+        "culture",
+        "fixed-phrase",
+        "wedding"
+      ],
+      "first_learned_at": "2026-12-08T21:12:33+08:00",
+      "last_learned_at": "2026-12-08T21:12:33+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:room-service-uncountable": {
       "id": "phrases:room-service-uncountable",
