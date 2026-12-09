@@ -1390,6 +1390,42 @@ class NoteContentValidationTest(unittest.TestCase):
             sorted(line for line in without_heading_icons(text) if line.strip()),
         )
 
+    def test_explain_sections_must_keep_the_fixed_order(self) -> None:
+        """讲解区小节顺序固定：讲解型 → 场景对话 → 小故事，错位会被拦下，`--fix` 按档位排好。"""
+        dialogue = (
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
+            "<details>\n<summary>场景对话原文 · 仓库门口</summary>\n\n"
+            "- **Tom**：Let's head out west before dark.\n"
+            '  - <span class="noteTranslation">汤姆：趁天没黑我们往西边走吧。</span>\n'
+            "- **Amy**：The car's been packed since noon.\n"
+            '  - <span class="noteTranslation">艾米：车中午就装好了。</span>\n'
+            "- **Tom**：Then grab the map on the shelf.\n"
+            '  - <span class="noteTranslation">汤姆：那把架子上的地图拿上。</span>\n'
+            "- **Amy**：I'll drive the first stretch.\n"
+            '  - <span class="noteTranslation">艾米：第一段我来开。</span>\n\n'
+            "</details>\n"
+        )
+        explanation = (
+            "## 🔄 对比 out west 和 in the west\n\n"
+            "**讲解要点**：\n- 一条要点\n  - She went out west.（她往西边去了。）\n"
+        )
+        # 场景对话排在讲解型小节之前（违规）
+        text = apply_practice_index(
+            with_file_level_section(note_text(), dialogue + explanation)
+        )
+        self.assert_caught(text, "讲解区小节顺序固定")
+        fixed, fixes = check_note.apply_safe_fixes(text)
+        self.assertIn("把讲解区的小节按固定顺序重排（讲解型 → 场景对话 → 小故事）", fixes)
+        self.assertEqual(self.check(fixed), [])
+        self.assertLess(
+            fixed.index("## 🔄 对比 out west 和 in the west"),
+            fixed.index("## 🎭 看一套围绕 out west 的完整场景对话"),
+        )
+        self.assertEqual(
+            sorted(line for line in without_heading_icons(fixed) if line.strip()),
+            sorted(line for line in without_heading_icons(text) if line.strip()),
+        )
+
     def test_all_mode_walks_the_default_notes_directory(self) -> None:
         import io
         import os

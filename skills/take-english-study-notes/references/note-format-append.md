@@ -29,7 +29,8 @@
    - `appended: false, duplicate: true`：该标题的**同样内容**已存在（重试或并发冲突的产物），按已写入处理，
      不要重试、不要手工补写。
 5. 追加菜单小节：**先判断这一项属于讲解区还是日期区块**（见「何时写、写到哪」）：
-   - 讲解型（讲解要点、对比、场景对话、小故事）：用**文件级小节**命令，锁内把这一节插到 `## 讲解` 之后、所有日期区块之前。
+   - 讲解型（讲解要点、对比、场景对话、小故事）：用**文件级小节**命令，锁内把这一节插到 `## 讲解` 之后、所有日期区块之前，
+     并按固定档位落位（讲解型小节 → 场景对话 → 小故事；同一档内排在已有一节的后面）。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-explain-section \
        --file learning-record-notes/<category>/<category>-<slug>.md \

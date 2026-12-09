@@ -12,7 +12,7 @@
 双链指向没有笔记文件的记录、指向自己、写在日期区块里都是 issue，`--fix` 不碰链接；
 `--fix` 只修可以无争议判定的问题（行尾空格、`我的答案` 的题号前缀、区块之间缺失的 `---`、
 缺失的 `笔记更新时间` 行按 `笔记生成时间` 补齐、把追踪表移进 `追踪信息` 折叠块、去掉旧版的 `## 基础信息` 标题、
-删掉非套题笔记里恒为 `—` 的 `主观题得分` 行），修完再跑一次校验。成功时输出 {"ok": true, "checked": [...]}；失败时输出逐条 issue 并以退出码 1 结束。
+删掉非套题笔记里恒为 `—` 的 `主观题得分` 行、把讲解区小节按固定顺序重排），修完再跑一次校验。成功时输出 {"ok": true, "checked": [...]}；失败时输出逐条 issue 并以退出码 1 结束。
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from note_icons import LEAD_EMOJI_CLASS, ensure_heading_icon  # noqa: E402
+from note_icons import LEAD_EMOJI_CLASS, ensure_heading_icon, section_order_rank  # noqa: E402
 from note_store import (  # noqa: E402
     DETAIL_TITLE_MAX,
     INDEX_TITLE,
@@ -1692,8 +1692,20 @@ def check(path: Path) -> list[dict]:
         pre_explain = [k for k in other_heads if k < explain_heads[0]]
         if pre_explain:
             add(pre_explain[0] + 1, "文件级菜单讲解小节必须写在 `## 讲解` 之后：讲解在前，菜单讲解在后")
+        menu_heads = [k for k in other_heads if k > explain_heads[0]]
+        # 讲解区小节顺序固定，不随选择先后漂移：讲解型 → 场景对话 → 小故事，同档保持首次写入先后
+        for prior, current in zip(menu_heads, menu_heads[1:]):
+            if section_order_rank(heading_title(head[current])) < section_order_rank(
+                heading_title(head[prior])
+            ):
+                add(
+                    current + 1,
+                    "讲解区小节顺序固定：讲解型小节（讲解要点 / 对比 / 词汇搭配 …）→ 场景对话 → "
+                    "小故事；同一档内保持首次写入的先后（`--fix` 会自动排好）",
+                )
+                break
         seen_titles: dict[str, int] = {}
-        for k in [k for k in other_heads if k > explain_heads[0]]:
+        for k in menu_heads:
             title = heading_title(head[k])
             if title in seen_titles:
                 add(
@@ -2683,6 +2695,53 @@ def reorder_block_sections(lines: list[str]) -> tuple[list[str], bool]:
     return output, changed
 
 
+def reorder_explain_sections(lines: list[str]) -> tuple[list[str], bool]:
+    """讲解区小节按固定档位重排：讲解型 → 场景对话 → 小故事，同档保持原有相对顺序。
+
+    只换小节先后，正文一字不动；`## 讲解` 自身（含它的复习历史索引）与日期区块
+    不参与重排。文件里还没有任何讲解区小节时原样返回。
+    """
+    first_round = next(
+        (index for index, line in enumerate(lines) if SECTION_RE.match(line)), len(lines)
+    )
+    explain_start = next(
+        (
+            index
+            for index in range(first_round)
+            if SECTION2_RE.match(lines[index])
+            and heading_title(lines[index]) == DEFAULT_EXPLAIN_SECTION
+        ),
+        None,
+    )
+    if explain_start is None:
+        return lines, False
+    starts = [
+        index
+        for index in range(explain_start + 1, first_round)
+        if lines[index].startswith("## ")
+    ]
+    if not starts:
+        return lines, False
+    chunks = [
+        lines[start : starts[position + 1] if position + 1 < len(starts) else first_round]
+        for position, start in enumerate(starts)
+    ]
+    ordered = sorted(chunks, key=lambda chunk: section_order_rank(heading_title(chunk[0])))
+    if ordered == chunks:
+        return lines, False
+
+    rebuilt = list(lines[: starts[0]])
+    while rebuilt and not rebuilt[-1].strip():
+        rebuilt.pop()
+    for chunk in ordered:
+        body = list(chunk)
+        while body and not body[-1].strip():
+            body.pop()
+        rebuilt.extend([""] + body)
+    rebuilt.append("")
+    return rebuilt + list(lines[first_round:]), True
+
+
 def _with_heading_icon(line: str) -> str:
     """给缺图标的标题补图标：`## 讲解` → `## 📘 讲解`、`# 2026-… · 复习` → `# 🗓 …`。
 
@@ -2960,6 +3019,12 @@ def apply_safe_fixes(text: str) -> tuple[str, list[str]]:
     if reorder_any:
         fixes.append("把日期区块内的习题小节按落盘时间倒序重排（最新一节在最前）")
         lines = reordered
+
+    # 讲解区小节按固定档位重排：讲解型 → 场景对话 → 小故事，同档保持首次写入先后
+    explain_ordered, explain_reorder_any = reorder_explain_sections(lines)
+    if explain_reorder_any:
+        fixes.append("把讲解区的小节按固定顺序重排（讲解型 → 场景对话 → 小故事）")
+        lines = explain_ordered
 
     # `笔记更新时间` 必须反映最后一次写入：早于最后一个日期区块时抬到该区块时间
     newest_round = None

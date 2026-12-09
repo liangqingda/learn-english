@@ -26,7 +26,12 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from note_icons import LEAD_EMOJI_CLASS, apply_heading_icons, ensure_heading_icon
+from note_icons import (
+    LEAD_EMOJI_CLASS,
+    apply_heading_icons,
+    ensure_heading_icon,
+    section_order_rank,
+)
 
 
 class NoteError(Exception):
@@ -903,6 +908,26 @@ def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
     return explain_start, first_round
 
 
+def _explain_section_rank(line: str) -> int:
+    """一个 `## ` 标题在讲解区固定顺序里的档位（讲解型 0、场景对话 1、小故事 2）。"""
+    base, _seq = _section_base(_heading_key(line))
+    return section_order_rank(base[3:].strip())
+
+
+def _explain_insert_index(
+    lines: list[str], explain_start: int, area_end: int, rank: int
+) -> int:
+    """按固定档位算插入位置：同档小节之后、更高档小节之前。
+
+    讲解区的小节顺序不随选择先后漂移——讲解型在最前，场景对话其次，小故事最后；
+    同一档内保持首次写入的先后，所以新小节只在「第一个更高档小节」之前落位。
+    """
+    for index in range(explain_start + 1, area_end):
+        if lines[index].startswith("## ") and _explain_section_rank(lines[index]) > rank:
+            return index
+    return area_end
+
+
 def _ensure_file_section(lines: list[str], base: str) -> list[str]:
     """补上习题小节对应的文件级标题小节（讲解区骨架）。
 
@@ -917,10 +942,13 @@ def _ensure_file_section(lines: list[str], base: str) -> list[str]:
     for index in range(explain_start + 1, area_end):
         if _heading_key(lines[index]) == key:
             return lines
-    prefix = lines[:area_end]
+    insert_at = _explain_insert_index(
+        lines, explain_start, area_end, section_order_rank(_heading_key(base)[3:].strip())
+    )
+    prefix = lines[:insert_at]
     while prefix and not prefix[-1].strip():
         prefix.pop()
-    return prefix + ["", base, ""] + lines[area_end:]
+    return prefix + ["", base, ""] + lines[insert_at:]
 
 
 def _next_free_heading(heading: str, existing: list[str]) -> str:
@@ -1934,11 +1962,17 @@ class NoteStore:
                             "do not record it a second time"
                         ),
                     }
-            prefix = lines[:area_end]
-            while prefix and not prefix[-1].strip():
-                prefix.pop()
-            tail = lines[area_end:]
-            composed = "\n".join(prefix + ["", *section.split("\n")] + ([""] + tail if tail else []))
+            insert_at = _explain_insert_index(
+                lines,
+                explain_start,
+                area_end,
+                section_order_rank(_heading_key(first)[3:].strip()),
+            )
+            head = lines[:insert_at]
+            while head and not head[-1].strip():
+                head.pop()
+            tail = lines[insert_at:]
+            composed = "\n".join(head + ["", *section.split("\n")] + ([""] + tail if tail else []))
             composed = _bump_updated_at(composed.rstrip("\n") + "\n", datetime.now())
             self._write(target, composed)
             blocks = _count_blocks(composed)

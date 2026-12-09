@@ -7,6 +7,9 @@
 映射分两层：固定标题用 `FIXED_HEADING_ICONS`；菜单项小节按标题关键词取
 `SECTION_ICON_RULES` 里第一个命中的图标，都不命中时退回 `FALLBACK_SECTION_ICON`，
 保证任何标题都能拿到一个稳定的图标，而不是悄悄留空。
+
+同一份关键词规则还决定讲解区小节的先后：`section_order_rank` 给出档位，
+写入器按档位插入、校验器按档位判序，两边共用一套判定。
 """
 
 from __future__ import annotations
@@ -40,6 +43,22 @@ SECTION_ICON_RULES: tuple[tuple[tuple[str, ...], str], ...] = (
     (("错题",), "🔍"),
 )
 FALLBACK_SECTION_ICON = "🗂"
+
+# 讲解区小节的固定排序档位：讲解型（讲解要点 / 对比 / 词汇搭配 / 语法……）→ 场景对话 → 小故事。
+# 只定档位、不定条目：同一档内保持首次写入的先后，档位由标题关键词判定，新菜单项自动落进对应档。
+SECTION_ORDER_RULES: tuple[tuple[tuple[str, ...], int], ...] = (
+    (("场景对话",), 1),
+    (("小故事",), 2),
+)
+FALLBACK_SECTION_ORDER_RANK = 0
+
+
+def section_order_rank(name: str) -> int:
+    """讲解区小节在固定顺序里的档位：讲解型 0、场景对话 1、小故事 2。"""
+    for keywords, rank in SECTION_ORDER_RULES:
+        if any(keyword in name for keyword in keywords):
+            return rank
+    return FALLBACK_SECTION_ORDER_RANK
 
 
 def section_icon(name: str) -> str:

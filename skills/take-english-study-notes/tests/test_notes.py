@@ -353,6 +353,42 @@ class NoteAppendTest(unittest.TestCase):
             text.index("# 🗓 2026-11-07 21:00 · 复习"),
         )
 
+    def test_explain_sections_keep_the_fixed_order(self) -> None:
+        """讲解区小节顺序固定：讲解型 → 场景对话 → 小故事，不随选择先后漂移。"""
+        self._note_with_explanation()
+        self.store.append_explain_section(
+            self.note,
+            "## 📖 读一个围绕 out west 的小故事\n\n"
+            "<details>\n<summary>故事原文 · 西边那间仓库</summary>\n\n"
+            "They drove out west at dawn.\n\n</details>\n",
+        )
+        self.store.append_explain_section(
+            self.note,
+            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
+            "<details>\n<summary>场景对话原文 · 仓库门口</summary>\n\n"
+            "- **Tom**：Let's head out west before dark.\n"
+            '  - <span class="noteTranslation">汤姆：趁天没黑我们往西边走吧。</span>\n'
+            "- **Amy**：The car's been packed since noon.\n"
+            '  - <span class="noteTranslation">艾米：车中午就装好了。</span>\n'
+            "- **Tom**：Then grab the map on the shelf.\n"
+            '  - <span class="noteTranslation">汤姆：那把架子上的地图拿上。</span>\n'
+            "- **Amy**：I'll drive the first stretch.\n"
+            '  - <span class="noteTranslation">艾米：第一段我来开。</span>\n\n'
+            "</details>\n",
+        )
+        self.store.append_explain_section(
+            self.note,
+            "## 🔄 对比 out west 和 in the west\n\n**讲解要点**：\n- 一条要点\n  - She went out west.（她往西边去了。）\n",
+        )
+        text = self.note.read_text(encoding="utf-8")
+        positions = [
+            text.index("## 📘 讲解"),
+            text.index("## 🔄 对比 out west 和 in the west"),
+            text.index("## 🎭 看一套围绕 out west 的完整场景对话"),
+            text.index("## 📖 读一个围绕 out west 的小故事"),
+        ]
+        self.assertEqual(positions, sorted(positions))
+
     def test_append_explain_section_fills_the_missing_heading_icon(self) -> None:
         """调用方漏写分区图标时由写入器补齐：文件与返回值都带同一个图标。"""
         self._note_with_explanation()
