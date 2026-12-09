@@ -636,11 +636,14 @@ STORY_SENTENCE_RANGE = (18, 28)
 STORY_WORD_RANGE = (350, 550)
 STORY_TABLE_ROW_RANGE = (3, 4)
 DIALOGUE_TURN_RANGE = (8, 16)
+# 对话首尾场景描述的词数上限：描述只搭框，写长了就变成替台词讲故事的旁白。
+DIALOGUE_FRAME_OPEN_MAX_WORDS = 70
+DIALOGUE_FRAME_CLOSE_MAX_WORDS = 45
 
-# 译文弱化标记：故事译文段用 <p class="noteTranslation">…</p>，对话译文子项用
-# <span class="noteTranslation">…</span>；视觉样式由看板统一提供，笔记不写行内 style。
+# 译文弱化标记：故事译文段与对话首尾描述译文都用 <p class="noteTranslation">…</p>，
+# 对话译文子项用 <span class="noteTranslation">…</span>；视觉样式由看板统一提供，笔记不写行内 style。
 TRANSLATION_CLASS = "noteTranslation"
-STORY_TRANSLATION_P_RE = re.compile(
+TRANSLATION_P_RE = re.compile(
     rf'^<p class="{TRANSLATION_CLASS}">.*</p>\s*$'
 )
 DIALOGUE_TRANSLATION_SPAN_RE = re.compile(
@@ -666,7 +669,7 @@ def check_story_translation_markup(add, line_no: int, block: dict) -> None:
             continue
         if not CJK_RE.search(line) or LATIN_RE.search(line):
             continue
-        if not STORY_TRANSLATION_P_RE.match(line):
+        if not TRANSLATION_P_RE.match(line):
             add(
                 line_no,
                 f"折叠块 `{block['summary']}` 的中文译文必须独立成段并打弱化标记：写成 "
@@ -743,6 +746,116 @@ def check_dialogue_list_tight(add, line_no: int, block: dict) -> None:
                 "不要留空行（空行会把列表变成松散列表，台词被渲染器自动包进 `<p>`）；"
                 f"当前空行位于 `{previous.strip()[:24]}` 与 `{following.strip()[:24]}` 之间",
             )
+
+
+def body_paragraphs(block_body: str) -> list[str]:
+    """按空行把折叠块正文切成段：一段就是一个渲染段落或一组紧凑列表行。
+
+    描述段、台词组、译文段各成一段；台词列表靠紧凑性检查保证一组台词不散开，
+    这里只负责把它们认成独立的块，好判断谁在谁前面。
+    """
+    chunks: list[str] = []
+    current: list[str] = []
+    for raw in block_body.split("\n"):
+        if raw.strip():
+            current.append(raw.rstrip())
+        elif current:
+            chunks.append("\n".join(current))
+            current = []
+    if current:
+        chunks.append("\n".join(current))
+    return chunks
+
+
+def dialogue_frame_paragraphs(block_body: str) -> list[tuple[int, str]]:
+    """取回对话块的场景描述段，按出现顺序返回 `(段序号, 段文本)`。
+
+    描述段是纯英文段落；台词组以 `- **<角色>**：` 开头，译文段以 `<p class="noteTranslation">`
+    开头，表格、引用与 HTML 片段也都不算描述段。
+    """
+    frames: list[tuple[int, str]] = []
+    for index, chunk in enumerate(body_paragraphs(block_body)):
+        first = chunk.split("\n")[0].strip()
+        if first.startswith(("-", "<", "|", ">", "#")):
+            continue
+        if not re.search(r"[A-Za-z]{3,}", chunk):
+            continue
+        frames.append((index, chunk))
+    return frames
+
+
+def check_dialogue_frame(add, line_no: int, block: dict) -> None:
+    """对话块首尾各要一段英文场景描述，并各自紧跟一行中文描述译文。
+
+    描述只搭框：开头交代谁跟谁、在哪、为什么是现在，收尾交代这场冲突留下了什么、下一步往哪走。
+    台词仍要能单独读懂——描述替不了台词交代人物关系，所以两头各有词数上限，写长了就成了旁白。
+    """
+    chunks = body_paragraphs(block["body"])
+    summary = block["summary"]
+    frames = dialogue_frame_paragraphs(block["body"])
+    turns = [
+        index
+        for index, chunk in enumerate(chunks)
+        if DIALOGUE_TURN_RE.match(chunk.split("\n")[0].strip())
+    ]
+    if len(frames) != 2:
+        if len(frames) < 2:
+            add(
+                line_no,
+                f"折叠块 `{summary}` 的场景描述必须首尾各一段英文（当前 {len(frames)} 段）："
+                "开头一段交代谁跟谁、在哪、为什么是现在，收尾一段交代这场冲突留下了什么、下一步往哪走",
+            )
+        else:
+            add(
+                line_no,
+                f"折叠块 `{summary}` 的场景描述只能首尾各一段英文（当前 {len(frames)} 段）："
+                "多出来的段落说明描述被写成了旁白，把该说的留给台词",
+            )
+        return
+    (open_index, open_text), (close_index, close_text) = frames
+    if turns and open_index > turns[0]:
+        add(
+            line_no,
+            f"折叠块 `{summary}` 的开场描述要写在第一句台词之前：当前排在台词后面",
+        )
+    if turns and close_index < turns[-1]:
+        add(
+            line_no,
+            f"折叠块 `{summary}` 的收尾描述要写在最后一句台词之后：当前排在台词前面",
+        )
+    for label, index, text, cap in (
+        ("开场", open_index, open_text, DIALOGUE_FRAME_OPEN_MAX_WORDS),
+        ("收尾", close_index, close_text, DIALOGUE_FRAME_CLOSE_MAX_WORDS),
+    ):
+        words = count_english_words(text)
+        if words > cap:
+            add(
+                line_no,
+                f"折叠块 `{summary}` 的{label}描述有 {words} 个英文词，上限 {cap} 个："
+                "描述只搭框，写长了就变成替台词讲故事的旁白",
+            )
+        translation = chunks[index + 1] if index + 1 < len(chunks) else ""
+        if not (TRANSLATION_P_RE.match(translation.strip()) and CJK_RE.search(translation)):
+            add(
+                line_no,
+                f"折叠块 `{summary}` 的{label}描述下面必须紧跟一行中文译文：写成 "
+                f'`<p class="{TRANSLATION_CLASS}">…</p>`，与英文段之间空一行',
+            )
+
+
+def check_dialogue_frame_translation_markup(add, line_no: int, block: dict) -> None:
+    """对话块里的描述译文必须独立成段并打弱化标记：裸中文行一律拦下。"""
+    for raw in block["body"].split("\n"):
+        line = raw.strip()
+        if not line or DIALOGUE_TURN_RE.match(line) or DIALOGUE_SUB_BULLET_RE.match(raw):
+            continue
+        if not CJK_RE.search(line) or TRANSLATION_P_RE.match(line):
+            continue
+        add(
+            line_no,
+            f"折叠块 `{block['summary']}` 的场景描述译文必须独立成段并打弱化标记：写成 "
+            f'`<p class="{TRANSLATION_CLASS}">…</p>`，与英文段之间空一行；当前裸中文行：`{line[:40]}`',
+        )
 
 
 def count_story_sentences(block_text: str) -> int:
@@ -863,7 +976,7 @@ def story_translation_paragraphs(block_body: str) -> int:
     return sum(
         1
         for line in block_body.split("\n")
-        if STORY_TRANSLATION_P_RE.match(line.strip())
+        if TRANSLATION_P_RE.match(line.strip())
     )
 
 
@@ -1014,6 +1127,8 @@ def validate_menu_section(
             check_dialogue_translation_markup(add, line_no, block)
             check_dialogue_list_tight(add, line_no, block)
             check_dialogue_turn_without_parens(add, line_no, block)
+            check_dialogue_frame(add, line_no, block)
+            check_dialogue_frame_translation_markup(add, line_no, block)
     if "小故事" in title:
         story_blocks = details_blocks(section_text, STORY_SUMMARY)
         if not story_blocks:

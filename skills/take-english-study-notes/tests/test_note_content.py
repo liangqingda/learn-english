@@ -256,6 +256,55 @@ def story_section(*parts: str) -> str:
     )
 
 
+DIALOGUE_OPENING = (
+    "The garage light is still on, and Ann's car has been gone since six. "
+    "Tom is holding the keys, and the night shift starts in twenty minutes."
+)
+DIALOGUE_OPENING_ZH = "车库的灯还亮着，安的车从六点起就不在了。汤姆手里攥着钥匙，夜班二十分钟后开工。"
+DIALOGUE_CLOSING = (
+    "Tom pockets the keys and pulls the door down. He will drive out west tonight, "
+    "and the shift will start without him."
+)
+DIALOGUE_CLOSING_ZH = "汤姆把钥匙塞进兜里，拉下了卷帘门。今晚他要往西边开，那个夜班只能缺他一个。"
+DIALOGUE_TURNS = (
+    "- **Tom**：Where did she go?\n"
+    '  - <span class="noteTranslation">汤姆：她去哪了？</span>\n'
+    "- **Ann**：She headed out west.\n"
+    '  - <span class="noteTranslation">安：她往西边去了。</span>\n'
+    "- **Tom**：Out west? That is a long drive.\n"
+    '  - <span class="noteTranslation">汤姆：往西边？那可不近。</span>\n'
+    "- **Ann**：It is, but she likes the quiet.\n"
+    '  - <span class="noteTranslation">安：是不近，可她喜欢那边的清静。</span>'
+)
+
+
+def dialogue_block(
+    turns: str,
+    *,
+    title: str = "车库门口",
+    summary: str = "场景对话原文",
+    opening: str = DIALOGUE_OPENING,
+    opening_zh: str = DIALOGUE_OPENING_ZH,
+    closing: str = DIALOGUE_CLOSING,
+    closing_zh: str = DIALOGUE_CLOSING_ZH,
+) -> str:
+    """一段场景对话折叠块：首尾各一段英文描述 + 中文描述译文，中间是台词组。"""
+    translation = check_note.TRANSLATION_CLASS
+    return (
+        f"<details><summary>{summary} · {title}</summary>\n\n"
+        f"{opening}\n\n"
+        f'<p class="{translation}">{opening_zh}</p>\n\n'
+        f"{turns}\n\n"
+        f"{closing}\n\n"
+        f'<p class="{translation}">{closing_zh}</p>\n\n'
+        "</details>\n\n"
+    )
+
+
+def dialogue_section(block: str, title: str = "## 🎭 看一套围绕 out west 的完整场景对话") -> str:
+    return f"{title}\n\n{block}"
+
+
 def with_menu_section(base: str, section: str) -> str:
     return base + "\n" + section
 
@@ -469,15 +518,19 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assert_caught(text, "日期区块只放习题")
 
     def test_dialogue_section_in_a_round_block_is_rejected(self) -> None:
+        turns = (
+            "- **Ann**：Where are you going?\n"
+            '  - <span class="noteTranslation">安：你去哪儿？</span>\n'
+            "- **Ben**：Out west, past the river.\n"
+            '  - <span class="noteTranslation">本：往西，过了河。</span>\n'
+            "- **Ann**：How far?\n"
+            '  - <span class="noteTranslation">安：多远？</span>\n'
+            "- **Ben**：Two days on foot.\n"
+            '  - <span class="noteTranslation">本：走路两天。</span>'
+        )
         text = with_menu_section(
             note_text(),
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
-            "- **Ann**：Where are you going?（你去哪儿？）\n"
-            "- **Ben**：Out west, past the river.（往西，过了河。）\n"
-            "- **Ann**：How far?（多远？）\n"
-            "- **Ben**：Two days on foot.（走路两天。）\n\n"
-            "</details>\n",
+            dialogue_section(dialogue_block(turns, title="问路")),
         )
         self.assert_caught(text, "日期区块只放习题")
 
@@ -488,8 +541,7 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assert_caught(text, "中文译文必须独立成段并打弱化标记")
 
     def test_dialogue_translation_sub_bullet_must_be_wrapped_in_span(self) -> None:
-        block = (
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
+        turns = (
             "- **Ann**：Where are you going?\n"
             "  - 安：你去哪儿？\n"
             "- **Ben**：Out west, past the river.\n"
@@ -497,61 +549,49 @@ class NoteContentValidationTest(unittest.TestCase):
             "- **Ann**：How far?\n"
             "  - 安：多远？\n"
             "- **Ben**：Two days on foot.\n"
-            "  - 本：走路两天。\n\n"
-            "</details>\n"
+            "  - 本：走路两天。"
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            + block
+        text = with_menu_section(
+            note_text(), dialogue_section(dialogue_block(turns, title="问路"))
         )
-        text = with_menu_section(note_text(), section)
         self.assert_caught(text, "译文子项必须用")
 
     def test_dialogue_turns_must_be_adjacent_without_blank_lines(self) -> None:
-        block = (
-            "<details><summary>场景对话原文 · 问路</summary>\n\n"
+        turns = (
             "- **Ann**：Where are you going?\n"
-            "  - <span class=\"noteTranslation\">安：你去哪儿？</span>\n\n"
+            '  - <span class="noteTranslation">安：你去哪儿？</span>\n\n'
             "- **Ben**：Out west, past the river.\n"
-            "  - <span class=\"noteTranslation\">本：往西，过了河。</span>\n\n"
+            '  - <span class="noteTranslation">本：往西，过了河。</span>\n\n'
             "- **Ann**：How far?\n"
-            "  - <span class=\"noteTranslation\">安：多远？</span>\n"
+            '  - <span class="noteTranslation">安：多远？</span>\n'
             "- **Ben**：Two days on foot.\n"
-            "  - <span class=\"noteTranslation\">本：走路两天。</span>\n\n"
-            "</details>\n"
+            '  - <span class="noteTranslation">本：走路两天。</span>'
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            + block
+        text = with_menu_section(
+            note_text(), dialogue_section(dialogue_block(turns, title="问路"))
         )
-        text = with_menu_section(note_text(), section)
         self.assert_caught(text, "台词列表必须紧凑相邻")
 
     def test_dialogue_adjacent_turns_pass(self) -> None:
-        block = (
-            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+        turns = (
             "- **Tom**：Where did she go?\n"
-            "  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
+            '  - <span class="noteTranslation">汤姆：她去哪了？</span>\n'
             "- **Ann**：She headed out west.\n"
-            "  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
+            '  - <span class="noteTranslation">安：她往西边去了。</span>\n'
             "- **Tom**：Out west? That is a long drive.\n"
-            "  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
+            '  - <span class="noteTranslation">汤姆：往西边？那可不近。</span>\n'
             "- **Ann**：It is, but she likes the quiet.\n"
-            "  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
-            "</details>\n"
+            '  - <span class="noteTranslation">安：是不近，可她喜欢那边的清静。</span>'
         )
-        section = (
-            "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            + block
+        text = with_file_level_section(
+            note_with_explanation(), dialogue_section(dialogue_block(turns))
         )
-        text = with_file_level_section(note_with_explanation(), section)
         self.assertEqual(self.check(text), [])
 
     def test_dialogue_turn_with_parenthesized_cue_is_rejected(self) -> None:
         """动作 / 语气提示只写在中文译文子项里：英文台词行挂括号必须被拦下。"""
         translation = check_note.TRANSLATION_CLASS
-        block = (
-            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+        turns = (
             "- **Tom**：（放下工具箱）Where did she go?\n"
             f'  - <span class="{translation}">汤姆：（放下工具箱）她去哪了？</span>\n'
             "- **Ann**：She headed out west.\n"
@@ -559,18 +599,17 @@ class NoteContentValidationTest(unittest.TestCase):
             "- **Tom**：Out west? That is a long drive.\n"
             f'  - <span class="{translation}">汤姆：往西边？那可不近。</span>\n'
             "- **Ann**：It is, but she likes the quiet.\n"
-            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>\n\n'
-            "</details>\n"
+            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>'
         )
-        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
-        text = with_file_level_section(note_with_explanation(), section)
+        text = with_file_level_section(
+            note_with_explanation(), dialogue_section(dialogue_block(turns))
+        )
         self.assert_caught(text, "英文台词行不能带括号提示")
 
     def test_dialogue_turn_with_english_parenthetical_passes(self) -> None:
         """英文自身的括注（`(I think)` 这类）是自然口语，不属于「提示」，不能误伤。"""
         translation = check_note.TRANSLATION_CLASS
-        block = (
-            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+        turns = (
             "- **Tom**：Where did she go?\n"
             f'  - <span class="{translation}">汤姆：她去哪了？</span>\n'
             "- **Ann**：She headed out west, past the mill (I think).\n"
@@ -578,11 +617,11 @@ class NoteContentValidationTest(unittest.TestCase):
             "- **Tom**：Out west? That is a long drive.\n"
             f'  - <span class="{translation}">汤姆：往西边？那可不近。</span>\n'
             "- **Ann**：It is, but she likes the quiet.\n"
-            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>\n\n'
-            "</details>\n"
+            f'  - <span class="{translation}">安：是不近，可她喜欢那边的清静。</span>'
         )
-        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
-        text = with_file_level_section(note_with_explanation(), section)
+        text = with_file_level_section(
+            note_with_explanation(), dialogue_section(dialogue_block(turns))
+        )
         self.assertEqual(self.check(text), [])
 
     def test_duplicate_file_level_sections_are_rejected(self) -> None:
@@ -615,19 +654,93 @@ class NoteContentValidationTest(unittest.TestCase):
     def test_dialogue_turn_without_translation_is_rejected(self) -> None:
         """每句台词下面都要有中文译文子项：漏一条译文就是漏一句。"""
         translation = check_note.TRANSLATION_CLASS
-        block = (
-            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+        turns = (
             "- **Tom**：Where did she go?\n"
             f'  - <span class="{translation}">汤姆：她去哪了？</span>\n'
             "- **Ann**：She headed out west.\n"
             f'  - <span class="{translation}">安：她往西边去了。</span>\n'
             "- **Tom**：Out west? That is a long drive.\n"
-            "- **Ann**：It is, but she likes the quiet.\n\n"
-            "</details>\n"
+            "- **Ann**：It is, but she likes the quiet."
         )
-        section = "## 🎭 看一套围绕 out west 的完整场景对话\n\n" + block
-        text = with_file_level_section(note_with_explanation(), section)
+        text = with_file_level_section(
+            note_with_explanation(), dialogue_section(dialogue_block(turns))
+        )
         self.assert_caught(text, "只写了 2 条译文")
+
+    def test_dialogue_without_scene_frames_is_rejected(self) -> None:
+        """对话块首尾各要一段英文描述：只剩台词就是少了场景的来路与去向。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "场景描述必须首尾各一段英文")
+
+    def test_dialogue_frame_translation_must_be_a_translation_paragraph(self) -> None:
+        """描述译文与故事译文同档：裸中文行必须被拦下，写成 noteTranslation 段落。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n{DIALOGUE_OPENING_ZH}\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">{DIALOGUE_CLOSING_ZH}</p>\n\n'
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "场景描述译文必须独立成段并打弱化标记")
+
+    def test_dialogue_frame_without_translation_is_rejected(self) -> None:
+        """首尾描述下面都要紧跟一行中文译文：只写英文等于少交付一半。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "下面必须紧跟一行中文译文")
+
+    def test_dialogue_opening_frame_over_word_limit_is_rejected(self) -> None:
+        """描述只搭框：开场超过 70 词就成了替台词讲故事的旁白。"""
+        long_opening = " ".join(["word"] * 71) + "."
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{long_opening}\n\n<p class=\"noteTranslation\">{DIALOGUE_OPENING_ZH}</p>\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">{DIALOGUE_CLOSING_ZH}</p>\n\n'
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "上限 70 个")
+
+    def test_dialogue_with_a_third_scene_paragraph_is_rejected(self) -> None:
+        """描述只能首尾各一段：中间再插一段就是把台词该说的话写成了旁白。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n<p class=\"noteTranslation\">{DIALOGUE_OPENING_ZH}</p>\n\n"
+            "The keys are still on the hook by the door.\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">{DIALOGUE_CLOSING_ZH}</p>\n\n'
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "只能首尾各一段英文")
+
+    def test_dialogue_closing_frame_before_the_turns_is_rejected(self) -> None:
+        """收尾描述必须落在最后一句台词之后：写到台词前面就颠倒了先因后果。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n<p class=\"noteTranslation\">{DIALOGUE_OPENING_ZH}</p>\n\n"
+            f"{DIALOGUE_CLOSING}\n\n<p class=\"noteTranslation\">{DIALOGUE_CLOSING_ZH}</p>\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "收尾描述要写在最后一句台词之后")
 
     def test_round_section_with_explanation_points_is_rejected(self) -> None:
         """日期区块里的同名小节只写习题：重复写讲解要点必须被拦下。"""
@@ -808,16 +921,17 @@ class NoteContentValidationTest(unittest.TestCase):
 
     def test_heading_without_icon_is_caught_and_fixed_from_the_keyword(self) -> None:
         """菜单小节丢了图标照样拦下：`--fix` 按标题关键词补回同一个图标。"""
+        turns = (
+            "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
+            "- **Ann**：She headed out west.\n  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
+            "- **Tom**：Out west? That is a long drive.\n  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
+            "- **Ann**：It is, but she likes the quiet.\n  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>"
+        )
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation(),
                 "## 🎭 看一套围绕「out west」的完整场景对话\n\n"
-                "<details>\n<summary>场景对话原文 · 车库门口</summary>\n\n"
-                "- **Tom**：Where did she go?\n  - <span class=\"noteTranslation\">汤姆：她去哪了？</span>\n"
-                "- **Ann**：She headed out west.\n  - <span class=\"noteTranslation\">安：她往西边去了。</span>\n"
-                "- **Tom**：Out west? That is a long drive.\n  - <span class=\"noteTranslation\">汤姆：往西边？那可不近。</span>\n"
-                "- **Ann**：It is, but she likes the quiet.\n  - <span class=\"noteTranslation\">安：是不近，可她喜欢那边的清静。</span>\n\n"
-                "</details>\n",
+                + dialogue_block(turns),
             )
         )
         self.assertEqual(self.check_raw(text), [])
@@ -1394,16 +1508,17 @@ class NoteContentValidationTest(unittest.TestCase):
         """讲解区小节顺序固定：讲解型 → 场景对话 → 小故事，错位会被拦下，`--fix` 按档位排好。"""
         dialogue = (
             "## 🎭 看一套围绕 out west 的完整场景对话\n\n"
-            "<details>\n<summary>场景对话原文 · 仓库门口</summary>\n\n"
-            "- **Tom**：Let's head out west before dark.\n"
-            '  - <span class="noteTranslation">汤姆：趁天没黑我们往西边走吧。</span>\n'
-            "- **Amy**：The car's been packed since noon.\n"
-            '  - <span class="noteTranslation">艾米：车中午就装好了。</span>\n'
-            "- **Tom**：Then grab the map on the shelf.\n"
-            '  - <span class="noteTranslation">汤姆：那把架子上的地图拿上。</span>\n'
-            "- **Amy**：I'll drive the first stretch.\n"
-            '  - <span class="noteTranslation">艾米：第一段我来开。</span>\n\n'
-            "</details>\n"
+            + dialogue_block(
+                "- **Tom**：Let's head out west before dark.\n"
+                '  - <span class="noteTranslation">汤姆：趁天没黑我们往西边走吧。</span>\n'
+                "- **Amy**：The car's been packed since noon.\n"
+                '  - <span class="noteTranslation">艾米：车中午就装好了。</span>\n'
+                "- **Tom**：Then grab the map on the shelf.\n"
+                '  - <span class="noteTranslation">汤姆：那把架子上的地图拿上。</span>\n'
+                "- **Amy**：I'll drive the first stretch.\n"
+                '  - <span class="noteTranslation">艾米：第一段我来开。</span>',
+                title="仓库门口",
+            )
         )
         explanation = (
             "## 🔄 对比 out west 和 in the west\n\n"

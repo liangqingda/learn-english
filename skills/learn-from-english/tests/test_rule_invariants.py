@@ -331,7 +331,7 @@ class MenuItemNoteTest(unittest.TestCase):
         return text[:index] + explain + ("\n" + section if section else "") + text[index:]
 
     def item(self, label: str = "🎭 看一套围绕「a price to pay」的完整场景对话") -> str:
-        """场景对话小节：每句台词都带一条中文译文子项，标题带菜单项的图标。"""
+        """场景对话小节：首尾各一段描述与译文，每句台词都带一条中文译文子项，标题带菜单项的图标。"""
         turns = [("A", "x"), ("B", "y"), ("A", "z"), ("B", "w"), ("A", "v"), ("B", "u")]
         body = "".join(
             f'- **{speaker}**：{line}\n'
@@ -342,7 +342,11 @@ class MenuItemNoteTest(unittest.TestCase):
             f"## {label}\n\n"
             "<details>\n"
             "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
+            "The gate has swallowed A's ticket twice, and the queue behind them is growing.\n\n"
+            '<p class="noteTranslation">闸机两次吞掉了甲的票，后面排队的人越来越多。</p>\n\n'
             f"{body}\n"
+            "A steps aside to let the queue through and looks for the station office.\n\n"
+            '<p class="noteTranslation">甲让到一边让队伍先过，转身去找车站服务处。</p>\n\n'
             "</details>\n"
         )
 

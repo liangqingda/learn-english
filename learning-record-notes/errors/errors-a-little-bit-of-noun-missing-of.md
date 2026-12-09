@@ -72,6 +72,10 @@
 <details>
 <summary>场景对话原文 1 · 厨房里的那勺盐</summary>
 
+The pot has been off the heat for ten minutes, and Chloe's hand is already on the salt jar. Ryan has watched her do this twice this month, and both pots came out too salty to finish. Their father will be home in half an hour and will ask about dinner the moment he walks in.
+
+<p class="noteTranslation">锅离火已经十分钟，克洛伊的手已经搭在盐罐上。这个月瑞恩看她这么干过两次，两锅汤都咸得喝不完。爸半小时后到家，一进门就要问晚饭的事。</p>
+
 - **Ryan**：Chloe, before you touch that pot — the soup is already done.
   - <span class="noteTranslation">瑞恩：（把汤勺搁在灶台边）克洛伊，你手先别碰那锅汤，汤已经做好了。</span>
 - **Chloe**：I'm not going to ruin it. It just needs `a little bit of salt`, that's all.
@@ -99,10 +103,18 @@
 - **Ryan**：Thank you. Now set the table before Dad gets home and starts asking where dinner is.
   - <span class="noteTranslation">瑞恩：谢谢。现在去把桌子摆上，趁爸还没回来，不然他一进门就问晚饭在哪。</span>
 
+Chloe puts the salt jar down and reaches for the plates instead. The soup is safe this time, but neither of them says what happens the next time she cooks alone.
+
+<p class="noteTranslation">克洛伊把盐罐放下，改去拿盘子。这锅汤这次算是保住了，可下一回她一个人做饭会怎样，两个人都没说。</p>
+
 </details>
 
 <details>
 <summary>场景对话原文 2 · 两百张标签</summary>
+
+Three weeks into the job, Lin has just printed two hundred labels for a contract batch, and the courier's van is already at the gate. Wei has spent nineteen years on this floor, reading English spec sheets for a living. He stands at Lin's desk with one label in his hand, and the van will not come back.
+
+<p class="noteTranslation">小林上岗才三个星期，刚为一批合同订单打了两百张标签，快递的车已经停在门口。老魏在这层车间干了十九年，靠读英文规格单吃饭。他手里捏着一张标签站在小林桌前，而那辆车不会再来第二趟。</p>
 
 - **Wei**：Lin, don't tape that box yet — the courier's van is already at the gate, and he doesn't come back a second time.
   - <span class="noteTranslation">老魏：小林，那箱先别封，快递的车已经在门口了，他不会再来第二趟。</span>
@@ -136,6 +148,10 @@
   - <span class="noteTranslation">老魏：那就开印。还有，小林，这行活儿要的是一点点耐性，快是后面的事。</span>
 - **Lin**：Then tomorrow's sheet goes on my desk before six, and I'll read it while it's still light.
   - <span class="noteTranslation">小林：（按下打印，又从托盘里抽出单子放到老魏桌上）那明天的单子六点前放我桌上，我趁天还亮着看。</span>
+
+Lin turns the volume up and starts the run again, reading every line aloud. Wei stays until the last stack is squared, and neither of them mentions how late it will get.
+
+<p class="noteTranslation">小林把音量调大，重新开印，一行一行念出声。老魏一直在旁边站到最后一沓码齐，两个人都没提这会耗到多晚。</p>
 
 </details>
 
