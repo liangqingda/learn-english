@@ -2408,11 +2408,15 @@ def check_links(path: Path, text: str, add) -> None:
         if target not in known:
             add(line_no, f"双链指向不存在的记录：`[[{target}]]`（记录库里没有这个 ID）")
         elif not note_file_present(notes_dir, target):
-            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}]]`（先把那篇笔记写出来，或改成裸 ID）")
+            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}]]`（先把那篇笔记写出来，或删掉这条引用）")
 
 
 def link_advisories(path: Path) -> list[dict]:
-    """正文里的裸记录 ID 一旦目标有了笔记，就提醒升级成双链；只报告，不参与 `ok`。"""
+    """正文里残留的裸记录 ID 逐条列出；只报告，不参与 `ok`。
+
+    引用的唯一形态是有笔记目标的双链：目标已有笔记的应当写成 `[[…]]`，还没有笔记的连 ID 都不该留，
+    因为读者点不过去、也没人维护。两者都不阻断 `ok`，因为改写正文里的引用要人来判断。
+    """
     if not path.is_file():
         return []
     root = record_store_root(path)
@@ -2429,18 +2433,22 @@ def link_advisories(path: Path) -> list[dict]:
             target = match.group(1)
             if target in seen or target == own_id or target not in known:
                 continue
-            if not note_file_present(notes_dir, target):
-                continue
             seen.add(target)
+            if note_file_present(notes_dir, target):
+                message = (
+                    f"正文不要留裸记录 ID：`{target}` 已经有笔记，改写成双链 `[[{target}]]`，读者点一下就过去"
+                )
+            else:
+                message = (
+                    f"正文不要留裸记录 ID：`{target}` 还没有笔记，删掉这串 ID；"
+                    "目标有了笔记、且确实符合判据时再写成双链"
+                )
             notes.append(
                 {
                     "line": line_no,
                     "metric": "跨笔记引用",
                     "value": target,
-                    "message": (
-                        f"`{target}` 已经有笔记，可以升级成双链 `[[{target}]]`，读者点一下就过去；"
-                        "目标还没有笔记时保持裸 ID，不用改"
-                    ),
+                    "message": message,
                 }
             )
     return notes
@@ -2469,8 +2477,8 @@ def link_report(root: Path) -> dict:
         "truncated": len(edges) > 50,
         "bare_ids": bare_ids,
         "note": (
-            "双链只有指向已有笔记的记录才成立；bare_ids 是正文里的裸记录 ID 条数，"
-            "其中目标已有笔记的会以 `跨笔记引用` 提示逐条列出"
+            "双链只有指向已有笔记的记录才成立；bare_ids 是正文里残留的裸记录 ID 条数，"
+            "每条都会以 `跨笔记引用` 提示列出，按目标有没有笔记分别改成双链或删掉"
         ),
     }
 

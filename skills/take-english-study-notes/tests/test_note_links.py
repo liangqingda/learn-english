@@ -1,4 +1,4 @@
-"""跨笔记引用：`[[<category>:<key>]]` 的断链、自链、位置与升级提示。"""
+"""跨笔记引用：`[[<category>:<key>]]` 的断链、自链、位置与裸 ID 提示。"""
 
 from __future__ import annotations
 
@@ -129,18 +129,23 @@ class LinkValidationTest(unittest.TestCase):
         text = note_text("- 同类错见 [[errors:never-recorded]]")
         self.assertEqual([issue["message"] for issue in self.check(text)], [])
 
-    def test_bare_id_with_note_gives_upgrade_advisory(self) -> None:
+    def test_bare_id_with_note_is_flagged_for_link(self) -> None:
+        """目标已有笔记：裸 ID 应当写成双链。"""
         text = note_text(f"- 同类错见 {TARGET_ID}")
         path = self.root / NOTES_DIR / "errors" / OWN_NOTE
         path.write_text(text, encoding="utf-8")
-        metrics = [item["metric"] for item in check_note.link_advisories(path)]
-        self.assertEqual(metrics, ["跨笔记引用"])
+        advisories = check_note.link_advisories(path)
+        self.assertEqual([item["metric"] for item in advisories], ["跨笔记引用"])
+        self.assertIn(f"[[{TARGET_ID}]]", advisories[0]["message"])
 
-    def test_bare_id_without_note_has_no_advisory(self) -> None:
+    def test_bare_id_without_note_is_flagged_for_removal(self) -> None:
+        """目标没有笔记：连裸 ID 都不该留，提示删掉。"""
         text = note_text(f"- 同类错见 {BARE_ONLY_ID}")
         path = self.root / NOTES_DIR / "errors" / OWN_NOTE
         path.write_text(text, encoding="utf-8")
-        self.assertEqual(check_note.link_advisories(path), [])
+        advisories = check_note.link_advisories(path)
+        self.assertEqual([item["value"] for item in advisories], [BARE_ONLY_ID])
+        self.assertIn("删掉", advisories[0]["message"])
 
     def test_own_record_id_in_basic_table_is_not_an_advisory(self) -> None:
         text = note_text("")

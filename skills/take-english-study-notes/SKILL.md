@@ -115,8 +115,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 笔记之间互指写成 `[[<category>:<key>]]`：记录 ID 原样放进方括号，不带路径、不带别名。
 判据（哪一种关系才值得链）与落点（写在 `## 讲解` 的哪一条、单篇上限）见 `references/note-format.md` 的「跨笔记引用」，
 本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
-记录在、笔记还没写时，正文写裸 ID（不加方括号）；日期区块不写链接。
-`check --all` 的 `advisories` 里，`跨笔记引用` 条目提示哪些裸 ID 现在可以升级成链接。
+目标还没有笔记时就不写这条引用，也不在正文留裸记录 ID；日期区块不写链接。
+`check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 
 ## 校验
 
@@ -126,7 +126,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 - `--all` 另返回 `missing_notes`：还没有笔记文件的记录，含 `count`、`by_category` 与按分类轮流取样的前 50 条 `records`。
   笔记按需生成，这一项只做体检报告、不影响 `ok`。
 - 链接分两档：`[[<category>:<key>]]` 指向的记录没有笔记文件（或根本没有这条记录）、指向自己、写在日期区块里，都是 issue；
-  正文里的裸 ID 对应的记录已经有笔记时只给一条 `跨笔记引用` 提示，不阻断 `ok`。`--fix` 不自动改写任何链接。
+  正文里残留的裸记录 ID 一律进 `跨笔记引用` 提示：目标已有笔记的改写成双链，还没有笔记的删掉，不阻断 `ok`。
+  `--fix` 不自动改写任何链接。
 - `advisories` 与 `missing_notes` 同一档：故事 / 对话的句数、词数、段数、轮数与表格行数落在参考区间外时逐条列出
   （`section`、`metric`、`value`、`range`、`message`），只报告、不影响 `ok` 与退出码。落在区间外不返工拆段加句，
   在回复里用一句话说明这一段为什么更短或更长。

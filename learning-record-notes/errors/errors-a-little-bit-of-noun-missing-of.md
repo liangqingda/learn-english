@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-09 21:29</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-09 21:50</td></tr>
 </table>
 
 ## 📘 讲解
@@ -19,7 +19,7 @@
 - 错法是把 `a little bit` 当 `a little` 用，直接贴在名词前
   - ❌ He has a little bit good fortune recently. → ✅ He's had a little bit of good luck recently.（他最近运气不错）
 - 判定 `of` 是否出现的唯一依据：后面是名词就要 `of`，后面是形容词、副词或比较级就不要 `of`
-  - 两侧各有一条同类错：接名词却把可数名词写成复数的那次记在 errors:a-little-bit-of-with-plural-countable，比较级被误加 `of` 的那次记在 errors:a-little-bit-earlier-comparative
+  - 同一侧还有两个变体错法：可数名词被误写成复数、比较级被误加 `of`，各自单独成条，本篇只讲 `of` 的取舍
 
 🔍 **为什么错**：
 - `a little` 可以直接接不可数名词，`a little bit` 不行，它的名词宾语只能走 `of` 这条路
