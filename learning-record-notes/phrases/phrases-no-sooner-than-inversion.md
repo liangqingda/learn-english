@@ -129,6 +129,8 @@ It is twenty to twelve at the Riverside Bistro, and a wedding dinner goes out at
 
 <p class="noteTranslation">河畔小馆里已经十一点四十，婚宴六点就要上菜。林师傅刚拉开冷库门，里面是空的——供货商说好十点半送到的四十份牛肉不在。米娅站在门口，手里还捏着验货单。</p>
 
+<hr>
+
 - **Chef Lin**：`No sooner` did we unlock the back door `than` the cold room turned out empty. Forty portions of beef, Mia, and the wedding is at six.
   - <span class="noteTranslation">林师傅：（掀开冷库门看了一眼，又关上）后门刚一开锁，冷库就是空的。四十份牛肉，米娅，婚宴六点开席。</span>
 - **Mia**：I called the supplier at nine. The truck was supposed to be here at ten thirty.
@@ -160,6 +162,8 @@ It is twenty to twelve at the Riverside Bistro, and a wedding dinner goes out at
 - **Chef Lin**：Good. Now find me a pan that fits forty portions.
   - <span class="noteTranslation">林师傅：（转身去开火）好。现在给我找一口装得下四十份的锅。</span>
 
+<hr>
+
 Mia puts the phone down and dials the butcher on the corner. The beef will be late whichever way it comes, and the first course still has a time on it.
 
 <p class="noteTranslation">米娅放下手机，转头去打街角肉铺的电话。牛肉不管怎么来都要晚，可头道菜的上菜时间还写在那儿。</p>
@@ -171,6 +175,8 @@ Mia puts the phone down and dials the butcher on the corner. The beef will be la
 The flat has to be empty by three, when the new tenant arrives with her keys. The lift gave out just after noon, so everything is coming down five flights by hand — everything except the sofa still sitting in the middle of the living room. Dana is in the doorway, and Kevin has been hauling boxes since eight.
 
 <p class="noteTranslation">房子三点前必须腾空，新房客三点拿钥匙进来。电梯刚过中午就坏了，所有东西都靠人一层层往下搬——除了那张还杵在客厅中间的沙发。戴娜站在门口，凯文从八点就开始搬箱子。</p>
+
+<hr>
 
 - **Dana**：`No sooner` did the lift give out `than` the movers stopped answering their phone. It's twenty past one, Kevin, and the new girl moves in at three.
   - <span class="noteTranslation">戴娜：（把最后一箱书顶到门口，直起腰喘气）电梯刚坏，搬家的人就不接电话了。现在一点二十，凯文，新房客三点就搬进来。</span>
@@ -203,6 +209,8 @@ The flat has to be empty by three, when the new tenant arrives with her keys. Th
 - **Dana**：Two minutes. After that I'm dragging it down the stairs myself.
   - <span class="noteTranslation">戴娜：（搬起一箱书往门口走）两分钟。过了两分钟我自己把它拖下去。</span>
 
+<hr>
+
 Kevin dials the man downstairs about the sofa while Dana goes back to the boxes. The stairwell will still be full at three, and the new tenant has not been told.
 
 <p class="noteTranslation">凯文拨通楼下那位的电话，谈那张沙发；戴娜转身继续搬箱子。三点的时候楼道里还是满的，而新房客到现在还不知道。</p>
@@ -214,6 +222,8 @@ Kevin dials the man downstairs about the sofa while Dana goes back to the boxes.
 It is just past two at a two-room clinic on the edge of town, and the X-ray machine has been dark since morning. Owen has brought in a dog that started throwing up at two in the morning, with a lump under its ribs that Dr. Feng can feel with her hand. The nearest working machine is not in this building.
 
 <p class="noteTranslation">城边这间两诊室的诊所里刚过下午两点，X 光机从早上起就黑着屏。欧文带来的狗凌晨两点开始吐，肋骨下面有个硬块，冯医生用手摸得出来。最近一台能用的机器不在这栋楼里。</p>
+
+<hr>
 
 - **Dr. Feng**：`No sooner` did I get the machine working `than` it went dark again. And your dog has been carrying that lump since last night — I can feel it under his ribs.
   - <span class="noteTranslation">冯医生：（把片子往灯箱上一按，又摘下来）这机器我刚修好，就又黑屏了。你这狗从昨晚起就揣着那个硬块——我摸得到，就在肋骨下面。</span>
@@ -243,6 +253,8 @@ It is just past two at a two-room clinic on the edge of town, and the X-ray mach
   - <span class="noteTranslation">冯医生：（在门口停住，回头冲前台）我一回来，就给那台机器签维保合同。记下来。</span>
 - **Owen**：Doctor — nine o'clock, right?
   - <span class="noteTranslation">欧文：（在门外回头）医生——九点是吧？（门在两人身后合上）</span>
+
+<hr>
 
 Dr. Feng carries the dog out to her own car with the referral form folded into her pocket. The machine stays dark behind them, and the front desk has been told to write the service contract down.
 

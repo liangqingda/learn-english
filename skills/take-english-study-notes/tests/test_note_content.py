@@ -288,13 +288,15 @@ def dialogue_block(
     closing: str = DIALOGUE_CLOSING,
     closing_zh: str = DIALOGUE_CLOSING_ZH,
 ) -> str:
-    """一段场景对话折叠块：首尾各一段英文描述 + 中文描述译文，中间是台词组。"""
+    """一段场景对话折叠块：首尾各一段英文描述 + 中文描述译文，中间是台词组，两侧用 `<hr>` 分开。"""
     translation = check_note.TRANSLATION_CLASS
     return (
         f"<details><summary>{summary} · {title}</summary>\n\n"
         f"{opening}\n\n"
         f'<p class="{translation}">{opening_zh}</p>\n\n'
+        "<hr>\n\n"
         f"{turns}\n\n"
+        "<hr>\n\n"
         f"{closing}\n\n"
         f'<p class="{translation}">{closing_zh}</p>\n\n'
         "</details>\n\n"
@@ -715,6 +717,34 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         text = with_file_level_section(note_with_explanation(), dialogue_section(block))
         self.assert_caught(text, "上限 70 个")
+
+    def test_dialogue_opening_divider_is_required(self) -> None:
+        """开场译文与第一句台词之间要有一条 `<hr>`：描述与台词不能直接相接。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n<p class=\"noteTranslation\">{DIALOGUE_OPENING_ZH}</p>\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            "<hr>\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">{DIALOGUE_CLOSING_ZH}</p>\n\n'
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "开场译文与第一句台词之间要有一行")
+
+    def test_dialogue_closing_divider_is_required(self) -> None:
+        """最后一句台词与收尾描述之间要有一条 `<hr>`。"""
+        block = (
+            "<details><summary>场景对话原文 · 车库门口</summary>\n\n"
+            f"{DIALOGUE_OPENING}\n\n<p class=\"noteTranslation\">{DIALOGUE_OPENING_ZH}</p>\n\n"
+            "<hr>\n\n"
+            f"{DIALOGUE_TURNS}\n\n"
+            f"{DIALOGUE_CLOSING}\n\n"
+            f'<p class="{check_note.TRANSLATION_CLASS}">{DIALOGUE_CLOSING_ZH}</p>\n\n'
+            "</details>\n\n"
+        )
+        text = with_file_level_section(note_with_explanation(), dialogue_section(block))
+        self.assert_caught(text, "最后一句台词与收尾描述之间要有一行")
 
     def test_dialogue_with_a_third_scene_paragraph_is_rejected(self) -> None:
         """描述只能首尾各一段：中间再插一段就是把台词该说的话写成了旁白。"""

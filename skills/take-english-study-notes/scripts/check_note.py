@@ -653,6 +653,8 @@ CJK_RE = re.compile(r"[一-鿿]")
 LATIN_RE = re.compile(r"[A-Za-z]")
 DIALOGUE_SUB_BULLET_RE = re.compile(r"^(\s+)-\s+(.*)$")
 DIALOGUE_TURN_RE = re.compile(r"^- \*\*[^*]+\*\*：")
+# 对话正文与首尾描述之间的分割线：笔记里写 HTML `<hr>`，不与日期区块之间的 `---` 混用
+DIALOGUE_DIVIDER_RE = re.compile(r"^<hr\s*/?>$", re.IGNORECASE)
 DETAIL_TITLE_LINE_RE = re.compile(r"^\*\*.+\*\*\s*$")
 # 英文台词行里的括号提示：全角括号一律算提示，半角括号只在括号内是中文时才算
 DIALOGUE_FULLWIDTH_PAREN_RE = re.compile(r"（[^）]*）")
@@ -841,6 +843,20 @@ def check_dialogue_frame(add, line_no: int, block: dict) -> None:
                 f"折叠块 `{summary}` 的{label}描述下面必须紧跟一行中文译文：写成 "
                 f'`<p class="{TRANSLATION_CLASS}">…</p>`，与英文段之间空一行',
             )
+    opening_divider = chunks[open_index + 2] if open_index + 2 < len(chunks) else ""
+    if not DIALOGUE_DIVIDER_RE.match(opening_divider.strip()):
+        add(
+            line_no,
+            f"折叠块 `{summary}` 的开场译文与第一句台词之间要有一行 `<hr>` 分割线："
+            "描述是场外交代，台词是场内的戏，两段不能直接相接",
+        )
+    closing_divider = chunks[close_index - 1] if close_index > 0 else ""
+    if not DIALOGUE_DIVIDER_RE.match(closing_divider.strip()):
+        add(
+            line_no,
+            f"折叠块 `{summary}` 的最后一句台词与收尾描述之间要有一行 `<hr>` 分割线："
+            "台词收尾与场外交代靠这条线分开",
+        )
 
 
 def check_dialogue_frame_translation_markup(add, line_no: int, block: dict) -> None:

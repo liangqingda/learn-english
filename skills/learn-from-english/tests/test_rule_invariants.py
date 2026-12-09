@@ -344,7 +344,9 @@ class MenuItemNoteTest(unittest.TestCase):
             "<summary>场景对话原文 · 地铁闸机前</summary>\n\n"
             "The gate has swallowed A's ticket twice, and the queue behind them is growing.\n\n"
             '<p class="noteTranslation">闸机两次吞掉了甲的票，后面排队的人越来越多。</p>\n\n'
+            "<hr>\n\n"
             f"{body}\n"
+            "<hr>\n\n"
             "A steps aside to let the queue through and looks for the station office.\n\n"
             '<p class="noteTranslation">甲让到一边让队伍先过，转身去找车站服务处。</p>\n\n'
             "</details>\n"
