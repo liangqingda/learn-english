@@ -19,6 +19,7 @@ description: 复习笔记（`learning-record-notes/*.md`）的唯一 owner：何
 | 有实际作答的复习 / 聚焦练习 / 套题 | `practice-learning-records` | 往该记录已有文件追加一个日期区块 `# 🗓 <date> <time> · 复习\|练习\|套题` |
 | 菜单型后续学习（场景对话、小故事、扩展讲解、对比相近表达） | 两者皆可 | 只讲解、不带习题的写成 `## 讲解` 之后的文件级 `## <选项原文>` 小节（`append-explain-section`），不进日期区块 |
 | 带习题的菜单项（如「练习…的关键语法结构」） | `practice-learning-records` | 讲解要点写文件级小节（第一轮写一次；之后要改或要补用 `append-explain-section --rewrite` 整节替换），本轮习题写日期区块里同名小节（`append-section`）；当轮没有讲解要点时，`append-section` 自动在讲解区补一份只挂复习历史索引的同名骨架小节 |
+| 更新既有笔记（内容体检、改写讲解正文、补双链） | 用户给出笔记路径，或任何一次不改选题的改写 | 整篇改写走 `note.py write`（先校验后落盘）；只改一节讲解要点走 `append-explain-section --rewrite`，只加一段原文走 `append-explain-part`；改完跑 `check` |
 | 笔记存在但缺少 `## 讲解`（历史补建、只写过复习区块） | 任一写该笔记的 skill | **先补齐讲解**：用 `explain --update` 插一份（没有正文时写占位提示），再写本轮区块 |
 | 某个知识点还没有任何笔记 | 任一提到该记录的 skill | 用 `explain` 创建文件，讲解正文缺失时写占位提示，不留空文件 |
 
@@ -29,6 +30,7 @@ description: 复习笔记（`learning-record-notes/*.md`）的唯一 owner：何
 ## 唯一入口
 
 ```bash
+python3 skills/take-english-study-notes/scripts/note.py write          --file learning-record-notes/<category>/<category>-<slug>.md --content-file -
 python3 skills/take-english-study-notes/scripts/note.py explain        --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--update] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append         --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
@@ -108,6 +110,14 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 - 批量改写小节必须用锚点定位到下一个同级标记（下一个 `##`、`###`、`</details>`），禁止按「读到区块结束」收边，
   否则会静默吞掉同节内的其他内容。
 
+## 跨笔记引用
+
+笔记之间互指写成 `[[<category>:<key>]]`：记录 ID 原样放进方括号，不带路径、不带别名。
+判据（哪一种关系才值得链）与落点（写在 `## 讲解` 的哪一条、单篇上限）见 `references/note-format.md` 的「跨笔记引用」，
+本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
+记录在、笔记还没写时，正文写裸 ID（不加方括号）；日期区块不写链接。
+`check --all` 的 `advisories` 里，`跨笔记引用` 条目提示哪些裸 ID 现在可以升级成链接。
+
 ## 校验
 
 `check --all` 用 `$LEARN_ENGLISH_REPO_ROOT`（缺省取本脚本所在仓库根）定位 `learning-record-notes/`，跳过 `README.md`；改动后本地跑这一条。
@@ -115,6 +125,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 - `ok: true` 才算通过；`invalid` 表示写入成功但校验未过（进程退出码 1），用 `replace` 就地修正本轮区块。
 - `--all` 另返回 `missing_notes`：还没有笔记文件的记录，含 `count`、`by_category` 与按分类轮流取样的前 50 条 `records`。
   笔记按需生成，这一项只做体检报告、不影响 `ok`。
+- 链接分两档：`[[<category>:<key>]]` 指向的记录没有笔记文件（或根本没有这条记录）、指向自己、写在日期区块里，都是 issue；
+  正文里的裸 ID 对应的记录已经有笔记时只给一条 `跨笔记引用` 提示，不阻断 `ok`。`--fix` 不自动改写任何链接。
 - `advisories` 与 `missing_notes` 同一档：故事 / 对话的句数、词数、段数、轮数与表格行数落在参考区间外时逐条列出
   （`section`、`metric`、`value`、`range`、`message`），只报告、不影响 `ok` 与退出码。落在区间外不返工拆段加句，
   在回复里用一句话说明这一段为什么更短或更长。

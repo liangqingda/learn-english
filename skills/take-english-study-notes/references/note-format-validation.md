@@ -26,6 +26,11 @@ python3 skills/take-english-study-notes/scripts/note.py check learning-record-no
 只做体检报告、不参与 `ok` 判定——笔记按需生成，这类记录属正常状态。字段为 `count`、`by_category`（各分类缺失条数）、
 `records`（按分类轮流取样的前 50 条，避免 `errors` 占多数时其他分类一条都看不到）、`truncated`。
 
+链接按两档处理，口径见 `note-format.md` 的「跨笔记引用」。issue 有三种：`[[<category>:<key>]]` 指向的记录没有笔记文件
+（记录本身也没有，同样是 issue）、指向自己、写在日期区块里。`advisories` 里的 `跨笔记引用` 条目只在正文出现裸记录 ID
+且该记录**已有**笔记文件时给出，提醒把它升级成方括号链接；裸 ID 的目标还没有笔记时什么都不报。
+`--fix` 不管链接：它只修无争议的排版与派生数据，改写正文里的引用要人来判断。
+
 校验器对**位置**是硬性规则：日期区块里出现 `**讲解要点**：` 或 `<summary>场景对话原文` / `<summary>故事原文` 折叠块，
 一律报「日期区块只放习题」，写入命令（`append` / `replace` / `append-section` / `append-part`）也直接拒绝同样的内容。
 这条规则只拦新写入与现存笔记：现存笔记已按规则迁移完毕，

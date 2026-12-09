@@ -7,7 +7,9 @@
     python3 skills/take-english-study-notes/scripts/check_note.py --all --fix
 
 `--all` 校验默认 notes 目录（`$LEARN_ENGLISH_REPO_ROOT/learning-record-notes`）下的全部笔记，并额外返回
-`missing_notes`（还没有笔记文件的记录清单：笔记按需生成，这一项只报告、不算校验错误）；
+`missing_notes`（还没有笔记文件的记录清单：笔记按需生成，这一项只报告、不算校验错误）与
+`note_links`（笔记之间 `[[<category>:<key>]]` 双链的现状，同样只报告）；
+双链指向没有笔记文件的记录、指向自己、写在日期区块里都是 issue，`--fix` 不碰链接；
 `--fix` 只修可以无争议判定的问题（行尾空格、`我的答案` 的题号前缀、区块之间缺失的 `---`、
 缺失的 `笔记更新时间` 行按 `笔记生成时间` 补齐、把追踪表移进 `追踪信息` 折叠块、去掉旧版的 `## 基础信息` 标题、
 删掉非套题笔记里恒为 `—` 的 `主观题得分` 行），修完再跑一次校验。成功时输出 {"ok": true, "checked": [...]}；失败时输出逐条 issue 并以退出码 1 结束。
@@ -20,6 +22,7 @@ import json
 import os
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -1211,6 +1214,8 @@ def check(path: Path) -> list[dict]:
     for issue in check_filename(path):
         add(issue["line"], issue["message"])
 
+    check_links(path, text, add)
+
     note_category = filename_category(path)
 
     # 1. 一级标题只允许日期区块：记录 ID 与知识点写在追踪表格里
@@ -2224,9 +2229,31 @@ def repo_root() -> Path:
 
 def record_ids(root: Path) -> list[str]:
     """Every canonical record id, read straight from the record store's JSON files."""
-    ids: list[str] = []
+    return list(_record_ids(_store_signature(root), str(root)))
+
+
+def _store_signature(root: Path) -> tuple[tuple[str, int, int], ...]:
+    """记录库的指纹：一次 `check --all` 里每篇笔记都要查断链，缓存靠它判断记录库有没有改过。"""
+    signature: list[tuple[str, int, int]] = []
     for folder in ("learning-records", "mastered-learning-records"):
         directory = root / folder
+        if not directory.is_dir():
+            continue
+        for path in sorted(directory.glob("*.json")):
+            try:
+                stat = path.stat()
+            except OSError:
+                continue
+            signature.append((str(path), stat.st_mtime_ns, stat.st_size))
+    return tuple(signature)
+
+
+@lru_cache(maxsize=8)
+def _record_ids(signature: tuple[tuple[str, int, int], ...], root: str) -> tuple[str, ...]:
+    """`record_ids` 的缓存版本：整库 JSON 只解析一次，记录库一改指纹就换掉旧缓存。"""
+    ids: list[str] = []
+    for folder in ("learning-records", "mastered-learning-records"):
+        directory = Path(root) / folder
         if not directory.is_dir():
             continue
         for path in sorted(directory.glob("*.json")):
@@ -2244,7 +2271,7 @@ def record_ids(root: Path) -> list[str]:
             for record in records:
                 if isinstance(record, dict) and record.get("id"):
                     ids.append(str(record["id"]))
-    return ids
+    return tuple(ids)
 
 
 def missing_notes(root: Path) -> list[str]:
@@ -2252,16 +2279,8 @@ def missing_notes(root: Path) -> list[str]:
     notes_dir = root / NOTE_DIR_NAME
     missing: list[str] = []
     for identifier in dict.fromkeys(record_ids(root)):
-        category, _, key = identifier.partition(":")
-        if not category or not key:
-            continue
-        name = f"{category}-{key}.md"
         # 分类目录里的正常位置、标熟归档目录，加上尚未迁移的旧式平铺位置，任一处存在就算有笔记
-        if (
-            (notes_dir / category / name).is_file()
-            or (notes_dir / MASTERED_DIR_NAME / name).is_file()
-            or (notes_dir / name).is_file()
-        ):
+        if note_file_present(notes_dir, identifier):
             continue
         missing.append(identifier)
     return missing
@@ -2295,6 +2314,164 @@ def missing_notes_report(root: Path) -> dict[str, Any]:
         "records": missing_notes_sample(absent),
         "truncated": len(absent) > 50,
         "note": "笔记按需生成：这些记录还没有笔记文件，不构成校验错误；records 按分类轮流取样，最多 50 条",
+    }
+
+
+# ---------------------------------------------------------------------------
+# 跨笔记引用：`[[<category>:<key>]]`
+# ---------------------------------------------------------------------------
+
+# 双链只认记录 ID 原样放进方括号：分类 + `:` + key，字符集与记录仓库一致。
+# 比这个宽（带别名、带路径、带空格）的写法渲染层拆不开，读者看到的只是一对方括号，所以在校验阶段就拦。
+LINK_RE = re.compile(r"\[\[([^\[\]\n]*)\]\]")
+LINK_ID_RE = re.compile(r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$")
+# 正文里的裸记录 ID：前面不是 `[`、后面不是 `]`，否则 `[[errors:x]]` 的里层也会被算成一条
+BARE_ID_RE = re.compile(r"(?<!\[)\b([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)\b(?!\])")
+
+
+def link_targets(text: str) -> list[tuple[int, str]]:
+    """正文里每个 `[[…]]` 落在哪一行、方括号里原样写了什么（不去空格：多一个空格就是写法错）。"""
+    found: list[tuple[int, str]] = []
+    for index, line in enumerate(text.split("\n"), start=1):
+        for match in LINK_RE.finditer(line):
+            found.append((index, match.group(1)))
+    return found
+
+
+def note_record_id(path: Path) -> str | None:
+    """文件名反推记录 ID：`<category>-<key>.md` → `<category>:<key>`。"""
+    category = filename_category(path)
+    if not category:
+        return None
+    prefix = f"{category}-"
+    if not path.stem.startswith(prefix):
+        return None
+    return f"{category}:{path.stem[len(prefix):]}"
+
+
+def note_file_present(notes_dir: Path, identifier: str) -> bool:
+    """这条记录的笔记在不在：分类目录、标熟归档、尚未迁移的平铺位置，任一处存在就算。"""
+    category, _, key = identifier.partition(":")
+    if not category or not key:
+        return False
+    name = f"{category}-{key}.md"
+    return (
+        (notes_dir / category / name).is_file()
+        or (notes_dir / MASTERED_DIR_NAME / name).is_file()
+        or (notes_dir / name).is_file()
+    )
+
+
+def record_store_root(note_path: Path) -> Path | None:
+    """从笔记路径往上找既在 `learning-record-notes/` 里、又有记录库的那一层；找不到返回 None。
+
+    单独拷出来的笔记和测试用的临时目录都没有记录库，这时只查不依赖记录库的规则（写法、日期区块），
+    不把「查不到记录」当成断链——那是校验环境的缺失，不是笔记的错。
+    """
+    for parent in note_path.resolve().parents:
+        if not (parent / NOTE_DIR_NAME).is_dir():
+            continue
+        for folder in ("learning-records", "mastered-learning-records"):
+            if (parent / folder).is_dir():
+                return parent
+    return None
+
+
+def check_links(path: Path, text: str, add) -> None:
+    """双链的硬错误：写法不对、断链、指向自己、写在日期区块里。"""
+    found = link_targets(text)
+    if not found:
+        return
+    root = record_store_root(path)
+    notes_dir = root / NOTE_DIR_NAME if root is not None else None
+    known = set(record_ids(root)) if root is not None else set()
+    own_id = note_record_id(path)
+    dated_line = next(
+        (index for index, line in enumerate(text.split("\n"), start=1) if SECTION_RE.match(line)),
+        None,
+    )
+    for line_no, target in found:
+        if not LINK_ID_RE.match(target):
+            add(
+                line_no,
+                f"双链要写成 `[[<category>:<key>]]`：方括号里原样放记录 ID，不带路径、别名或空格（当前 `[[{target}]]`）",
+            )
+            continue
+        if dated_line is not None and line_no >= dated_line:
+            add(line_no, "日期区块不写链接：双链只放在 `## 📘 讲解` 里讲这一点的条目内，历史区块不再改写")
+            continue
+        if own_id is not None and target == own_id:
+            add(line_no, f"笔记不能链接到自己：`[[{target}]]`")
+            continue
+        if notes_dir is None:
+            continue
+        if target not in known:
+            add(line_no, f"双链指向不存在的记录：`[[{target}]]`（记录库里没有这个 ID）")
+        elif not note_file_present(notes_dir, target):
+            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}]]`（先把那篇笔记写出来，或改成裸 ID）")
+
+
+def link_advisories(path: Path) -> list[dict]:
+    """正文里的裸记录 ID 一旦目标有了笔记，就提醒升级成双链；只报告，不参与 `ok`。"""
+    if not path.is_file():
+        return []
+    root = record_store_root(path)
+    if root is None:
+        return []
+    text = path.read_text(encoding="utf-8")
+    notes_dir = root / NOTE_DIR_NAME
+    known = set(record_ids(root))
+    own_id = note_record_id(path)
+    notes: list[dict] = []
+    seen: set[str] = set()
+    for line_no, line in enumerate(text.split("\n"), start=1):
+        for match in BARE_ID_RE.finditer(line):
+            target = match.group(1)
+            if target in seen or target == own_id or target not in known:
+                continue
+            if not note_file_present(notes_dir, target):
+                continue
+            seen.add(target)
+            notes.append(
+                {
+                    "line": line_no,
+                    "metric": "跨笔记引用",
+                    "value": target,
+                    "message": (
+                        f"`{target}` 已经有笔记，可以升级成双链 `[[{target}]]`，读者点一下就过去；"
+                        "目标还没有笔记时保持裸 ID，不用改"
+                    ),
+                }
+            )
+    return notes
+
+
+def link_report(root: Path) -> dict:
+    """`--all` 的引用现状：哪篇链到哪篇、正文里还有多少裸记录 ID。只报告，不参与 `ok`。"""
+    notes_dir = root / NOTE_DIR_NAME
+    known = set(record_ids(root))
+    edges: list[str] = []
+    bare_ids = 0
+    if notes_dir.is_dir():
+        for path in all_note_paths(root):
+            if not path.is_file():
+                continue
+            text = path.read_text(encoding="utf-8")
+            source = note_record_id(path) or path.stem
+            edges.extend(f"{source} → {target}" for _line_no, target in link_targets(text))
+            # 只数真记录 ID：表格样式里的 `border-collapse:collapse` 形状相同，但不在记录库里
+            bare_ids += sum(
+                1 for match in BARE_ID_RE.finditer(text) if match.group(1) in known and match.group(1) != source
+            )
+    return {
+        "count": len(edges),
+        "links": edges[:50],
+        "truncated": len(edges) > 50,
+        "bare_ids": bare_ids,
+        "note": (
+            "双链只有指向已有笔记的记录才成立；bare_ids 是正文里的裸记录 ID 条数，"
+            "其中目标已有笔记的会以 `跨笔记引用` 提示逐条列出"
+        ),
     }
 
 
@@ -2339,6 +2516,7 @@ def advisories(path: Path) -> list[dict]:
                     }
                 )
     notes.extend(summary_only_sections(text))
+    notes.extend(link_advisories(path))
     return notes
 
 
@@ -2394,9 +2572,9 @@ def summary_only_sections(text: str) -> list[dict]:
     return notes
 
 
-def all_note_paths() -> list[Path]:
+def all_note_paths(root: Path | None = None) -> list[Path]:
     """Every note file: one level of directories (categories plus `mastered/`), plus any flat file still awaiting migration."""
-    notes_dir = repo_root() / NOTE_DIR_NAME
+    notes_dir = (root or repo_root()) / NOTE_DIR_NAME
     paths: list[Path] = []
     if notes_dir.is_dir():
         for directory in sorted(notes_dir.iterdir()):
@@ -2875,6 +3053,7 @@ def main(argv: list[str]) -> int:
                         "issues": [],
                         "advisories": [],
                         "missing_notes": missing_notes_report(repo_root()),
+                        "note_links": link_report(repo_root()),
                     },
                     ensure_ascii=False,
                 )
@@ -2888,6 +3067,7 @@ def main(argv: list[str]) -> int:
         report["fixed"] = []
     if args.all:
         report["missing_notes"] = missing_notes_report(repo_root())
+        report["note_links"] = link_report(repo_root())
     for path in paths:
         if not path.is_file():
             report["ok"] = False

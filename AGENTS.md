@@ -124,6 +124,13 @@ These rules apply to every skill that presents an English exercise and evaluates
 - Structural validation passing does not prove content completeness. When a checker only validates structure, say which part of the content it cannot verify.
 - `learning-record-notes/categories.json` is the only category list (keys, Chinese labels, column order, `hidden`). Change a label, the order or a hidden flag there and nothing else. A brand-new category also adds its own directory `learning-record-notes/<new-key>/` and updates `check_note.py`'s category set and the required-column table in `note-format.md`, because the validator rejects undeclared prefixes. `my-dashboard` reads this file for its English board, so never copy the list into another repo.
 
+# Refreshing an existing note
+
+- An update to an existing note is any write that rewrites prose already on disk instead of appending this round's exercises: `note.py write` (whole-file replacement), `replace --rewrite-section`, `explain --update`, `append-explain-section --rewrite`, and any edit made because the user handed over a note path. Every such write carries two passes before the commit — a health check of the note, then the reference pass — and neither is skipped because the change looked small.
+- Health check: run the checker, then read this note's prose on the four angles `# Self-check after every change` already defines (factual claims about the language, one rule stated once, coverage of what the note points at, side effects on derived data). Prose that is already right stays as it is: refreshing a note is not a licence to reword it.
+- A cross-note reference is added only when the criterion in `skills/take-english-study-notes/references/note-format.md`「跨笔记引用」 holds, and that file owns the format, the placement and the per-note cap. When in doubt, leave the link out: a missing link costs the reader one lookup, a wrong one costs trust.
+- Never ship a bracket link whose target has no note. A record without a note file is referenced by its bare id in plain text (no brackets), a record that does not exist is described in words, and a note never links to itself. The checker treats all three as errors, so this is also the write path's floor.
+
 # Deletion of records and notes
 
 - Deleting a knowledge point or a review note is a write: it goes only through `python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"` (record only, note untouched) or `delete-note --note learning-record-notes/<category>/<category>-<slug>.md` (note plus the record its `记录 ID` names). Never delete record JSON, a paper, or a note file by hand, with `rm`, or with `git restore`.
