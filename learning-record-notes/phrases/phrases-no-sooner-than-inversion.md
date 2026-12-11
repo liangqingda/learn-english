@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 20:41</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 20:44</td></tr>
 </table>
 
 ## 📘 讲解
@@ -39,7 +39,7 @@
 - 两套结构不能混搭：no sooner 配 than，hardly 与 scarcely 配 when。
   - ❌ No sooner had he sat down when the phone rang.
   - ❌ Hardly had he sat down than the phone rang.
-- `as soon as` 和 `the moment` 也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
+- `as soon as` 和 `the moment`（见 [[phrases:the-moment-clause]]）也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
   - As soon as the shop opened, the first customer walked in.（店一开门，第一个顾客就走了进来）
 
 🎯 **使用场景与语气**：
