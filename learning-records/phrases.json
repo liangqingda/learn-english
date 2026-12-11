@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 351,
+  "revision": 352,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2578,6 +2578,33 @@
       ],
       "first_learned_at": "2026-11-10T07:51:35+08:00",
       "last_learned_at": "2026-11-10T07:51:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:touch-down": {
+      "id": "phrases:touch-down",
+      "category": "phrases",
+      "key": "touch-down",
+      "status": "learning",
+      "title": "touch down / touchdown：机轮接地着陆，兼指橄榄球触地得分",
+      "explanation": "touch down（分写）是不及物动词短语，指飞机机轮或航天器接触地面的那一刻，比 land 更具体、更有画面感，新闻与体育播报偏爱它；后面接地点必须带介词 on / at / in，不能说 touch down the runway。touchdown（连写）是名词，指着陆那个瞬间，也指美式橄榄球六分的达阵，可数，并可作定语（touchdown zone、a touchdown pass）。历史来源：1856 年先在英式橄榄球里出现，原意是把球触到对方底线后的地面上，换来一次射门机会（这次机会至今叫 try）；美式橄榄球沿用该词，1889 年取消球必须碰地的要求，改判持球越过端线即算，名字保留；1930 年代扩展到航空与航天。发音要点：动词短语重音在 down（touch DOWN），名词复合词重音前移到首音节（TOUCHdown），与 check in / CHECK-in、set up / SETup 同理。易混：touch base 指短暂联系一下，与落地无关。",
+      "source": "touch down",
+      "example": "The plane touched down on the runway twenty minutes late.",
+      "tags": [
+        "aviation",
+        "noun-verb-pair",
+        "sports",
+        "stress-shift"
+      ],
+      "first_learned_at": "2026-12-11T22:43:08+08:00",
+      "last_learned_at": "2026-12-11T22:43:08+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
