@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 20:44</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 20:47</td></tr>
 </table>
 
 ## 📘 讲解
@@ -39,7 +39,7 @@
 - 两套结构不能混搭：no sooner 配 than，hardly 与 scarcely 配 when。
   - ❌ No sooner had he sat down when the phone rang.
   - ❌ Hardly had he sat down than the phone rang.
-- `as soon as` 和 `the moment`（见 [[phrases:the-moment-clause]]）也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
+- `as soon as` 和 [[phrases:the-moment-clause]] 也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
   - As soon as the shop opened, the first customer walked in.（店一开门，第一个顾客就走了进来）
 
 🎯 **使用场景与语气**：
@@ -65,7 +65,7 @@
 |---|---|---|---|
 | `no sooner ... than ...` | 句首倒装 | than | 书面叙事、新闻 |
 | `hardly / scarcely / barely ... when ...` | 句首倒装 | when | 书面叙事 |
-| `the moment / the instant / the minute + 从句`（见 [[phrases:the-moment-clause]]） | 不倒装 | 本身即连词 | 中性 |
+| [[phrases:the-moment-clause]] / the instant / the minute + 从句 | 不倒装 | 本身即连词 | 中性 |
 | `as soon as + 从句` | 不倒装 | 无 | 通用口语 |
 | `immediately / instantly / right away` | 状语，不连接两句 | 无 | 中性 |
 
@@ -75,7 +75,7 @@
 |---|---|---|
 | 哨声 | `blow a whistle` | The referee blew the whistle and play stopped.（裁判吹了哨，比赛停了下来） |
 | 铃声 | `ring` | The bell rang as she pushed the door open.（她一推门，铃声就响了） |
-| 警报 | `go off`（见 [[phrases:go-off]]） | The alarm went off seconds after the door opened.（门开几秒后警报就响了） |
+| 警报 | [[phrases:go-off]] | The alarm went off seconds after the door opened.（门开几秒后警报就响了） |
 | 列车 | `pull out` / `pull in` | The train pulled out before I reached the platform.（我还没到站台，火车就开走了） |
 | 飞机 | `touch down` / `take off` | The plane touched down ten minutes late.（飞机晚了十分钟落地） |
 | 幕布 | `come down` | The curtain came down and the hall went quiet.（幕布落下，大厅静了下来） |

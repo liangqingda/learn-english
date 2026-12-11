@@ -893,31 +893,25 @@ def _normalize_detail_summaries(text: str) -> str:
     return text
 
 
-def _insert_link(
-    body: str, text: str, identifier: str, lead_in: str = "见"
-) -> tuple[str, int, bool]:
-    """在一处纯文本提法后面补上双链，返回「新正文、补入条数、是否早就链过」。
+def _insert_link(body: str, text: str, identifier: str) -> tuple[str, int, bool]:
+    """把一处提法本身换成双链，返回「新正文、替换条数、是否早就链过」。
 
-    原文保留，链接紧随其后括注：`` `the moment + 从句`（见 [[phrases:the-moment-clause]]）``。
-    之所以不把原文换成链接，是因为双链只显示记录 ID、没有别名：替换会把表格「表达」
-    那一列变成一串 ID，读者反而读不懂；补在后面，词还在，链接也能点。
-
-    先认带反引号的写法（按整段定位，括注补在反引号之外），没有才按裸文本定位；
-    裸文本要求两侧不是 ASCII 字母数字，避免把别的词里的一段当成提法。
-    同一处提法只补一次——一个链接能跳过去就够了，补两遍只是噪音。
+    被引的那一段文字直接由双链顶替，前后不加「见」、不加括注：
+    `` `go off` `` 改成 ``[[phrases:go-off]]``，句子其余文字一字不动。
+    带反引号的写法连反引号一起替换，不留下把链接包进代码的 `` `[[…]]` ``；
+    没有反引号时按裸文本定位，两侧不能是 ASCII 字母数字，避免把别的词里的一段当成提法。
+    同一处提法只换一次——一个链接能跳过去就够了，换两遍只是噪音。
     """
     link = f"[[{identifier}]]"
-    already = link in body
-    if already:
+    if link in body:
         return body, 0, True
-    note = f"（{lead_in} {link}）" if lead_in else f"（{link}）"
     wrapped = f"`{text}`"
     if wrapped in body:
-        return body.replace(wrapped, f"{wrapped}{note}", 1), 1, False
+        return body.replace(wrapped, link, 1), 1, False
     pattern = re.compile(rf"(?<![0-9A-Za-z]){re.escape(text)}(?![0-9A-Za-z])")
     if not pattern.search(body):
         return body, 0, False
-    return pattern.sub(lambda match: f"{match.group(0)}{note}", body, count=1), 1, False
+    return pattern.sub(link, body, count=1), 1, False
 
 
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
@@ -2152,16 +2146,16 @@ class NoteStore:
         path: str,
         section_heading: str,
         links: list[tuple[str, str]],
-        lead_in: str = "见",
     ) -> dict[str, Any]:
-        """把讲解区指定小节里的纯文本提法就地补成双链 `[[<category>:<key>]]`。
+        """把讲解区指定小节里的一处提法换成双链 `[[<category>:<key>]]`。
 
-        这是补引用，不是重写小节：原文一字不动，只在提法后面加一处括注
-        `（见 [[…]]）`，小节里的表格、要点、例句也不动，所以目标笔记刚建立时可以
-        随时补，不必走 `--rewrite` 整节替换。
+        这是补引用，不是重写小节：被引的那一段文字由链接顶替，前后不加「见」、
+        不加括注，小节里的表格、要点、例句其余文字都不动，所以目标笔记刚建立时
+        可以随时补，不必走 `--rewrite` 整节替换。复合提法只传目标覆盖的那一段
+        （`the moment / the instant + 从句` 传 `the moment`），其余成员照旧留在正文里。
         四种写法会被拒：目标不是 `<category>:<key>`、目标记录还没有笔记（读者点不过去）、
         链接到自己、小节落在日期区块里（历史留档不再改写）；同一节里已经链过同一个目标时
-        按「已有」回报，不重复补。
+        按「已有」回报，不重复替换。
         """
         wanted = _normalize_text(section_heading).strip()
         if not wanted.startswith("## "):
@@ -2195,7 +2189,8 @@ class NoteStore:
             section_start = next(
                 (
                     index
-                    for index in range(explain_start + 1, area_end)
+                    # `## 讲解` 本身也算落点：跨笔记引用本来就写在讲解的条目里
+                    for index in range(explain_start, area_end)
                     if _heading_key(_section_text(lines[index])) == _heading_key(wanted)
                 ),
                 None,
@@ -2216,7 +2211,7 @@ class NoteStore:
             body = "\n".join(lines[section_start:section_end])
             results: list[dict[str, Any]] = []
             for text, identifier in requests:
-                body, count, already = _insert_link(body, text, identifier, lead_in)
+                body, count, already = _insert_link(body, text, identifier)
                 if count:
                     status = "relinked"
                 elif already:
@@ -2242,7 +2237,7 @@ class NoteStore:
                     "results": results,
                     "hint": (
                         "这一节里没有找到要补链接的原文，或同一个目标已经链过；"
-                        "原文要与笔记里写的完全一致（复合写法传整段文字；带反引号的写法按整段定位，括注补在反引号之外）"
+                        "原文要与笔记里写的完全一致（复合提法只传目标覆盖的那一段；带反引号的写法连反引号一起换成链接）"
                     ),
                 }
             composed = "\n".join(lines[:section_start] + body.split("\n") + lines[section_end:])

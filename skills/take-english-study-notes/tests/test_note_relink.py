@@ -1,4 +1,4 @@
-"""跨笔记引用升级：`relink` 在讲解区的提法后面补双链，原文与其余文字都不动。"""
+"""跨笔记引用升级：`relink` 把讲解区里的一处提法本身换成双链，其余文字不动。"""
 
 from __future__ import annotations
 
@@ -105,26 +105,23 @@ class RelinkTest(unittest.TestCase):
                 target_note_text(target), encoding="utf-8"
             )
 
-    def relink(
-        self,
-        pairs: list[tuple[str, str]],
-        section: str = SECTION,
-        lead_in: str = "见",
-    ) -> dict:
-        return self.store.relink(self.relative_own(), section, pairs, lead_in)
+    def relink(self, pairs: list[tuple[str, str]], section: str = SECTION) -> dict:
+        return self.store.relink(self.relative_own(), section, pairs)
 
     def relative_own(self) -> str:
         return f"{NOTES_DIR_NAME}/phrases/{OWN_NOTE}"
 
-    def test_mention_in_table_cell_keeps_text_and_gains_link(self) -> None:
+    def test_mention_in_table_cell_becomes_the_link(self) -> None:
         self.write_own()
         self.write_target()
         result = self.relink([(MENTION, TARGET_ID)])
         self.assertEqual(result["relinked"], 1)
         self.assertTrue(result["changed"])
         text = self.own.read_text(encoding="utf-8")
-        # 原文保留，链接紧随其后括注：表格「表达」列不会变成一串记录 ID
-        self.assertIn(f"| `{MENTION}`（见 [[{TARGET_ID}]]） | 不倒装 |", text)
+        # 提法本身就是链接：不加「见」、不加括注，也不留下反引号包住的链接
+        self.assertIn(f"| [[{TARGET_ID}]] | 不倒装 |", text)
+        self.assertNotIn("（见", text)
+        self.assertNotIn(f"`[[{TARGET_ID}]]`", text)
         # 小节其余内容与表格结构一字不动
         self.assertIn("| `immediately / instantly` | 状语，不连句 |", text)
         self.assertIn("| 表达 | 是否倒装 |", text)
@@ -141,12 +138,26 @@ class RelinkTest(unittest.TestCase):
         text = self.own.read_text(encoding="utf-8")
         self.assertEqual(text.count(f"[[{TARGET_ID}]]"), 1)
 
-    def test_empty_lead_in_writes_a_bare_link(self) -> None:
-        self.write_own()
+    def test_plain_text_mention_is_replaced_inline(self) -> None:
+        self.write_own(
+            note_text(section_body=f"- 句首倒装之外，{MENTION} 也能连接两个动作")
+        )
         self.write_target()
-        self.relink([(MENTION, TARGET_ID)], lead_in="")
+        result = self.relink([(MENTION, TARGET_ID)])
+        self.assertEqual(result["relinked"], 1)
         text = self.own.read_text(encoding="utf-8")
-        self.assertIn(f"| `{MENTION}`（[[{TARGET_ID}]]） | 不倒装 |", text)
+        self.assertIn(f"- 句首倒装之外，[[{TARGET_ID}]] 也能连接两个动作", text)
+
+    def test_explanation_section_itself_is_a_valid_target(self) -> None:
+        self.write_own(
+            note_text(section_body=TABLE)
+            .replace("📌 **核心含义**：", f"📌 **核心含义**：\n- 与 {MENTION} 家族相近，但这里不是链接")
+        )
+        self.write_target()
+        result = self.relink([(MENTION, TARGET_ID)], section="## 📘 讲解")
+        self.assertEqual(result["relinked"], 1)
+        text = self.own.read_text(encoding="utf-8")
+        self.assertIn(f"- 与 [[{TARGET_ID}]] 家族相近", text)
 
     def test_mention_outside_the_named_section_is_left_alone(self) -> None:
         self.write_own(
@@ -228,7 +239,7 @@ class RelinkTest(unittest.TestCase):
         )
         self.assertEqual(result["relinked"], 2)
         text = self.own.read_text(encoding="utf-8")
-        self.assertIn(f"`the moment + 从句`（见 [[{TARGET2_ID}]]）", text)
+        self.assertIn(f"[[{TARGET2_ID}]] 也能连句", text)
         self.assertIn(f"[[{TARGET_ID}]]", text)
         self.assertIn("`no sooner ... than` 对照", text)
 

@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 21:12</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-09 21:29</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 20:46</td></tr>
 </table>
 
 ## 📘 讲解
@@ -23,7 +23,7 @@
 - standard-bearer 本指掌旗手，现在多比喻某个主张、流派的代表人物。
   - He became the standard-bearer of the reform movement.（他成了这场改革运动的旗手）
 - torch-bearer 本指持火炬的人，比喻把传统传下去的人。
-- 婚礼与葬礼的角色名也用 bear 这一族：ring bearer 捧戒童、pallbearer 扶柩人（婚礼里这几个角色的分工见 [[phrases:ring-bearer]]）。
+- 婚礼与葬礼的角色名也用 bear 这一族：[[phrases:ring-bearer]] 捧戒童、pallbearer 扶柩人。
 
 🔀 **近义辨析**：
 - carrier 强调运输工具或承运方，东西不一定拿在手上。
