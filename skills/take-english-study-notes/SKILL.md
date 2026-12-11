@@ -35,6 +35,7 @@ python3 skills/take-english-study-notes/scripts/note.py explain        --file le
 python3 skills/take-english-study-notes/scripts/note.py append         --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
+python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-section --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-part    --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py replace        --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
@@ -69,7 +70,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
   再由正文抽出 `**讲解要点**`；动手写之前按 `references/note-format-append.md` 的「写入前的落盘清单」逐块勾掉，
   小节里只剩 `**讲解要点**` 一个字段就说明还有未勾项，属未交付。场景对话、小故事小节例外：不写 `**讲解要点**`，
   标题之下直接放原文折叠块，知识点规则以顶部 `## 讲解` 为准。
-  同一个菜单项重复选中时，除场景对话与小故事外不再按新内容重复记录：`append-explain-section` 返回 `duplicate: true` 就停手。
+  同一个菜单项重复选中时，除场景对话与小故事外不再按新内容重复记录：`append-explain-section` 返回 `duplicate: true` 就停手
+  （这一节里提到的知识点后来有了笔记时，先用 `relink` 把那一处升级成双链，再停手，不为补链接重写整节）。
   讲解要点要改、要补，带习题菜单项与对比 / 扩展讲解类小节走同一条规则：同一命令加 `--rewrite` 整节替换；
   场景对话、小故事小节整节重写时同样要带上已有的 `场景对话原文` / `故事原文`（漏掉原文的重写会被拒绝）；只多一段原文时用 `append-explain-part`。
 - 场景对话 / 小故事每段原文都要带标题：summary 写 `场景对话原文 · <标题>` / `故事原文 · <标题>`，标题就是聊天里这一段正文首行 `**<标题>**` 的文字（4–16 字中文场景名，不加引号），缺标题会被写入命令直接拒绝。标题只落在 summary 行上，折叠块正文里不再重复一行 `**<标题>**` 加粗标题。
@@ -117,9 +119,12 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 ## 跨笔记引用
 
 笔记之间互指写成 `[[<category>:<key>]]`：记录 ID 原样放进方括号，不带路径、不带别名。
-判据（哪一种关系才值得链）与落点（写在 `## 讲解` 的哪一条、单篇上限）见 `references/note-format.md` 的「跨笔记引用」，
+判据（哪一种关系才值得链）、落点（写在 `## 讲解` 的哪一处：要点行、缩进子项或讲解区的表格单元格）、
+数量与升级见 `references/note-format.md` 的「跨笔记引用」，
 本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
 目标还没有笔记时就不写这条引用，也不在正文留裸记录 ID；日期区块不写链接。
+目标笔记是后来才建立的：用 `relink` 就地升级那一处纯文本提法（表格单元格里的反引号写法会自动剥掉），
+不要为了补一条链接 `--rewrite` 整节——引用不是重写。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 
 ## 校验
@@ -146,7 +151,7 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 | 情况 | 处理 |
 |---|---|
 | 写入失败（路径不合规、缺标题、同标题小节已存在等） | 正文照常发送，原样说明命令报错原因；不得改用 `Write` 绕过 |
-| `duplicate: true`（同标题同内容） | 按已写入处理，不重试、不补写 |
+| `duplicate: true`（同标题同内容） | 按已写入处理，不重试、不补写；这一节里提到的知识点后来有了笔记时，先用 `relink` 升级引用再停手 |
 | `inserted: true`（`explain --update` 在缺讲解的旧笔记里插入了这一节） | 按已补齐处理，接着写本轮区块；不要再用 `append` 或 `Write` 另加一份讲解 |
 | `heading_adjusted: true` | 按返回的 `heading` 继续，两轮内容都已保留，不要用原时间再追加一遍 |
 | `note_status: unverified` | 回复里明确写「本轮笔记未校验」 |

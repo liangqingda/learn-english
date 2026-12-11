@@ -7,6 +7,7 @@
     python3 skills/take-english-study-notes/scripts/note.py append-section --file <note.md> --heading "<# ...>" --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file <note.md> --content-file - [--rewrite] [--check]
     python3 skills/take-english-study-notes/scripts/note.py append-explain-part --file <note.md> --section "## ..." --content-file - [--check]
+    python3 skills/take-english-study-notes/scripts/note.py relink --file <note.md> --section "## ..." --link "<原文>=<category:key>" [--link ...] [--check]
     python3 skills/take-english-study-notes/scripts/note.py append-part --file <note.md> --heading "<# ...>" --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py replace --file <note.md> --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
     python3 skills/take-english-study-notes/scripts/note.py write --file <note.md> --content-file -
@@ -289,6 +290,21 @@ def handle_append_explain_part(args: argparse.Namespace) -> dict[str, Any]:
     return result
 
 
+def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
+    """把讲解区一节里的纯文本提法升级成双链：只换那一处，小节其余文字不动。"""
+    pairs: list[tuple[str, str]] = []
+    for raw in args.link:
+        if "=" not in raw:
+            raise NoteError(f'--link 要写成 "<原文>=<category:key>"（当前 {raw!r}）')
+        text, identifier = raw.rsplit("=", 1)
+        pairs.append((text, identifier))
+    note = store()
+    result = note.relink(args.file, args.section, pairs)
+    if args.check and result.get("changed"):
+        validate_after_write(note, result)
+    return result
+
+
 def handle_replace(args: argparse.Namespace) -> dict[str, Any]:
     note = store()
     result = note.replace_block(
@@ -454,6 +470,22 @@ def build_parser() -> argparse.ArgumentParser:
     append_explain_part.add_argument("--content-file", required=True, help="raw Markdown fragment path or - for stdin")
     append_explain_part.add_argument("--check", action="store_true", help="run the validator afterwards")
     append_explain_part.set_defaults(handler=handle_append_explain_part)
+
+    relink = subparsers.add_parser(
+        "relink",
+        help="upgrade plain-text mentions inside one explanation section into `[[<category>:<key>]]` links",
+    )
+    relink.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    relink.add_argument("--section", required=True, help="exact '## ...' title in the explanation area")
+    relink.add_argument(
+        "--link",
+        action="append",
+        required=True,
+        metavar='"<原文>=<category:key>"',
+        help="the exact text to replace and the record id it should point at",
+    )
+    relink.add_argument("--check", action="store_true", help="run the validator afterwards")
+    relink.set_defaults(handler=handle_relink)
 
     replace = subparsers.add_parser("replace", help="replace one existing round block in place")
     replace.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")

@@ -48,6 +48,9 @@ LOCK_FILE_NAME = ".notes.lock"
 # 写入器只强制「目录名 == 文件名前缀」，不再抄一份分类表。
 # slug 只允许小写 ASCII 字母、数字与连字符；中文主题要意译成英文短语（与 check_note 一致）。
 SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
+# 双链方括号里只放记录 ID（分类 + `:` + key），字符集与校验器一致；
+# 裸文本升级成双链时先按这个口径核对目标，写法不对的直接拒绝。
+LINK_ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
@@ -888,6 +891,26 @@ def _normalize_detail_summaries(text: str) -> str:
             )
             text = text[: match.start()] + replacement + text[match.end() :]
     return text
+
+
+def _replace_mention(body: str, text: str, identifier: str) -> tuple[str, int, bool]:
+    """把一处纯文本提法换成双链，返回「新正文、替换条数、是否早就链过」。
+
+    先认带反引号的写法（`` `as soon as + 从句` `` 整段换成链接，不留半对反引号），
+    没有才按裸文本替换；裸文本要求两侧不是 ASCII 字母数字，避免把别的词里的一段换掉。
+    """
+    link = f"[[{identifier}]]"
+    already = link in body
+    if already:
+        return body, 0, True
+    wrapped = f"`{text}`"
+    if wrapped in body:
+        return body.replace(wrapped, link), body.count(wrapped), False
+    pattern = re.compile(rf"(?<![0-9A-Za-z]){re.escape(text)}(?![0-9A-Za-z])")
+    count = len(pattern.findall(body))
+    if not count:
+        return body, 0, False
+    return pattern.sub(link, body), count, False
 
 
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
@@ -2113,6 +2136,114 @@ class NoteStore:
             "appended_part": True,
             "file": self.relative(target),
             "section": wanted,
+            "blocks": blocks,
+            "bytes": len(composed.encode("utf-8")),
+        }
+
+    def relink(
+        self, path: str, section_heading: str, links: list[tuple[str, str]]
+    ) -> dict[str, Any]:
+        """把讲解区指定小节里的纯文本提法就地升级成双链 `[[<category>:<key>]]`。
+
+        这是补引用，不是重写小节：只替换「原文 → 链接」这一处，小节里的表格、要点、
+        例句一字不动，所以目标笔记刚建立时可以随时补，不必走 `--rewrite` 整节替换。
+        四种写法会被拒：目标不是 `<category>:<key>`、目标记录还没有笔记（读者点不过去）、
+        链接到自己、小节落在日期区块里（历史留档不再改写）；同一节里已经链过同一个目标时
+        按「已有」回报，不重复插。
+        """
+        wanted = _normalize_text(section_heading).strip()
+        if not wanted.startswith("## "):
+            raise NoteError("section heading must start with '## '")
+        requests = [(text.strip(), identifier.strip()) for text, identifier in links]
+        if not requests:
+            raise NoteError('relink needs at least one --link "<原文>=<category:key>"')
+        for text, identifier in requests:
+            if not text:
+                raise NoteError('--link 的原文不能为空，写成 "<原文>=<category:key>"')
+            if not LINK_ID_PATTERN.match(identifier):
+                raise NoteError(
+                    f"--link 的目标要写成 `<category>:<key>`，方括号里原样放记录 ID（当前 {identifier!r}）"
+                )
+        target = self.resolve(path)
+        with self._exclusive_lock():
+            existing = _normalize_text(self._read(target))
+            if not existing:
+                raise NoteError(f"note does not exist: {self.relative(target)}")
+            own_id = self._file_record_id(existing)
+            for _text, identifier in requests:
+                if identifier == own_id:
+                    raise NoteError(f"笔记不能链接到自己：{identifier}")
+                if self.find_note_for_record(identifier) is None:
+                    raise NoteError(
+                        f"目标记录还没有笔记文件：{identifier}；"
+                        "双链只在对方有笔记、且关系符合判据时才写，先写那篇笔记或用文字说明"
+                    )
+            lines = existing.split("\n")
+            explain_start, area_end = _explain_area_bounds(lines)
+            section_start = next(
+                (
+                    index
+                    for index in range(explain_start + 1, area_end)
+                    if _heading_key(_section_text(lines[index])) == _heading_key(wanted)
+                ),
+                None,
+            )
+            if section_start is None:
+                raise NoteError(
+                    f"`{wanted}` 不在文件级讲解区：双链只写在 `## 讲解` 与它之后、"
+                    "第一个日期区块之前的小节里；日期区块是历史留档，不再改写"
+                )
+            section_end = next(
+                (
+                    index
+                    for index in range(section_start + 1, area_end)
+                    if lines[index].startswith("## ")
+                ),
+                area_end,
+            )
+            body = "\n".join(lines[section_start:section_end])
+            results: list[dict[str, Any]] = []
+            for text, identifier in requests:
+                body, count, already = _replace_mention(body, text, identifier)
+                if count:
+                    status = "relinked"
+                elif already:
+                    status = "already-linked"
+                else:
+                    status = "not-found"
+                results.append(
+                    {
+                        "text": text,
+                        "id": identifier,
+                        "replaced": count,
+                        "status": status,
+                    }
+                )
+            total = sum(item["replaced"] for item in results)
+            if not total:
+                return {
+                    "ok": True,
+                    "relinked": 0,
+                    "changed": False,
+                    "file": self.relative(target),
+                    "section": lines[section_start].strip(),
+                    "results": results,
+                    "hint": (
+                        "这一节里没有找到要替换的原文，或同一个目标已经链过；"
+                        "原文要与笔记里写的完全一致（带反引号的写法会自动剥掉）"
+                    ),
+                }
+            composed = "\n".join(lines[:section_start] + body.split("\n") + lines[section_end:])
+            composed = _bump_updated_at(composed.rstrip("\n") + "\n", datetime.now())
+            self._write(target, composed)
+            blocks = _count_blocks(composed)
+        return {
+            "ok": True,
+            "relinked": total,
+            "changed": True,
+            "file": self.relative(target),
+            "section": lines[section_start].strip(),
+            "results": results,
             "blocks": blocks,
             "bytes": len(composed.encode("utf-8")),
         }
