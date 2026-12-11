@@ -8,6 +8,7 @@
     python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file <note.md> --content-file - [--rewrite] [--check]
     python3 skills/take-english-study-notes/scripts/note.py append-explain-part --file <note.md> --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py relink --file <note.md> --section "## ..." --link "<原文>=<category:key>" [--link ...] [--check]
+    python3 skills/take-english-study-notes/scripts/note.py link-scan --file <note.md>
     python3 skills/take-english-study-notes/scripts/note.py append-part --file <note.md> --heading "<# ...>" --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py replace --file <note.md> --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
     python3 skills/take-english-study-notes/scripts/note.py write --file <note.md> --content-file -
@@ -230,6 +231,7 @@ def read_content(path: str) -> str:
 def handle_explain(args: argparse.Namespace) -> dict[str, Any]:
     note = store()
     result = note.write_explanation(args.file, read_content(args.content_file), update=args.update)
+    result["mention_audit"] = _safe_mention_audit(note, result)
     if args.check and (
         result.get("appended") or result.get("updated") or result.get("inserted")
     ):
@@ -239,6 +241,14 @@ def handle_explain(args: argparse.Namespace) -> dict[str, Any]:
             "valid" if result["check"].get("ok") else ("unverified" if result["check"].get("ok") is None else "invalid")
         )
     return result
+
+
+def _safe_mention_audit(note: NoteStore, result: dict[str, Any]) -> dict[str, Any]:
+    """讲解落盘后顺手报一次同族裸提法；审计本身失败不能挡住教学回复。"""
+    try:
+        return note.mention_audit(result["file"])
+    except (NoteError, OSError) as exc:
+        return {"ok": False, "skipped": str(exc)}
 
 
 def handle_append(args: argparse.Namespace) -> dict[str, Any]:
@@ -303,6 +313,11 @@ def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
     if args.check and result.get("changed"):
         validate_after_write(note, result)
     return result
+
+
+def handle_link_scan(args: argparse.Namespace) -> dict[str, Any]:
+    """只读列出别的笔记讲解区里还没加双链的同族提法，供逐条落判。"""
+    return store().mention_audit(args.file)
 
 
 def handle_replace(args: argparse.Namespace) -> dict[str, Any]:
@@ -486,6 +501,13 @@ def build_parser() -> argparse.ArgumentParser:
     )
     relink.add_argument("--check", action="store_true", help="run the validator afterwards")
     relink.set_defaults(handler=handle_relink)
+
+    link_scan = subparsers.add_parser(
+        "link-scan",
+        help="list bare same-family mentions of this note in other notes' explanation areas (read-only)",
+    )
+    link_scan.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    link_scan.set_defaults(handler=handle_link_scan)
 
     replace = subparsers.add_parser("replace", help="replace one existing round block in place")
     replace.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")

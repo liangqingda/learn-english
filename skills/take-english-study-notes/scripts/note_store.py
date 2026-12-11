@@ -933,6 +933,31 @@ def _insert_link(body: str, text: str, identifier: str) -> tuple[str, int, bool]
     return body[:match.start()] + markup + body[match.end():], 1, False
 
 
+MENTION_TOKEN_RE = re.compile(r"[A-Za-z]{5,}")
+MENTION_TITLE_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>(.*?)</td></tr>", re.S)
+MENTION_TOKEN_STOP = {
+    "about", "after", "before", "because", "clause", "clauses", "complete",
+    "could", "every", "first", "immediate", "inversion", "little", "missing",
+    "other", "practice", "review", "second", "sequence", "should", "their",
+    "there", "these", "third", "those", "which", "where", "while", "would",
+}
+
+
+def _mention_tokens(text: str) -> set[str]:
+    """这篇笔记自己的「核心提法」候选词：记录 key 与目标知识点里的英文词。
+
+    取词只做粗筛，目的是把可能被别的笔记提到的词捞出来交给人工判断：长度 5 以上、
+    去掉 inversion / clause 这类结构性泛词，剩下的 hardly、scarcely、moment、sooner、
+    bearer 这类词才是同族笔记里真正会写到的提法。
+    """
+    identifier = NoteStore._file_record_id(text) or ""
+    key = identifier.split(":", 1)[1] if ":" in identifier else ""
+    title_match = MENTION_TITLE_ROW_RE.search(text)
+    title = title_match.group(1) if title_match else ""
+    raw = f"{key.replace('-', ' ')} {title}"
+    return {word.lower() for word in MENTION_TOKEN_RE.findall(raw)} - MENTION_TOKEN_STOP
+
+
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
     """Return the file-level explanation region: after ``## 讲解``, before the first date block.
 
@@ -2273,6 +2298,92 @@ class NoteStore:
             "blocks": blocks,
             "bytes": len(composed.encode("utf-8")),
         }
+
+    def mention_audit(self, path: str) -> dict[str, Any]:
+        """列出别的笔记讲解区里还没加双链的同族提法（只读，不改任何文件）。
+
+        讲解一落盘（新建或重写），这篇笔记讲的表达就可能还有别处在用纯文本提它：
+        同族对照表、易混辨析、举例里的 `scarcely ... when`。人靠记性去跑 grep 早晚会漏，
+        所以这一步交给命令：按本记录 key 与标题里的提法词扫其它笔记的讲解区，
+        跳过已经链过本记录的小节、跳过带任何双链的行，把剩下的逐条列出来。
+        列出的是候选，不是结论——每条要落判：符合判据用 `relink` 补链，不符合的说明理由。
+        """
+        target = self.resolve(path)
+        existing = self._read(target)
+        if not existing.strip():
+            raise NoteError(f"note does not exist: {self.relative(target)}")
+        own_id = self._file_record_id(existing) or ""
+        tokens = _mention_tokens(existing)
+        pending: list[dict[str, Any]] = []
+        if own_id and tokens:
+            for other in self._note_paths():
+                if other.resolve() == target.resolve():
+                    continue
+                try:
+                    text = other.read_text(encoding="utf-8")
+                except OSError:
+                    continue
+                if not text.strip():
+                    continue
+                lines = text.split("\n")
+                start, end = _explain_area_bounds(lines)
+                if start >= end:
+                    continue
+                section = lines[start].strip()
+                linked_sections: set[str] = set()
+                scanned: list[tuple[int, str, str, bool]] = []
+                in_details = False
+                for index in range(start, end):
+                    line = lines[index]
+                    if line.startswith("## "):
+                        section = line.strip()
+                    if f"[[{own_id}" in line:
+                        linked_sections.add(_heading_key(section))
+                    scanned.append((index, section, line, in_details))
+                    if "<details" in line:
+                        in_details = True
+                    if "</details>" in line:
+                        in_details = False
+                for index, section, line, quoted in scanned:
+                    if quoted or _heading_key(section) in linked_sections or "[[" in line:
+                        continue
+                    lowered = line.lower()
+                    hit = next(
+                        (
+                            token
+                            for token in sorted(tokens)
+                            if re.search(
+                                rf"(?<![0-9a-z]){re.escape(token)}(?![0-9a-z])", lowered
+                            )
+                        ),
+                        None,
+                    )
+                    if hit is None:
+                        continue
+                    pending.append(
+                        {
+                            "file": self.relative(other),
+                            "line": index + 1,
+                            "section": section,
+                            "token": hit,
+                            "text": line.strip()[:160],
+                        }
+                    )
+        result: dict[str, Any] = {
+            "ok": True,
+            "file": self.relative(target),
+            "record": own_id,
+            "tokens": sorted(tokens),
+            "count": len(pending),
+            "candidates": pending,
+        }
+        if pending:
+            result["hint"] = (
+                "这些是其它笔记讲解区里还没加双链的同族提法：逐条落判，符合判据的用 "
+                'note.py relink --section "<小节>" --link "<原文>=<category:key>" 补链，'
+                "不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，不要留着不处理"
+            )
+        return result
 
     def sync_basic_info(self, path: str, values: dict[str, str]) -> dict[str, Any]:
         """Refresh the record-level rows of the file-level ``基础信息`` table.

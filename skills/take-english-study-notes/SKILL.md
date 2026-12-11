@@ -36,6 +36,7 @@ python3 skills/take-english-study-notes/scripts/note.py append         --file le
 python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
+python3 skills/take-english-study-notes/scripts/note.py link-scan --file learning-record-notes/<category>/<category>-<slug>.md
 python3 skills/take-english-study-notes/scripts/note.py append-section --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-part    --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py replace        --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
@@ -132,6 +133,11 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 `--link` 的原文要与笔记里写的完全一致：复合提法只传目标覆盖的那一段（`the moment / the instant / the minute + 从句` 传 `the moment`），
 传整格文字会回 `not-found`。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
+讲解一落盘（`explain` 新建或 `--update` 重写）就要把同族提法逐条落判，判断步骤不靠记忆去 grep：`explain` 的返回里带
+`mention_audit`，`link-scan --file <本笔记>` 随时可单独跑，两者都按本记录 key 与标题里的提法词扫其它笔记的讲解区，
+跳过同节已链过本记录的小节、跳过折叠原文块与已带双链的行，把剩下的按文件、行号、小节列成 `candidates`。
+`candidates` 每一条都必须有个结果——符合判据的用 `relink` 补链，不符合的（另一层含义、同节已链过、普通行文）
+在回复里说明不链的理由；留着不处理就是漏引用。
 
 ## 校验
 
