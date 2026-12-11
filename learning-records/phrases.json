@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 344,
+  "revision": 345,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1032,6 +1032,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "go-for-it-encouragement"
+    },
+    "phrases:go-off": {
+      "id": "phrases:go-off",
+      "category": "phrases",
+      "key": "go-off",
+      "status": "learning",
+      "title": "go off 的多重含义：爆炸、响起、发作、变质、离开",
+      "explanation": "go off 是 go + off 的短语动词，off 表示“脱离、向外爆发”，因此核心语感是“从原状态猛地离开”：炸弹、警报、烟花“炸开/响起来”；人“炸了”即突然发火；食物“离开”了可食用状态即变质；人“从这里离开”即动身去别处；灯“离开”了通电状态即熄灭。它不带宾语，宾语要靠介词补：go off on sb（冲某人发火）、go off to + 地点（动身去某处）。口语里 go off 还表示“大放异彩、炸场”，源自非裔美国人英语，现多见于社交媒体夸赞。",
+      "source": "go off",
+      "example": "The fire alarm went off during the exam, and the teacher went off on the kids who pulled it.",
+      "tags": [
+        "phrasal-verb",
+        "polysemy",
+        "register"
+      ],
+      "first_learned_at": "2026-12-11T20:34:58+08:00",
+      "last_learned_at": "2026-12-11T20:34:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:go-on-with-activity": {
       "id": "phrases:go-on-with-activity",
