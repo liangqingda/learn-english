@@ -473,7 +473,7 @@ def _follow_up_options(
             _option(
                 "continue-review",
                 "▶️",
-                "继续复习，从复习库随机抽一道题",
+                "继续复习，从复习库随机抽一个知识点",
                 "popular",
                 kind="continue-review",
                 count=learning_count,
@@ -539,7 +539,7 @@ def _learn_options(
             _option(
                 "continue-review",
                 "▶️",
-                "继续复习，从复习库随机抽一道题",
+                "继续复习，从复习库随机抽一个知识点",
                 "popular",
                 kind="continue-review",
                 count=counts["totals"]["learning"],
