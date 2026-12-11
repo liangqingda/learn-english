@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 21:12</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 21:31</td></tr>
 </table>
 
 ## 📘 讲解
@@ -34,7 +34,7 @@
   - No sooner had the boxes been carried upstairs than the lift broke down.（箱子刚搬上楼，电梯就坏了）
 
 🔀 **容易混淆**：
-- 同义结构是 [[phrases:hardly-when-for-immediate-sequence|hardly]] / scarcely ... when ...，倒装方式相同，但连词只能是 when。
+- 同义结构是 [[phrases:hardly-when-for-immediate-sequence|hardly / scarcely ... when]]，倒装方式相同，但连词只能是 when。
   - Hardly had the referee blown the whistle when the fans stormed the pitch.（裁判刚吹哨，球迷就冲进了球场）
 - 两套结构不能混搭：no sooner 配 than，hardly 与 scarcely 配 when。
   - ❌ No sooner had he sat down when the phone rang.
@@ -64,7 +64,7 @@
 | 表达 | 是否倒装 | 连词 | 常见语域 |
 |---|---|---|---|
 | `no sooner ... than ...` | 句首倒装 | than | 书面叙事、新闻 |
-| [[phrases:hardly-when-for-immediate-sequence\|hardly]] / scarcely / barely ... when ... | 句首倒装 | when | 书面叙事 |
+| [[phrases:hardly-when-for-immediate-sequence\|hardly / scarcely ... when]] / barely ... when ... | 句首倒装 | when | 书面叙事 |
 | [[phrases:the-moment-clause\|the moment]] / the instant / the minute + 从句 | 不倒装 | 本身即连词 | 中性 |
 | `as soon as + 从句` | 不倒装 | 无 | 通用口语 |
 | `immediately / instantly / right away` | 状语，不连接两句 | 无 | 中性 |
