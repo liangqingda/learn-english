@@ -179,8 +179,8 @@ class LinkValidationTest(unittest.TestCase):
         self.assertEqual(len(before), 3)
 
 
-class SplitDisplayAdvisoryTest(unittest.TestCase):
-    """目标笔记扩大讲解范围后，引用处只链了一半、另一半挂在链接外，要报出来。"""
+class _DisplayAdvisoryFixture(unittest.TestCase):
+    """两档显示范围检查共用的夹具：一篇目标笔记 + 一篇写引用的笔记。"""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()
@@ -234,6 +234,9 @@ class SplitDisplayAdvisoryTest(unittest.TestCase):
         )
         return [item for item in check_note.advisories(own) if item.get("metric") == "跨笔记引用"]
 
+class SplitDisplayAdvisoryTest(_DisplayAdvisoryFixture):
+    """目标笔记扩大讲解范围后，引用处只链了一半、另一半挂在链接外，要报出来。"""
+
     def test_member_left_outside_the_link_is_reported(self) -> None:
         items = self.advisories(
             "| [[phrases:hardly-when|hardly / scarcely ... when]] / barely ... when ... | when |"
@@ -246,6 +249,31 @@ class SplitDisplayAdvisoryTest(unittest.TestCase):
             "| [[phrases:the-moment-clause|the moment]] / the instant + 从句 | 不倒装 |"
         )
         self.assertFalse(any("显示范围被切开" in item["message"] for item in items))
+
+
+class DisplayScopeAdvisoryTest(_DisplayAdvisoryFixture):
+    """显示文字反过来替目标笔记把范围写大：链接里出现目标没讲过的成员，要报出来。"""
+
+    def test_member_the_target_never_explained_is_reported(self) -> None:
+        self.set_target_title("phrases:the-moment-clause", "the moment + 从句：一……就……")
+        items = self.advisories(
+            "| [[phrases:the-moment-clause|the moment / the instant + 从句]] | 不倒装 |"
+        )
+        self.assertTrue(any("覆盖过宽" in item["message"] for item in items))
+
+    def test_display_text_inside_the_target_scope_is_left_alone(self) -> None:
+        items = self.advisories(
+            "| [[phrases:hardly-when|hardly / scarcely / barely ... when ...]] | 倒装 |"
+        )
+        self.assertFalse(any("覆盖过宽" in item["message"] for item in items))
+
+    def test_target_without_english_members_is_not_judged(self) -> None:
+        """目标标题没有可比对的英文成员时无法判断，不报（例如只讲 go off 这类两三个字母的短语）。"""
+        self.set_target_title("phrases:the-moment-clause", "一……就……")
+        items = self.advisories(
+            "| [[phrases:the-moment-clause|the moment / the instant]] | 不倒装 |"
+        )
+        self.assertFalse(any("覆盖过宽" in item["message"] for item in items))
 
 
 if __name__ == "__main__":

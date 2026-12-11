@@ -3,11 +3,11 @@
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
 <tr><td>记录 ID / 试卷 ID</td><td>phrases:hardly-when-for-immediate-sequence</td></tr>
-<tr><td>目标知识点</td><td>hardly … when 表示刚一……就……</td></tr>
+<tr><td>目标知识点</td><td>hardly / scarcely / barely … when … 表示刚一……就……</td></tr>
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 21:05</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 21:54</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 22:02</td></tr>
 </table>
 
 ## 📘 讲解

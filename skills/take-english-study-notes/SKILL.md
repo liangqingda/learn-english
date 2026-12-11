@@ -137,6 +137,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 只认 `[[id|…]]` 紧跟 ` / ` 加尾巴这一种形态，新原文要含两截里的每个英文词；
 `check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
 `check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
+反方向也有检查：链接里写了目标「目标知识点」之外的成员，报「链接显示范围覆盖过宽」，
+提示把显示文字收回目标真正讲过的那一段，或先让目标讲进来再并长。
 这条检查和 `link-scan` 一样，只认笔记「目标知识点」行里出现的英文成员：记录扩到同族新词（`the moment` 扩到
 `the instant`）而标题没跟着扩，成员就不在词表里，裸提与切开两种情况都看不见。所以扩讲解范围时先把标题扩到每一个
 新成员（`learning_records.py retitle`），再 `note.py sync` 回填「目标知识点」行（顺手写入不动这一行，只报

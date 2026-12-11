@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 350,
+  "revision": 351,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1138,7 +1138,7 @@
       "category": "phrases",
       "key": "hardly-when-for-immediate-sequence",
       "status": "learning",
-      "title": "hardly … when 表示刚一……就……",
+      "title": "hardly / scarcely / barely … when … 表示刚一……就……",
       "explanation": "hardly / scarcely / barely ... when 表示「刚……就……」，第一件事勉强完成，第二件事几乎同时接上。主句用过去完成时；否定副词置于句首时主句部分倒装，写成 barely + had + 主语 + 过去分词 + when + 主语 + 一般过去时；副词留在主语之后则写成 主语 + had barely + 过去分词 + when ...，倒装与正常语序不能拼在一起。连词的标准搭配是 when，不能换成 than（than 属于 no sooner ... than），before 只见于较老式的书面用法。三词同构但侧重不同：barely 的本义是 only just「只差一点、勉强够」，最贴日常叙述；hardly 居中、书面语里最常见；scarcely 最书面、偏文学。barely ... when 在真实语料里的使用频率明显低于 hardly / scarcely，日常口语更常说 I'd barely sat down when ... / as soon as / the moment。三个词本身都带否定意味，单独用时是「几乎不、勉强」，不再叠第二层否定。",
       "source": "Hardly had I put my phone away than it started ringing.",
       "example": "Scarcely had I stepped off the train when it started to rain.",

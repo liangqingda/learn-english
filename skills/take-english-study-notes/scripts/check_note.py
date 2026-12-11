@@ -2722,6 +2722,65 @@ def split_display_advisories(path: Path) -> list[dict]:
     return notes
 
 
+def display_scope_advisories(path: Path) -> list[dict]:
+    """链接显示文字覆盖过宽：链接里写了目标笔记没讲过的成员。只报告，不参与 `ok`。
+
+    `split_display_advisories` 管「该链的没链进来」，这条管反方向：显示文字替目标笔记
+    把范围写大了。目标只讲 `the moment` 时把显示文字写成 `the moment / the instant`，
+    读者点进去找不到 `the instant` 的那一段——而且反过来会让目标扩讲解范围后「并长」
+    看起来已经完成，真正的缺口被这层假覆盖挡住。
+    判据同样只看目标笔记的「目标知识点」行：显示文字里的英文成员一个都不许落在那一行之外。
+    那一行一个成员都没有时（标题是中文、或只有 `go off` 这类短语）无法判断，直接跳过。
+    """
+    if not path.is_file():
+        return []
+    root = record_store_root(path)
+    if root is None:
+        return []
+    text = path.read_text(encoding="utf-8")
+    notes_dir = root / NOTE_DIR_NAME
+    dated_line = next(
+        (index for index, line in enumerate(text.split("\n"), start=1) if SECTION_RE.match(line)),
+        None,
+    )
+    notes: list[dict] = []
+    for line_no, line in enumerate(text.split("\n"), start=1):
+        if dated_line is not None and line_no >= dated_line:
+            break
+        for match in LINK_RE.finditer(line):
+            target, label = split_link(match.group(1))
+            if label is None or not LINK_ID_RE.match(target):
+                continue
+            target_path = note_path_for(notes_dir, target)
+            if target_path is None:
+                continue
+            members = title_members(target_path)
+            if not members:
+                continue
+            shown = {
+                word.lower()
+                for word in re.findall(r"[A-Za-z]{5,}", label)
+                if word.lower() not in DISPLAY_SPLIT_STOP
+            }
+            extra = sorted(shown - members)
+            if not extra:
+                continue
+            notes.append(
+                {
+                    "line": line_no,
+                    "metric": "跨笔记引用",
+                    "value": target,
+                    "message": (
+                        f"链接显示范围覆盖过宽：`[[{target}|{label}]]` 里的 "
+                        f"{'、'.join('`' + token + '`' for token in extra)} 不在目标笔记的"
+                        f"目标知识点里，那一篇没有讲过它。显示文字只写目标真正覆盖的那一段"
+                        "（其余成员留在正文里当普通文字），或先让目标笔记把它讲进来再并长"
+                    ),
+                }
+            )
+    return notes
+
+
 def link_report(root: Path) -> dict:
     """`--all` 的引用现状：哪篇链到哪篇、正文里还有多少裸记录 ID。只报告，不参与 `ok`。"""
     notes_dir = root / NOTE_DIR_NAME
@@ -2798,6 +2857,7 @@ def advisories(path: Path) -> list[dict]:
     notes.extend(summary_only_sections(text))
     notes.extend(link_advisories(path))
     notes.extend(split_display_advisories(path))
+    notes.extend(display_scope_advisories(path))
     return notes
 
 
