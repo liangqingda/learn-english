@@ -132,6 +132,10 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 要改的是 `## 📘 讲解` 正文里的那一条时，`--section` 直接写 `"## 📘 讲解"`——讲解小节本身就是合法落点。
 `--link` 的原文要与笔记里写的完全一致：复合提法只传目标覆盖的那一段（`the moment / the instant / the minute + 从句` 传 `the moment`），
 传整格文字会回 `not-found`。
+目标笔记后来讲得更宽时（`hardly` 扩成 `hardly / scarcely / barely`），引用处只链了一半、
+另一半还挂在链接外的，用 `relink --extend --link "<并长后的完整原文>=<id>"` 并成一条：
+只认 `[[id|…]]` 紧跟 ` / ` 加尾巴这一种形态，新原文要含两截里的每个英文词；
+`check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 讲解一落盘（`explain` 新建或 `--update` 重写）就要把同族提法逐条落判，判断步骤不靠记忆去 grep：`explain` 的返回里带
 `mention_audit`，`link-scan --file <本笔记>` 随时可单独跑，两者都按本记录 key 与标题里的提法词扫其它笔记的讲解区，

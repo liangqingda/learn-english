@@ -933,6 +933,45 @@ def _insert_link(body: str, text: str, identifier: str) -> tuple[str, int, bool]
     return body[:match.start()] + markup + body[match.end():], 1, False
 
 
+EXTEND_TAIL_RE = re.compile(r"(\s*/\s*)([^|，。；\n]+)")
+
+
+def _extend_link_display(body: str, text: str, identifier: str) -> tuple[str, int, str]:
+    """把一条已有的双链连同链接外的尾巴并成一条，返回「新正文、替换条数、状态」。
+
+    目标是这条记录自己扩大了讲解范围（`hardly` 扩成 `hardly / scarcely / barely`），
+    结果引用处只链了一半、另一半还挂在链接外：`[[id|hardly / scarcely ... when]] / barely ... when ...`。
+    这时 `_insert_link` 按「这一节已经链过该目标」停手，链接外那半截就永远补不进去。
+    本函数只认这一种形态：`[[id|…]]` 紧跟 ` / ` 加一段尾巴，且调用方给的原文**包含这段合并里
+    出现的每个英文词**（`hardly / scarcely ... when` 与 `barely ... when ...` 合起来是
+    hardly、scarcely、when、barely，原文必须一个不少）。并长不是拼字符串——两截共用
+    `... when ...` 这个框架，最终显示文字由调用方按原话给出。拼不上时状态是 `shape-mismatch`
+    （有链接但不是这个形态，或原文漏了某一截里的词），没有链接时是 `not-found`。
+    """
+    wanted = _normalize_text(text).strip()
+    if not wanted:
+        return body, 0, "not-found"
+    shown = {word.lower() for word in re.findall(r"[A-Za-z]{2,}", wanted)}
+    pattern = re.compile(rf"\[\[{re.escape(identifier)}\\?\|([^\]\n]*)\]\]")
+    for match in pattern.finditer(body):
+        tail = EXTEND_TAIL_RE.match(body, match.end())
+        if tail is None:
+            continue
+        head = match.group(1).strip()
+        raw_extra = tail.group(2)
+        extra = raw_extra.strip()
+        merged = {word.lower() for word in re.findall(r"[A-Za-z]{2,}", f"{head} {extra}")}
+        if not merged or not merged <= shown or len(wanted) <= len(head):
+            continue
+        markup = _link_markup(identifier, wanted, in_table=_sits_in_table(body, match.start()))
+        # 尾巴末尾的空格属于正文排版（表格里是 `... when ... |`），并长时原样留着
+        trailing = raw_extra[len(raw_extra.rstrip()):]
+        return body[: match.start()] + markup + trailing + body[tail.end():], 1, "extended"
+    if f"[[{identifier}|" in body or f"[[{identifier}\\|" in body:
+        return body, 0, "shape-mismatch"
+    return body, 0, "not-found"
+
+
 MENTION_TOKEN_RE = re.compile(r"[A-Za-z]{5,}")
 MENTION_TITLE_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>(.*?)</td></tr>", re.S)
 MENTION_TOKEN_STOP = {
@@ -2190,6 +2229,8 @@ class NoteStore:
         path: str,
         section_heading: str,
         links: list[tuple[str, str]],
+        *,
+        extend: bool = False,
     ) -> dict[str, Any]:
         """把讲解区指定小节里的一处提法换成双链 `[[<category>:<key>|<原文>]]`。
 
@@ -2200,6 +2241,12 @@ class NoteStore:
         四种写法会被拒：目标不是 `<category>:<key>`、目标记录还没有笔记（读者点不过去）、
         链接到自己、小节落在日期区块里（历史留档不再改写）；同一节里已经链过同一个目标时
         按「已有」回报，不重复替换。
+
+        ``extend=True`` 走的是另一件事：目标笔记扩大了讲解范围（`hardly` 扩成
+        `hardly / scarcely / barely`）后，引用处的显示文字只覆盖了一半、另一半还挂在链接外
+        （`[[id|hardly / scarcely ... when]] / barely ... when ...`）。这时按「已经链过」停手
+        就永远补不上，所以 `--extend` 把那条链接连同后面的尾巴并成一条
+        （`[[id|hardly / scarcely / barely ... when ...]]`）：整处只留一个链接，显示文字覆盖原话。
         """
         wanted = _normalize_text(section_heading).strip()
         if not wanted.startswith("## "):
@@ -2255,13 +2302,16 @@ class NoteStore:
             body = "\n".join(lines[section_start:section_end])
             results: list[dict[str, Any]] = []
             for text, identifier in requests:
-                body, count, already = _insert_link(body, text, identifier)
-                if count:
-                    status = "relinked"
-                elif already:
-                    status = "already-linked"
+                if extend:
+                    body, count, status = _extend_link_display(body, text, identifier)
                 else:
-                    status = "not-found"
+                    body, count, already = _insert_link(body, text, identifier)
+                    if count:
+                        status = "relinked"
+                    elif already:
+                        status = "already-linked"
+                    else:
+                        status = "not-found"
                 results.append(
                     {
                         "text": text,
@@ -2281,7 +2331,9 @@ class NoteStore:
                     "results": results,
                     "hint": (
                         "这一节里没有找到要补链接的原文，或同一个目标已经链过；"
-                        "原文要与笔记里写的完全一致（复合提法只传目标覆盖的那一段；带反引号的写法连反引号一起换成链接）"
+                        "原文要与笔记里写的完全一致（复合提法只传目标覆盖的那一段；带反引号的写法连反引号一起换成链接）。"
+                        "如果是目标笔记扩大了范围、链接外还挂着同一提法的另一半，"
+                        '改用 `--extend --link "<完整原文>=<id>"` 把那条链接并长'
                     ),
                 }
             composed = "\n".join(lines[:section_start] + body.split("\n") + lines[section_end:])

@@ -179,5 +179,74 @@ class LinkValidationTest(unittest.TestCase):
         self.assertEqual(len(before), 3)
 
 
+class SplitDisplayAdvisoryTest(unittest.TestCase):
+    """目标笔记扩大讲解范围后，引用处只链了一半、另一半挂在链接外，要报出来。"""
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.notes = self.root / NOTES_DIR / "phrases"
+        self.notes.mkdir(parents=True)
+        (self.root / "learning-records").mkdir(parents=True)
+        body = {
+            "schema_version": 1,
+            "revision": 1,
+            "category": "phrases",
+            "records": {
+                "phrases:hardly-when": {"id": "phrases:hardly-when"},
+                "phrases:the-moment-clause": {"id": "phrases:the-moment-clause"},
+            },
+        }
+        (self.root / "learning-records" / "phrases.json").write_text(
+            json.dumps(body), encoding="utf-8"
+        )
+        self.set_target_title("phrases:hardly-when", "hardly / scarcely / barely … when 表示刚一……就……")
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def set_target_title(self, identifier: str, title: str) -> None:
+        name = identifier.split(":", 1)[1]
+        (self.notes / f"phrases-{name}.md").write_text(
+            "## 📋 基础信息\n\n"
+            '<table style="border-collapse:collapse;width:auto">\n'
+            f"<tr><td>记录 ID / 试卷 ID</td><td>{identifier}</td></tr>\n"
+            f"<tr><td>目标知识点</td><td>{title}</td></tr>\n"
+            "</table>\n\n"
+            "## 📘 讲解\n\n"
+            "📌 **核心含义**：\n"
+            "- 表示「刚一……就……」\n",
+            encoding="utf-8",
+        )
+
+    def advisories(self, line: str) -> list[dict]:
+        own = self.notes / "phrases-own.md"
+        own.write_text(
+            "## 📋 基础信息\n\n"
+            '<table style="border-collapse:collapse;width:auto">\n'
+            "<tr><td>记录 ID / 试卷 ID</td><td>phrases:own</td></tr>\n"
+            "<tr><td>目标知识点</td><td>own</td></tr>\n"
+            "</table>\n\n"
+            "## 📘 讲解\n\n"
+            "📌 **核心含义**：\n"
+            f"{line}\n",
+            encoding="utf-8",
+        )
+        return [item for item in check_note.advisories(own) if item.get("metric") == "跨笔记引用"]
+
+    def test_member_left_outside_the_link_is_reported(self) -> None:
+        items = self.advisories(
+            "| [[phrases:hardly-when|hardly / scarcely ... when]] / barely ... when ... | when |"
+        )
+        self.assertTrue(any("显示范围被切开" in item["message"] for item in items))
+
+    def test_tail_belonging_to_another_record_is_left_alone(self) -> None:
+        self.set_target_title("phrases:the-moment-clause", "the moment + 从句：一……就……")
+        items = self.advisories(
+            "| [[phrases:the-moment-clause|the moment]] / the instant + 从句 | 不倒装 |"
+        )
+        self.assertFalse(any("显示范围被切开" in item["message"] for item in items))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -2620,6 +2620,108 @@ def link_advisories(path: Path) -> list[dict]:
     return notes
 
 
+DISPLAY_SPLIT_STOP = {
+    "about", "after", "before", "because", "clause", "clauses", "complete",
+    "could", "every", "first", "immediate", "inversion", "little", "missing",
+    "other", "practice", "review", "second", "sequence", "should", "their",
+    "there", "these", "third", "those", "which", "where", "while", "would",
+}
+TITLE_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>(.*?)</td></tr>", re.S)
+SPLIT_TAIL_RE = re.compile(r"(\s*/\s*)([^|，。；\n]+)")
+
+
+def note_path_for(notes_dir: Path, identifier: str) -> Path | None:
+    """这条记录的笔记落在哪：分类目录、标熟归档、尚未迁移的平铺位置依次找。"""
+    category, _, key = identifier.partition(":")
+    if not category or not key:
+        return None
+    name = f"{category}-{key}.md"
+    for candidate in (
+        notes_dir / category / name,
+        notes_dir / MASTERED_DIR_NAME / name,
+        notes_dir / name,
+    ):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def title_members(note_path: Path) -> set[str]:
+    """目标笔记「目标知识点」行里的英文成员：链接显示文字应当覆盖的那一段。"""
+    try:
+        text = note_path.read_text(encoding="utf-8")
+    except OSError:
+        return set()
+    match = TITLE_ROW_RE.search(text)
+    if not match:
+        return set()
+    return {
+        word.lower()
+        for word in re.findall(r"[A-Za-z]{5,}", match.group(1))
+        if word.lower() not in DISPLAY_SPLIT_STOP
+    }
+
+
+def split_display_advisories(path: Path) -> list[dict]:
+    """链接显示范围被切开：链接外还挂着目标标题里的成员。只报告，不参与 `ok`。
+
+    `[[phrases:the-moment-clause|the moment]] / the instant + 从句` 不算问题——目标标题只有
+    the moment，the instant 本来就不属于它。判据只看目标笔记的「目标知识点」行：链接外的成员
+    出现在那一行里，说明同一条提法被切成「链接 + 纯文本」两半（`hardly / scarcely ... when]]
+    / barely ... when ...`），应当用 `relink --extend` 并回一条链接。目标笔记扩大讲解范围后，
+    引用处正是这样一步步落后的，所以这条要跟着每次写入报一次。
+    """
+    if not path.is_file():
+        return []
+    root = record_store_root(path)
+    if root is None:
+        return []
+    text = path.read_text(encoding="utf-8")
+    notes_dir = root / NOTE_DIR_NAME
+    dated_line = next(
+        (index for index, line in enumerate(text.split("\n"), start=1) if SECTION_RE.match(line)),
+        None,
+    )
+    notes: list[dict] = []
+    for line_no, line in enumerate(text.split("\n"), start=1):
+        if dated_line is not None and line_no >= dated_line:
+            break
+        for match in LINK_RE.finditer(line):
+            target, label = split_link(match.group(1))
+            if label is None or not LINK_ID_RE.match(target):
+                continue
+            tail = SPLIT_TAIL_RE.match(line, match.end())
+            if tail is None:
+                continue
+            target_path = note_path_for(notes_dir, target)
+            if target_path is None:
+                continue
+            shown = label.lower()
+            extra = tail.group(2).strip()
+            split = [
+                token
+                for token in sorted(title_members(target_path))
+                if token in extra.lower() and token not in shown
+            ]
+            if not split:
+                continue
+            notes.append(
+                {
+                    "line": line_no,
+                    "metric": "跨笔记引用",
+                    "value": target,
+                    "message": (
+                        f"链接显示范围被切开：`[[{target}|{label}]]` 后面还挂着 "
+                        f"`{extra}`，而目标笔记的目标知识点已经覆盖 "
+                        f"{'、'.join('`' + token + '`' for token in split)}。"
+                        f'用 `relink --extend --link "<完整原文>={target}"` 并成一条链接；'
+                        "若这半截指向的其实是另一条记录，就把它接到那条记录上"
+                    ),
+                }
+            )
+    return notes
+
+
 def link_report(root: Path) -> dict:
     """`--all` 的引用现状：哪篇链到哪篇、正文里还有多少裸记录 ID。只报告，不参与 `ok`。"""
     notes_dir = root / NOTE_DIR_NAME
@@ -2695,6 +2797,7 @@ def advisories(path: Path) -> list[dict]:
                 )
     notes.extend(summary_only_sections(text))
     notes.extend(link_advisories(path))
+    notes.extend(split_display_advisories(path))
     return notes
 
 

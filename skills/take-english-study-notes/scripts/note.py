@@ -309,7 +309,7 @@ def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
         text, identifier = raw.rsplit("=", 1)
         pairs.append((text, identifier))
     note = store()
-    result = note.relink(args.file, args.section, pairs)
+    result = note.relink(args.file, args.section, pairs, extend=args.extend)
     if args.check and result.get("changed"):
         validate_after_write(note, result)
     return result
@@ -498,6 +498,15 @@ def build_parser() -> argparse.ArgumentParser:
         required=True,
         metavar='"<原文>=<category:key>"',
         help="the exact mention text to replace and the record id the link points to",
+    )
+    relink.add_argument(
+        "--extend",
+        action="store_true",
+        help=(
+            "widen an existing link instead of adding a new one: when the target note grew to "
+            "cover a member still left outside the link (`[[id|X]] / Y`), pass the full mention "
+            "text and the whole span becomes one link"
+        ),
     )
     relink.add_argument("--check", action="store_true", help="run the validator afterwards")
     relink.set_defaults(handler=handle_relink)

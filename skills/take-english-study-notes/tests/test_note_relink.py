@@ -105,8 +105,10 @@ class RelinkTest(unittest.TestCase):
                 target_note_text(target), encoding="utf-8"
             )
 
-    def relink(self, pairs: list[tuple[str, str]], section: str = SECTION) -> dict:
-        return self.store.relink(self.relative_own(), section, pairs)
+    def relink(
+        self, pairs: list[tuple[str, str]], section: str = SECTION, extend: bool = False
+    ) -> dict:
+        return self.store.relink(self.relative_own(), section, pairs, extend=extend)
 
     def relative_own(self) -> str:
         return f"{NOTES_DIR_NAME}/phrases/{OWN_NOTE}"
@@ -246,6 +248,28 @@ class RelinkTest(unittest.TestCase):
         self.assertIn(f"[[{TARGET2_ID}|the moment + 从句]] 也能连句", text)
         self.assertIn(f"[[{TARGET_ID}|{MENTION}]]", text)
         self.assertIn("`no sooner ... than` 对照", text)
+
+    def test_extend_merges_the_member_left_outside_the_link(self) -> None:
+        split = f"| [[{TARGET_ID}|hardly / scarcely ... when]] / barely ... when ... | when |"
+        self.write_own(note_text(section_body=split))
+        self.write_target()
+        wanted = "hardly / scarcely / barely ... when ..."
+        result = self.relink([(wanted, TARGET_ID)], extend=True)
+        self.assertEqual(result["relinked"], 1)
+        self.assertEqual(result["results"][0]["status"], "extended")
+        text = self.own.read_text(encoding="utf-8")
+        self.assertIn(f"| [[{TARGET_ID}" + "\\|" + f"{wanted}]] | when |", text)
+        self.assertEqual(text.count(f"[[{TARGET_ID}"), 1)
+
+    def test_extend_refuses_a_text_the_link_was_not_split_from(self) -> None:
+        split = f"| [[{TARGET_ID}|hardly / scarcely ... when]] / barely ... when ... | when |"
+        self.write_own(note_text(section_body=split))
+        self.write_target()
+        before = self.own.read_text(encoding="utf-8")
+        result = self.relink([("hardly / scarcely ... when", TARGET_ID)], extend=True)
+        self.assertEqual(result["relinked"], 0)
+        self.assertEqual(result["results"][0]["status"], "shape-mismatch")
+        self.assertEqual(self.own.read_text(encoding="utf-8"), before)
 
 
 if __name__ == "__main__":
