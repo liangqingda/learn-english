@@ -14,8 +14,9 @@
 1. 先跑 `python3 skills/take-english-study-notes/scripts/note.py sections --file <path>` 取 `record_id`。
    文件不存在、不在 `learning-record-notes/` 下、是 `README.md`、或返回不出 `record_id` 时，如实说明定位不到知识点，
    并给出可用路径提示（`python3 skills/take-english-study-notes/scripts/note.py list` 的输出），不要猜记录、不要凭空造知识点。
-2. 用返回的 `record_id` 取 `title` 作为菜单焦点：`learning_records.py list --category <category> --brief` 按 id 精确筛出
-   `title`、`status`；要确认记录→笔记的对应关系再跑 `learning_records.py snapshot --record <record_id>`（命中缓存时可能滞后于刚建的笔记，
+2. 用返回的 `record_id` 取 `title` 作为菜单焦点：`learning_records.py list --category <category> --status all --brief` 按 id 精确筛出
+   `title`、`status`（口径见 `SKILL.md`「数据边界」）；要确认记录→笔记的对应关系再跑
+   `learning_records.py snapshot --record <record_id>`（命中缓存时可能滞后于刚建的笔记，
    `record_file: null` 不代表文件不存在，以用户给的路径和第 1 步的 `record_id` 为准）。这些查询都不增加学习或复习次数。
 3. 展示这个知识点自己的菜单：焦点用第 2 步取到的 `title`，记录用第 1 步的 `record_id`：
 
@@ -36,7 +37,7 @@
 
 ## 记录已不在库中时
 
-已掌握记录连续三次 10 分后记录被自动删除，笔记 md 保留（这是设计好的状态，不是数据损坏）。用户再发这条笔记路径时：
+已掌握记录连续三次 10 分后记录被自动删除，笔记 md 保留（这是设计好的状态，不是数据损坏）。只有第 2 步带 `--status all` 也没查到这条记录时才走这一节；用户再发这条笔记路径时：
 
 - 照旧只给菜单：第 2 步查不到记录，就从笔记正文取焦点——`## 讲解` 的栏目标题、或 `记录 ID` 行之后的 `目标知识点` 值；
   仍然跑 `menu --context review-complete --focus "<焦点>" --focus-only`（记录没了就没有可 pin 的对象），不报「定位不到知识点」，

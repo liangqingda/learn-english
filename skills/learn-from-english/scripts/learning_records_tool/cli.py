@@ -18,6 +18,9 @@ from .round_flow import finish_round
 from .service import RecordService
 from .store import RecordStore
 
+# `list --status all` 的哨兵值：定位一条已知记录时要跨状态查，不能只查 learning。
+ALL_STATUSES = "all"
+
 
 def find_repo_root() -> Path:
     """仓库根：先认 ``LEARN_ENGLISH_REPO_ROOT``，再向上找 ``contract.json`` 哨兵。"""
@@ -186,8 +189,9 @@ def handle_review(args: argparse.Namespace, expected_status: str | None = None) 
 
 
 def handle_list(args: argparse.Namespace) -> list[dict[str, Any]]:
+    status = None if args.status == ALL_STATUSES else args.status
     return _maybe_brief(
-        service().list_records(category=args.category, status=args.status), args.brief
+        service().list_records(category=args.category, status=status), args.brief
     )
 
 
@@ -509,7 +513,15 @@ def build_parser() -> argparse.ArgumentParser:
 
     listing = subparsers.add_parser("list", help="list records")
     listing.add_argument("--category", choices=CATEGORIES)
-    listing.add_argument("--status", choices=STATUSES, default="learning")
+    listing.add_argument(
+        "--status",
+        choices=(*STATUSES, ALL_STATUSES),
+        default="learning",
+        help=(
+            "限制记录状态；默认只列 learning。定位一条已知记录（按 id 找 title/status）"
+            f"时必须传 {ALL_STATUSES}，否则 familiar 与 mastered 记录会被静默漏掉"
+        ),
+    )
     listing.add_argument(
         "--brief", action="store_true", help="omit review history and scheduling timestamps"
     )

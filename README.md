@@ -292,6 +292,8 @@ EOF
 
 ```bash
 python3 skills/learn-from-english/scripts/learning_records.py list --category grammar
+python3 skills/learn-from-english/scripts/learning_records.py list \
+  --category grammar --status all --brief
 python3 skills/learn-from-english/scripts/learning_records.py search \
   --query "present perfect"
 python3 skills/learn-from-english/scripts/learning_records.py search \
@@ -314,7 +316,7 @@ python3 skills/take-english-study-notes/scripts/note.py sections \
   --file "learning-record-notes/<category>/<category>-<slug>.md" --section "## <section title>"
 ```
 
-`search` 默认检索全部状态，按相关度排序，并返回 `matched_fields`、`snippet` 和 `relevance`；调用方可以用重复的 `--status` 限制范围。`stats` 在基础总数与事件之外返回 `snapshot_totals`、`daily`、`by_category`、`score_distribution`、`due_backlog`、`mastered_random_pool`、`lapse_count` 和 `mastery_count`；其中 `due_backlog` 只统计仍需调度的 learning/familiar 记录，已掌握记录作为随机抽查池单列。
+`search` 默认检索全部状态，按相关度排序，并返回 `matched_fields`、`snippet` 和 `relevance`；调用方可以用重复的 `--status` 限制范围。`list` 的 `--status` 默认只列 `learning`，传 `--status all` 可一次查 learning / familiar / mastered；`familiar-list` / `mastered-list` 仍按各自状态只查一类。`stats` 在基础总数与事件之外返回 `snapshot_totals`、`daily`、`by_category`、`score_distribution`、`due_backlog`、`mastered_random_pool`、`lapse_count` 和 `mastery_count`；其中 `due_backlog` 只统计仍需调度的 learning/familiar 记录，已掌握记录作为随机抽查池单列。
 
 `error-clusters` 默认返回**精简**结果：`clusters`（id / label / count / record_ids）与 `options`（脚本生成的错题专题菜单项，含未归类入口）、`unclustered_count`、`tag_families`（最多 12 条）+ `tag_family_total`，不再内联全部记录（`errors` 记录上百条时输出从 230 KB 降到 17 KB 量级）。需要某一类的完整材料时用 `error-cluster-get` 取回精简字段（id / title / explanation / source / example / tags），它的 `--minimum-size` 必须与 `error-clusters` 一致，否则拿到的 cluster id 可能对不上；它不自动合并记录，也不改变多个规范记录的分数。`list` / `familiar-list` / `mastered-list` 加 `--brief` 可省略 `review_history` 与调度时间戳。
 

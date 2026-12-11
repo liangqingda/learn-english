@@ -1739,6 +1739,36 @@ class LearningRecordsTest(unittest.TestCase):
             {"learning", "mastered"},
         )
 
+    def test_cli_list_locates_a_record_across_all_statuses(self) -> None:
+        """`list` 默认只列 learning；要按 id 找到 familiar / mastered 记录必须传 --status all。"""
+        self.service.upsert(payload("errors", "list-familiar"))
+        self.service.upsert(
+            distinct_payload("errors", "list-mastered", "a little bit 之外的全状态定位测试")
+        )
+        self.service.complete_review("errors:list-familiar", 8)
+        mark_mastered(self.service, "errors:list-mastered")
+        environment = {**os.environ, "LEARN_ENGLISH_REPO_ROOT": str(self.root)}
+
+        def listed(*extra: str) -> list[dict[str, object]]:
+            result = subprocess.run(
+                [sys.executable, str(SCRIPT), "list", "--category", "errors", "--brief", *extra],
+                env=environment,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            return json.loads(result.stdout)
+
+        default_ids = {item["id"] for item in listed()}
+        all_statuses = listed("--status", "all")
+
+        self.assertNotIn("errors:list-familiar", default_ids)
+        self.assertNotIn("errors:list-mastered", default_ids)
+        self.assertEqual(
+            {(item["id"], item["status"]) for item in all_statuses},
+            {("errors:list-familiar", "familiar"), ("errors:list-mastered", "mastered")},
+        )
+
     def test_cli_error_clusters_exposes_minimum_size(self) -> None:
         environment = {
             **os.environ,

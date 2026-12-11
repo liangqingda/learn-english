@@ -305,4 +305,6 @@ python3 skills/learn-from-english/scripts/learning_records.py stats --period 30d
 - `follow-up-learning` 的菜单选择本身不增加复习次数；只有实际引入并写入的新知识点才增加对应学习记录的 `learned_count` 或创建新记录。
 - 重复学习同一知识点会增加 `learned_count`；只用更丰富的新内容补全较弱字段并合并标签，不用较弱内容覆盖完整讲解。
 - 每个复习题组只调用一次 `complete-review`，不能按小题重复计分；练习轮次（`starter-practice`、`practice: true` 的 `follow-up-learning`、错题聚类练习）不调用 `complete-review`，得分只写笔记，见「练习计分」。
+- 定位一条已知记录（按 `id` 取 `title` / `status`）一律用 `list --category <category> --status all --brief`：默认 `list` 只列
+  `learning`，`familiar` 与 `mastered` 会被静默漏掉，默认查询没命中不能当作“记录不存在”，否则会把仍在库中的知识点误判成已删。
 - 数据错误时运行 `validate`；只在用户明确要求修复时运行 `repair --dry-run` 并先展示结果。

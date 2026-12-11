@@ -94,10 +94,12 @@ python3 skills/learn-from-english/scripts/learning_records.py batch-upsert --inp
 不要在每轮预读全部记录。只有在用户要求复习、查询学习历史，或确实需要判断既往知识点时，才调用：
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py list --category <category>
+python3 skills/learn-from-english/scripts/learning_records.py list --category <category> --status all
 python3 skills/learn-from-english/scripts/learning_records.py search --query <text>
 python3 skills/learn-from-english/scripts/learning_records.py search --query <text> --status learning --status familiar
 ```
+
+`list` 的 `--status` 默认只列 `learning`；要看全状态（含 `familiar` 与 `mastered`）时传 `--status all`。
 
 读取 `search` 结果时优先使用 `relevance`、`matched_fields` 和 `snippet`，不要把低相关结果当作精确命中。服务层搜索默认覆盖全部状态；需要缩小范围时显式传入状态过滤。
 
