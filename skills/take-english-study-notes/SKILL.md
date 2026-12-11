@@ -136,6 +136,11 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 另一半还挂在链接外的，用 `relink --extend --link "<并长后的完整原文>=<id>"` 并成一条：
 只认 `[[id|…]]` 紧跟 ` / ` 加尾巴这一种形态，新原文要含两截里的每个英文词；
 `check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
+`check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
+这条检查和 `link-scan` 一样，只认笔记「目标知识点」行里出现的英文成员：记录扩到同族新词（`the moment` 扩到
+`the instant`）而标题没跟着扩，成员就不在词表里，裸提与切开两种情况都看不见。所以扩讲解范围时先把标题扩到每一个
+新成员（`learning_records.py retitle`），再 `note.py sync` 回填「目标知识点」行（顺手写入不动这一行，只报
+`tracking_mismatch`），最后跑 `check --all` 让缺口自己冒出来。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 讲解一落盘（`explain` 新建或 `--update` 重写）就要把同族提法逐条落判，判断步骤不靠记忆去 grep：`explain` 的返回里带
 `mention_audit`，`link-scan --file <本笔记>` 随时可单独跑，两者都按本记录 key 与标题里的提法词扫其它笔记的讲解区，

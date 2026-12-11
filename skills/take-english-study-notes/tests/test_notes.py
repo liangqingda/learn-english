@@ -864,6 +864,42 @@ class NoteAppendTest(unittest.TestCase):
         self.assertEqual(after.count("\n---\n"), before.count("\n---\n"))
         self.assertNotEqual(updated_at_value(self.note), "2026-11-07 21:05")
 
+    def test_sync_basic_info_can_widen_the_topic_row(self) -> None:
+        """记录标题扩到同族新成员后，「目标知识点」行必须能跟着改。
+
+        这一行是别的笔记裸提新成员时唯一的扫描入口：记录标题改了、笔记这一行还
+        停在旧标题，扫描词表就缺成员，引用漏更新又变成看不见的问题。
+        """
+        self.store.append(self.note, round_block("2026-11-07 21:00"))
+        before = self.note.read_text(encoding="utf-8")
+        self.assertIn("<tr><td>目标知识点</td><td>", before)
+        result = self.store.sync_basic_info(
+            self.note,
+            {"目标知识点": "the moment / the instant + 从句：一……就……"},
+            include_identity=True,
+        )
+        self.assertEqual(result["synced"], ["目标知识点"])
+        after = self.note.read_text(encoding="utf-8")
+        self.assertIn(
+            "<tr><td>目标知识点</td><td>the moment / the instant + 从句：一……就……</td></tr>",
+            after,
+        )
+        # 轮次区块里的同名行不属于记录级字段，同步只改顶部那一行
+        self.assertEqual(
+            after.count(
+                "<tr><td>目标知识点</td><td>the moment / the instant + 从句：一……就……</td></tr>"
+            ),
+            1,
+        )
+
+    def test_incidental_sync_leaves_the_topic_row_alone(self) -> None:
+        """顺手写入（不带 include_identity）不许改身份行，只能报不一致。"""
+        self.store.append(self.note, round_block("2026-11-07 21:00"))
+        before = self.note.read_text(encoding="utf-8")
+        result = self.store.sync_basic_info(self.note, {"目标知识点": "改掉的标题"})
+        self.assertEqual(result["synced"], [])
+        self.assertEqual(self.note.read_text(encoding="utf-8"), before)
+
     def test_sync_basic_info_is_a_noop_when_rows_already_match(self) -> None:
         self.store.append(self.note, round_block("2026-11-07 21:00"))
         stamp_after_append = updated_at_value(self.note)
@@ -1717,6 +1753,7 @@ class NoteCliTest(unittest.TestCase):
         self.assertEqual(payload["note_status"], "valid")
         self.assertNotIn("tracking_mismatch", payload)
         text = self.note.read_text(encoding="utf-8")
+        self.assertIn("<tr><td>目标知识点</td><td>out west 不是 outwest</td></tr>", text)
         self.assertIn("<tr><td>累计复习次数</td><td>4</td></tr>", text)
         self.assertIn("<tr><td>下次复习</td><td>2026-12-02 10:00</td></tr>", text)
 

@@ -180,6 +180,37 @@ class LearningRecordsTest(unittest.TestCase):
         self.store.initialize(empty_database())
         self.service = RecordService(self.store)
 
+    def test_retitle_changes_only_the_title(self) -> None:
+        """标题能改，状态、复习次数与逐次历史一律不动。"""
+        created = self.service.upsert(payload("phrases", "the-moment-clause"))
+        self.service.complete_review(created["id"], 8)
+
+        result = self.service.retitle(
+            created["id"], "the moment / the instant + 从句：一……就……"
+        )
+
+        self.assertTrue(result["changed"])
+        self.assertEqual(result["previous_title"], "phrases the-moment-clause")
+        record = self.service.records()[created["id"]]
+        self.assertEqual(record["title"], "the moment / the instant + 从句：一……就……")
+        self.assertEqual(record["review_count"], 1)
+        self.assertEqual(len(record["review_history"]), 1)
+        self.assertEqual(record["mastery_score"], 8.0)
+
+    def test_retitle_keeps_a_mastered_record_in_the_mastered_files(self) -> None:
+        created = self.service.upsert(payload("phrases", "mastered-then-retitled"))
+        mark_mastered(self.service, created["id"])
+
+        result = self.service.retitle(created["id"], "改过标题的已掌握记录")
+
+        self.assertEqual(result["status"], "mastered")
+        self.assertEqual(result["file"], "mastered-learning-records/phrases.json")
+
+    def test_retitle_rejects_an_empty_title(self) -> None:
+        created = self.service.upsert(payload("phrases", "blank-title"))
+        with self.assertRaises(RecordError):
+            self.service.retitle(created["id"], "   ")
+
     def test_recategorize_moves_a_record_and_keeps_its_history(self) -> None:
         created = self.service.upsert(payload("usage", "while-for-duration"))
         self.service.complete_review(created["id"], 7)

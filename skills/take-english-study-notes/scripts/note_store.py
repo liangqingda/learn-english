@@ -65,13 +65,22 @@ UPDATED_ROW_RE = re.compile(r"<tr><td>笔记更新时间</td><td>[^<]*</td></tr>
 GENERATED_ROW_RE = re.compile(
     rf"<tr><td>笔记生成时间</td><td>({STAMP_PATTERN})</td></tr>"
 )
-# 记录级追踪行：累计复习次数与下次复习由规范记录决定，写入后自动回填，
-# 不能让笔记顶部长期停在首轮手抄的旧值（append/replace 只写日期区块）。
+# 记录级追踪行：目标知识点、累计复习次数与下次复习由规范记录决定，写入后自动
+# 回填，不能让笔记顶部长期停在首轮手抄的旧值。目标知识点行尤其要跟着记录标题走：
+# 记录扩到同族新成员后，标题是唯一能让别的笔记「裸提该成员」时被扫描到的入口，
+# 这一行跟不上，扫描词表就还是旧的。
 ROUND_COUNT_ROW_RE = re.compile(r"<tr><td>累计复习次数</td><td>[^<]*</td></tr>")
 NEXT_REVIEW_ROW_RE = re.compile(r"<tr><td>下次复习</td><td>[^<]*</td></tr>")
+TOPIC_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>[^<]*</td></tr>")
 SYNCABLE_ROWS = {
     "累计复习次数": ROUND_COUNT_ROW_RE,
     "下次复习": NEXT_REVIEW_ROW_RE,
+}
+# 身份行只在显式的 `sync` 里跟着记录走：记录标题扩到同族新成员后，这一行不跟着改，
+# 别的笔记裸提新成员时扫描词表就没有它。但 `append`/`replace` 这类顺手写入不能动它，
+# 只能把不一致报成 `tracking_mismatch`，否则一篇挂错记录的笔记会被悄悄改成「对得上」。
+IDENTITY_ROWS = {
+    "目标知识点": TOPIC_ROW_RE,
 }
 # 每个带习题的小节（含 `## 本轮习题`）的表格首行：这一节写进笔记的真实时刻。
 # 它只在小节首次落盘时盖章，之后重写、补题、重建索引都原样保留；讲解区的
@@ -1145,19 +1154,23 @@ HEADING_KIND_RE = re.compile(
 )
 
 
-def _sync_basic_rows(text: str, values: dict[str, str]) -> tuple[str, list[str]]:
+def _sync_basic_rows(
+    text: str, values: dict[str, str], *, include_identity: bool = False
+) -> tuple[str, list[str]]:
     """Rewrite record-level rows of the file-level ``## 基础信息`` table.
 
-    Only the two rows the canonical record owns (累计复习次数 / 下次复习) are
-    touched, and only inside the head region before the first dated block: the
-    per-round tables look similar and must never be rewritten.
+    Only the rows the canonical record owns are touched, and only inside the head
+    region before the first dated block: the per-round tables look similar and must
+    never be rewritten. 累计复习次数 / 下次复习 每次都回填；身份行「目标知识点」只在
+    ``include_identity`` 时改，因为顺手写入不能把一篇挂错记录的笔记悄悄改成对得上。
     """
     lines = _normalize_text(text).split("\n")
     first_block = next(
         (index for index, line in enumerate(lines) if line.startswith("# ")), len(lines)
     )
     changed: list[str] = []
-    for field, pattern in SYNCABLE_ROWS.items():
+    rows = {**SYNCABLE_ROWS, **(IDENTITY_ROWS if include_identity else {})}
+    for field, pattern in rows.items():
         wanted = values.get(field)
         if wanted is None:
             continue
@@ -2437,20 +2450,29 @@ class NoteStore:
             )
         return result
 
-    def sync_basic_info(self, path: str, values: dict[str, str]) -> dict[str, Any]:
+    def sync_basic_info(
+        self, path: str, values: dict[str, str], *, include_identity: bool = False
+    ) -> dict[str, Any]:
         """Refresh the record-level rows of the file-level ``基础信息`` table.
 
         ``append``/``replace`` keep only the dated round block, so the head
         table would otherwise stay at the values copied when the note was
         created. The canonical values come from the record store; this method
         is the only supported way to bring them up to date.
+
+        ``include_identity`` 让「目标知识点」行也一起回填，只给显式的 `sync`
+        命令用：记录标题扩到同族新成员后，笔记这一行必须跟着改，否则别的笔记
+        裸提新成员时扫描词表里没有它。顺手写入（append / replace）保持原样，
+        只把不一致报成校验结果。
         """
         target = self.resolve(path)
         with self._exclusive_lock():
             existing = self._read(target)
             if not existing.strip():
                 raise NoteError(f"note does not exist: {self.relative(target)}")
-            composed, changed = _sync_basic_rows(existing, values)
+            composed, changed = _sync_basic_rows(
+                existing, values, include_identity=include_identity
+            )
             if changed:
                 composed = _bump_updated_at(composed.rstrip("\n") + "\n", datetime.now())
                 self._write(target, composed)

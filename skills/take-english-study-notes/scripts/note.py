@@ -355,10 +355,12 @@ def handle_sync(args: argparse.Namespace) -> dict[str, Any]:
         }
     values = {
         field: expected[field]
-        for field in SYNCABLE_FIELDS
+        for field in (*SYNCABLE_FIELDS, "目标知识点")
         if expected.get(field) is not None
     }
-    result = note.sync_basic_info(args.file, values)
+    # 显式 sync 才回填身份行：记录标题扩到同族新成员后，笔记的「目标知识点」必须
+    # 跟着改，否则别的笔记裸提新成员时扫描词表里没有它。
+    result = note.sync_basic_info(args.file, values, include_identity=True)
     if args.check:
         check = note.check(result["file"])
         result["check"] = check

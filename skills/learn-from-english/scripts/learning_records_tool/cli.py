@@ -97,6 +97,11 @@ def handle_recategorize(args: argparse.Namespace) -> dict[str, Any]:
     return service().recategorize(args.id, args.category, key=args.key)
 
 
+def handle_retitle(args: argparse.Namespace) -> dict[str, Any]:
+    """改一条记录的标题：只动标题，状态与逐次历史不动。"""
+    return service().retitle(args.id, args.title)
+
+
 def handle_delete_record(args: argparse.Namespace) -> dict[str, Any]:
     """删一条记录：笔记文件不归这里管，只动记录库。
 
@@ -420,6 +425,18 @@ def build_parser() -> argparse.ArgumentParser:
     recategorize.add_argument("--category", required=True, help="target category")
     recategorize.add_argument("--key", help="target key (defaults to the current key)")
     recategorize.set_defaults(handler=handle_recategorize)
+
+    retitle = subparsers.add_parser(
+        "retitle",
+        help="change one record's title (the note's 目标知识点) without touching its history",
+    )
+    retitle.add_argument("--id", required=True, help="<category>:<key>")
+    retitle.add_argument(
+        "--title",
+        required=True,
+        help="new title; widen it to every member the note actually explains",
+    )
+    retitle.set_defaults(handler=handle_retitle)
 
     delete_record = subparsers.add_parser(
         "delete-record",

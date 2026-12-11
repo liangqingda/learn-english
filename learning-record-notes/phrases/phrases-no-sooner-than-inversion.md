@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 21:39</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 21:54</td></tr>
 </table>
 
 ## 📘 讲解
@@ -65,7 +65,7 @@
 |---|---|---|---|
 | `no sooner ... than ...` | 句首倒装 | than | 书面叙事、新闻 |
 | [[phrases:hardly-when-for-immediate-sequence\|hardly / scarcely / barely ... when ...]] | 句首倒装 | when | 书面叙事 |
-| [[phrases:the-moment-clause\|the moment]] / the instant / the minute + 从句 | 不倒装 | 本身即连词 | 中性 |
+| [[phrases:the-moment-clause\|the moment / the instant / the minute + 从句]] | 不倒装 | 本身即连词 | 中性 |
 | `as soon as + 从句` | 不倒装 | 无 | 通用口语 |
 | `immediately / instantly / right away` | 状语，不连接两句 | 无 | 中性 |
 

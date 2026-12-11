@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 21:05</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 21:35</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 21:54</td></tr>
 </table>
 
 ## 📘 讲解
@@ -50,7 +50,7 @@
 | `scarcely ... when ...` | 倒装：had 提前 | when | 最书面，偏文学 |
 | [[phrases:no-sooner-than-inversion\|no sooner ... than]] | 倒装：had 提前 | than | 书面，强调间隔极短 |
 | `as soon as + 从句` | 不倒装 | 本身即连词 | 通用口语 |
-| [[phrases:the-moment-clause\|the moment]] / the instant + 从句 | 不倒装 | 本身即连词 | 中性 |
+| [[phrases:the-moment-clause\|the moment / the instant + 从句]] | 不倒装 | 本身即连词 | 中性 |
 
 - 两套结构不能混搭：barely / hardly / scarcely 配 when，no sooner 配 than。
   - ❌ Barely had I arrived than the phone rang.（连词用了 than）

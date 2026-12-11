@@ -122,6 +122,18 @@ python3 skills/learn-from-english/scripts/learning_records.py delete-note --note
 
 **已掌握记录自动删除**：mastered 记录被抽查时，连续第 3 次 10 分会删掉这条**记录**，笔记 md 保留（之后仍可用笔记路径打开这个知识点的菜单，只是不再有记录可写）。完整口径（连击怎么数、`review-round` 为什么会返回 `note_skipped`、记录没了怎么按笔记路径打开菜单）只在 `skills/practice-learning-records/SKILL.md` 的「删除记录与笔记」与 `references/note-path-entry.md` 维护；这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记还在，并如实说明。
 
+## 改记录标题
+
+一条记录扩到同族新成员（`the moment` 扩到 `the instant` / `the minute`，`hardly` 扩到 `scarcely` / `barely`）时，成员必须写进标题：标题是别的笔记**裸提**这个成员时唯一的扫描入口，`note.py link-scan` 的扫描词表就取自记录 key 与标题里的英文词。标题不跟着扩，别的笔记写着 `the instant`、没有任何双链，扫描也看不见它，引用漏更新就又一次变成查不出来的问题。
+
+```bash
+python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<category>:<key>" --title "the moment / the instant / the minute + 从句：一……就……"
+```
+
+- 只改标题，状态、复习次数、逐次历史、标签一律不动；返回 `previous_title`、`title`、`changed`、`status`、`file`。
+- 改完必须接着 `python3 skills/take-english-study-notes/scripts/note.py sync --file <笔记>` 回填笔记的「目标知识点」行（顺手写入不会改这一行，只报 `tracking_mismatch`），再跑 `note.py check --all`：标题覆盖到的成员一旦还挂在链接外，会被报成「链接显示范围被切开」，按提示用 `relink --extend` 并回。
+- 全套顺序：`retitle` → `note.py sync` → `note.py check --all` → 逐处 `relink --extend`，缺任何一步都会留下看不见的旧引用。
+
 ## 根据输入选择讲解方式
 
 ### 单词

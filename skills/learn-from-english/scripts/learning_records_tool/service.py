@@ -436,6 +436,41 @@ class RecordService:
             identifier, operation, drop_claim=True
         )
 
+    def retitle(self, identifier: str, title: str) -> dict[str, Any]:
+        """改一条记录的标题（就是笔记里的「目标知识点」）。
+
+        标题是别的笔记「裸提某个成员」时唯一的扫描入口：一条记录扩到同族新
+        成员（`the moment` 扩到 `the instant` / `the minute`）后，成员不写进标
+        题，`note.py link-scan` 的扫描词表里就没有它，别的笔记裸提也不会被报出
+        来。改完必须 `note.py sync` 回填笔记的「目标知识点」行，否则笔记顶部还
+        停在旧标题，和记录对不上。状态、复习次数、逐次历史一律不动。
+        """
+        cleaned = " ".join(title.split())
+        if not cleaned:
+            raise RecordError("title must not be empty")
+
+        def operation(database: dict[str, Any]) -> dict[str, Any]:
+            record = database["records"].get(identifier)
+            if record is None:
+                raise RecordError(f"record does not exist: {identifier}")
+            previous = record.get("title", "")
+            record["title"] = cleaned
+            directory = (
+                "mastered-learning-records"
+                if record["status"] == "mastered"
+                else "learning-records"
+            )
+            return {
+                "id": identifier,
+                "previous_title": previous,
+                "title": cleaned,
+                "changed": previous != cleaned,
+                "status": record["status"],
+                "file": f"{directory}/{record['category']}.json",
+            }
+
+        return self.store.transaction(operation)
+
     def delete_record(
         self,
         identifier: str,
