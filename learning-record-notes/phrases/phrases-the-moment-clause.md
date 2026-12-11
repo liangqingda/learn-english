@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 20:27</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 20:51</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 21:26</td></tr>
 </table>
 
 ## 📘 讲解
@@ -53,7 +53,7 @@
 | `the moment / the minute / the instant / the second` | 从句 | 口语与叙事，强调“正好那一刻” | The minute he left, the phone rang.（他一走，电话就响了） |
 | `immediately` | 从句（英式偏多） | 正式 | Immediately the vote closed, the room emptied.（投票一结束，人就散了） |
 | `no sooner ... than` | 倒装主句 + than 从句 | 书面叙事，戏剧感强 | No sooner had he sat down than the bell rang.（他刚一坐下，铃就响了） |
-| `hardly / scarcely ... when` | 倒装主句 + when 从句 | 书面 | Hardly had she spoken when the lights went out.（她刚一开口，灯就灭了） |
+| [[phrases:hardly-when-for-immediate-sequence\|hardly / scarcely ... when]] | 倒装主句 + when 从句 | 书面 | Hardly had she spoken when the lights went out.（她刚一开口，灯就灭了） |
 
 - `the moment` 这一族不倒装，`no sooner` 那一族必须倒装，两套结构不能混写。
   - ❌ The moment had he walked in than everyone stopped talking.
