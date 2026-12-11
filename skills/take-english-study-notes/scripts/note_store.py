@@ -893,25 +893,44 @@ def _normalize_detail_summaries(text: str) -> str:
     return text
 
 
+def _link_markup(identifier: str, label: str, *, in_table: bool) -> str:
+    """双链的写法：`[[<id>|<原文>]]`——`|` 后面是读者看到的原话，不是记录 ID。
+
+    表格单元格里分隔符写成 `\|`，否则竖线会把单元格截成两格。
+    """
+    separator = r"\|" if in_table else "|"
+    return f"[[{identifier}{separator}{label}]]"
+
+
+def _sits_in_table(body: str, index: int) -> bool:
+    """`index` 落在表格行里：从这一行开头到该位置，去掉缩进后以 `|` 起头。"""
+    line_start = body.rfind("\n", 0, index) + 1
+    return body[line_start:index].lstrip().startswith("|")
+
+
 def _insert_link(body: str, text: str, identifier: str) -> tuple[str, int, bool]:
     """把一处提法本身换成双链，返回「新正文、替换条数、是否早就链过」。
 
-    被引的那一段文字直接由双链顶替，前后不加「见」、不加括注：
-    `` `go off` `` 改成 ``[[phrases:go-off]]``，句子其余文字一字不动。
-    带反引号的写法连反引号一起替换，不留下把链接包进代码的 `` `[[…]]` ``；
+    被引的那一段文字由双链顶替，而且原话留在 `|` 后面当显示文字：
+    `` `go off` `` 换成 ``[[phrases:go-off|go off]]``，读者看到的还是 `go off`，句子其余文字一字不动。
+    带反引号的写法连反引号一起替换（显示文字取反引号里的原文），不留下把链接包进代码的 `` `[[…]]` ``；
     没有反引号时按裸文本定位，两侧不能是 ASCII 字母数字，避免把别的词里的一段当成提法。
+    表格单元格里的分隔符写作 `\|`。
     同一处提法只换一次——一个链接能跳过去就够了，换两遍只是噪音。
     """
-    link = f"[[{identifier}]]"
-    if link in body:
+    if f"[[{identifier}|" in body or f"[[{identifier}\\|" in body:
         return body, 0, True
     wrapped = f"`{text}`"
     if wrapped in body:
-        return body.replace(wrapped, link, 1), 1, False
+        index = body.index(wrapped)
+        markup = _link_markup(identifier, text, in_table=_sits_in_table(body, index))
+        return body[:index] + markup + body[index + len(wrapped):], 1, False
     pattern = re.compile(rf"(?<![0-9A-Za-z]){re.escape(text)}(?![0-9A-Za-z])")
-    if not pattern.search(body):
+    match = pattern.search(body)
+    if match is None:
         return body, 0, False
-    return pattern.sub(link, body, count=1), 1, False
+    markup = _link_markup(identifier, text, in_table=_sits_in_table(body, match.start()))
+    return body[:match.start()] + markup + body[match.end():], 1, False
 
 
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
@@ -2147,10 +2166,10 @@ class NoteStore:
         section_heading: str,
         links: list[tuple[str, str]],
     ) -> dict[str, Any]:
-        """把讲解区指定小节里的一处提法换成双链 `[[<category>:<key>]]`。
+        """把讲解区指定小节里的一处提法换成双链 `[[<category>:<key>|<原文>]]`。
 
-        这是补引用，不是重写小节：被引的那一段文字由链接顶替，前后不加「见」、
-        不加括注，小节里的表格、要点、例句其余文字都不动，所以目标笔记刚建立时
+        这是补引用，不是重写小节：被引的那一段文字由链接顶替，原话留在 `|` 后面当显示文字，
+        前后不加「见」、不加括注；小节里的表格、要点、例句其余文字都不动，所以目标笔记刚建立时
         可以随时补，不必走 `--rewrite` 整节替换。复合提法只传目标覆盖的那一段
         （`the moment / the instant + 从句` 传 `the moment`），其余成员照旧留在正文里。
         四种写法会被拒：目标不是 `<category>:<key>`、目标记录还没有笔记（读者点不过去）、

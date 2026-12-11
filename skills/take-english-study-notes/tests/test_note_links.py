@@ -1,4 +1,4 @@
-"""跨笔记引用：`[[<category>:<key>]]` 的断链、自链、位置与裸 ID 提示。"""
+"""跨笔记引用：`[[<category>:<key>|<原文>]]` 的断链、自链、位置与裸 ID 提示。"""
 
 from __future__ import annotations
 
@@ -82,38 +82,43 @@ class LinkValidationTest(unittest.TestCase):
         return "\n".join(issue["message"] for issue in self.check(text))
 
     def test_link_to_existing_note_passes(self) -> None:
-        issues = self.check(note_text(f"- 同类错见 [[{TARGET_ID}]]"))
+        issues = self.check(note_text(f"- 同类错见 [[{TARGET_ID}|the earlier one]]"))
         self.assertEqual([issue["message"] for issue in issues], [])
 
     def test_link_to_mastered_note_counts_as_existing(self) -> None:
         note = self.root / NOTES_DIR / "mastered" / TARGET_NOTE
         note.write_text("# placeholder\n", encoding="utf-8")
-        issues = self.check(note_text(f"- 同类错见 [[{TARGET_ID}]]"))
+        issues = self.check(note_text(f"- 同类错见 [[{TARGET_ID}|the earlier one]]"))
         self.assertEqual([issue["message"] for issue in issues], [])
 
     def test_link_to_record_without_note_is_rejected(self) -> None:
-        text = note_text(f"- 同类错见 [[{BARE_ONLY_ID}]]")
+        text = note_text(f"- 同类错见 [[{BARE_ONLY_ID}|a little bit of + 名词]]")
         self.assertIn("还没有笔记文件", self.messages(text))
 
     def test_link_to_unknown_record_is_rejected(self) -> None:
-        text = note_text("- 同类错见 [[errors:never-recorded]]")
+        text = note_text("- 同类错见 [[errors:never-recorded|同类错]]")
         self.assertIn("指向不存在的记录", self.messages(text))
 
     def test_self_link_is_rejected(self) -> None:
-        text = note_text(f"- 本篇见 [[{OWN_ID}]]")
+        text = note_text(f"- 本篇见 [[{OWN_ID}|本篇的提法]]")
         self.assertIn("不能链接到自己", self.messages(text))
 
     def test_link_inside_dated_block_is_rejected(self) -> None:
         dated = (
             "# 🗓 2026-12-09 21:00 · 复习\n\n"
             "## 🧪 本轮习题\n\n"
-            f"- 同类错见 [[{TARGET_ID}]]\n"
+            f"- 同类错见 [[{TARGET_ID}|the earlier one]]\n"
         )
         text = note_text(dated_block=dated)
         self.assertIn("日期区块不写链接", self.messages(text))
 
     def test_malformed_links_are_rejected(self) -> None:
-        for raw in ("[[errors:Foo-Bar]]", "[[ errors:a-little-bit-earlier-comparative ]]", "[[errors:a-b|别名]]"):
+        for raw in (
+            "[[errors:Foo-Bar|x]]",
+            "[[ errors:a-little-bit-earlier-comparative |x]]",
+            "[[errors:a-b]]",
+            "[[errors:a-b|]]",
+        ):
             with self.subTest(raw=raw):
                 self.assertIn("双链要写成", self.messages(note_text(f"- 同类错见 {raw}")))
 
@@ -126,7 +131,7 @@ class LinkValidationTest(unittest.TestCase):
                 for item in target.iterdir():
                     item.unlink()
                 target.rmdir()
-        text = note_text("- 同类错见 [[errors:never-recorded]]")
+        text = note_text("- 同类错见 [[errors:never-recorded|同类错]]")
         self.assertEqual([issue["message"] for issue in self.check(text)], [])
 
     def test_bare_id_with_note_is_flagged_for_link(self) -> None:
@@ -136,7 +141,7 @@ class LinkValidationTest(unittest.TestCase):
         path.write_text(text, encoding="utf-8")
         advisories = check_note.link_advisories(path)
         self.assertEqual([item["metric"] for item in advisories], ["跨笔记引用"])
-        self.assertIn(f"[[{TARGET_ID}]]", advisories[0]["message"])
+        self.assertIn(f"[[{TARGET_ID}|原文]]", advisories[0]["message"])
 
     def test_bare_id_without_note_is_flagged_for_removal(self) -> None:
         """目标没有笔记：连裸 ID 都不该留，提示删掉。"""
@@ -155,7 +160,7 @@ class LinkValidationTest(unittest.TestCase):
 
     def test_link_report_counts_edges(self) -> None:
         path = self.root / NOTES_DIR / "errors" / OWN_NOTE
-        path.write_text(note_text(f"- 同类错见 [[{TARGET_ID}]]"), encoding="utf-8")
+        path.write_text(note_text(f"- 同类错见 [[{TARGET_ID}|the earlier one]]"), encoding="utf-8")
         report = check_note.link_report(self.root)
         self.assertEqual(report["count"], 1)
         self.assertEqual(report["links"], [f"{OWN_ID} → {TARGET_ID}"])
@@ -164,7 +169,7 @@ class LinkValidationTest(unittest.TestCase):
     def test_empty_record_store_makes_every_link_dangling(self) -> None:
         for item in (self.root / "learning-records").iterdir():
             item.unlink()
-        text = note_text(f"- 同类错见 [[{TARGET_ID}]]")
+        text = note_text(f"- 同类错见 [[{TARGET_ID}|the earlier one]]")
         self.assertIn("指向不存在的记录", self.messages(text))
 
     def test_record_ids_see_records_added_later_in_the_same_process(self) -> None:

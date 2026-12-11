@@ -8,7 +8,7 @@
 
 `--all` 校验默认 notes 目录（`$LEARN_ENGLISH_REPO_ROOT/learning-record-notes`）下的全部笔记，并额外返回
 `missing_notes`（还没有笔记文件的记录清单：笔记按需生成，这一项只报告、不算校验错误）与
-`note_links`（笔记之间 `[[<category>:<key>]]` 双链的现状，同样只报告）；
+`note_links`（笔记之间 `[[<category>:<key>|<原文>]]` 双链的现状，同样只报告）；
 双链指向没有笔记文件的记录、指向自己、写在日期区块里都是 issue，`--fix` 不碰链接；
 `--fix` 只修可以无争议判定的问题（行尾空格、`我的答案` 的题号前缀、区块之间缺失的 `---`、
 缺失的 `笔记更新时间` 行按 `笔记生成时间` 补齐、把追踪表移进 `追踪信息` 折叠块、去掉旧版的 `## 基础信息` 标题、
@@ -1219,28 +1219,13 @@ INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
 CONTRAST_MARK_RE = re.compile(r"[❌✅→]")
 # 反引号包住的片段后面紧跟中文全角括号译文：反引号只标骨架，带译文的完整例句必须写成纯文本
 BACKTICKED_GLOSS_RE = re.compile(r"`[^`]+`\s*（")
-# 历史写法：旧版把双链括注在提法后面（`（见 [[…]]）`、`（词族拆解见 [[…]]）`），那是引用不是译文。
-# 现在写作时提法本身直接换成 `[[…]]`，本条只为旧笔记留兼容；只认开头那一小段，译文后顺带带链接仍按译文拦下。
-PAREN_LINK_RE = re.compile(r"^[^[]{0,8}\[\[")
-
-
-def _parenthesis_holds_gloss(line: str, start: int) -> bool:
-    """`（` 之后到行末或 `）` 之间是不是一段译文。
-
-    括注里是双链（`（见 [[phrases:the-moment-clause]]）`）时不是译文，是旧版跨笔记引用留下的写法，
-    现在已经不这么写（提法本身换成链接），这里只是不把历史笔记误判成例句。
-    """
-    rest = line[start:]
-    close = rest.find("）")
-    inner = rest if close < 0 else rest[:close]
-    return PAREN_LINK_RE.match(inner) is None
 
 
 def check_backticked_examples(add, base_line_no: int, body: list[str]) -> None:
     """反引号里放的是不带译文的骨架；带中文译文的一律是完整例句，保持纯文本。"""
     for offset, line in enumerate(body):
         match = BACKTICKED_GLOSS_RE.search(line)
-        if match and _parenthesis_holds_gloss(line, match.end()):
+        if match:
             add(
                 base_line_no + offset + 1,
                 "带中文译文的内容不要套反引号：反引号只标可套用的骨架（`serve someone something`、"
@@ -2477,13 +2462,15 @@ def missing_notes_report(root: Path) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 跨笔记引用：`[[<category>:<key>]]`
+# 跨笔记引用：`[[<category>:<key>|<原文>]]`
 # ---------------------------------------------------------------------------
 
-# 双链只认记录 ID 原样放进方括号：分类 + `:` + key，字符集与记录仓库一致。
-# 比这个宽（带别名、带路径、带空格）的写法渲染层拆不开，读者看到的只是一对方括号，所以在校验阶段就拦。
+# 双链是「记录 ID + `|` + 原文提法」：`[[phrases:go-off|go off]]`，渲染出来读者看到的是 `|` 后面那截，
+# 所以只写 ID 不行——那样正文里会露出一串 `phrases:go-off`。表格单元格里的分隔符写作 `\|`，否则会截断单元格。
+# ID 段仍是分类 + `:` + key，字符集与记录仓库一致；比这个宽（带路径、带空格）的写法渲染层拆不开。
 LINK_RE = re.compile(r"\[\[([^\[\]\n]*)\]\]")
 LINK_ID_RE = re.compile(r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$")
+LINK_SPLIT_RE = re.compile(r"^(.*?)(?:\\)?\|(.*)$")
 # 正文里的裸记录 ID：前面不是 `[`、后面不是 `]`，否则 `[[errors:x]]` 的里层也会被算成一条
 BARE_ID_RE = re.compile(r"(?<!\[)\b([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)\b(?!\])")
 
@@ -2495,6 +2482,18 @@ def link_targets(text: str) -> list[tuple[int, str]]:
         for match in LINK_RE.finditer(line):
             found.append((index, match.group(1)))
     return found
+
+
+def split_link(inner: str) -> tuple[str, str | None]:
+    """把 `[[…]]` 里的内容拆成记录 ID 与显示文字；没有 `|` 时显示文字是 None。
+
+    分隔符可以是 `|`，也可以是表格里为保住单元格而写的 `\|`——两者语义相同，
+    第一个分隔符之前是 ID，之后原样是读者要看到的那段文字。
+    """
+    match = LINK_SPLIT_RE.match(inner)
+    if match is None:
+        return inner, None
+    return match.group(1), match.group(2)
 
 
 def note_record_id(path: Path) -> str | None:
@@ -2549,25 +2548,33 @@ def check_links(path: Path, text: str, add) -> None:
         (index for index, line in enumerate(text.split("\n"), start=1) if SECTION_RE.match(line)),
         None,
     )
-    for line_no, target in found:
+    for line_no, inner in found:
+        target, label = split_link(inner)
+        if label is None or not label.strip():
+            add(
+                line_no,
+                f"双链要写成 `[[<category>:<key>|<原文>]]`：`|` 后面写这一处的原话"
+                f"（如 `[[phrases:go-off|go off]]`），只写 ID 会让读者看到一串编号（当前 `[[{inner}]]`）",
+            )
+            continue
         if not LINK_ID_RE.match(target):
             add(
                 line_no,
-                f"双链要写成 `[[<category>:<key>]]`：方括号里原样放记录 ID，不带路径、别名或空格（当前 `[[{target}]]`）",
+                f"双链要写成 `[[<category>:<key>|<原文>]]`：`|` 前面原样放记录 ID，不带路径或空格（当前 `[[{inner}]]`）",
             )
             continue
         if dated_line is not None and line_no >= dated_line:
             add(line_no, "日期区块不写链接：双链只放在 `## 📘 讲解` 里讲这一点的条目内，历史区块不再改写")
             continue
         if own_id is not None and target == own_id:
-            add(line_no, f"笔记不能链接到自己：`[[{target}]]`")
+            add(line_no, f"笔记不能链接到自己：`[[{target}]]` 指向的就是本篇")
             continue
         if notes_dir is None:
             continue
         if target not in known:
-            add(line_no, f"双链指向不存在的记录：`[[{target}]]`（记录库里没有这个 ID）")
+            add(line_no, f"双链指向不存在的记录：`[[{target}|…]]`（记录库里没有这个 ID）")
         elif not note_file_present(notes_dir, target):
-            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}]]`（先把那篇笔记写出来，或删掉这条引用）")
+            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}|…]]`（先把那篇笔记写出来，或删掉这条引用）")
 
 
 def link_advisories(path: Path) -> list[dict]:
@@ -2595,12 +2602,12 @@ def link_advisories(path: Path) -> list[dict]:
             seen.add(target)
             if note_file_present(notes_dir, target):
                 message = (
-                    f"正文不要留裸记录 ID：`{target}` 已经有笔记，改写成双链 `[[{target}]]`，读者点一下就过去"
+                    f"正文不要留裸记录 ID：`{target}` 已经有笔记，改写成双链 `[[{target}|原文]]`，读者点一下就过去"
                 )
             else:
                 message = (
                     f"正文不要留裸记录 ID：`{target}` 还没有笔记，删掉这串 ID；"
-                    "目标有了笔记、且确实符合判据时再写成双链"
+                    "目标有了笔记、且确实符合判据时再写成 `[[<category>:<key>|<原文>]]`"
                 )
             notes.append(
                 {
@@ -2625,7 +2632,11 @@ def link_report(root: Path) -> dict:
                 continue
             text = path.read_text(encoding="utf-8")
             source = note_record_id(path) or path.stem
-            edges.extend(f"{source} → {target}" for _line_no, target in link_targets(text))
+            # 只报 ID 边：`|` 后面是给读者看的原文，不参与「谁链到谁」的统计
+            edges.extend(
+                f"{source} → {split_link(inner)[0]}"
+                for _line_no, inner in link_targets(text)
+            )
             # 只数真记录 ID：表格样式里的 `border-collapse:collapse` 形状相同，但不在记录库里
             bare_ids += sum(
                 1 for match in BARE_ID_RE.finditer(text) if match.group(1) in known and match.group(1) != source

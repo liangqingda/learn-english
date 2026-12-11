@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 20:27</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 20:46</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 20:51</td></tr>
 </table>
 
 ## 📘 讲解
@@ -58,7 +58,7 @@
 - `the moment` 这一族不倒装，`no sooner` 那一族必须倒装，两套结构不能混写。
   - ❌ The moment had he walked in than everyone stopped talking.
   - ✅ No sooner had he walked in than everyone stopped talking.（他刚一走进来，所有人就停止了交谈）
-- 与 [[phrases:no-sooner-than-inversion]] 是同一个“一……就……”家族的两种写法，区别在结构与语域
+- 与 [[phrases:no-sooner-than-inversion|no sooner ... than]] 是同一个“一……就……”家族的两种写法，区别在结构与语域
 
 🎯 **使用场景与语气**：
 - 日常口语、小说叙事、新闻里都很常见，用来交代“紧接着发生”，比 `as soon as` 更紧、更有画面。

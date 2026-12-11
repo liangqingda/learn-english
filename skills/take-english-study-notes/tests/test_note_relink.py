@@ -118,10 +118,10 @@ class RelinkTest(unittest.TestCase):
         self.assertEqual(result["relinked"], 1)
         self.assertTrue(result["changed"])
         text = self.own.read_text(encoding="utf-8")
-        # 提法本身就是链接：不加「见」、不加括注，也不留下反引号包住的链接
-        self.assertIn(f"| [[{TARGET_ID}]] | 不倒装 |", text)
-        self.assertNotIn("（见", text)
-        self.assertNotIn(f"`[[{TARGET_ID}]]`", text)
+        # 表格单元格里是 ID + 原文：分隔符写成 `\|`，读者看到的仍是 as soon as + 从句
+        self.assertIn(f"| [[{TARGET_ID}\\|{MENTION}]] | 不倒装 |", text)
+        self.assertNotIn("]] |", text.split("| 表达 |")[0])  # 只写 ID 的旧形态不再出现
+        self.assertNotIn(f"`[[{TARGET_ID}", text)
         # 小节其余内容与表格结构一字不动
         self.assertIn("| `immediately / instantly` | 状语，不连句 |", text)
         self.assertIn("| 表达 | 是否倒装 |", text)
@@ -136,7 +136,7 @@ class RelinkTest(unittest.TestCase):
         result = self.relink([(MENTION, TARGET_ID)])
         self.assertEqual(result["relinked"], 1)
         text = self.own.read_text(encoding="utf-8")
-        self.assertEqual(text.count(f"[[{TARGET_ID}]]"), 1)
+        self.assertEqual(text.count(f"[[{TARGET_ID}|{MENTION}]]"), 1)
 
     def test_plain_text_mention_is_replaced_inline(self) -> None:
         self.write_own(
@@ -146,7 +146,9 @@ class RelinkTest(unittest.TestCase):
         result = self.relink([(MENTION, TARGET_ID)])
         self.assertEqual(result["relinked"], 1)
         text = self.own.read_text(encoding="utf-8")
-        self.assertIn(f"- 句首倒装之外，[[{TARGET_ID}]] 也能连接两个动作", text)
+        # 正文里没有表格：分隔符就是普通 `|`，显示文字是原话
+        self.assertIn(f"- 句首倒装之外，[[{TARGET_ID}|{MENTION}]] 也能连接两个动作", text)
+        self.assertNotIn("\\|", text)
 
     def test_explanation_section_itself_is_a_valid_target(self) -> None:
         self.write_own(
@@ -157,7 +159,7 @@ class RelinkTest(unittest.TestCase):
         result = self.relink([(MENTION, TARGET_ID)], section="## 📘 讲解")
         self.assertEqual(result["relinked"], 1)
         text = self.own.read_text(encoding="utf-8")
-        self.assertIn(f"- 与 [[{TARGET_ID}]] 家族相近", text)
+        self.assertIn(f"- 与 [[{TARGET_ID}|{MENTION}]] 家族相近", text)
 
     def test_mention_outside_the_named_section_is_left_alone(self) -> None:
         self.write_own(
@@ -169,7 +171,7 @@ class RelinkTest(unittest.TestCase):
         self.relink([(MENTION, TARGET_ID)])
         text = self.own.read_text(encoding="utf-8")
         self.assertIn(f"`{MENTION}`，这里不动", text)
-        self.assertIn(f"[[{TARGET_ID}]]", text)
+        self.assertIn(f"[[{TARGET_ID}\\|{MENTION}]]", text)
 
     def test_target_without_note_is_refused_and_file_untouched(self) -> None:
         self.write_own()
@@ -215,13 +217,15 @@ class RelinkTest(unittest.TestCase):
         self.assertEqual(self.own.read_text(encoding="utf-8"), before)
 
     def test_already_linked_target_is_not_linked_twice(self) -> None:
-        self.write_own(note_text(section_body=f"- 见 [[{TARGET_ID}]]\n- `{MENTION}`"))
+        self.write_own(
+            note_text(section_body=f"- [[{TARGET_ID}|{MENTION}]] 已经链过\n- `{MENTION}`")
+        )
         self.write_target()
         result = self.relink([(MENTION, TARGET_ID)])
         self.assertEqual(result["relinked"], 0)
         self.assertEqual(result["results"][0]["status"], "already-linked")
         self.assertEqual(
-            self.own.read_text(encoding="utf-8").count(f"[[{TARGET_ID}]]"), 1
+            self.own.read_text(encoding="utf-8").count(f"[[{TARGET_ID}|{MENTION}]]"), 1
         )
 
     def test_several_links_in_one_call(self) -> None:
@@ -239,8 +243,8 @@ class RelinkTest(unittest.TestCase):
         )
         self.assertEqual(result["relinked"], 2)
         text = self.own.read_text(encoding="utf-8")
-        self.assertIn(f"[[{TARGET2_ID}]] 也能连句", text)
-        self.assertIn(f"[[{TARGET_ID}]]", text)
+        self.assertIn(f"[[{TARGET2_ID}|the moment + 从句]] 也能连句", text)
+        self.assertIn(f"[[{TARGET_ID}|{MENTION}]]", text)
         self.assertIn("`no sooner ... than` 对照", text)
 
 

@@ -473,7 +473,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     relink = subparsers.add_parser(
         "relink",
-        help="turn one mention inside an explanation section into a `[[<category>:<key>]]` link (the mention itself becomes the link)",
+        help="turn one mention inside an explanation section into a `[[<category>:<key>|<原文>]]` link (the mention itself becomes the displayed text)",
     )
     relink.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
     relink.add_argument("--section", required=True, help="exact '## ...' title in the explanation area")
