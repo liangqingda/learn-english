@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 346,
+  "revision": 347,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1139,17 +1139,18 @@
       "key": "hardly-when-for-immediate-sequence",
       "status": "learning",
       "title": "hardly … when 表示刚一……就……",
-      "explanation": "hardly ... when 表示「刚……就……」，第一件事勉强完成，第二件事几乎同时接上。主句用过去完成时；hardly 置于句首时主句部分倒装，写成 hardly + had + 主语 + 过去分词 + when + 主语 + 一般过去时；hardly 留在句中则写成 主语 + had hardly + 过去分词 + when ...。连词固定 when，hardly 也可换成 scarcely / barely，搭配仍是 when；不能换成 than（than 属于 no sooner ... than）。多用于书面叙事与新闻，日常口语更常说 as soon as / the moment。",
+      "explanation": "hardly / scarcely ... when 表示「刚……就……」，第一件事勉强完成，第二件事几乎同时接上。主句用过去完成时；否定副词置于句首时主句部分倒装，写成 scarcely + had + 主语 + 过去分词 + when + 主语 + 一般过去时；副词留在主语之后则写成 主语 + had scarcely + 过去分词 + when ...。连词的标准搭配是 when，scarcely 可换成 hardly / barely 而搭配不变，不能换成 than（than 属于 no sooner ... than）；before 只见于较老式的书面用法。scarcely 单独使用时不接 when，意思是「几乎不、勉强」，它本身是否定词，不再叠第二层否定。三个词里 scarcely 最书面、偏文学，barely 略口语；日常口语更常说 as soon as / the moment。",
       "source": "Hardly had I put my phone away than it started ringing.",
-      "example": "Hardly had I put my phone away when it started ringing.",
+      "example": "Scarcely had I stepped off the train when it started to rain.",
       "tags": [
         "connector-pairing",
         "inversion",
-        "register"
+        "register",
+        "scarcely-when"
       ],
       "first_learned_at": "2026-12-08T16:47:57+08:00",
-      "last_learned_at": "2026-12-11T21:05:06+08:00",
-      "learned_count": 2,
+      "last_learned_at": "2026-12-11T21:22:30+08:00",
+      "learned_count": 3,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
