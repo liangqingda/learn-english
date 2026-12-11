@@ -35,7 +35,7 @@ python3 skills/take-english-study-notes/scripts/note.py explain        --file le
 python3 skills/take-english-study-notes/scripts/note.py append         --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
-python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
+python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--lead-in 见] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-section --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-part    --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py replace        --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
@@ -120,11 +120,13 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 
 笔记之间互指写成 `[[<category>:<key>]]`：记录 ID 原样放进方括号，不带路径、不带别名。
 判据（哪一种关系才值得链）、落点（写在 `## 讲解` 的哪一处：要点行、缩进子项或讲解区的表格单元格）、
-数量与升级见 `references/note-format.md` 的「跨笔记引用」，
+形态（链接括注在提法后面、提法留着）、数量与升级见 `references/note-format.md` 的「跨笔记引用」，
 本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
 目标还没有笔记时就不写这条引用，也不在正文留裸记录 ID；日期区块不写链接。
-目标笔记是后来才建立的：用 `relink` 就地升级那一处纯文本提法（表格单元格里的反引号写法会自动剥掉），
-不要为了补一条链接 `--rewrite` 整节——引用不是重写。
+目标笔记是后来才建立的：用 `relink` 在那一处提法后面补上括注链接，写成 `原文`（见 [[…]]）——原文照旧留着，
+不带反引号时按两侧非字母数字定位；不要为了补一条链接 `--rewrite` 整节——引用不是重写。
+`--link` 的原文要与笔记里写的完全一致：复合写法（`the moment / the instant / the minute + 从句`）就传整格文字，
+只传其中一个变体会回 `not-found`。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 
 ## 校验

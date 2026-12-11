@@ -79,6 +79,7 @@ python3 skills/take-english-study-notes/scripts/note.py check learning-record-no
 
 校验器对**例句的反引号**只拦一种写反：反引号片段后面紧跟中文全角括号译文（骨架被反引号包住、紧跟（译文）），
 报「带中文译文的内容不要套反引号」。反引号里该放的是不带译文的骨架，整句例句一律纯文本，口径见 `note-format.md` 的「内容要求」；
+括号里是双链（`the moment + 从句`（见 [[phrases:the-moment-clause]]））不算译文，是跨笔记引用的形态，校验器放过。
 能独立成句却没附译文的写法校验器判断不了，只能靠生成时按规则写。
 
 **三层口径：硬性检查、参考区间、人工判断。** 校验器只把「结构对不上」和「明显少交付」当成错误（`issues`，参与 `ok`）：

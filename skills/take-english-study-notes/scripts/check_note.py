@@ -1219,12 +1219,28 @@ INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
 CONTRAST_MARK_RE = re.compile(r"[❌✅→]")
 # 反引号包住的片段后面紧跟中文全角括号译文：反引号只标骨架，带译文的完整例句必须写成纯文本
 BACKTICKED_GLOSS_RE = re.compile(r"`[^`]+`\s*（")
+# 括注一开头就是双链（`（见 [[…]]）`、`（词族拆解见 [[…]]）`）：这是引用，不是译文。
+# 只认开头那一小段，译文后面顺带带一句「见 [[…]]」仍按译文拦下。
+PAREN_LINK_RE = re.compile(r"^[^[]{0,8}\[\[")
+
+
+def _parenthesis_holds_gloss(line: str, start: int) -> bool:
+    """`（` 之后到行末或 `）` 之间是不是一段译文。
+
+    括注里是双链（`（见 [[phrases:the-moment-clause]]）`）时不是译文，是跨笔记引用：
+    反引号留着提法本体、后面括注一个链接，正是「跨笔记引用」要的形态，不能按例句拦下。
+    """
+    rest = line[start:]
+    close = rest.find("）")
+    inner = rest if close < 0 else rest[:close]
+    return PAREN_LINK_RE.match(inner) is None
 
 
 def check_backticked_examples(add, base_line_no: int, body: list[str]) -> None:
     """反引号里放的是不带译文的骨架；带中文译文的一律是完整例句，保持纯文本。"""
     for offset, line in enumerate(body):
-        if BACKTICKED_GLOSS_RE.search(line):
+        match = BACKTICKED_GLOSS_RE.search(line)
+        if match and _parenthesis_holds_gloss(line, match.end()):
             add(
                 base_line_no + offset + 1,
                 "带中文译文的内容不要套反引号：反引号只标可套用的骨架（`serve someone something`、"

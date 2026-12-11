@@ -291,7 +291,7 @@ def handle_append_explain_part(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
-    """把讲解区一节里的纯文本提法升级成双链：只换那一处，小节其余文字不动。"""
+    """在讲解区一节的纯文本提法后面补双链：原文不动，只加一处括注。"""
     pairs: list[tuple[str, str]] = []
     for raw in args.link:
         if "=" not in raw:
@@ -299,7 +299,7 @@ def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
         text, identifier = raw.rsplit("=", 1)
         pairs.append((text, identifier))
     note = store()
-    result = note.relink(args.file, args.section, pairs)
+    result = note.relink(args.file, args.section, pairs, args.lead_in)
     if args.check and result.get("changed"):
         validate_after_write(note, result)
     return result
@@ -473,7 +473,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     relink = subparsers.add_parser(
         "relink",
-        help="upgrade plain-text mentions inside one explanation section into `[[<category>:<key>]]` links",
+        help="append a `[[<category>:<key>]]` link right after one plain-text mention inside an explanation section",
     )
     relink.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
     relink.add_argument("--section", required=True, help="exact '## ...' title in the explanation area")
@@ -482,7 +482,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         required=True,
         metavar='"<原文>=<category:key>"',
-        help="the exact text to replace and the record id it should point at",
+        help="the exact mention text (kept as is) and the record id to link it to",
+    )
+    relink.add_argument(
+        "--lead-in",
+        default="见",
+        help='the word inside the parenthesis before the link (default: 见; pass "" for a bare link)',
     )
     relink.add_argument("--check", action="store_true", help="run the validator afterwards")
     relink.set_defaults(handler=handle_relink)

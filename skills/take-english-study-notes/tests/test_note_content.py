@@ -1891,6 +1891,22 @@ class NoteContentValidationTest(unittest.TestCase):
         text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + body, 1)
         self.assertEqual(self.check(text), [])
 
+    def test_backticked_mention_with_link_gloss_passes(self) -> None:
+        """括号里是双链而不是译文：提法留反引号、后面括注链接，不算「套反引号写译文」。"""
+        body = (
+            "| 表达 | 是否倒装 |\n"
+            "|---|---|\n"
+            "| `the moment + 从句`（见 [[phrases:the-moment-clause]]） | 不倒装 |\n"
+        )
+        text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + body, 1)
+        self.assertEqual(self.check(text), [])
+
+    def test_gloss_that_mentions_a_link_is_still_rejected(self) -> None:
+        """译文后面顺带一句「见 [[…]]」仍是「反引号套译文」，不能因为带链接就放过。"""
+        line = "- `She headed out west.`（她往西边出发，见 [[phrases:out-west]]）\n"
+        text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + line, 1)
+        self.assert_caught(text, "不要套反引号")
+
     def test_error_pair_lines_split_one_fix_each_pass(self) -> None:
         """同一错点的两个正确写法各起一行，且错因归到 ❌ 一侧时通过。"""
         pair = (
