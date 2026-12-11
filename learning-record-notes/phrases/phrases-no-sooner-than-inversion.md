@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 20:34</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 20:38</td></tr>
 </table>
 
 ## 📘 讲解
@@ -118,7 +118,8 @@
 
 复习历史：
 <!-- practice-index -->
-- [2026-12-08 17:17 · 复习](#practice-2026-12-08-1717-6da82f53)
+- [2026-12-11 20:38 · 复习](#practice-2026-12-11-2038-6da82f53-02)
+- [2026-12-08 17:17 · 复习](#practice-2026-12-08-1717-6da82f53-01)
 <!-- /practice-index -->
 
 ## 🎭 看一套围绕「no sooner ... than 相关词汇与搭配」的完整场景对话
@@ -560,7 +561,172 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 
 </details>
 
-## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配 <a id="practice-2026-12-08-1717-6da82f53"></a>
+## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配 - 02 <a id="practice-2026-12-11-2038-6da82f53-02"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-11 20:38</td></tr>
+<tr><td>本轮得分</td><td>10 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 0 处错误</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：By the time we found the right platform, the train had already ____.
+- A. pulled out
+- B. pulled in
+- C. broken down
+- D. come down
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`pull out` 与 `pull in` 的方向区别
+- **规则与机制**：
+  - 列车离站是 `pull out of + 地点`，进站是 `pull in`，方向由 out / in 承担，动词本身不变形
+  - 题干是 `had already + 过去分词`，`pull` 的过去分词是 `pulled`，空格只需要选对搭配
+  - `break down` 指设备故障，`come down` 多用于幕布、价格，都不表示列车离站
+- **英语的表达逻辑**：
+  - 英语用同一个动词加不同小品词改方向，读者靠 out / in 判断车是走还是来
+- **举一反三**：
+  - The train pulled out before we reached the platform.（我们还没到站台，火车就开走了）
+  - The last bus pulled in at half past eleven.（末班车十一点半进站）
+
+</details>
+
+### 2. 填空
+
+**题目**：The fire alarm ____ (go) off twice that night, and both times it was burnt toast.
+
+**我的答案**：went
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：警报类 `go off` 的搭配与过去式
+- **规则与机制**：
+  - 警报器、闹钟“响起来”用 `go off`，主语是警报本身，后面不带宾语
+  - 句中的 `that night` 把时间钉在过去，`go` 的过去式是 `went`，不是 `goed`
+  - `go off` 还有“（食物）变质”的意思，靠主语区分：警报作主语就是响，食物作主语就是坏了
+- **英语的表达逻辑**：
+  - 英语把“警报自己响”当成一个不及物动作，响的是机器，不是被人弄响
+- **举一反三**：
+  - The smoke alarm went off twice last night.（昨晚烟感报警器响了两次）
+  - My alarm went off at five and I ignored it.（闹钟五点响了，我没理）
+
+</details>
+
+### 3. 改错
+
+**题目**：The moment when the last guest left, the staff began clearing the tables.
+
+**我的答案**：The moment the last guest left, the staff began clearing the tables.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：时间名词 `the moment` 直接作连词，后面不再加 `when`
+- **规则与机制**：
+  - `the moment`、`the instant`、`the minute` 本身就是连接词，后面直接接完整从句，不加 `when`、`that`
+  - 这类结构不倒装，主句与从句都用一般过去时
+  - `when` 只有在普通时间从句里才出现，例如 `when the guest left`，那时句首不能同时有 `the moment`
+- **英语的表达逻辑**：
+  - 英语把“那一瞬间”整个名词短语当作连接词，用名词本身承担“就在那一刻”的意思
+- **举一反三**：
+  - The moment the door opened, the dog ran out.（门一开，狗就跑了出去）
+  - The instant the bell rang, the class stood up.（铃一响，全班就站起来了）
+
+</details>
+
+### 4. 单项选择
+
+**题目**：选出语法正确的一句
+- A. He heard the news and instantly booked a flight.
+- B. Instantly he heard the news, he booked a flight.
+- C. He instantly heard the news, he booked a flight.
+- D. Instantly had he heard the news than he booked a flight.
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：副词 `instantly` 只能作状语，不能连接两个分句
+- **规则与机制**：
+  - `instantly`、`immediately`、`right away` 都是副词，修饰动词，要连接两件事得靠 `and` 或另起一句
+  - 能引导从句的连接词是 `as soon as`、`the moment` 这一类；`instantly` 不在其中
+  - 句首倒装只属于 `no sooner`、`hardly`、`scarcely` 这类否定副词，`instantly` 放句首也不会引来 had 提前
+- **英语的表达逻辑**：
+  - 英语把“连接”和“修饰”分成两类词：连接词管句子之间的关系，副词只管动词的方式
+- **举一反三**：
+  - She saw the mess and immediately called the office.（她一看到那团乱就立刻给办公室打了电话）
+  - He heard the news and instantly booked a flight.（他一听到消息就立刻订了机票）
+
+</details>
+
+### 5. 语境判断
+
+**题目**：选出最不适合用 no sooner ... than 的场合
+- A. 给朋友发消息说“刚到家就下起了大雨”
+- B. 新闻稿里写“列车刚出站就发生故障”
+- C. 小说里写“门刚关上，电话就响了”
+- D. 事故报告里写“警报刚响，工人就撤了出来”
+
+**我的答案**：A
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`no sooner ... than` 的语域
+- **规则与机制**：
+  - 这个结构带书面、叙事的强调感，常出现在新闻、故事、事故报告里
+  - 日常口语与即时消息更自然的是 `as soon as`、`the moment`、`right after`
+  - 判断语域不看句子对不对，而看这句话是说给谁、写在什么地方
+- **英语的表达逻辑**：
+  - 英语用倒装和否定副词给句子加重，加重本身就把语气推离日常对话
+- **举一反三**：
+  - As soon as I got home, it started pouring.（口语：我刚到家就下起了大雨）
+  - No sooner had the meeting begun than the lights went out.（书面：会议刚开始，灯就灭了）
+
+</details>
+
+### 6. 翻译
+
+**题目**：街上那些店铺几分钟之内就全关门了。
+
+**我的答案**：The shops on the street closed in a matter of minutes.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：`in a matter of + 时间` 与 `within + 时间` 表示极短时间
+- **规则与机制**：
+  - 介词固定用 `in` 或 `within`，不用 `at`、`after`；`a matter of minutes` 表示“不过几分钟”
+  - 句子讲的是过去的事，动词用一般过去时 `closed`
+  - `on the street` 与 `along the street` 都成立，一个强调位置，一个强调沿街分布
+- **英语的表达逻辑**：
+  - 英语用“容器式”介词把一段时间包起来，强调事情在这段区间内做完，而不是强调持续多久
+- **举一反三**：
+  - The shelf emptied in a matter of minutes.（货架几分钟内就空了）
+  - The whole hall fell silent within seconds.（整个大厅几秒钟内就安静下来）
+
+</details>
+
+## 📚 扩展「no sooner ... than 部分倒装」相关词汇和搭配 - 01 <a id="practice-2026-12-08-1717-6da82f53-01"></a>
 
 <table style="border-collapse:collapse;width:auto">
 <colgroup><col width="150"><col></colgroup>
