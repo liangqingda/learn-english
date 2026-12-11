@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 353,
+  "revision": 354,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1022,6 +1022,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "mean-that-object-clause"
+    },
+    "grammar:measure-phrase-subject-agreement": {
+      "id": "grammar:measure-phrase-subject-agreement",
+      "category": "grammar",
+      "key": "measure-phrase-subject-agreement",
+      "status": "learning",
+      "title": "量词短语作主语：谓语跟量词中心词走，不跟 of 后的名词走",
+      "explanation": "a pinch of / a spoonful of / a cup of 这类量词短语作主语时，谓语动词与量词中心词保持一致：单数量词配单数谓语，复数量词配复数谓语，of 后面的不可数名词不参与决定。A pinch of salt is enough. / Two pinches of salt are enough. / A spoonful of sugar helps the medicine go down. 其中 of 只负责把量词和名词接起来，不能省略；只有后面接代词或限定词时才必须保留 of。",
+      "source": "a pinch of",
+      "example": "A pinch of salt is enough for this soup.",
+      "tags": [
+        "partitive",
+        "quantity",
+        "subject-verb-agreement"
+      ],
+      "first_learned_at": "2026-12-11T23:05:03+08:00",
+      "last_learned_at": "2026-12-11T23:05:03+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:need-to-do-verb-pattern": {
       "id": "grammar:need-to-do-verb-pattern",

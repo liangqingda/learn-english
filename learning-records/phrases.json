@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 352,
+  "revision": 354,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -73,6 +73,33 @@
       "first_learned_at": "2026-11-15T11:06:53+08:00",
       "last_learned_at": "2026-11-15T11:07:44+08:00",
       "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:a-pinch-of": {
+      "id": "phrases:a-pinch-of",
+      "category": "phrases",
+      "key": "a-pinch-of",
+      "status": "learning",
+      "title": "a pinch of：一小撮（拇指与食指捏起的量）／一丁点抽象事物",
+      "explanation": "烹饪里的非精确计量，指拇指与食指捏起来的那一小撮，烘焙习惯按 1/16 茶匙记；比 a dash of（约 1/8 茶匙）少，比 a smidgen of（约 1/32 茶匙）多。后面只接不可数名词（salt / sugar / pepper / cinnamon）与抽象名词（luck / patience / drama），不接复数可数名词。抽象用法表示「一丁点、一丝」，带口语俏皮色彩。动词 pinch 除「捏、掐、夹」外还有「偷」「（鞋子）夹脚」的意思；in a pinch 指处境窘迫时凑合一下。英式常说 take sth with a pinch of salt（半信半疑），美式多说 with a grain of salt。词源：pinch 来自古北法语 *pinchier，来源不确定，可能与通俗拉丁语 *punctiare「刺」有关；名词「一小撮」义到 1580 年代才出现，比「困境」义（15 世纪末）更晚。",
+      "source": "a pinch of",
+      "example": "Add a pinch of salt to the soup and taste it again.",
+      "tags": [
+        "cooking",
+        "measurement",
+        "metaphor",
+        "quantity"
+      ],
+      "first_learned_at": "2026-12-11T23:05:03+08:00",
+      "last_learned_at": "2026-12-11T23:05:03+08:00",
+      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
