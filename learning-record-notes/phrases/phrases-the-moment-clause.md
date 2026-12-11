@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 20:27</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-11 21:26</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-11 21:51</td></tr>
 </table>
 
 ## 📘 讲解
@@ -79,3 +79,50 @@
 - The moment the email arrived, she forwarded it to her boss.（邮件一到，她就转发给了老板）
 - The moment you feel dizzy, sit down and drink some water.（你一觉得头晕，就坐下喝点水）
 - The moment the referee blew the whistle, the crowd erupted.（裁判一吹哨，人群就沸腾了）
+
+## 🎯 the instant 专项：与 the moment 怎么分工
+
+**同一形状，两种读法**
+
+| 句子 | the instant 的身份 | 判断办法 |
+|---|---|---|
+| The instant she saw him, she turned away.（她一看到他，就转身走开了） | 连词，引出时间状语从句 | 删掉它，主句 she turned away 仍站得住 |
+| I still remember the instant she turned away.（我至今记得她转身走开的那一刻） | 名词「那一刻」，后面是定语从句 | 删掉它，主句缺宾语，站不住 |
+
+**四个近义名词的分工**
+
+| 表达 | 语域 | 语感 |
+|---|---|---|
+| `the moment` | 中性、最常用 | 通用首选 |
+| `the instant` | 偏书面、叙事文里多 | 零间隔感最强，「那一刹那」 |
+| `the minute` | 口语 | 随口、轻松 |
+| `the second` | 口语、最随意 | 强调秒级 |
+
+**正误对照**
+
+| 错 | 对 | 原因 |
+|---|---|---|
+| ❌ At the instant I opened the door, the alarm went off. | ✅ The instant I opened the door, the alarm went off.（我一开门，警报就响了） | 引导从句时直接用 the instant，前面不加 at；`at the instant (that)` 属少见书面写法 |
+| ❌ I'll text you the instant the results will be posted. | ✅ I'll text you the instant the results are posted.（成绩一公布我就给你发消息） | 将来语境从句用一般现在时 |
+| ❌ The instant had he walked in, the room went quiet. | ✅ The instant he walked in, the room went quiet.（他一走进来，屋里就静了） | 这一族不倒装 |
+
+**容易混进来的几个 instant**
+
+| 用法 | 例句 |
+|---|---|
+| `at that instant` 单独作时间状语 | At that instant, the lights went out.（就在那一刻，灯灭了） |
+| `in an instant` 一转眼 | The cat was gone in an instant.（猫一转眼就不见了） |
+| `for an instant` 有一瞬间 | For an instant, I thought he was joking.（有一瞬间我以为他在开玩笑） |
+| `this instant` 立刻，命令口吻 | Get in here this instant.（马上给我进来） |
+
+💡 **讲解要点**：
+- `the instant + 从句` 与 `the moment` 同一套机制：名词短语当连词用，后面直接接完整从句，不倒装、不带 that、前面不加介词
+  - The instant the door clicked shut, she knew she was locked out.（门咔哒一关，她就知道自己被锁在外面了）
+- 四个近义词按语域分工：`the moment` 最常用、中性，`the instant` 最书面、零间隔感最强，`the minute` 与 `the second` 偏口语
+  - The second he said her name, the room went quiet.（他一说出她的名字，屋里就静了）
+- 同一形状有两种读法：删掉后主句站得住，它是连词；主句缺宾语站不住，它是「名词 + 定语从句」
+  - I still remember the instant she turned away.（我至今记得她转身走开的那一刻）
+- 时态沿用家族规则：过去两边都一般过去，将来主句 will + 从句一般现在，反复习惯两边一般现在
+  - I'll text you the instant the results are posted.（成绩一公布我就给你发消息）
+- `at that instant`、`in an instant`、`for an instant`、`this instant` 是状语或名词用法，都不能拿来引导从句
+  - At that instant, the lights went out.（就在那一刻，灯灭了）
