@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 365,
+  "revision": 366,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2540,6 +2540,33 @@
       ],
       "first_learned_at": "2026-11-24T07:24:45+08:00",
       "last_learned_at": "2026-11-24T07:24:45+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:take-off": {
+      "id": "phrases:take-off",
+      "category": "phrases",
+      "key": "take-off",
+      "status": "learning",
+      "title": "take off：起飞、脱掉、突然走红、请假扣除的多义短语",
+      "explanation": "take off 是 take + off 的可分离短语动词，核心语感是「离开原来的位置或状态」：飞机离开地面即「起飞」；衣服离开身体即「脱掉」；人离开现场即「走开、告辞」；事业或销量离开低位即「突然起飞、火起来」；时间离开工作日即「请假、休假」；价格离开原价即「扣掉」。不及物时表示起飞、走红、动身离开，不挂宾语；及物时可分离，宾语是代词时必须夹在 take 与 off 之间（take it off，不说 take off it）。航空义最晚出现（名词 1904、动词短语 1918），却成了今天最常想到的一层。",
+      "source": "take off",
+      "example": "Our flight takes off at 7:40, and sales took off once the price dropped.",
+      "tags": [
+        "aviation",
+        "phrasal-verb",
+        "polysemy",
+        "separable"
+      ],
+      "first_learned_at": "2026-12-12T18:38:25+08:00",
+      "last_learned_at": "2026-12-12T18:38:25+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
