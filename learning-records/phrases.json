@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 363,
+  "revision": 365,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1981,16 +1981,18 @@
       "category": "phrases",
       "key": "on-the-spot",
       "status": "learning",
-      "title": "on the spot：当场、就地",
-      "explanation": "on the spot 表示就在事发地点、立刻发生，常与 treat / pay / fine / hire 这类动作搭配（当场处理、当场付款、当场罚款、当场录用）。它本身已含「当场」义，不再与 arrive 这类表示到场的动词堆叠。",
+      "title": "on the spot / put someone on the spot：当场、在场、把人逼到当场表态",
+      "explanation": "on the spot 有三层：①就在事发地点把事办完，常与 treat / pay / fine / hire / fire 这类动作连用（当场处理、当场付款、当场罚款、当场录用）；②人就在现场（reporters were on the spot）；③put sb on the spot 指把某人逼到必须当场表态的处境，带当众为难的施压感。the 固定、不能省也不能换成 a；作状语和表语都不加连字符，作定语才写成 on-the-spot（an on-the-spot fine）。它本身已含「到场」义，不再与 arrive 这类表示到达的动词堆叠。",
       "source": "The paramedics treated him on the spot.",
-      "example": "The manager hired her on the spot.",
+      "example": "The interviewer kept pushing, and I could feel her putting me on the spot.",
       "tags": [
-        "follow-up-learning"
+        "follow-up-learning",
+        "register",
+        "word-choice"
       ],
       "first_learned_at": "2026-11-16T20:45:02+08:00",
-      "last_learned_at": "2026-11-16T20:45:02+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-12T10:51:10+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
