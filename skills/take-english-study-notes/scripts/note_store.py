@@ -51,6 +51,8 @@ SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
 # 双链方括号里只放记录 ID（分类 + `:` + key），字符集与校验器一致；
 # 裸文本升级成双链时先按这个口径核对目标，写法不对的直接拒绝。
 LINK_ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$")
+# 正文里已有的双链：只取方括号里的记录 ID，供反方向扫描判断「这一节链过它没有」。
+LINK_TARGET_RE = re.compile(r"\[\[([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
@@ -2486,6 +2488,106 @@ class NoteStore:
                 "`lines` 是前几行行号，一节判断一次即可。逐条落判，符合判据的用 "
                 'note.py relink --section "<小节>" --link "<原文>=<category:key>" 补链，'
                 "不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，不要留着不处理"
+            )
+        return result
+
+    def outbound_mentions(self, path: str) -> dict[str, Any]:
+        """反方向：本篇讲解区里用纯文本提到别的记录、却还没加双链的那些。
+
+        `mention_audit` 只从「别的笔记提到本记录」这一侧扫，所以新写的一篇讲解
+        在易混对照里列出 a dash of、a pinch of 时，除非有人记得回头再查一遍，
+        没有任何命令会报出来——那一侧就是静默失败。这里把词表倒过来用：拿每个
+        已有笔记的核心提法当词表扫本篇讲解区，跳过带双链的行、跳过已经链过该
+        记录的小节，按「小节 + 目标记录」聚合。列出的是候选，不是结论，每条要落判。
+        """
+        target = self.resolve(path)
+        existing = self._read(target)
+        if not existing.strip():
+            raise NoteError(f"note does not exist: {self.relative(target)}")
+        own_id = self._file_record_id(existing) or ""
+        vocabulary: dict[str, str] = {}
+        for other in self._note_paths():
+            if other.resolve() == target.resolve():
+                continue
+            try:
+                text = other.read_text(encoding="utf-8")
+            except OSError:
+                continue
+            identifier = self._file_record_id(text) or ""
+            if not identifier or identifier == own_id:
+                continue
+            for token in _mention_tokens(text):
+                vocabulary.setdefault(token, identifier)
+        lines = existing.split("\n")
+        start, end = _explain_area_bounds(lines)
+        pending: dict[tuple[str, str], dict[str, Any]] = {}
+        if vocabulary and start < end:
+            # 只跳过「这一节已经链过的那条记录」，不能因为本节有别处的双链就整节不看：
+            # 一节里链了 a dash of 之后又裸提 a pinch of，正是最容易漏的情形
+            linked: dict[str, set[str]] = {}
+            section = lines[start].strip()
+            for index in range(start, end):
+                line = lines[index]
+                if line.startswith("## "):
+                    section = line.strip()
+                for identifier in LINK_TARGET_RE.findall(line):
+                    linked.setdefault(_heading_key(section), set()).add(identifier)
+            in_details = False
+            for index in range(start, end):
+                line = lines[index]
+                if line.startswith("## "):
+                    section = line.strip()
+                quoted = in_details
+                if "<details" in line:
+                    in_details = True
+                if "</details>" in line:
+                    in_details = False
+                if quoted or "[[" in line:
+                    continue
+                lowered = _mention_normalize(line)
+                hits = [
+                    token
+                    for token in vocabulary
+                    if re.search(rf"(?<![0-9a-z]){re.escape(token)}(?![0-9a-z])", lowered)
+                ]
+                if not hits:
+                    continue
+                # 一行同时命中 `a touch of` 与 `touch` 时报长的那个：短的往往是同一处的残片
+                token = max(hits, key=lambda item: (item.count(" "), len(item)))
+                identifier = vocabulary[token]
+                if identifier in linked.get(_heading_key(section), set()):
+                    continue
+                entry = pending.get((section, identifier))
+                if entry is None:
+                    pending[(section, identifier)] = {
+                        "section": section,
+                        "id": identifier,
+                        "token": token,
+                        "line": index + 1,
+                        "lines": [index + 1],
+                        "hits": 1,
+                        "text": line.strip()[:160],
+                    }
+                    continue
+                entry["hits"] += 1
+                if len(entry["lines"]) < MENTION_LINES_SHOWN:
+                    entry["lines"].append(index + 1)
+        candidates = sorted(pending.values(), key=lambda item: item["line"])
+        result: dict[str, Any] = {
+            "ok": True,
+            "file": self.relative(target),
+            "record": own_id,
+            "direction": "outbound",
+            "vocabulary": len(vocabulary),
+            "count": len(candidates),
+            "hits": sum(item["hits"] for item in candidates),
+            "candidates": candidates,
+        }
+        if candidates:
+            result["hint"] = (
+                "这是反方向：本篇讲解区里提到的其它记录还没加双链，按「小节 + 目标记录」聚合。"
+                '逐条落判，符合判据的用 note.py relink --section "<小节>" --link "<原文>=<id>" 补链；'
+                "不符合的（另一层含义、目标还没有笔记、同节已经链过）在回复里说明不链的理由"
             )
         return result
 

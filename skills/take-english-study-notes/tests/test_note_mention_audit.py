@@ -116,6 +116,78 @@ class MentionAuditTest(unittest.TestCase):
         self.assertEqual(self.audit()["count"], 0)
 
 
+class OutboundMentionAuditTest(unittest.TestCase):
+    """反方向：新写的讲解提到同族表达时，必须有人把「本篇漏链」报出来。
+
+    只扫「别的笔记提到本记录」那一侧时，新笔记里写下的 a dash of、a pinch of
+    永远没有命令会检查，漏链只能是静默失败。
+    """
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self._tmp.name)
+        self.notes = self.root / NOTES_DIR_NAME / "phrases"
+        self.notes.mkdir(parents=True)
+        self.store = NoteStore(self.root)
+
+    def tearDown(self) -> None:
+        self._tmp.cleanup()
+
+    def write(self, name: str, text: str) -> None:
+        (self.notes / name).write_text(text, encoding="utf-8")
+
+    def write_own(self, body: str) -> None:
+        self.write(OWN_NOTE, note_text(OWN_ID, OWN_TITLE, body))
+
+    def write_other(self, body: str = "- 手指捏起的一小撮") -> None:
+        self.write(OTHER_NOTE, note_text(OTHER_ID, "a pinch of：手指捏起的一小撮", body))
+
+    def audit(self) -> dict:
+        return self.store.outbound_mentions(f"{NOTES_DIR_NAME}/phrases/{OWN_NOTE}")
+
+    def test_bare_mention_of_another_record_is_reported(self) -> None:
+        self.write_other()
+        self.write_own("🥊 **近义辨析**：\n- a pinch of 是手指捏起的干粉")
+        result = self.audit()
+        self.assertEqual(result["direction"], "outbound")
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["candidates"][0]["id"], OTHER_ID)
+        self.assertEqual(result["candidates"][0]["token"], "a pinch of")
+
+    def test_linked_mention_is_not_reported(self) -> None:
+        self.write_other()
+        self.write_own(f"🥊 **近义辨析**：\n- [[{OTHER_ID}|a pinch of]] 是手指捏起的干粉")
+        self.assertEqual(self.audit()["count"], 0)
+
+    def test_section_linking_one_record_still_scans_the_others(self) -> None:
+        """一节里链过 a dash of 之后又裸提 a pinch of，仍要报出来。"""
+        self.write_other()
+        self.write(
+            "phrases-a-dash-of-liquid-seasoning.md",
+            note_text("phrases:a-dash-of-liquid-seasoning", OWN_TITLE, "- 一点点"),
+        )
+        self.write_own(
+            "🥊 **近义辨析**：\n"
+            "- [[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料\n"
+            "- a pinch of 是手指捏起的干粉"
+        )
+        result = self.audit()
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["candidates"][0]["id"], OTHER_ID)
+
+    def test_own_heading_and_dialogue_blocks_are_skipped(self) -> None:
+        self.write_other()
+        self.write_own(
+            "📖 **故事**：\n\n<details>\n<summary>故事原文 · 厨房里</summary>\n\n"
+            "She took a pinch of salt.\n\n</details>\n"
+        )
+        self.assertEqual(self.audit()["count"], 0)
+
+    def test_note_without_other_notes_reports_nothing(self) -> None:
+        self.write_own("- a pinch of 是手指捏起的干粉")
+        self.assertEqual(self.audit()["count"], 0)
+
+
 class MentionTokenAdvisoryTest(unittest.TestCase):
     def test_english_title_has_scan_terms(self) -> None:
         self.assertEqual(mention_token_advisories(note_text(OWN_ID, OWN_TITLE, "- 一点点")), [])

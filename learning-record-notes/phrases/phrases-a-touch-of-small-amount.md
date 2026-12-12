@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>—</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-12 09:52</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 09:53</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 09:55</td></tr>
 </table>
 
 ## 📘 讲解
@@ -52,9 +52,9 @@
 - 句子里 `a touch of` 一带而过，听的人抓到的是它后面那个名词，别在这里加重音
 
 ⚠️ **容易混淆**：
-- `a dash of` 来自倾倒、甩落的动作，多为液体或细颗粒，量比 `a touch of` 说得更具体
+- [[phrases:a-dash-of-liquid-seasoning|a dash of]] 来自倾倒、甩落的动作，多为液体或细颗粒，量比 `a touch of` 说得更具体
   - Add a dash of milk to the coffee.（往咖啡里倒一点牛奶。）
-- `a pinch of` 是手指捏起的干粉，量最小，只配干料
+- [[phrases:a-pinch-of|a pinch of]] 是手指捏起的干粉，量最小，只配干料
   - a pinch of salt（一撮盐）
 - `a hint of` 强调若有若无、要细辨，多用于气味、颜色、情绪
   - There was a hint of garlic in the sauce.（酱汁里隐约有股蒜味。）

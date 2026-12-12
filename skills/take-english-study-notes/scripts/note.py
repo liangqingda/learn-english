@@ -232,6 +232,7 @@ def handle_explain(args: argparse.Namespace) -> dict[str, Any]:
     note = store()
     result = note.write_explanation(args.file, read_content(args.content_file), update=args.update)
     result["mention_audit"] = _safe_mention_audit(note, result)
+    result["link_audit"] = _safe_outbound_audit(note, result)
     if args.check and (
         result.get("appended") or result.get("updated") or result.get("inserted")
     ):
@@ -247,6 +248,14 @@ def _safe_mention_audit(note: NoteStore, result: dict[str, Any]) -> dict[str, An
     """讲解落盘后顺手报一次同族裸提法；审计本身失败不能挡住教学回复。"""
     try:
         return note.mention_audit(result["file"])
+    except (NoteError, OSError) as exc:
+        return {"ok": False, "skipped": str(exc)}
+
+
+def _safe_outbound_audit(note: NoteStore, result: dict[str, Any]) -> dict[str, Any]:
+    """讲解落盘后再报一次反方向：本篇提到的其它记录有没有漏链；失败同样不阻断。"""
+    try:
+        return note.outbound_mentions(result["file"])
     except (NoteError, OSError) as exc:
         return {"ok": False, "skipped": str(exc)}
 
@@ -286,6 +295,8 @@ def handle_append_explain_section(args: argparse.Namespace) -> dict[str, Any]:
     )
     if args.check and (result.get("appended_section") or result.get("rewritten")):
         validate_after_write(note, result)
+    if result.get("appended_section") or result.get("rewritten"):
+        result["link_audit"] = _safe_outbound_audit(note, result)
     return result
 
 
@@ -316,8 +327,9 @@ def handle_relink(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def handle_link_scan(args: argparse.Namespace) -> dict[str, Any]:
-    """只读列出别的笔记讲解区里还没加双链的同族提法，供逐条落判。"""
-    return store().mention_audit(args.file)
+    """只读列出同族裸提法：默认从别的笔记扫本记录，`--outbound` 反过来扫本篇。"""
+    note = store()
+    return note.outbound_mentions(args.file) if args.outbound else note.mention_audit(args.file)
 
 
 def handle_replace(args: argparse.Namespace) -> dict[str, Any]:
@@ -518,6 +530,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="list bare same-family mentions of this note in other notes' explanation areas (read-only)",
     )
     link_scan.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    link_scan.add_argument(
+        "--outbound",
+        action="store_true",
+        help="reverse direction: bare mentions of other records inside this note's explanation area",
+    )
     link_scan.set_defaults(handler=handle_link_scan)
 
     replace = subparsers.add_parser("replace", help="replace one existing round block in place")

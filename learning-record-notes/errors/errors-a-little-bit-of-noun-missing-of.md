@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>2</td></tr>
 <tr><td>下次复习</td><td>2027-01-06 22:57</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-07 22:57</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 09:38</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 09:55</td></tr>
 </table>
 
 ## 📘 讲解
@@ -51,7 +51,7 @@
 - 可数与不可数在这里分叉：可数名词复数换成 `a few`，不可数名词才用 `a little bit of`
   - We need a few tomatoes for the salad.（沙拉我们要几个西红柿）
   - We need a little bit of tomato paste.（我们需要一点点番茄酱）
-- 近义搭配按用途分工：[[phrases:a-pinch-of|a pinch of]] 指手指捏起来的固体调料，[[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料，`a touch of` 指风味或特质，`a bit of` 是口语里的通用替换
+- 近义搭配按用途分工：[[phrases:a-pinch-of|a pinch of]] 指手指捏起来的固体调料，[[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料，[[phrases:a-touch-of-small-amount|a touch of]] 指风味或特质，`a bit of` 是口语里的通用替换
   - Add a pinch of salt to the boiling water.（往滚水里捏一小撮盐）
   - Pour in a dash of vinegar.（倒一点点醋进去）
   - There's a touch of lemon in the sauce.（酱汁里带一点点柠檬味）

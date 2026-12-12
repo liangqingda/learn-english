@@ -36,7 +36,7 @@ python3 skills/take-english-study-notes/scripts/note.py append         --file le
 python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
-python3 skills/take-english-study-notes/scripts/note.py link-scan --file learning-record-notes/<category>/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py link-scan --file learning-record-notes/<category>/<category>-<slug>.md [--outbound]
 python3 skills/take-english-study-notes/scripts/note.py append-section --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-part    --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py replace        --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
@@ -136,7 +136,6 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 另一半还挂在链接外的，用 `relink --extend --link "<并长后的完整原文>=<id>"` 并成一条：
 只认 `[[id|…]]` 紧跟 ` / ` 加尾巴这一种形态，新原文要含两截里的每个英文词；
 `check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
-`check --all` 的 `advisories` 会以「链接显示范围被切开」把这类列出来。
 反方向也有检查：链接里写了目标「目标知识点」之外的成员，报「链接显示范围覆盖过宽」，
 提示把显示文字收回目标真正讲过的那一段，或先让目标讲进来再并长。
 这条检查和 `link-scan` 一样，只认笔记「目标知识点」行里出现的英文成员：记录扩到同族新词（`the moment` 扩到
@@ -152,6 +151,9 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 那条记录在别的笔记里被裸提也查不到，把标题写成 `英文短语：中文说明` 即可。
 `candidates` 每一条都必须有个结果——符合判据的用 `relink` 补链，不符合的（另一层含义、同节已链过、普通行文）
 在回复里说明不链的理由；留着不处理就是漏引用。
+另一侧同样要落判：`mention_audit` 只问「别的笔记提本记录」有没有链，新写的讲解在对照表里列出同族表达却用纯文本时，
+没有任何一处会报出来。所以 `explain` 与 `append-explain-section` 的返回里还带 `link_audit`（`link-scan --outbound` 可单独跑）：
+拿每篇已有笔记的提法当词表扫本篇讲解区，按「小节 + 目标记录」聚合成 `candidates`，同样逐条落判。
 
 ## 校验
 
