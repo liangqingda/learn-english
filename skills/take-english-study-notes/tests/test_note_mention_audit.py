@@ -107,6 +107,14 @@ class MentionAuditTest(unittest.TestCase):
         self.write_other(f"🥊 **近义辨析**：\n- [[{OWN_ID}|a dash of]] 指液体调料\n- a dash of 也接抽象名词")
         self.assertEqual(self.audit()["count"], 0)
 
+    def test_bare_mention_on_a_line_that_links_another_record_is_reported(self) -> None:
+        """同一行链了 pull out、又裸提 pull in：跳掉整行就等于永远看不见那一半。"""
+        self.write_own()
+        self.write_other("- [[phrases:go-off|go off]] 响起；也说 a dash of 醋")
+        result = self.audit()
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["candidates"][0]["token"], "a dash of")
+
     def test_quoted_dialogue_block_is_skipped(self) -> None:
         self.write_own()
         self.write_other(
@@ -170,6 +178,17 @@ class OutboundMentionAuditTest(unittest.TestCase):
             "🥊 **近义辨析**：\n"
             "- [[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料\n"
             "- a pinch of 是手指捏起的干粉"
+        )
+        result = self.audit()
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["candidates"][0]["id"], OTHER_ID)
+
+    def test_outbound_mention_on_a_line_that_links_another_record_is_reported(self) -> None:
+        """对照表里一行链一个、裸提另一个，反方向同样要报出来。"""
+        self.write_other()
+        self.write_own(
+            "🥊 **近义辨析**：\n"
+            "- [[phrases:go-off|go off]] 响起；a pinch of 是手指捏起的干粉"
         )
         result = self.audit()
         self.assertEqual(result["count"], 1)

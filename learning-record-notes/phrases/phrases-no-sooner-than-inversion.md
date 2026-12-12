@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 10:12</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 10:28</td></tr>
 </table>
 
 ## 📘 讲解
@@ -76,7 +76,7 @@
 | 哨声 | `blow a whistle` | The referee blew the whistle and play stopped.（裁判吹了哨，比赛停了下来） |
 | 铃声 | `ring` | The bell rang as she pushed the door open.（她一推门，铃声就响了） |
 | 警报 | [[phrases:go-off\|go off]] | The alarm went off seconds after the door opened.（门开几秒后警报就响了） |
-| 列车 | [[phrases:pull-out\|pull out]] / `pull in` | The train pulled out before I reached the platform.（我还没到站台，火车就开走了） |
+| 列车 | [[phrases:pull-out\|pull out]] / [[phrases:pull-in\|pull in]] | The train pulled out before I reached the platform.（我还没到站台，火车就开走了） |
 | 飞机 | [[phrases:touch-down\|touch down]] / `take off` | The plane touched down ten minutes late.（飞机晚了十分钟落地） |
 | 幕布 | `come down` | The curtain came down and the hall went quiet.（幕布落下，大厅静了下来） |
 | 设备 | `break down` | The lift broke down on the way up.（电梯上楼时坏了） |

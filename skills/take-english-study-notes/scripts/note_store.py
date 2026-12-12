@@ -2400,7 +2400,9 @@ class NoteStore:
         讲解一落盘（新建或重写），这篇笔记讲的表达就可能还有别处在用纯文本提它：
         同族对照表、易混辨析、举例里的 `scarcely ... when`。人靠记性去跑 grep 早晚会漏，
         所以这一步交给命令：按本记录 key 与标题里的提法扫其它笔记的讲解区，
-        跳过已经链过本记录的小节、跳过带任何双链的行，把剩下的按**小节**聚合成候选。
+        跳过已经链过本记录的小节、跳过已经链过本记录的行，把剩下的按**小节**聚合成候选。
+        一行里链的是别的记录不算链过本记录——`[[pull-out|pull out]] / pull in` 这种
+        对照表写法只有半行带链接，整行跳掉就把后半截提法永久藏了起来。
         聚合就是为了让读的人按「一节判断一次」来落判：一个高频表达在某节命中二十行，
         那是二十处同样的判断，不是二十件事。列出的是候选，不是结论——每条要落判。
         """
@@ -2441,7 +2443,12 @@ class NoteStore:
                     if "</details>" in line:
                         in_details = False
                 for index, section, line, quoted in scanned:
-                    if quoted or _heading_key(section) in linked_sections or "[[" in line:
+                    # 跳过的是「已经链过本记录」的行，不是所有带双链的行：一行里链了
+                    # `pull out`、又在同一行裸提 `pull in`（对照表里最常见的写法），
+                    # 整行跳掉就等于这条提法永远看不见
+                    if quoted or _heading_key(section) in linked_sections:
+                        continue
+                    if f"[[{own_id}" in line:
                         continue
                     lowered = _mention_normalize(line)
                     hit = next(
@@ -2497,8 +2504,8 @@ class NoteStore:
         `mention_audit` 只从「别的笔记提到本记录」这一侧扫，所以新写的一篇讲解
         在易混对照里列出 a dash of、a pinch of 时，除非有人记得回头再查一遍，
         没有任何命令会报出来——那一侧就是静默失败。这里把词表倒过来用：拿每个
-        已有笔记的核心提法当词表扫本篇讲解区，跳过带双链的行、跳过已经链过该
-        记录的小节，按「小节 + 目标记录」聚合。列出的是候选，不是结论，每条要落判。
+        已有笔记的核心提法当词表扫本篇讲解区，跳过已经链过该记录的行与小节，
+        按「小节 + 目标记录」聚合。列出的是候选，不是结论，每条要落判。
         """
         target = self.resolve(path)
         existing = self._read(target)
@@ -2542,7 +2549,9 @@ class NoteStore:
                     in_details = True
                 if "</details>" in line:
                     in_details = False
-                if quoted or "[[" in line:
+                if quoted:
+                    # 同样只跳折叠原文块，不跳「这一行已经有双链」：链的是别的记录时，
+                    # 同一行里裸提本记录仍在等着落判（是否已链由下面的 linked 判定）
                     continue
                 lowered = _mention_normalize(line)
                 hits = [
