@@ -984,55 +984,53 @@ def _extend_link_display(body: str, text: str, identifier: str) -> tuple[str, in
 MENTION_TOKEN_RE = re.compile(r"[A-Za-z]{5,}")
 MENTION_TITLE_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>(.*?)</td></tr>", re.S)
 MENTION_TITLE_EN_RE = re.compile(r"^[^：:（(\u4e00-\u9fff]*")
-MENTION_PHRASE_SPLIT_RE = re.compile(r"\s*(?:/|\+|·|\||,|，)\s*")
+MENTION_PHRASE_SPLIT_RE = re.compile(r"\s*(?:/|\+|·|\||,|，|\.\.\.|…)\s*")
+MENTION_PHRASE_MAX_WORDS = 5
+MENTION_LINES_SHOWN = 20
 MENTION_TOKEN_STOP = {
     "about", "after", "before", "because", "clause", "clauses", "complete",
     "could", "every", "first", "immediate", "inversion", "little", "missing",
     "other", "practice", "review", "second", "sequence", "should", "their",
     "there", "these", "third", "those", "which", "where", "while", "would",
 }
-MENTION_SHORT_STOP = {
-    "also", "been", "both", "each", "even", "from", "have", "here", "into",
-    "just", "many", "more", "most", "much", "only", "over", "some", "such",
-    "than", "that", "them", "then", "they", "this", "very", "were", "what",
-    "when", "will", "with", "your",
-}
+
+
+def _mention_normalize(value: str) -> str:
+    """匹配前的归一：大小写、弯撇号、连续空白都压平，`can't` 换个撇号不算另一个表达。"""
+    return re.sub(r"\s+", " ", value.replace("’", "'").replace("‘", "'")).strip().lower()
 
 
 def _mention_phrases(title: str) -> set[str]:
-    """标题里 `：` 之前的英文表达，在它含「4 个字母的核心词」时整体留作一个提法。
+    """标题 `：` 之前的英文表达整段就是提法，不再按字母数设门槛。
 
-    单词门槛是 5 个字母，a dash of / a drop of / a hint of 这类短语的核心词正好短在门槛外，
-    别的笔记写着 `a dash of` 时扫不到，反向补链就整批漏掉。所以短语提法只补这个缺口：
-    两到四个词、且含一个不在功能词表里的 4 字母词（dash / drop / hint）才整段保留。
-    a little bit、as if 这种 4 字母词一个都没有的高频短语因此不会被收进来刷出一堆候选，
-    that、from 这类纯功能词也不会单独成词。
+    `a dash of`、`a little bit`、`go off` 的核心词都不到 5 个字母，靠单词门槛取词会整批漏掉，
+    而且漏了不报错；标题前缀本来就是这个表达的原文，直接整段拿来扫才不会静默失败。
+    只要求成得了「短语」：2 个词以上（单个 `up`、`off` 仍交给单词门槛，否则扫到全库），
+    最多 5 个词（再长就不是会被别人裸提的表达，而是句子）。`...`、`/`、`+` 处切开，
+    所以 `the moment / the instant` 得到两条而不是一条拼起来的怪词。
     """
-    prefix = MENTION_TITLE_EN_RE.match(title).group(0)
+    prefix = _mention_normalize(MENTION_TITLE_EN_RE.match(title).group(0))
     phrases: set[str] = set()
     for segment in MENTION_PHRASE_SPLIT_RE.split(prefix):
-        words = re.findall(r"[A-Za-z][A-Za-z'’-]*", segment)
-        if not 2 <= len(words) <= 4:
-            continue
-        core = [w.lower() for w in words if len(w) == 4 and w.lower() not in MENTION_SHORT_STOP]
-        if core:
-            phrases.add(" ".join(word.lower() for word in words))
+        words = re.findall(r"[a-z][a-z'-]*", segment)
+        if 2 <= len(words) <= MENTION_PHRASE_MAX_WORDS:
+            phrases.add(" ".join(words))
     return phrases
 
 
 def _mention_tokens(text: str) -> set[str]:
-    """这篇笔记自己的「核心提法」候选：记录 key 与目标知识点里的英文词，外加标题里的英文短语。
+    """这篇笔记自己的「核心提法」：记录 key 与目标知识点里的英文词，外加标题里的英文短语。
 
-    取词只做粗筛，目的是把可能被别的笔记提到的提法捞出来交给人工判断：单词取长度 5 以上、
-    去掉 inversion / clause 这类结构性泛词，剩下的 hardly、scarcely、moment、sooner、
-    bearer 这类词才是同族笔记里真正会写到的提法；短语见 `_mention_phrases`。
+    两档合起来用：单词取 5 个字母以上、去掉 inversion / clause 这类结构性泛词，
+    hardly、scarcely、moment、bearer 这类词就在这一档；两词以上的表达走 `_mention_phrases`，
+    短词短语（a dash of、go off）不会被字母数门槛吃掉。
     """
     identifier = NoteStore._file_record_id(text) or ""
     key = identifier.split(":", 1)[1] if ":" in identifier else ""
     title_match = MENTION_TITLE_ROW_RE.search(text)
     title = title_match.group(1) if title_match else ""
-    raw = f"{key.replace('-', ' ')} {title}"
-    words = {word.lower() for word in MENTION_TOKEN_RE.findall(raw)} - MENTION_TOKEN_STOP
+    raw = _mention_normalize(f"{key.replace('-', ' ')} {title}")
+    words = {word for word in MENTION_TOKEN_RE.findall(raw)} - MENTION_TOKEN_STOP
     return words | _mention_phrases(title)
 
 
@@ -2399,9 +2397,10 @@ class NoteStore:
 
         讲解一落盘（新建或重写），这篇笔记讲的表达就可能还有别处在用纯文本提它：
         同族对照表、易混辨析、举例里的 `scarcely ... when`。人靠记性去跑 grep 早晚会漏，
-        所以这一步交给命令：按本记录 key 与标题里的提法词扫其它笔记的讲解区，
-        跳过已经链过本记录的小节、跳过带任何双链的行，把剩下的逐条列出来。
-        列出的是候选，不是结论——每条要落判：符合判据用 `relink` 补链，不符合的说明理由。
+        所以这一步交给命令：按本记录 key 与标题里的提法扫其它笔记的讲解区，
+        跳过已经链过本记录的小节、跳过带任何双链的行，把剩下的按**小节**聚合成候选。
+        聚合就是为了让读的人按「一节判断一次」来落判：一个高频表达在某节命中二十行，
+        那是二十处同样的判断，不是二十件事。列出的是候选，不是结论——每条要落判。
         """
         target = self.resolve(path)
         existing = self._read(target)
@@ -2409,7 +2408,7 @@ class NoteStore:
             raise NoteError(f"note does not exist: {self.relative(target)}")
         own_id = self._file_record_id(existing) or ""
         tokens = _mention_tokens(existing)
-        pending: list[dict[str, Any]] = []
+        pending: dict[tuple[str, str], dict[str, Any]] = {}
         if own_id and tokens:
             for other in self._note_paths():
                 if other.resolve() == target.resolve():
@@ -2442,7 +2441,7 @@ class NoteStore:
                 for index, section, line, quoted in scanned:
                     if quoted or _heading_key(section) in linked_sections or "[[" in line:
                         continue
-                    lowered = line.lower()
+                    lowered = _mention_normalize(line)
                     hit = next(
                         (
                             token
@@ -2455,26 +2454,36 @@ class NoteStore:
                     )
                     if hit is None:
                         continue
-                    pending.append(
-                        {
-                            "file": self.relative(other),
-                            "line": index + 1,
+                    key = (self.relative(other), section)
+                    entry = pending.get(key)
+                    if entry is None:
+                        pending[key] = {
+                            "file": key[0],
                             "section": section,
+                            "line": index + 1,
+                            "lines": [index + 1],
+                            "hits": 1,
                             "token": hit,
                             "text": line.strip()[:160],
                         }
-                    )
+                        continue
+                    entry["hits"] += 1
+                    if len(entry["lines"]) < MENTION_LINES_SHOWN:
+                        entry["lines"].append(index + 1)
+        candidates = sorted(pending.values(), key=lambda item: (item["file"], item["line"]))
         result: dict[str, Any] = {
             "ok": True,
             "file": self.relative(target),
             "record": own_id,
             "tokens": sorted(tokens),
-            "count": len(pending),
-            "candidates": pending,
+            "count": len(candidates),
+            "hits": sum(item["hits"] for item in candidates),
+            "candidates": candidates,
         }
         if pending:
             result["hint"] = (
-                "这些是其它笔记讲解区里还没加双链的同族提法：逐条落判，符合判据的用 "
+                "这些是其它笔记讲解区里还没加双链的提法，按小节聚合：`hits` 是该节命中行数，"
+                "`lines` 是前几行行号，一节判断一次即可。逐条落判，符合判据的用 "
                 'note.py relink --section "<小节>" --link "<原文>=<category:key>" 补链，'
                 "不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，不要留着不处理"
             )

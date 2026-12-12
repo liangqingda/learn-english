@@ -35,6 +35,7 @@ from note_store import (  # noqa: E402
     ROUND_INDEX_END,
     ROUND_INDEX_START,
     _join_block_lines,
+    _mention_tokens,
     _split_block_sections,
     apply_practice_index,
     day_labels,
@@ -2855,10 +2856,34 @@ def advisories(path: Path) -> list[dict]:
                     }
                 )
     notes.extend(summary_only_sections(text))
+    notes.extend(mention_token_advisories(text))
     notes.extend(link_advisories(path))
     notes.extend(split_display_advisories(path))
     notes.extend(display_scope_advisories(path))
     return notes
+
+
+def mention_token_advisories(text: str) -> list[dict]:
+    """扫描提法为空时报告一次：这条记录在别的笔记里被裸提，反向补链永远查不到。
+
+    `mention_audit` / `link-scan` 靠记录 key 与「目标知识点」里的英文提法去找裸提；词表为空时
+    它一声不响地返回 0 条，缺链接从此没人发现——这是取词层的静默失败，不是「没有需要链接的地方」。
+    这里只把「词表为空」这个事实摆出来，不判断该不该链接；标题按 `英文短语：中文说明` 写的记录
+    自然有词表，纯中文标题的记录才会命中。
+    """
+    if _mention_tokens(text):
+        return []
+    return [
+        {
+            "section": "## 📋 基础信息",
+            "metric": "扫描提法",
+            "value": 0,
+            "message": (
+                "「目标知识点」里没有可扫的英文提法，`mention_audit` / `link-scan` 会永远返回 0 条，"
+                "别的笔记裸提这个表达时查不出来；把标题写成 `英文短语：中文说明` 即可让表达进入词表"
+            ),
+        }
+    ]
 
 
 def summary_only_sections(text: str) -> list[dict]:

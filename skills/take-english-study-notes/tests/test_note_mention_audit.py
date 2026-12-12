@@ -1,8 +1,7 @@
-"""提法扫描：4 个字母的核心词（dash / drop）靠短语提法补上，高频短语不刷噪音。
+"""提法扫描：标题 `：` 前的英文整段就是提法，命中按小节聚合。
 
-`mention_audit` 按单词取词只要 5 个字母以上，`a dash of` 的 dash 正好在门槛外，
-别的笔记写着 `a dash of` 时扫不到，反向补链就整批漏掉；短语提法只补这个缺口，
-`a little bit` 这种没有 4 字母核心词的高频短语不能收进来。
+单词门槛（5 个字母）会把 a dash of、a little bit、go off 这类短词短语整批漏掉，
+而漏掉时不报错；所以两词以上的表达直接取标题原文，再用「按小节聚合」把候选压回可判断的规模。
 """
 
 from __future__ import annotations
@@ -15,12 +14,14 @@ from pathlib import Path
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
+from check_note import mention_token_advisories  # noqa: E402
 from note_store import NOTES_DIR_NAME, NoteStore  # noqa: E402
 
 OWN_ID = "phrases:a-dash-of-liquid-seasoning"
 OWN_NOTE = "phrases-a-dash-of-liquid-seasoning.md"
 OTHER_ID = "phrases:a-pinch-of"
 OTHER_NOTE = "phrases-a-pinch-of.md"
+OWN_TITLE = "a dash of：加一点点（调料、颜色、幽默都算）"
 
 
 def note_text(identifier: str, title: str, body: str) -> str:
@@ -49,27 +50,22 @@ class MentionAuditTest(unittest.TestCase):
     def write(self, name: str, text: str) -> None:
         (self.notes / name).write_text(text, encoding="utf-8")
 
-    def write_own(self, title: str = "a dash of：加一点点（调料、颜色、幽默都算）") -> None:
+    def write_own(self, title: str = OWN_TITLE) -> None:
         self.write(
             OWN_NOTE,
             note_text(OWN_ID, title, "📌 **核心含义**：\n- 随手加进去的一点点"),
         )
 
-    def audit(self) -> dict:
-        return self.store.mention_audit(f"{NOTES_DIR_NAME}/phrases/{OWN_NOTE}")
+    def write_other(self, body: str, title: str = "a pinch of：手指捏起的一小撮") -> None:
+        self.write(OTHER_NOTE, note_text(OTHER_ID, title, body))
+
+    def audit(self, name: str = OWN_NOTE) -> dict:
+        return self.store.mention_audit(f"{NOTES_DIR_NAME}/phrases/{name}")
 
     def test_short_core_word_is_reached_through_the_phrase(self) -> None:
         self.write_own()
-        self.write(
-            OTHER_NOTE,
-            note_text(
-                OTHER_ID,
-                "a pinch of：手指捏起的一小撮",
-                "🥊 **近义辨析**：\n\n"
-                "| 说法 | 分量 |\n"
-                "|---|---|\n"
-                "| a dash of | 约 1/8 茶匙 |\n",
-            ),
+        self.write_other(
+            "🥊 **近义辨析**：\n\n| 说法 | 分量 |\n|---|---|\n| a dash of | 约 1/8 茶匙 |\n"
         )
         result = self.audit()
         self.assertIn("a dash of", result["tokens"])
@@ -77,27 +73,57 @@ class MentionAuditTest(unittest.TestCase):
         self.assertEqual(result["candidates"][0]["token"], "a dash of")
         self.assertEqual(result["candidates"][0]["file"], f"{NOTES_DIR_NAME}/phrases/{OTHER_NOTE}")
 
-    def test_common_short_phrase_stays_out_of_the_token_set(self) -> None:
+    def test_phrase_made_of_short_words_is_scanned_too(self) -> None:
         self.write_own("a little bit：一点点")
-        self.write(
-            OTHER_NOTE,
-            note_text(OTHER_ID, "a pinch of：手指捏起的一小撮", "- Add a little bit of sugar.（加一点点糖）"),
+        self.write_other("- Add a little bit of sugar.（加一点点糖）")
+        result = self.audit()
+        self.assertIn("a little bit", result["tokens"])
+        self.assertEqual(result["count"], 1)
+
+    def test_two_letter_phrase_is_scanned_and_curly_apostrophe_matches(self) -> None:
+        self.write_own("go off：响起、爆炸")
+        self.write_other("- It might go off at any minute.（它随时可能响）")
+        self.assertEqual(self.audit()["count"], 1)
+
+        self.write_own("can't stand：受不了")
+        self.write_other("- I can’t stand the noise.（我受不了这噪音）")
+        self.assertEqual(self.audit()["count"], 1)
+
+    def test_matches_in_one_section_collapse_into_one_candidate(self) -> None:
+        self.write_own()
+        self.write_other(
+            "📌 **核心含义**：\n"
+            "- a dash of 指液体调料的少量\n"
+            "- a dash of 也接抽象名词\n"
+            "- Add a dash of vinegar.（倒一点醋）\n"
         )
         result = self.audit()
-        self.assertNotIn("a little bit", result["tokens"])
-        self.assertEqual(result["count"], 0)
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["hits"], 3)
+        self.assertEqual(len(result["candidates"][0]["lines"]), 3)
 
     def test_section_that_already_links_the_record_is_skipped(self) -> None:
         self.write_own()
-        self.write(
-            OTHER_NOTE,
-            note_text(
-                OTHER_ID,
-                "a pinch of：手指捏起的一小撮",
-                f"🥊 **近义辨析**：\n- [[{OWN_ID}|a dash of]] 指液体调料\n- a dash of 也接抽象名词",
-            ),
+        self.write_other(f"🥊 **近义辨析**：\n- [[{OWN_ID}|a dash of]] 指液体调料\n- a dash of 也接抽象名词")
+        self.assertEqual(self.audit()["count"], 0)
+
+    def test_quoted_dialogue_block_is_skipped(self) -> None:
+        self.write_own()
+        self.write_other(
+            "📖 **故事**：\n\n<details>\n<summary>故事原文 · 厨房里</summary>\n\n"
+            "She tipped a dash of vinegar into the spoon.\n\n</details>\n"
         )
         self.assertEqual(self.audit()["count"], 0)
+
+
+class MentionTokenAdvisoryTest(unittest.TestCase):
+    def test_english_title_has_scan_terms(self) -> None:
+        self.assertEqual(mention_token_advisories(note_text(OWN_ID, OWN_TITLE, "- 一点点")), [])
+
+    def test_chinese_only_title_reports_empty_scan_terms(self) -> None:
+        notes = mention_token_advisories(note_text("phrases:go-off", "响起、爆炸", "- 响起来"))
+        self.assertEqual(len(notes), 1)
+        self.assertEqual(notes[0]["metric"], "扫描提法")
 
 
 if __name__ == "__main__":
