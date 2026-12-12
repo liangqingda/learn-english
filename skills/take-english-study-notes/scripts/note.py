@@ -20,7 +20,7 @@
     python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
     python3 skills/take-english-study-notes/scripts/note.py check learning-record-notes/<category>/<category>-<slug>.md
 
-`master` / `restore` 只在 `learning-record-notes/mastered/` 与分类目录之间挪文件：文件名保留原分类前缀，
+`master` / `restore` 只在 `learning-record-notes/archived/` 与分类目录之间挪文件：文件名保留原分类前缀，
 正文、记录 ID 与复习索引都不动；分类目录见 `learning-record-notes/README.md`。
 
 `write` 是整篇写入（编辑器场景）：候选正文先落盘再校验，校验不过立刻回滚到保存前的版本，
@@ -421,12 +421,12 @@ def handle_list(args: argparse.Namespace) -> dict[str, Any]:
 
 
 def handle_master(args: argparse.Namespace) -> dict[str, Any]:
-    """把一篇笔记挪进标熟归档目录；只挪文件，正文与记录都不动。"""
+    """把一篇笔记挪进归档目录；只挪文件，正文与记录都不动。"""
     return store().set_mastered(args.file, mastered=True)
 
 
 def handle_restore(args: argparse.Namespace) -> dict[str, Any]:
-    """把一篇标熟笔记挪回它的分类目录。"""
+    """把一篇归档笔记挪回它的分类目录。"""
     return store().set_mastered(args.file, mastered=False)
 
 
@@ -583,15 +583,15 @@ def build_parser() -> argparse.ArgumentParser:
     listing.set_defaults(handler=handle_list)
 
     master = subparsers.add_parser(
-        "master", help="move one note into the mastered archive (learning-record-notes/mastered/)"
+        "master", help="move one note into the archive (learning-record-notes/archived/)"
     )
     master.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
     master.set_defaults(handler=handle_master)
 
     restore = subparsers.add_parser(
-        "restore", help="move one mastered note back to its category directory"
+        "restore", help="move one archived note back to its category directory"
     )
-    restore.add_argument("--file", required=True, help="learning-record-notes/mastered/<category>-<slug>.md")
+    restore.add_argument("--file", required=True, help="learning-record-notes/archived/<category>-<slug>.md")
     restore.set_defaults(handler=handle_restore)
 
     return parser

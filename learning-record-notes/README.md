@@ -8,16 +8,16 @@
 
 - 笔记按分类放进同名子目录：`<category>/<category>-<slug>.md`，目录名必须等于文件名前缀
   （`errors/errors-back-west-spacing.md`、套题 `paper/paper-<paper_id>.md`）。直接散落在本目录根下的
-  `.md` 会被校验器拒绝；本目录根只放 `categories.json`、`README.md` 与标熟归档目录 `mastered/`。
+  `.md` 会被校验器拒绝；本目录根只放 `categories.json`、`README.md` 与归档目录 `archived/`。
   文件名不带日期；`category` 只能取 [`categories.json`](categories.json) 里声明的键
   （现有 `vocabulary` / `phrases` / `grammar` / `usage` / `errors`，套题用 `paper`）；
   跨分类的一轮练习归到「锚点记录」所在类别（锚点＝本轮错得最多或主要考查的那条记录），
   不存在 `mixed` 这类前缀。主题相同一律复用同一文件。
   记录 ID 必须与文件名一致（`errors:back-west-spacing` → `errors/errors-back-west-spacing.md`）。
-- **标熟归档**：标注「已掌握」的笔记挪进 `mastered/<category>-<slug>.md`——只挪位置、不改名，记录 ID、
-  复习索引与按路径引用都不变；`mastered/` 不是分类、不进 `categories.json`，校验器对它只要求文件名前缀是
+- **归档**：标注「已掌握」的笔记挪进 `archived/<category>-<slug>.md`——只挪位置、不改名，记录 ID、
+  复习索引与按路径引用都不变；`archived/` 不是分类、不进 `categories.json`，校验器对它只要求文件名前缀是
   已声明分类（不要求目录名等于前缀）。进出都走 `note.py master` / `note.py restore`，不要手工 `mv`；
-  已标熟的笔记再次写入仍落在 `mastered/`，不会在分类目录里另起一份。
+  已归档的笔记再次写入仍落在 `archived/`，不会在分类目录里另起一份。
 - **分类清单只有一份**：[`categories.json`](categories.json)。它定义分类的键、中文标题、展示顺序和
   `hidden`（`paper` 这类不在看板展示的分类）。改标题、调列顺序、把某类从看板藏起来只改这个文件；
   `my-dashboard` 的英语页直接读它来排看板列。

@@ -60,7 +60,7 @@ class LinkValidationTest(unittest.TestCase):
         self.root = Path(self._tmp.name)
         notes = self.root / NOTES_DIR
         (notes / "errors").mkdir(parents=True)
-        (notes / "mastered").mkdir(parents=True)
+        (notes / "archived").mkdir(parents=True)
         (self.root / "learning-records").mkdir(parents=True)
         self.write_records({"errors.json": [OWN_ID, TARGET_ID, BARE_ONLY_ID]})
         (notes / "errors" / TARGET_NOTE).write_text("# placeholder\n", encoding="utf-8")
@@ -86,7 +86,7 @@ class LinkValidationTest(unittest.TestCase):
         self.assertEqual([issue["message"] for issue in issues], [])
 
     def test_link_to_mastered_note_counts_as_existing(self) -> None:
-        note = self.root / NOTES_DIR / "mastered" / TARGET_NOTE
+        note = self.root / NOTES_DIR / "archived" / TARGET_NOTE
         note.write_text("# placeholder\n", encoding="utf-8")
         issues = self.check(note_text(f"- 同类错见 [[{TARGET_ID}|the earlier one]]"))
         self.assertEqual([issue["message"] for issue in issues], [])

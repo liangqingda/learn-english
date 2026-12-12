@@ -1919,7 +1919,7 @@ def install_stub_record_store(repo: Path, tracking: dict) -> None:
 
 
 class NoteMasteryTest(unittest.TestCase):
-    """标熟归档：只挪文件，文件名保留原分类前缀，正文与路径引用都不变。"""
+    """归档：只挪文件，文件名保留原分类前缀，正文与路径引用都不变。"""
 
     def setUp(self) -> None:
         self.directory = tempfile.TemporaryDirectory()
@@ -1933,7 +1933,7 @@ class NoteMasteryTest(unittest.TestCase):
             encoding="utf-8",
         )
         self.archived = (
-            self.repo / "learning-record-notes" / "mastered" / "errors-out-west.md"
+            self.repo / "learning-record-notes" / "archived" / "errors-out-west.md"
         )
 
     def test_master_moves_the_file_and_keeps_the_category_prefix(self) -> None:
@@ -1945,7 +1945,7 @@ class NoteMasteryTest(unittest.TestCase):
 
         self.assertTrue(result["moved"])
         self.assertEqual(
-            result["file"], "learning-record-notes/mastered/errors-out-west.md"
+            result["file"], "learning-record-notes/archived/errors-out-west.md"
         )
         self.assertFalse(self.note.exists())
         # 只挪位置，正文一个字节不动
@@ -1954,7 +1954,7 @@ class NoteMasteryTest(unittest.TestCase):
     def test_a_mastered_note_stays_in_the_archive_when_written_again(self) -> None:
         self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
 
-        # 拿分类目录的规范路径再写一次：解析到标熟目录那一份，不在分类目录另起副本
+        # 拿分类目录的规范路径再写一次：解析到归档目录那一份，不在分类目录另起副本
         self.store.append(
             "learning-record-notes/errors/errors-out-west.md", round_block()
         )
@@ -1966,7 +1966,7 @@ class NoteMasteryTest(unittest.TestCase):
         self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
 
         result = self.store.set_mastered(
-            "learning-record-notes/mastered/errors-out-west.md", mastered=False
+            "learning-record-notes/archived/errors-out-west.md", mastered=False
         )
 
         self.assertTrue(result["moved"])
@@ -1980,7 +1980,7 @@ class NoteMasteryTest(unittest.TestCase):
         self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
 
         again = self.store.set_mastered(
-            "learning-record-notes/mastered/errors-out-west.md"
+            "learning-record-notes/archived/errors-out-west.md"
         )
 
         self.assertFalse(again["moved"])
@@ -2003,18 +2003,18 @@ class NoteMasteryTest(unittest.TestCase):
 
         self.assertEqual(
             check_note.check_filename(
-                self.repo / "learning-record-notes" / "mastered" / "errors-out-west.md"
+                self.repo / "learning-record-notes" / "archived" / "errors-out-west.md"
             ),
             [],
         )
         stray = check_note.check_filename(
-            self.repo / "learning-record-notes" / "mastered2" / "errors-out-west.md"
+            self.repo / "learning-record-notes" / "archived2" / "errors-out-west.md"
         )
         self.assertTrue(stray)
         mismatched = check_note.check_filename(
-            self.repo / "learning-record-notes" / "mastered" / "grammar-out-west.md"
+            self.repo / "learning-record-notes" / "archived" / "grammar-out-west.md"
         )
-        # 标熟目录不承载分类，前缀写 grammar 也只是语法笔记，不再报「目录名不等于前缀」
+        # 归档目录不承载分类，前缀写 grammar 也只是语法笔记，不再报「目录名不等于前缀」
         self.assertEqual(mismatched, [])
 
     def test_cli_master_writes_the_new_path(self) -> None:
@@ -2038,7 +2038,7 @@ class NoteMasteryTest(unittest.TestCase):
         payload = json.loads(completed.stdout)
         self.assertTrue(payload["moved"])
         self.assertEqual(
-            payload["file"], "learning-record-notes/mastered/errors-out-west.md"
+            payload["file"], "learning-record-notes/archived/errors-out-west.md"
         )
 
 

@@ -39,9 +39,9 @@ class NoteError(Exception):
 
 
 NOTES_DIR_NAME = "learning-record-notes"
-# 标熟归档目录：笔记挪进来后保留原分类前缀（`mastered/errors-xxx.md`），
+# 归档目录：笔记挪进来后保留原分类前缀（`archived/errors-xxx.md`），
 # 记录 ID、复习索引与按路径引用都不变；它不是分类，不进 `categories.json`。
-MASTERED_DIR_NAME = "mastered"
+MASTERED_DIR_NAME = "archived"
 LOCK_FILE_NAME = ".notes.lock"
 # 笔记按分类分目录存放（`learning-record-notes/errors/errors-xxx.md`），目录名就是文件名前缀；
 # 分类键本身由 `learning-record-notes/categories.json` 定义、由 `check_note.py` 校验，
@@ -1342,7 +1342,7 @@ class NoteStore:
         parent = candidate.parent
         if parent.name and parent.parent == notes_dir:
             if parent.name == MASTERED_DIR_NAME:
-                # 已标熟归档：就地读写，不再搬回分类目录
+                # 已归档：就地读写，不再搬回分类目录
                 target = candidate
             elif parent.name != category:
                 raise NoteError(
@@ -1365,7 +1365,7 @@ class NoteStore:
         archived = notes_dir / MASTERED_DIR_NAME / candidate.name
         legacy = notes_dir / candidate.name
         if target.parent.name != MASTERED_DIR_NAME:
-            # 同一篇已标熟：只认标熟目录那一份，防止写入在分类目录里另起一份副本
+            # 同一篇已归档：只认归档目录那一份，防止写入在分类目录里另起一份副本
             if archived.is_file() and not archived.is_symlink():
                 if target.exists():
                     raise NoteError(
@@ -2824,9 +2824,9 @@ class NoteStore:
         return self._validator_report(self.resolve(path), fix=fix)
 
     def set_mastered(self, path: str, mastered: bool = True) -> dict[str, Any]:
-        """把一篇笔记挪进 / 挪出标熟归档目录 `learning-record-notes/mastered/`。
+        """把一篇笔记挪进 / 挪出归档目录 `learning-record-notes/archived/`。
 
-        只挪文件、不改正文：文件名保留原分类前缀（`mastered/errors-xxx.md`），
+        只挪文件、不改正文：文件名保留原分类前缀（`archived/errors-xxx.md`），
         记录 ID、复习索引与按路径引用都不变。目标位置已有同名文件时拒绝，
         不覆盖另一份笔记；已经在目标位置时按「没有移动」返回，重复点也不出错。
         """

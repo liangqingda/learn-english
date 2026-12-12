@@ -390,7 +390,7 @@ class RecordService:
             (stripped, current_key),
             (category, target_key),
         ):
-            # 分类目录与标熟归档目录都要看：标熟笔记的前缀跟着记录走，同样不能放着不管
+            # 分类目录与归档目录都要看：归档笔记的前缀跟着记录走，同样不能放着不管
             for probe in note_path_candidates(
                 self.store.repo_root, probe_category, probe_key
             ):

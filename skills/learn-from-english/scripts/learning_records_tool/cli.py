@@ -117,7 +117,7 @@ def handle_delete_record(args: argparse.Namespace) -> dict[str, Any]:
     result: dict[str, Any] = {**deleted, "deleted": True}
     key = deleted.get("key")
     if key:
-        # 路径规则只由 notes 模块给，别在这里再拼一遍；标熟归档的同一篇也要认出来
+        # 路径规则只由 notes 模块给，别在这里再拼一遍；归档目录里的同一篇也要认出来
         note_file = next(
             (
                 candidate

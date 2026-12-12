@@ -22,8 +22,8 @@ from .service import RecordService
 
 
 NOTES_DIR = "learning-record-notes"
-# 标熟归档目录：里面的笔记保留原分类前缀（`mastered/errors-x.md`），删除时按前缀认分类。
-MASTERED_DIR_NAME = "mastered"
+# 归档目录：里面的笔记保留原分类前缀（`archived/errors-x.md`），删除时按前缀认分类。
+MASTERED_DIR_NAME = "archived"
 NOTE_SUFFIX = ".md"
 
 # 「基础信息」表里的记录行：`<tr><td>记录 ID / 试卷 ID</td><td>errors:foo</td></tr>`
@@ -35,10 +35,10 @@ RECORD_ID_FORMAT_RE = re.compile(r"([a-z]+):([a-z0-9]+(?:-[a-z0-9]+)*)")
 def note_path_candidates(
     repo_root: Path | str, category: str, key: str
 ) -> tuple[Path, Path]:
-    """一条记录的笔记可能在的两个位置：分类目录与标熟归档目录。
+    """一条记录的笔记可能在的两个位置：分类目录与归档目录。
 
     只读探测（删记录时报「笔记还留着」、改分类前确认没有笔记）要看全两处：
-    标熟只是把文件挪进 ``mastered/``，文件名前缀仍是原分类，记录与它的对应关系不变。
+    归档只是把文件挪进 ``archived/``，文件名前缀仍是原分类，记录与它的对应关系不变。
     """
     filename = f"{category}-{key}{NOTE_SUFFIX}"
     notes_dir = Path(repo_root) / NOTES_DIR
@@ -96,7 +96,7 @@ class NoteDeletionService:
         categories = self.categories()
         directory = path.parent.name
         if directory == MASTERED_DIR_NAME:
-            # 标熟归档目录不是分类：分类取文件名前缀
+            # 归档目录不是分类：分类取文件名前缀
             category = path.name.split("-", 1)[0]
             if category not in categories:
                 raise RecordError(
@@ -131,7 +131,7 @@ class NoteDeletionService:
         宁可留着记录并说明原因，也不能顺着一个错 ID 删掉别人的知识点。
         """
         category = self.record_category(record_id)
-        # 分类以文件名前缀为准：标熟归档目录（`mastered/`）本身不是分类
+        # 分类以文件名前缀为准：归档目录（`archived/`）本身不是分类
         file_category = path.name.split("-", 1)[0]
         if category is None or category != file_category:
             return None

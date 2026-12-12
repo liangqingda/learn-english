@@ -44,7 +44,7 @@ python3 skills/take-english-study-notes/scripts/note.py sections       --file le
 python3 skills/take-english-study-notes/scripts/note.py sync           --file learning-record-notes/<category>/<category>-<slug>.md [--check]
 python3 skills/take-english-study-notes/scripts/note.py list           [--record <id>]
 python3 skills/take-english-study-notes/scripts/note.py master         --file learning-record-notes/<category>/<category>-<slug>.md
-python3 skills/take-english-study-notes/scripts/note.py restore        --file learning-record-notes/mastered/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py restore        --file learning-record-notes/archived/<category>-<slug>.md
 python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 ```
 

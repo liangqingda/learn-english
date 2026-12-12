@@ -5,8 +5,8 @@
 
 用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径，形如
 `learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`（也接受带仓库根前缀的写法、迁移前的平铺写法
-`learning-record-notes/errors-before-begin-gerund-or-clause.md`（按文件名前缀解析到同一个笔记文件），以及标熟归档路径
-`learning-record-notes/mastered/errors-before-begin-gerund-or-clause.md`）时，只做两件事：定位它对应的知识点，然后展示脚本生成的后续菜单。
+`learning-record-notes/errors-before-begin-gerund-or-clause.md`（按文件名前缀解析到同一个笔记文件），以及归档路径
+`learning-record-notes/archived/errors-before-begin-gerund-or-clause.md`）时，只做两件事：定位它对应的知识点，然后展示脚本生成的后续菜单。
 
 这一轮**不出题、不判分、不领取 claim、不写笔记**，也不要把这条路径当成文件操作或查询去回答。它仍是复习触发，不走
 `AGENTS.md` 的工程语境豁免；要做到「直接看到菜单」，而不是先看到一组题再等作答。

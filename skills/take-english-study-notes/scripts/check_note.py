@@ -1210,9 +1210,9 @@ MENU_FIELD_RE = re.compile(r"^\*\*(讲解要点|举一反三)\*\*：")
 MENU_CHILD_RE = re.compile(r"^(?:\s{2,}|\t)(?:[-*] |\d+\. )")
 NOTE_DIR_NAME = "learning-record-notes"
 NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper")
-# 标熟归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`mastered/errors-x.md`），
+# 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
-MASTERED_DIR_NAME = "mastered"
+MASTERED_DIR_NAME = "archived"
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
 INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
@@ -1271,8 +1271,8 @@ def filename_category(path: Path) -> str | None:
 def check_filename(path: Path) -> list[dict]:
     """笔记必须放进与文件名前缀同名的分类目录，文件名形如 `<category>-<slug>.md`，且不带日期。
 
-    唯一例外是标熟归档目录 `mastered/`：它不是分类，里面的笔记保留原分类前缀
-    （`mastered/errors-out-west.md`），所以不要求目录名等于前缀，其余规则照旧。
+    唯一例外是归档目录 `archived/`：它不是分类，里面的笔记保留原分类前缀
+    （`archived/errors-out-west.md`），所以不要求目录名等于前缀，其余规则照旧。
     """
 
     parent = path.parent
@@ -1314,13 +1314,13 @@ def check_filename(path: Path) -> list[dict]:
             }
         )
     if parent.name == MASTERED_DIR_NAME:
-        # 标熟归档：目录本身不承载分类，文件名前缀就是它的分类
+        # 归档目录本身不承载分类，文件名前缀就是它的分类
         return issues
     if parent.name not in NOTE_CATEGORIES:
         issues.append(
             {
                 "line": 1,
-                "message": f"笔记所在目录只能取 {', '.join(NOTE_CATEGORIES)} 之一，或标熟归档目录 `{MASTERED_DIR_NAME}`，不能自造 `{parent.name}`：分类目录必须与文件名前缀一致",
+                "message": f"笔记所在目录只能取 {', '.join(NOTE_CATEGORIES)} 之一，或归档目录 `{MASTERED_DIR_NAME}`，不能自造 `{parent.name}`：分类目录必须与文件名前缀一致",
             }
         )
     elif parent.name != prefix:
@@ -2424,7 +2424,7 @@ def missing_notes(root: Path) -> list[str]:
     notes_dir = root / NOTE_DIR_NAME
     missing: list[str] = []
     for identifier in dict.fromkeys(record_ids(root)):
-        # 分类目录里的正常位置、标熟归档目录，加上尚未迁移的旧式平铺位置，任一处存在就算有笔记
+        # 分类目录里的正常位置、归档目录，加上尚未迁移的旧式平铺位置，任一处存在就算有笔记
         if note_file_present(notes_dir, identifier):
             continue
         missing.append(identifier)
@@ -2509,7 +2509,7 @@ def note_record_id(path: Path) -> str | None:
 
 
 def note_file_present(notes_dir: Path, identifier: str) -> bool:
-    """这条记录的笔记在不在：分类目录、标熟归档、尚未迁移的平铺位置，任一处存在就算。"""
+    """这条记录的笔记在不在：分类目录、归档目录、尚未迁移的平铺位置，任一处存在就算。"""
     category, _, key = identifier.partition(":")
     if not category or not key:
         return False
@@ -2632,7 +2632,7 @@ SPLIT_TAIL_RE = re.compile(r"(\s*/\s*)([^|，。；\n]+)")
 
 
 def note_path_for(notes_dir: Path, identifier: str) -> Path | None:
-    """这条记录的笔记落在哪：分类目录、标熟归档、尚未迁移的平铺位置依次找。"""
+    """这条记录的笔记落在哪：分类目录、归档目录、尚未迁移的平铺位置依次找。"""
     category, _, key = identifier.partition(":")
     if not category or not key:
         return None
@@ -2939,7 +2939,7 @@ def summary_only_sections(text: str) -> list[dict]:
 
 
 def all_note_paths(root: Path | None = None) -> list[Path]:
-    """Every note file: one level of directories (categories plus `mastered/`), plus any flat file still awaiting migration."""
+    """Every note file: one level of directories (categories plus `archived/`), plus any flat file still awaiting migration."""
     notes_dir = (root or repo_root()) / NOTE_DIR_NAME
     paths: list[Path] = []
     if notes_dir.is_dir():

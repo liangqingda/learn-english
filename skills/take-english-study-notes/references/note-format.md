@@ -53,7 +53,7 @@
 - 笔记按分类分目录存放：`learning-record-notes/<category>/<category>-<slug>.md`，目录名必须等于文件名前缀
   （`errors/errors-out-west.md`、`paper/paper-cet6-xxx.md`）。目录与文件名前缀不一致、或直接放在
   `learning-record-notes/` 根下都会被校验器拒绝；`categories.json` 与 `README.md` 留在根目录。
-  标熟归档目录 `mastered/` 是唯一例外：它不是分类，里面的笔记保留原分类前缀（`mastered/errors-out-west.md`），
+  归档目录 `archived/` 是唯一例外：它不是分类，里面的笔记保留原分类前缀（`archived/errors-out-west.md`），
   只由 `note.py master` / `note.py restore` 进出，手工 `mv` 不算数。
 - 文件名不带日期：`learning-record-notes/<category>/<category>-<slug>.md`。`category` 只能取 `learning-record-notes/categories.json`
   里声明的键（现有 `vocabulary`、`phrases`、`grammar`、`usage`、`errors`；套题用 `paper`）；一轮练习即使实质考查 ≥2 个分类，
@@ -256,7 +256,7 @@
 
 一篇笔记指向另一篇时用双链，格式只有一种：`[[<category>:<key>|<原文>]]`——`|` 前面是记录 ID（原样，不带路径），
 `|` 后面是这一处的原话，读者看到的就是它，例如 `[[vocabulary:bearer|bearer]]`。
-路径会随标熟归档（`mastered/`）变化，记录 ID 不变，所以只认 ID；显示文字单独给，不能靠 ID 顶替。
+路径会随归档（`archived/`）变化，记录 ID 不变，所以只认 ID；显示文字单独给，不能靠 ID 顶替。
 
 - **判据**：读者只靠本篇读不完，才引另一篇。成立的三类：本篇建立在另一篇的完整讲解之上（更基础的词、语法或规则）；
   两侧是同一族或明确的易混对照；属于同一组只有凑齐才成立的对象。话题相邻、词形相似、看起来相关，都不算。

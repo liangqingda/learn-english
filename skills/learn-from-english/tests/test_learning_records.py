@@ -255,12 +255,12 @@ class LearningRecordsTest(unittest.TestCase):
         self.assertIn("usage:note-bound-record", self.service.records())
 
     def test_recategorize_refuses_while_a_mastered_note_exists(self) -> None:
-        """标熟只是挪了位置：笔记还在，改分类前同样要先处理它。"""
+        """归档只是挪了位置：笔记还在，改分类前同样要先处理它。"""
         self.service.upsert(payload("usage", "mastered-note-record"))
         note_path = (
             self.store.repo_root
             / "learning-record-notes"
-            / "mastered"
+            / "archived"
             / "usage-mastered-note-record.md"
         )
         note_path.parent.mkdir(parents=True, exist_ok=True)
