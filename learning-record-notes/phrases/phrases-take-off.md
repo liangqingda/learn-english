@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>—</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-12 18:38</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 18:39</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 18:41</td></tr>
 </table>
 
 ## 📘 讲解
@@ -59,8 +59,10 @@
 - 「突然腾飞」的比喻义要到 1963 年才见于记录，是这条短语里最新的一层
 
 🗣 **发音**：
-- 动词短语重音落在 off：take OFF，与名词 takeoff 的 TAKE-off 形成重音对立
-- 同一对立在 [[phrases:touch-down|touch down / TOUCHdown]] 上完全复现，是短语动词名词化的一般规律
+- 讲解里的大写字母只标重音落在哪个音节，不是缩写、也不是全大写强调，读的时候别额外加重语气
+- 动词短语重音落在后面的副词：take OFF，音标 /teɪk ˈɔf/
+- 名词重音前移到首音节：TAKE-off，音标 /ˈteɪk ɔf/
+- 同一对立在 [[phrases:touch-down|touch down / TOUCHdown]] 上完全复现：动词 /tʌtʃ ˈdaʊn/，名词 /ˈtʌtʃ daʊn/，是短语动词名词化后重音前移的一般规律
 - 口语里 take 的 /k/ 直接滑进 off 的元音，中间不断开，听起来像一个词 tay-KOFF；说得太清楚反而生硬
 - take 的 /eɪ/ 要够长，短成 /e/ 会被听成 tech
 
