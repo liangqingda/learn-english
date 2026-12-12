@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 354,
+  "revision": 357,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -39,16 +39,20 @@
       "category": "phrases",
       "key": "a-dash-of-liquid-seasoning",
       "status": "learning",
-      "title": "a dash of：少量液体或调料",
-      "explanation": "a dash of + 不可数名词，表示做菜时随手一倒的少量，多用于液体调料（牛奶、醋、酱油）与细颗粒调味品（盐、胡椒），常见于烹饪说明；不用于抽象事物。",
+      "title": "a dash of：加一点点（调料、颜色、幽默都算）",
+      "explanation": "a dash of + 不可数名词，核心是「随手加进去的一点点」，动作上来自快速一甩、一倒：烹饪里指一次倾倒或抖落的微量液体调料与细颗粒（a dash of milk / vinegar / pepper / hot sauce），比 a teaspoon 少、比 a drop 多；调酒里 19 世纪的鸡尾酒书已有 a dash of bitters，是沿用至今的非精确量。它同样大量用于抽象成分，表示给某样东西添一点不同的味道：a dash of humor / color / irony / drama，这是影评、食评和文案里的常规说法，不是新造用法。与它相邻的量词各有分工：a pinch of 是手指捏起的干粉，a splash of 是明显的一股液体，a touch of 最万能、抽象具体都能接，a hint of 强调若有若无。结构上只用单数 a dash of，不接复数名词；也可省略后面的名词单独作答：Milk? Just a dash.",
       "source": "Add a dash of milk to the coffee.",
-      "example": "She put a dash of vinegar in the dressing.",
+      "example": "The film is a thriller with a dash of comedy.",
       "tags": [
-        "follow-up-learning"
+        "collocation",
+        "cooking",
+        "figurative",
+        "follow-up-learning",
+        "quantity"
       ],
       "first_learned_at": "2026-11-15T11:06:53+08:00",
-      "last_learned_at": "2026-11-15T11:08:50+08:00",
-      "learned_count": 2,
+      "last_learned_at": "2026-12-12T09:34:48+08:00",
+      "learned_count": 4,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
