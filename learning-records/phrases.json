@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 360,
+  "revision": 362,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -76,6 +76,33 @@
       ],
       "first_learned_at": "2026-11-15T11:06:53+08:00",
       "last_learned_at": "2026-11-15T11:07:44+08:00",
+      "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:a-matter-of-minutes": {
+      "id": "phrases:a-matter-of-minutes",
+      "category": "phrases",
+      "key": "a-matter-of-minutes",
+      "status": "learning",
+      "title": "in a matter of minutes：短短几分钟之内（a matter of + 时间）",
+      "explanation": "核心含义：in a matter of minutes 表示「短短几分钟之内、几分钟就能办成」，重心不在「几分钟」这个长度，而在「只花了这么一点时间」的惊讶或强调。结构是 a matter of + 数量或时间名词，意为「不过是这么些」：in a matter of minutes / seconds / hours / days、a matter of a few hundred meters、a matter of a few hundred yuan。与 in a few minutes 的分工：in a few minutes 只平铺陈述「几分钟后／几分钟内」，是中性信息；in a matter of minutes 带上说话人的评价——太快、太短、太容易，多用于突发事件推进、急救、抢修、排队、成交这类「速度值得一说」的场合，新闻、剧情叙述与口播里尤其常见。a matter of 后面必须带限定成分或复数时间名词：不能说 in a matter of minute，也不能省冠词写成 in matter of minutes。同族搭配：a matter of time（只是时间问题）、a matter of opinion / taste（纯属各人看法或口味）、as a matter of fact（其实）、a matter of life and death（生死攸关）。",
+      "source": "in a matter of minutes",
+      "example": "The paramedics were there in a matter of minutes.（急救人员几分钟之内就赶到了。）",
+      "tags": [
+        "emphasis",
+        "register",
+        "set-phrase",
+        "time-expression"
+      ],
+      "first_learned_at": "2026-12-12T10:36:25+08:00",
+      "last_learned_at": "2026-12-12T10:37:23+08:00",
       "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
