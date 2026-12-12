@@ -983,27 +983,57 @@ def _extend_link_display(body: str, text: str, identifier: str) -> tuple[str, in
 
 MENTION_TOKEN_RE = re.compile(r"[A-Za-z]{5,}")
 MENTION_TITLE_ROW_RE = re.compile(r"<tr><td>目标知识点</td><td>(.*?)</td></tr>", re.S)
+MENTION_TITLE_EN_RE = re.compile(r"^[^：:（(\u4e00-\u9fff]*")
+MENTION_PHRASE_SPLIT_RE = re.compile(r"\s*(?:/|\+|·|\||,|，)\s*")
 MENTION_TOKEN_STOP = {
     "about", "after", "before", "because", "clause", "clauses", "complete",
     "could", "every", "first", "immediate", "inversion", "little", "missing",
     "other", "practice", "review", "second", "sequence", "should", "their",
     "there", "these", "third", "those", "which", "where", "while", "would",
 }
+MENTION_SHORT_STOP = {
+    "also", "been", "both", "each", "even", "from", "have", "here", "into",
+    "just", "many", "more", "most", "much", "only", "over", "some", "such",
+    "than", "that", "them", "then", "they", "this", "very", "were", "what",
+    "when", "will", "with", "your",
+}
+
+
+def _mention_phrases(title: str) -> set[str]:
+    """标题里 `：` 之前的英文表达，在它含「4 个字母的核心词」时整体留作一个提法。
+
+    单词门槛是 5 个字母，a dash of / a drop of / a hint of 这类短语的核心词正好短在门槛外，
+    别的笔记写着 `a dash of` 时扫不到，反向补链就整批漏掉。所以短语提法只补这个缺口：
+    两到四个词、且含一个不在功能词表里的 4 字母词（dash / drop / hint）才整段保留。
+    a little bit、as if 这种 4 字母词一个都没有的高频短语因此不会被收进来刷出一堆候选，
+    that、from 这类纯功能词也不会单独成词。
+    """
+    prefix = MENTION_TITLE_EN_RE.match(title).group(0)
+    phrases: set[str] = set()
+    for segment in MENTION_PHRASE_SPLIT_RE.split(prefix):
+        words = re.findall(r"[A-Za-z][A-Za-z'’-]*", segment)
+        if not 2 <= len(words) <= 4:
+            continue
+        core = [w.lower() for w in words if len(w) == 4 and w.lower() not in MENTION_SHORT_STOP]
+        if core:
+            phrases.add(" ".join(word.lower() for word in words))
+    return phrases
 
 
 def _mention_tokens(text: str) -> set[str]:
-    """这篇笔记自己的「核心提法」候选词：记录 key 与目标知识点里的英文词。
+    """这篇笔记自己的「核心提法」候选：记录 key 与目标知识点里的英文词，外加标题里的英文短语。
 
-    取词只做粗筛，目的是把可能被别的笔记提到的词捞出来交给人工判断：长度 5 以上、
+    取词只做粗筛，目的是把可能被别的笔记提到的提法捞出来交给人工判断：单词取长度 5 以上、
     去掉 inversion / clause 这类结构性泛词，剩下的 hardly、scarcely、moment、sooner、
-    bearer 这类词才是同族笔记里真正会写到的提法。
+    bearer 这类词才是同族笔记里真正会写到的提法；短语见 `_mention_phrases`。
     """
     identifier = NoteStore._file_record_id(text) or ""
     key = identifier.split(":", 1)[1] if ":" in identifier else ""
     title_match = MENTION_TITLE_ROW_RE.search(text)
     title = title_match.group(1) if title_match else ""
     raw = f"{key.replace('-', ' ')} {title}"
-    return {word.lower() for word in MENTION_TOKEN_RE.findall(raw)} - MENTION_TOKEN_STOP
+    words = {word.lower() for word in MENTION_TOKEN_RE.findall(raw)} - MENTION_TOKEN_STOP
+    return words | _mention_phrases(title)
 
 
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:

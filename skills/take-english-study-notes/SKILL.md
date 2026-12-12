@@ -145,7 +145,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 `tracking_mismatch`），最后跑 `check --all` 让缺口自己冒出来。
 `check --all` 的 `advisories` 里，`跨笔记引用` 条目列出正文里残留的裸记录 ID：目标已有笔记的改写成双链，没有笔记的删掉。
 讲解一落盘（`explain` 新建或 `--update` 重写）就要把同族提法逐条落判，判断步骤不靠记忆去 grep：`explain` 的返回里带
-`mention_audit`，`link-scan --file <本笔记>` 随时可单独跑，两者都按本记录 key 与标题里的提法词扫其它笔记的讲解区，
+`mention_audit`，`link-scan --file <本笔记>` 随时可单独跑，两者都按本记录 key 与标题里的提法扫其它笔记的讲解区
+（单词取 5 个字母以上，外加含 4 字母内容词的短语，取词口径见 `references/note-format.md`「跨笔记引用」），
 跳过同节已链过本记录的小节、跳过折叠原文块与已带双链的行，把剩下的按文件、行号、小节列成 `candidates`。
 `candidates` 每一条都必须有个结果——符合判据的用 `relink` 补链，不符合的（另一层含义、同节已链过、普通行文）
 在回复里说明不链的理由；留着不处理就是漏引用。
