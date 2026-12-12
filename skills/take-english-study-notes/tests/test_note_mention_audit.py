@@ -115,6 +115,16 @@ class MentionAuditTest(unittest.TestCase):
         self.assertEqual(result["count"], 1)
         self.assertEqual(result["candidates"][0]["token"], "a dash of")
 
+    def test_section_heading_alone_is_not_a_mention(self) -> None:
+        """`## 扩展「a little bit …」` 里的表达是这一节的标签，不是正文里的裸提。"""
+        self.write_minutes_own()
+        self.write(
+            OTHER_NOTE,
+            note_text(OTHER_ID, "a pinch of：手指捏起的一小撮", "- 手指捏起的一小撮")
+            + "\n## 📚 扩展「in a matter of minutes 相关搭配」\n\n- 只是标签\n",
+        )
+        self.assertEqual(self.audit("phrases-a-matter-of-minutes.md")["count"], 0)
+
     def test_quoted_dialogue_block_is_skipped(self) -> None:
         self.write_own()
         self.write_other(
@@ -122,6 +132,42 @@ class MentionAuditTest(unittest.TestCase):
             "She tipped a dash of vinegar into the spoon.\n\n</details>\n"
         )
         self.assertEqual(self.audit()["count"], 0)
+
+    def write_minutes_own(self) -> None:
+        self.write(
+            "phrases-a-matter-of-minutes.md",
+            note_text(
+                "phrases:a-matter-of-minutes",
+                "in a matter of minutes：短短几分钟之内",
+                "📌 **核心含义**：\n- 几分钟之内就办完",
+            ),
+        )
+
+    def test_section_starting_with_a_shared_word_is_still_reported_as_phrase(self) -> None:
+        """一节里先出现的是共用词、后出现整条表达时，候选要按整条表达报，不能停在噪声词上。
+
+        只看第一处命中的话，读到的是「ten minutes late」这种同形词，真正写着
+        in a matter of minutes 的那几行就被样例挡在后面，落判时被当成噪声放过。
+        """
+        self.write_minutes_own()
+        self.write_other(
+            "| 飞机 | touch down | The plane landed ten minutes late. |\n"
+            "| 票 | sell out | The tickets sold out in a matter of minutes. |\n"
+        )
+        result = self.audit("phrases-a-matter-of-minutes.md")
+        candidate = result["candidates"][0]
+        self.assertEqual(candidate["token"], "in a matter of minutes")
+        self.assertEqual(candidate["strength"], "phrase")
+        self.assertEqual(candidate["hits"], 2)
+        self.assertIn("sold out in a matter of minutes", candidate["text"])
+
+    def test_shared_word_only_is_reported_as_word(self) -> None:
+        self.write_minutes_own()
+        self.write_other("- The plane landed ten minutes late.（飞机晚了十分钟落地）")
+        candidate = self.audit("phrases-a-matter-of-minutes.md")["candidates"][0]
+        self.assertEqual(candidate["token"], "minutes")
+        self.assertEqual(candidate["strength"], "word")
+        self.assertEqual(candidate["phrase_hits"], 0)
 
 
 class OutboundMentionAuditTest(unittest.TestCase):

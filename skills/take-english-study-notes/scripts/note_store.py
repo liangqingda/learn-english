@@ -1036,6 +1036,29 @@ def _mention_tokens(text: str) -> set[str]:
     return words | _mention_phrases(title)
 
 
+def _mention_strength(token: str) -> str:
+    """候选的强度：整条表达出现过是 `phrase`，只命中表达里的一个词是 `word`。
+
+    判据不同：`phrase` 说明这一节真的在讲、在用它，必须看正文再落判；
+    `word` 只说明有一个同形词出现，往往是 minutes、touch 这类通用词或另一层含义。
+    不分档时两种候选长得一样，读的人凭候选里那一行样例判，真正该链的那一节会被样例里的噪声词带走。
+    """
+    return "phrase" if " " in token else "word"
+
+
+def _strongest_mention_token(line: str, tokens) -> str | None:
+    """一行同时命中整条表达和它里面的词时，报整条的那个：短的往往是同一处的残片。"""
+    lowered = _mention_normalize(line)
+    hits = [
+        token
+        for token in tokens
+        if re.search(rf"(?<![0-9a-z]){re.escape(token)}(?![0-9a-z])", lowered)
+    ]
+    if not hits:
+        return None
+    return max(hits, key=lambda item: (item.count(" "), len(item)))
+
+
 def _explain_area_bounds(lines: list[str]) -> tuple[int, int]:
     """Return the file-level explanation region: after ``## 讲解``, before the first date block.
 
@@ -2448,19 +2471,12 @@ class NoteStore:
                     # 整行跳掉就等于这条提法永远看不见
                     if quoted or _heading_key(section) in linked_sections:
                         continue
+                    # 小节标题本身不是提法：`## 扩展「a little bit …」` 里出现表达只是这一节的标签
+                    if line.startswith("#"):
+                        continue
                     if f"[[{own_id}" in line:
                         continue
-                    lowered = _mention_normalize(line)
-                    hit = next(
-                        (
-                            token
-                            for token in sorted(tokens)
-                            if re.search(
-                                rf"(?<![0-9a-z]){re.escape(token)}(?![0-9a-z])", lowered
-                            )
-                        ),
-                        None,
-                    )
+                    hit = _strongest_mention_token(line, tokens)
                     if hit is None:
                         continue
                     key = (self.relative(other), section)
@@ -2473,10 +2489,21 @@ class NoteStore:
                             "lines": [index + 1],
                             "hits": 1,
                             "token": hit,
+                            "strength": _mention_strength(hit),
+                            "phrase_hits": 1 if _mention_strength(hit) == "phrase" else 0,
                             "text": line.strip()[:160],
                         }
                         continue
                     entry["hits"] += 1
+                    if _mention_strength(hit) == "phrase":
+                        entry["phrase_hits"] += 1
+                        # 小节里先出现的是只有分钟、touch 这类同形词的行时，token 停在 word 档；
+                        # 后面真的写出整条表达要把它顶上来，否则这一节永远看起来像噪声
+                        if entry["strength"] == "word":
+                            entry["token"] = hit
+                            entry["strength"] = "phrase"
+                            entry["line"] = index + 1
+                            entry["text"] = line.strip()[:160]
                     if len(entry["lines"]) < MENTION_LINES_SHOWN:
                         entry["lines"].append(index + 1)
         candidates = sorted(pending.values(), key=lambda item: (item["file"], item["line"]))
@@ -2492,9 +2519,12 @@ class NoteStore:
         if pending:
             result["hint"] = (
                 "这些是其它笔记讲解区里还没加双链的提法，按小节聚合：`hits` 是该节命中行数，"
-                "`lines` 是前几行行号，一节判断一次即可。逐条落判，符合判据的用 "
+                "`lines` 是前几行行号，一节判断一次即可。`strength` 分两档：`phrase` 表示整条表达"
+                "在这一节里以纯文本出现过，必须打开该节看正文再落判，不能凭 `text` 那一行样例"
+                "（它可能只是同节里另一个词的行）；`word` 表示只命中了表达里的一个词，"
+                "才允许按同形词或另一层含义不链。逐条落判，符合判据的用 "
                 'note.py relink --section "<小节>" --link "<原文>=<category:key>" 补链，'
-                "不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，不要留着不处理"
+                "不符合的在回复里说明不链的理由，不要留着不处理"
             )
         return result
 
@@ -2553,16 +2583,12 @@ class NoteStore:
                     # 同样只跳折叠原文块，不跳「这一行已经有双链」：链的是别的记录时，
                     # 同一行里裸提本记录仍在等着落判（是否已链由下面的 linked 判定）
                     continue
-                lowered = _mention_normalize(line)
-                hits = [
-                    token
-                    for token in vocabulary
-                    if re.search(rf"(?<![0-9a-z]){re.escape(token)}(?![0-9a-z])", lowered)
-                ]
-                if not hits:
+                # 小节标题本身不是提法，只是这一节的标签
+                if line.startswith("#"):
                     continue
-                # 一行同时命中 `a touch of` 与 `touch` 时报长的那个：短的往往是同一处的残片
-                token = max(hits, key=lambda item: (item.count(" "), len(item)))
+                token = _strongest_mention_token(line, vocabulary)
+                if token is None:
+                    continue
                 identifier = vocabulary[token]
                 if identifier in linked.get(_heading_key(section), set()):
                     continue
@@ -2572,6 +2598,8 @@ class NoteStore:
                         "section": section,
                         "id": identifier,
                         "token": token,
+                        "strength": _mention_strength(token),
+                        "phrase_hits": 1 if _mention_strength(token) == "phrase" else 0,
                         "line": index + 1,
                         "lines": [index + 1],
                         "hits": 1,
@@ -2579,6 +2607,13 @@ class NoteStore:
                     }
                     continue
                 entry["hits"] += 1
+                if _mention_strength(token) == "phrase":
+                    entry["phrase_hits"] += 1
+                    if entry["strength"] == "word":
+                        entry["token"] = token
+                        entry["strength"] = "phrase"
+                        entry["line"] = index + 1
+                        entry["text"] = line.strip()[:160]
                 if len(entry["lines"]) < MENTION_LINES_SHOWN:
                     entry["lines"].append(index + 1)
         candidates = sorted(pending.values(), key=lambda item: item["line"])
@@ -2595,6 +2630,8 @@ class NoteStore:
         if candidates:
             result["hint"] = (
                 "这是反方向：本篇讲解区里提到的其它记录还没加双链，按「小节 + 目标记录」聚合。"
+                "`strength` 为 `phrase` 的表示整条表达在本篇里以纯文本出现过，必须补链或说明为何不链；"
+                "`word` 表示只命中表达里的一个词，才允许按同形词不链。"
                 '逐条落判，符合判据的用 note.py relink --section "<小节>" --link "<原文>=<id>" 补链；'
                 "不符合的（另一层含义、目标还没有笔记、同节已经链过）在回复里说明不链的理由"
             )

@@ -148,7 +148,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 （单词取 5 个字母以上，两词以上的表达整段取标题 `：` 前的原文，取词口径见 `references/note-format.md`「跨笔记引用」），
 跳过同节已链过本记录的小节、跳过折叠原文块与已经链过本记录的行（一行里链的是别的记录不算数：
 `[[pull-out|pull out]] / pull in` 这种半行带链接的对照表写法，后半截照样要报），把剩下的按小节聚合成 `candidates`——一节一条，
-`hits` 是该节命中行数，所以一节只需判断一次。词表为空时 `check --all` 会报一条 `扫描提法` advisory：
+`hits` 是该节命中行数，所以一节只需判断一次；候选带 `strength` 分档，`phrase` / `word` 两档的判法见
+`references/note-format.md`「跨笔记引用」。词表为空时 `check --all` 会报一条 `扫描提法` advisory：
 那条记录在别的笔记里被裸提也查不到，把标题写成 `英文短语：中文说明` 即可。
 `candidates` 每一条都必须有个结果——符合判据的用 `relink` 补链，不符合的（另一层含义、同节已链过、普通行文）
 在回复里说明不链的理由；留着不处理就是漏引用。
