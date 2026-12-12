@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-12 09:33</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 09:34</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 09:53</td></tr>
 </table>
 
 ## 📘 讲解
@@ -56,7 +56,7 @@
 | [[phrases:a-pinch-of\|a pinch of]] | 手指捏起的一小撮 | 盐、糖、香料等干粉 | Add a pinch of salt.（捏一点盐） |
 | `a splash of` | 明显的一股，比 dash 多 | 牛奶、酒、果汁等液体 | A splash of milk, please.（来一点牛奶） |
 | `a drop of` | 精确的一滴，最少 | 柠檬汁、精油、药水 | A drop of lemon juice is enough.（一滴柠檬汁就够了） |
-| `a touch of` | 极少量，最万能 | 抽象、具体都能接，书面感更强 | a touch of class（一点格调） |
+| [[phrases:a-touch-of-small-amount\|a touch of]] | 极少量，最万能 | 抽象、具体都能接，书面感更强 | a touch of class（一点格调） |
 | `a hint of` | 若有若无 | 气味、味道、表情 | a hint of cinnamon（一丝肉桂味） |
 
 🧱 **举一反三**：

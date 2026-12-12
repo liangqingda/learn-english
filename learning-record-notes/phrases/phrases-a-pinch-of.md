@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-11 23:05</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 09:38</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 09:53</td></tr>
 </table>
 
 ## 📘 讲解
@@ -44,7 +44,7 @@
 | a pinch of | 约 1/16 茶匙 | 盐、糖、香料等干粉 | 最常用，指手指捏取的那一下 |
 | [[phrases:a-dash-of-liquid-seasoning\|a dash of]] | 约 1/8 茶匙 | 液体调料、苦精、辣酱 | 原用于液体，一下甩进去 |
 | a smidgen of | 约 1/32 茶匙 | 极少量干粉 | 更小，更口语、更夸张 |
-| a touch of | 无定量 | 几乎任何东西 | 只表「一点点」，不带量勺含义 |
+| [[phrases:a-touch-of-small-amount\|a touch of]] | 无定量 | 几乎任何东西 | 只表「一点点」，不带量勺含义 |
 
 - 分量从少到多排：smidgen < pinch < dash < tad
   - Just a smidgen of nutmeg.（就一丁点肉豆蔻）

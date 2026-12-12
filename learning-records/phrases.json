@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 357,
+  "revision": 358,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -158,15 +158,19 @@
       "key": "a-touch-of-small-amount",
       "status": "learning",
       "title": "a touch of：一点（少量添加，语感精致文雅）",
-      "explanation": "a touch of + 不可数名词，表示“加上一点点”，多用于调味、色彩、情绪等细微添加，语感比 a little bit of 更精致、略正式。",
+      "explanation": "a touch of + 不可数名词，核心是「只加进去的一丁点」，语感比 a little 精致、偏书面，常见于食谱、食评、影评与文案。三块用法：一是具体微量添加（a touch of salt / garlic / milk），二是抽象成分，给某样东西添一点味道（a touch of humour / colour / irony / class），三是轻微的一阵，多指小病或天气（a touch of flu / a touch of frost）。另有副词性 a touch = 略微（a touch too salty / a touch late），属非正式口语。结构上只接不可数名词，不接可数复数；「有点……的人或事」用 a bit of a + 可数名词，不说 a touch of a。同为微量词，a pinch of 是手指捏起的干粉，a dash of 是一次倾倒的液体或细颗粒，a hint of 强调若有若无、需细辨，a touch of 最万能、抽象具体都接。",
       "source": "Add a touch of salt to the sauce.",
       "example": "There's a touch of irony in his voice.",
       "tags": [
-        "follow-up-learning"
+        "collocation",
+        "figurative",
+        "follow-up-learning",
+        "quantity",
+        "register"
       ],
       "first_learned_at": "2026-11-15T11:06:53+08:00",
-      "last_learned_at": "2026-11-15T11:06:53+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-12T09:52:50+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
