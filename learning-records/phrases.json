@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 358,
+  "revision": 359,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2091,6 +2091,33 @@
       ],
       "first_learned_at": "2026-11-16T20:45:02+08:00",
       "last_learned_at": "2026-11-16T20:45:02+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:pull-out": {
+      "id": "phrases:pull-out",
+      "category": "phrases",
+      "key": "pull-out",
+      "status": "learning",
+      "title": "pull out：拔出、退出协议、驶出车站的多义短语",
+      "explanation": "字面是「把某物拉出来、拔出来」，抽象义是「从一笔交易、一项协议、一场赛事或一个战场里抽身退出」；铁路语境指列车驶离车站，公路语境指车辆驶出车道或汇入车流。及物时宾语可夹在 pull 与 out 之间也可后置，但宾语为代词时必须夹在中间（pull it out）；不及物表退出时固定用 pull out of + 退出对象，of 不可省。与 back out of 相比，pull out 中性，可以是战略决定，back out 更偏反悔变卦。",
+      "source": "pull out",
+      "example": "Two sponsors pulled out of the event at the last minute.（两家赞助商在最后一刻退出了活动。）",
+      "tags": [
+        "multi-meaning",
+        "phrasal-verb",
+        "verb-pattern",
+        "withdraw"
+      ],
+      "first_learned_at": "2026-12-12T10:10:35+08:00",
+      "last_learned_at": "2026-12-12T10:10:35+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
