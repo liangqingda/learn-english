@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 359,
+  "revision": 360,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2091,6 +2091,34 @@
       ],
       "first_learned_at": "2026-11-16T20:45:02+08:00",
       "last_learned_at": "2026-11-16T20:45:02+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:pull-in": {
+      "id": "phrases:pull-in",
+      "category": "phrases",
+      "key": "pull-in",
+      "status": "learning",
+      "title": "pull in：列车进站、靠边停车与吸引人群的多义短语",
+      "explanation": "核心意象是「把东西往自己这边拽进来」：车往站里、往路边靠进来，人流和钞票被「拉进门」，人被「拉进」警局。常见五义：① 列车、公交进站（不及物）；② 车辆靠边或驶入场内停下；③ 吸引人群、观众、顾客；④ 赚进收入；⑤ 警方把人带回局里问话。表进站或靠边停时不及物，地点必须靠介词带进：pull into + 场地、pull in at + 站点，不能说 pull in the station。表吸引、赚进、抓人时及物，宾语可后置也可夹在 pull 与 in 之间，宾语是代词时必须夹中间（pull them in，不能说 pull in them）。「抓人」这一义在英国媒体里最常见，美式报道更常说 bring in 或 haul in。「进站」与 pull out「出站」是一对，19 世纪末同出铁路行话。",
+      "source": "pull in",
+      "example": "The train pulled in ten minutes late.（列车晚点十分钟进站。）",
+      "tags": [
+        "intransitive",
+        "multi-meaning",
+        "particle-position",
+        "phrasal-verb",
+        "register"
+      ],
+      "first_learned_at": "2026-12-12T10:25:17+08:00",
+      "last_learned_at": "2026-12-12T10:25:17+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
