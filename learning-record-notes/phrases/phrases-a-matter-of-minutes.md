@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>0</td></tr>
 <tr><td>下次复习</td><td>—</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-12 10:36</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 10:37</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 10:48</td></tr>
 </table>
 
 ## 📘 讲解
@@ -51,7 +51,7 @@
 
 ⚠️ **容易混淆**：
 - in a few minutes 只说「几分钟后／几分钟内」，是中性信息，不带「快」的评价
-- within minutes 强调「不超过几分钟」，更书面、更报道腔，但没有 a matter of 那种「短得惊人」的味道
+- [[phrases:within-seconds|within minutes]] 强调「不超过几分钟」，更书面、更报道腔，但没有 a matter of 那种「短得惊人」的味道
 - a matter of time 是「只是时间问题」，与几分钟无关
   - It's only a matter of time before they find out.（他们迟早会发现，只是时间问题。）
 - 表持续多久要用 for + 时长，接 for a matter of minutes 就变成「持续几分钟」，与原短语「在这么短的时间内完成」的意思不同

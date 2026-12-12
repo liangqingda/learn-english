@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 362,
+  "revision": 363,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2808,6 +2808,33 @@
       "mastered_at": null,
       "review_history": [],
       "key": "weather-report-forecast-information"
+    },
+    "phrases:within-seconds": {
+      "id": "phrases:within-seconds",
+      "category": "phrases",
+      "key": "within-seconds",
+      "status": "learning",
+      "title": "within seconds / within minutes：在几秒（几分钟）之内（within + 时间段表上限）",
+      "explanation": "核心含义：within seconds 表示「不超过几秒、几秒之内」，说话人盯的是一条上限线，而不是「几秒之后」这个时点。within + 时间段的结构里，within 管的是「在……之内、不迟于」，可以是第 2 秒，也可以是第 5 秒，只要没超过这条线。位置：句末最常见（The kitchen was full of smoke within seconds.），放句首时后面加逗号、承接上一句的结果（Within seconds, the platform was empty.）。最值得记的搭配是 within seconds of + 名词/动名词，表示「刚一……几秒之内就」：Within seconds of the announcement, phones started ringing. 与 in seconds 的分工：in seconds 是「几秒之后就」，重心在「过多久」，不管上限；within seconds 是「不超过几秒」，重心在「这么快就已经发生」，更书面、更报道腔，常见于新闻、事故、急救、剧情叙述。与 in a matter of seconds 的分工：后者带上「短得惊人」的评价。复数 seconds 前不加冠词：within seconds / within a few seconds，不说 within a seconds。second 与 of 相连时 /dz/ 接 /ə/ 连读，近于 second-zov。历史文化背景：within 源自古英语 wiðinnan，原义「在……内部」，先指空间（within the walls），后引申到时间、范围与限度（within reach / within the law）；second 来自拉丁语 pars minuta secunda「第二小份」，是中世纪把小时先分成 60 份（minute）再细分一次的结果，机械钟能读出秒是 17 世纪以后的事；把时间压到秒级的「within seconds」随 19 世纪电报、铁路时刻表与 20 世纪新闻、警务、急救报道定型，具体首次用例没有可靠记录，只按词义引申解释。容易混淆：seconds later 是时间推进（几秒之后），不是上限；within seconds of each other 是「前后相差几秒」，不是「几秒内完成」。",
+      "source": "within seconds",
+      "example": "Within seconds of the announcement, phones started ringing across the office.（广播刚一响，办公室里的电话就响成一片。）",
+      "tags": [
+        "preposition",
+        "register",
+        "set-phrase",
+        "time-expression"
+      ],
+      "first_learned_at": "2026-12-12T10:48:20+08:00",
+      "last_learned_at": "2026-12-12T10:48:20+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:you-are-what-you-eat": {
       "id": "phrases:you-are-what-you-eat",

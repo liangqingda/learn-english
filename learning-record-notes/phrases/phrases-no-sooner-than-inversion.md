@@ -7,7 +7,7 @@
 <tr><td>累计复习次数</td><td>3</td></tr>
 <tr><td>下次复习</td><td>2026-12-11 17:00</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-08 16:59</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-12 10:43</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-12 10:48</td></tr>
 </table>
 
 ## 📘 讲解
@@ -87,7 +87,7 @@
 | 短语 | 用法 |
 |---|---|
 | [[phrases:a-matter-of-minutes\|in a matter of minutes]] | 介词固定用 in，后接一段时间 |
-| `within seconds` | 强调“在几秒之内” |
+| [[phrases:within-seconds\|within seconds]] | 强调“在几秒之内” |
 | `on the spot` | 当场、立刻，多指当场处理 |
 
 **一个错点一行对照**
