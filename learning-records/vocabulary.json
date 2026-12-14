@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 353,
+  "revision": 367,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -997,6 +997,32 @@
       ],
       "first_learned_at": "2026-12-08T17:01:35+08:00",
       "last_learned_at": "2026-12-08T17:01:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:script-handwriting": {
+      "id": "vocabulary:script-handwriting",
+      "category": "vocabulary",
+      "key": "script-handwriting",
+      "status": "learning",
+      "title": "script：手写的字迹 / 书写体，不只是「剧本」",
+      "explanation": "script 除「剧本、脚本、代码脚本」之外，还指一个人写出来的字形风格，是 handwriting 的文体说法：in her neat script、a small italic script。说「用某种字迹写」时介词用 in，不用 with：write in italic script、signed in a spidery script。与 font / typeface 的区别在来源：script 是人手写出来的笔迹，font 是排版时调用的字库；italic 在这里指字形向右倾斜的书写体，不是排版里的斜体字模。",
+      "source": "…in her beautiful italic script.",
+      "example": "The note was in my mother's careful script.",
+      "tags": [
+        "handwriting",
+        "preposition",
+        "word-meaning"
+      ],
+      "first_learned_at": "2026-12-15T07:06:29+08:00",
+      "last_learned_at": "2026-12-15T07:06:29+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

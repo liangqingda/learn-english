@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 354,
+  "revision": 368,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -965,6 +965,32 @@
       ],
       "first_learned_at": "2026-12-06T18:33:43+08:00",
       "last_learned_at": "2026-12-06T18:33:43+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:manner-adverbial-order-end-weight": {
+      "id": "grammar:manner-adverbial-order-end-weight",
+      "category": "grammar",
+      "key": "manner-adverbial-order-end-weight",
+      "status": "learning",
+      "title": "两个方式状语连用：短而泛的手段在前，长而具体的成分靠后（end-weight）",
+      "explanation": "一句话里出现两个都在回答「怎么做」的状语时——by hand（手段）与 in her beautiful italic script（写出来的样子）——英语习惯把短的、泛的那个放前面，把更长、信息更具体的放后面，这是 end-weight（尾重）原则：She addressed them by hand in her beautiful italic script. 调过来写成 in her beautiful italic script, by hand 就读着别扭。状语本身没有固定槽位，判断依据是谁更长、谁更具体，不是「第几个状语」；两个状语都很短时顺序相对自由。",
+      "source": "She addressed them by hand in her beautiful italic script.",
+      "example": "He signed each copy by hand in a slow, looping script.",
+      "tags": [
+        "adverbial",
+        "end-weight",
+        "word-order"
+      ],
+      "first_learned_at": "2026-12-15T07:06:38+08:00",
+      "last_learned_at": "2026-12-15T07:06:38+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

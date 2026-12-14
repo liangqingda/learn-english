@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 366,
+  "revision": 367,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -256,6 +256,32 @@
       ],
       "first_learned_at": "2026-12-06T17:19:34+08:00",
       "last_learned_at": "2026-12-06T17:19:34+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:address-an-envelope": {
+      "id": "phrases:address-an-envelope",
+      "category": "phrases",
+      "key": "address-an-envelope",
+      "status": "learning",
+      "title": "address + 信封 / 请柬：动词义是「写上收件人姓名与地址」",
+      "explanation": "address 最常见的动词义是「对某人说话」，但在信件场景里它的宾语是信封、包裹、请柬这些东西本身，意思是「把收件人的姓名与地址写上去」：address the envelope、address the invitations。宾语不是收件人，所以不能写成 address her the envelope；要说出收件人时用 address sth to sb，且这一说法限于「把信、话寄给／说给某人」的正式表达，信封义项后面直接跟宾语。by hand 修饰 address，说明这一步是手写而非打印标签或机器盖章。",
+      "source": "She addressed them by hand in her beautiful italic script.",
+      "example": "She addressed two hundred wedding invitations by hand.",
+      "tags": [
+        "collocation",
+        "letter-writing",
+        "verb-pattern"
+      ],
+      "first_learned_at": "2026-12-15T07:06:29+08:00",
+      "last_learned_at": "2026-12-15T07:06:29+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
@@ -598,6 +624,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "be-home-to"
+    },
+    "phrases:by-hand-manually": {
+      "id": "phrases:by-hand-manually",
+      "category": "phrases",
+      "key": "by-hand-manually",
+      "status": "learning",
+      "title": "by hand：手工完成，不经机器、印刷或软件",
+      "explanation": "by hand 表示「用手工做，而不是靠机器、印刷或软件批量完成」，常与 write、make、sew、address、deliver 这类动作连用，作方式状语放在动词短语之后：addressed them by hand、sewn by hand。它与 hand-made 的差别在句法：by hand 是状语，hand-made 是形容词直接修饰名词（hand-made paper）。与 with my own hands 的差别在焦点：后者强调「亲手、没让别人代劳」，by hand 强调「不是机器做的」。",
+      "source": "She addressed them by hand…",
+      "example": "Every label on the jar was written by hand.",
+      "tags": [
+        "collocation",
+        "idiom",
+        "manner-adverb"
+      ],
+      "first_learned_at": "2026-12-15T07:06:29+08:00",
+      "last_learned_at": "2026-12-15T07:06:29+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:call-a-meeting": {
       "id": "phrases:call-a-meeting",
