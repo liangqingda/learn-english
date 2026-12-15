@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 367,
+  "revision": 369,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1488,6 +1488,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "vast"
+    },
+    "vocabulary:weather-vs-day": {
+      "id": "vocabulary:weather-vs-day",
+      "category": "vocabulary",
+      "key": "weather-vs-day",
+      "status": "learning",
+      "title": "weather 与 day 的词义区别",
+      "explanation": "weather 指天气状况，day 指具体的一天。抱怨眼下酷热可用 this heat 或 weather this hot。",
+      "source": "I can't stand the hot day.",
+      "example": "I can't stand this heat.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-16T07:50:50+08:00",
+      "last_learned_at": "2026-12-16T07:50:50+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     }
   }
 }
