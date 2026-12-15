@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -1100,6 +1101,21 @@ class NoteWriteEntireTest(unittest.TestCase):
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"), encoding="utf-8"
         )
         self.baseline = self.note.read_text(encoding="utf-8")
+
+    def test_conditional_write(self) -> None:
+        path = self.note.relative_to(self.repo).as_posix()
+        digest = hashlib.sha256(self.note.read_bytes()).hexdigest()
+        result = self.store.write_entire(path, self.baseline, expected_sha256=digest)
+        self.assertTrue(result["written"])
+        self.note.write_text("newer", encoding="utf-8")
+        for exists in (True, False):
+            if not exists:
+                self.note.unlink()
+            result = self.store.write_entire(path, self.baseline, expected_sha256=digest)
+            self.assertEqual(result["code"], "ECONFLICT")
+            self.assertEqual(self.note.exists(), exists)
+            if exists:
+                self.assertEqual(self.note.read_text(), "newer")
 
     def test_accepts_a_valid_full_note(self) -> None:
         result = self.store.write_entire(

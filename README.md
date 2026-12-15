@@ -349,7 +349,7 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 | `recordsDir` | `learning-records` | 学习中的记录目录（仅读） |
 | `masteredRecordsDir` | `mastered-learning-records` | 已掌握的记录目录（仅读） |
 | `categoriesFile` | `learning-record-notes/categories.json` | 分类清单唯一来源 |
-| `commands.writeNote` | `skills/take-english-study-notes/scripts/note.py write` | 整篇写入，仓库唯一的笔记写入口 |
+| `commands.writeNote` | `skills/take-english-study-notes/scripts/note.py write` | 整篇写入。传入 `--expected-sha256` 时在锁内核对原文件哈希，文件变化或消失则返回 `ECONFLICT` 并以 3 退出 |
 | `commands.deleteNote` | `skills/learn-from-english/scripts/learning_records.py delete-note` | 删笔记连同它的记录 |
 | `commands.deleteRecord` | `skills/learn-from-english/scripts/learning_records.py delete-record` | 只删记录，笔记文件不动 |
 

@@ -2765,7 +2765,9 @@ class NoteStore:
             "block_count": len(entry["blocks"]),
         }
 
-    def write_entire(self, path: str, content: str) -> dict[str, Any]:
+    def write_entire(
+        self, path: str, content: str, *, expected_sha256: str | None = None
+    ) -> dict[str, Any]:
         """用 `content` 整篇替换一篇笔记，校验不过就回滚到写入前的正文。
 
         给「整篇编辑」的外部调用方用（编辑器里改的是全文，没有块可合并）：
@@ -2774,8 +2776,13 @@ class NoteStore:
         校验器不可用（`ok` 为 None）时照写，并把 `note_status` 标成 `unverified`。
         """
         target = self.resolve(path)
-        existed = target.exists()
         with self._exclusive_lock():
+            existed = target.exists()
+            if expected_sha256 is not None:
+                current = hashlib.sha256(target.read_bytes()).hexdigest() if existed else None
+                if current != expected_sha256:
+                    return {"ok": False, "written": False, "code": "ECONFLICT",
+                            "error": "笔记已修改或删除，请先复制草稿，再退出编辑并刷新。"}
             previous = self._read(target)
             self._write(target, content)
             report = self._validator_report(target)

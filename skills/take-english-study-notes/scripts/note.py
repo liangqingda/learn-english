@@ -348,7 +348,9 @@ def handle_replace(args: argparse.Namespace) -> dict[str, Any]:
 
 def handle_write(args: argparse.Namespace) -> dict[str, Any]:
     """整篇替换一篇笔记；校验不过就回滚，并把校验问题原样返回给调用方。"""
-    return store().write_entire(args.file, read_content(args.content_file))
+    return store().write_entire(
+        args.file, read_content(args.content_file), expected_sha256=args.expected_sha256
+    )
 
 
 def handle_sync(args: argparse.Namespace) -> dict[str, Any]:
@@ -561,6 +563,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     write.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
     write.add_argument("--content-file", required=True, help="full Markdown note path or - for stdin")
+    write.add_argument("--expected-sha256", help="require matching original file digest under lock")
     write.set_defaults(handler=handle_write)
 
     sync = subparsers.add_parser(
@@ -626,6 +629,8 @@ def main(argv: list[str]) -> int:
     except NoteError as exc:
         return fail(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
+    if isinstance(result, dict) and result.get("code") == "ECONFLICT":
+        return 3
     check = result.get("check") if isinstance(result, dict) else None
     if isinstance(check, dict) and check.get("ok") is False:
         return 1
