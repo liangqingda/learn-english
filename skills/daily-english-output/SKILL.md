@@ -31,3 +31,21 @@ Keep process notes in `notes/daily-english-output/`, separate from the category 
 ## Style
 
 Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. Do not add the general English-learning menu to an unanswered output exercise.
+
+## Process note format
+
+Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and do not use the knowledge-record tracking schema.
+
+Use a Chinese title and icon-bearing section headings in this order
+
+- `## 📋 基础信息`
+- `## 🎯 练习题目`
+- `## ✍️ 第一次作答`
+- `## 📘 第一次讲解`
+- `## ✨ 第一次正确版本`
+- `## ✍️ 第二次作答` when provided
+- `## 📘 第二次讲解` when provided
+- `## ✨ 第二次正确版本` when provided
+- `## 🎯 练习小结`
+
+Under each explanation use `🔍 **错误讲解**：` with one correction per bullet and a Chinese reason. Use `📌 **表达逻辑**：` for relevant meaning or context. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include Chinese translations for the prompt and corrected versions.
