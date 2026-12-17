@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 368,
+  "revision": 370,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -186,6 +186,28 @@
       "tags": [],
       "first_learned_at": "2026-12-08T16:47:57+08:00",
       "last_learned_at": "2026-12-08T16:47:57+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:because-dependent-clause-fragment": {
+      "id": "grammar:because-dependent-clause-fragment",
+      "category": "grammar",
+      "key": "because-dependent-clause-fragment",
+      "status": "learning",
+      "title": "because 从句需要主句",
+      "explanation": "because 引导原因状语从句。正式书面表达中，单独用 Because 开头的原因从句通常不完整，可与主句合并。回答 why 的口语场景可单独使用 because 从句。",
+      "source": "Because I can listen to music on the subway, in the classroom, or almost anywhere.",
+      "example": "I like these headphones because I can listen to music on the subway.",
+      "tags": [],
+      "first_learned_at": "2026-12-17T19:49:09+08:00",
+      "last_learned_at": "2026-12-17T19:49:09+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

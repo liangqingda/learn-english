@@ -1,0 +1,42 @@
+## 🎯 练习题目
+
+Describe a small purchase that made your daily life easier. What did you buy, and how has it helped you?
+
+描述一件让日常生活更轻松的小物品。你买了什么？它带来了什么便利？
+
+## ✍️ 第一次作答
+
+I bought a lanya erji recently. It makes me easier to listen to music. For example, I can listen to music at subway or classroom and everywhere.
+
+🔍 **错误讲解**：
+
+- lanya erji → a pair of Bluetooth headphones
+  - 蓝牙耳机用 Bluetooth headphones，一副用 a pair of。
+- It makes me easier to listen → They make it easier for me to listen
+  - headphones 是复数，用 they。用 make it easier for someone to do something 表达做某事更容易。
+- at subway or classroom and everywhere → on the subway, in the classroom, or almost anywhere
+  - 乘地铁用 on，在教室里用 in。almost anywhere 表示几乎到处都可以。
+
+## ✍️ 第二次作答
+
+I bought a pair of Bluetooth headphones. They make it easier for me to listen. Because I can listen to music on the subway, in the classroom, or almost anywhere.
+
+🔍 **错误讲解**：
+
+- They make it easier for me to listen. Because I can listen to music… → They make it easier for me to listen to music because I can listen on the subway, in the classroom, or almost anywhere.
+  - 书面语中 because 引导的原因从句通常需要主句。也可以用 For example 开始下一句。
+
+✨ **正确版本**：
+
+I bought a pair of Bluetooth headphones. They make it easier for me to listen to music. For example, I can listen on the subway, in the classroom, or almost anywhere.
+
+<p class="noteTranslation">我买了一副蓝牙耳机。有了它们，我听音乐方便多了。比如，我可以在地铁上、教室里，或几乎任何地方听音乐。</p>
+
+## 🧠 练习小结
+
+- **耳机与数量**：Bluetooth headphones 是复数，表示一副用 a pair of Bluetooth headphones。
+- **使某事更容易**：用 make it easier for someone to do something。
+  - This app makes it easier for me to study.
+- **地点介词**：常说 on the subway、in the classroom。
+- **原因从句**：书面表达中将 because 从句接到主句上。口语回答 why 时可以单独使用 because 从句。
+  - I stayed home because it was raining.
