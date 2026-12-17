@@ -10,8 +10,6 @@ Describe a time when you had to change your plans.
 
 My original plan is I wanna exam government job, but I find it very difficult so I finished it before beginning. The instead is learning English and tech to continue current job.
 
-## 📘 第一次讲解
-
 🔍 **错误讲解**：
 
 - ❌ I wanna exam government job → ✅ I wanted to take the civil service exam
@@ -23,7 +21,7 @@ My original plan is I wanna exam government job, but I find it very difficult so
 - ❌ continue current job → ✅ help me in my current job
   - current job 前需要限定词。这里表达学习技能对现有工作的帮助。
 
-## ✨ 第一次正确版本
+✨ **正确版本**：
 
 My original plan was to take the civil service exam. But I realized how difficult it would be, so I gave up before I even started. Instead, I decided to improve my English and technical skills to help me in my current job.
 
@@ -32,8 +30,6 @@ My original plan was to take the civil service exam. But I realized how difficul
 ## ✍️ 第二次作答
 
 My original plan was to continue current job. But I am going to be fired. It's too not steady. So I intend to give up current job. Instead, I decided to take the civil service exam.
-
-## 📘 第二次讲解
 
 🔍 **错误讲解**：
 
@@ -50,15 +46,13 @@ My original plan was to continue current job. But I am going to be fired. It's t
 - 第二次改成了辞职考公务员。正确版本保留了这个新计划。
 - 以下版本假设你只是担心被辞退。
 
-## ✨ 第二次正确版本
+✨ **正确版本**：
 
 My original plan was to keep my current job. But I'm worried I might get fired. My job feels insecure, so I've decided to quit and take the civil service exam instead.
 
 <p class="noteTranslation">我原本想保住现在的工作，但担心会被辞退。这份工作没什么保障，所以我决定辞职转去考公务员。</p>
 
 ## 🎯 练习小结
-
-📌 **知识点汇总**：
 
 - **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
   - My original plan was to study abroad.（我原本打算出国学习。）

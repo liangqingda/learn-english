@@ -36,18 +36,16 @@ Use accessible English appropriate to the user's level, with brief Chinese expla
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
 
-Use a Chinese H1 title prefixed with `🗣️`, and icon-bearing section headings in this order
+Use a Chinese H1 title prefixed with `🗣️`. Use these section headings in order
 
 - `## 🎯 练习题目`
 - `## ✍️ 第一次作答`
-- `## 📘 第一次讲解`
-- `## ✨ 第一次正确版本`
 - `## ✍️ 第二次作答` when provided
-- `## 📘 第二次讲解` when provided
-- `## ✨ 第二次正确版本` when provided
 - `## 🎯 练习小结`
 
-Under each explanation use `🔍 **错误讲解**：` with one correction per bullet and a Chinese reason. Use `📌 **表达逻辑**：` for relevant meaning or context. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include Chinese translations for the prompt and corrected versions.
+Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Then write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for the prompt.
+
+Put the knowledge-point list directly under `## 🎯 练习小结` without an additional summary label.
 
 ## Summary coverage
 
