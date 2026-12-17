@@ -4,7 +4,7 @@ Describe a time when you had to change your plans.
 
 描述一次你不得不改变计划的经历。
 
-## ✍️ 第一次作答
+### ✍️ 第一次作答
 
 My original plan is I wanna exam government job, but I find it very difficult so I finished it before beginning. The instead is learning English and tech to continue current job.
 
@@ -19,7 +19,7 @@ My original plan is I wanna exam government job, but I find it very difficult so
 - ❌ continue current job → ✅ help me in my current job
   - current job 同样是单数可数名词，不能裸用，需要限定词 my；这里表达学习技能对现有工作的帮助。
 
-## ✍️ 第二次作答
+### ✍️ 第二次作答
 
 My original plan was to continue current job. But I am going to be fired. It's too not steady. So I intend to give up current job. Instead, I decided to take the civil service exam.
 

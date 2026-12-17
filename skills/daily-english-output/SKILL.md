@@ -1,15 +1,18 @@
 ---
 name: daily-english-output
-description: Run a short, user-initiated English writing or speaking output session with focused feedback and a second attempt.
+description: Run a short, user-initiated English writing or speaking output session with focused feedback and a second attempt, and drill a recorded session note by asking new output questions drawn from its knowledge points.
 ---
 
 # Daily English Output
 
 ## Trigger and precedence
 
-This skill starts only when the user's message begins with the standalone command `output`, case-insensitively, after optional leading whitespace. The token must end at the message boundary or be followed by whitespace, `:`, or `：`. Examples include `output`, `output:`, and `output: describe your morning`. Do not trigger on the token embedded in another word, later in a sentence, or solely because the user asks for an English exercise in other wording.
+This skill has two entries, and both are decided before the general English-input rule in the repository's `AGENTS.md`.
 
-Check this trigger before the general English-input rule in the repository's `AGENTS.md`. When it matches, route the message here and do not also invoke `learn-from-english` for the same message. A leading `learn:` continues to override this route and explicitly requests the general learning flow.
+- **Fresh session.** The trimmed message begins with the standalone command `output`, case-insensitively, after optional leading whitespace. The token must end at the message boundary or be followed by whitespace, `:`, or `：`. Examples include `output`, `output:`, and `output: describe your morning`. Do not trigger on the token embedded in another word, later in a sentence, or solely because the user asks for an English exercise in other wording.
+- **Drill on a recorded note.** The trimmed message, with optional backticks or quotes removed, is exactly one relative path to a file under `notes/daily-english-output/`; a repository-root prefix is also accepted. One path and nothing else: any other word, a second path or a question beside it does not match this entry.
+
+Neither entry also runs `learn-from-english` for the same message. A bare note path is a practice trigger, not a file operation, so the engineering-context exemption in `AGENTS.md` does not remove it from this skill. A leading `learn:` still overrides both and explicitly requests the general learning flow.
 
 ## Session flow
 
@@ -24,9 +27,38 @@ Check this trigger before the general English-input rule in the repository's `AG
 5. Ask the user to rewrite or say it once using the error explanations. Do not provide a complete corrected version before the second attempt. Keep the second attempt as the sole action surface until the user responds or explicitly stops.
 6. After the second attempt, briefly recognize what improved, explain remaining errors, and provide a corrected version of that attempt. Preserve any change of meaning and identify one reusable expression or pattern — the summary owes that pattern an entry like every other taught point. If the user declines another attempt, close without pressure.
 
+## Drill on a recorded note
+
+A recorded note is the source of the practice, not the practice itself: its scenario has already been written once, and what the learner wants now is more output built on what that note taught.
+
+1. Read the note first: every `## 🎯 练习题目` group with its prompt and the attempts beneath it, and every entry of `## 🧠 练习小结`. The summary holds what was taught; the groups hold what was already asked and how each attempt failed.
+2. Choose the points this round targets, in this order: points no earlier round in this note has drilled yet, taken in the summary's order; once every point has had a round, the points whose errors survived into the learner's second attempt. Take only as many as one situation can carry naturally — usually one to three — and never repeat a combination and kind of situation an earlier round already used.
+3. Write one new prompt: a concrete situation and communicative task that differs in situation and task from every prompt in this note and from the prompts of other completed notes. The situation itself must force the target points — the message that has to be passed on, the order in which two things happened, the person being asked for something — so the prompt never names the structure or tells the learner which grammar to use. Ask for 3–5 written sentences or about one minute of spoken English, and add the Chinese translation.
+4. Run the same attempt loop as the session flow: wait for the first attempt, keep feedback to clear errors, ask for the second attempt, then recognize what improved, give the corrected version of that attempt and name one reusable point. Nothing from the note is shown before the attempt, and the per-attempt limit of two improvements still applies.
+5. After the second attempt, or after an explicit stop, append this round to the note the user sent. The same scenario never gets a second file, and the learner continues by sending the same path again.
+
+## Process note layout
+
+One scenario, one file: a note records one situation and the knowledge it taught, and every later round of practice on that knowledge appends to the same file.
+
+```text
+## 🎯 练习题目                  one round; 练习题目一 / 二 … from the second round on
+prompt + Chinese translation
+### ✍️ 第一次作答              the attempt, then 🔍 错误讲解
+### ✍️ 第二次作答              when provided: the attempt, 🔍 错误讲解, ✨ 正确版本
+## 🎯 练习题目二                the next round, appended below
+## 🧠 练习小结                  one shared summary, last
+```
+
+- Heading levels carry the structure: a round is `##`, its attempts are `###`; nothing goes deeper, and the file has no title heading.
+- Numbering: a file with one round writes `## 🎯 练习题目`; from the second round on, every round is numbered in time order `## 🎯 练习题目一`, `## 🎯 练习题目二`, … and the first one is renamed when the second arrives. Rounds are appended chronologically, newest at the bottom.
+- One `## 🧠 练习小结` closes the file and is shared by every round: new knowledge points are added to that section, never to a second summary.
+- `✨ **正确版本**：` follows that round's own second attempt; the first attempt gets error explanations and local corrections only.
+- `🔍 **错误讲解**：`, `📌 **表达逻辑**：` and `✨ **正确版本**：` stay bold labels inside the attempt section and never become headings.
+
 ## Session notes and learning records
 
-Save each completed output-practice session as one Markdown process note in `notes/daily-english-output/`. Use a date-and-time filename in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form so multiple sessions on the same day remain distinct. Create the note after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, both attempts verbatim when provided, and error explanations for each attempt. Omit a complete corrected version for the first attempt. Include the complete corrected version after the second attempt when provided. Explain each substantive correction with the original wording, replacement, and the account「What an explanation owes」requires. Distinguish clear errors from optional naturalness improvements and flag corrections that depend on intended meaning. Include a brief outcome. If the user stops before submitting an attempt, do not create a note for that incomplete session.
+Record every completed round in a process note under `notes/daily-english-output/`. A fresh session creates the file with a date-and-time name in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form; a drill appends its round to the note the user sent. Write after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, both attempts verbatim when provided, and error explanations for each attempt. Omit a complete corrected version for the first attempt. Include the complete corrected version after the second attempt when provided. Explain each substantive correction with the original wording, replacement, and the account「What an explanation owes」requires. Distinguish clear errors from optional naturalness improvements and flag corrections that depend on intended meaning. Include a brief outcome for the round. If the user stops before submitting an attempt, add no round to the file, and create no file for a fresh session.
 
 Keep process notes separate from reusable knowledge records. Do not turn the whole draft into a knowledge record. When an attempt reveals a reusable learning point or a genuine error in this explicit practice, follow `AGENTS.md` and `learn-from-english` rules to search and upsert only the substantive knowledge point in its owning category. A single mistake can require multiple categorized records. Do not duplicate those records in the process-note directory, and do not record ordinary conversation errors as study errors. The process note may mention the correction and link to the resulting knowledge-point record when available.
 
@@ -34,7 +66,7 @@ Keep process notes in `notes/daily-english-output/`, separate from the category 
 
 ## Style
 
-Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. Do not add the general English-learning menu to an unanswered output exercise.
+Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. A drill prompt is still one output task, not a grammar drill: the learner writes to communicate, and the target points come back because the situation needs them. Do not add the general English-learning menu to an unanswered output exercise.
 
 ## What an explanation owes
 
@@ -56,24 +88,18 @@ Output practice hands the learner knowledge points of several kinds, and every o
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
 
-Start directly with the first section heading. Do not add a document title or H1 heading. Use these section headings in order
-
-- `## 🎯 练习题目`
-- `## ✍️ 第一次作答`
-- `## ✍️ 第二次作答` when provided
-- `## 🧠 练习小结`
-
-Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after the second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for the prompt.
+The file starts directly with `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
 
 Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 
-`note.py check --all` knows this directory: it validates a process note against the four sections and the placement rules above instead of the knowledge-note template, so a process note no longer reports missing 基础信息 / round blocks. What it cannot judge is whether an entry explains anything, whether a correction's reason holds, or whether an optional refinement was really optional — those stay with the writer.
+`note.py check --all` knows this directory: it validates the round groups, the attempt sub-sections, the numbering of several rounds, the single shared summary and where `✨ **正确版本**` may appear, instead of the knowledge-note template, so a process note no longer reports missing 基础信息 / round blocks. What it cannot judge is whether an entry explains anything, whether a correction's reason holds, whether an optional refinement was really optional, or whether this round's prompt really came from the note's knowledge points — those stay with the writer.
 
 ## Summary coverage
 
-The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session, and its unit of coverage is **a point actually taught**, not a category of knowledge. Review both attempts, the corrections, the corrected version and the takeaway you named in the chat.
+The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole note, and its unit of coverage is **a point actually taught**, not a category of knowledge. Review every round's attempts, corrections, corrected versions and the takeaway you named in the chat.
 
-- Parity runs both ways. Every point the chat explained — including a judgement attached to an optional refinement, such as which of two correct phrasings this speaker would reach for and why — gets its own entry here, carrying the account「What an explanation owes」requires. In the other direction, no entry may assert something the chat never explained: this note records the session, it is not a place to add teaching the learner never saw.
+- The summary accumulates across rounds. A point a later round exercises again extends its existing entry (a fresher example, a sharper condition) instead of opening a second one, and a point first taught in a later round gets its own new entry.
+- Parity runs both ways, round by round. Every point the chat explained — including a judgement attached to an optional refinement, such as which of two correct phrasings this speaker would reach for and why — gets an entry here, carrying the account「What an explanation owes」requires. In the other direction, no entry may assert something no round ever explained: this note records the sessions, it is not a place to add teaching the learner never saw. A round that teaches nothing new leaves the section as it is.
 - A point that was only named, or skipped as too obvious, is not a taught point: explain it in the chat first, or leave it out of both.
 - One entry per knowledge point: merge repeats, even when several corrections landed on the same expression.
 - An optional refinement keeps that status in the note too. What it owes is the condition that makes the better wording work, not a claim that the learner was wrong.

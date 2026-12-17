@@ -4,7 +4,7 @@ You ordered something online, and the box that arrived had the wrong item inside
 
 你网购了东西，收到的盒子里却是错的物品。给卖家写 3–5 句：你订了什么、实际收到的是什么、你希望对方怎么处理。
 
-## ✍️ 第一次作答
+### ✍️ 第一次作答
 
 I bought a English grammar book last week. I received a message told me It had arrived yesterday afternoon. I found it wasn't the book I bought when I took it from kuaidi shop. Afterwards, I communicate with the book's shop and I ask them resend it.
 
@@ -25,7 +25,7 @@ I bought a English grammar book last week. I received a message told me It had a
 
 📌 **表达逻辑**：经过交代得很全——下单、收到到货消息、取件、发现错货、联系卖家、要求重寄，六步都有。诉求只写 resend it 稍显模糊，补上 the right one 或直接说 ask for a replacement / a refund 会更清楚。
 
-## ✍️ 第二次作答
+### ✍️ 第二次作答
 
 I ordered  an English grammar book last week. I received a message saying It had arrived yesterday afternoon. I found it wasn't the book I bought when I picked it up from the pickup point. Afterwards, I contracted the seller and asked them to resend it.
 

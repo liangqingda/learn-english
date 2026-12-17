@@ -4,7 +4,7 @@ A new colleague in your office needs to walk to the nearest bank. Give them clea
 
 新同事要从办公室步行去最近的银行。请从办公室门口开始为他指路：往哪边拐、沿途会经过什么地标、大约要走多久。
 
-## ✍️ 第一次作答
+### ✍️ 第一次作答
 
 The nearest bank is traffic bank. It is besides our building. Turn left after you go out of building and you will look a shop. The bank is at the behind of the shop. It will take about 5 minutes.
 
@@ -23,7 +23,7 @@ The nearest bank is traffic bank. It is besides our building. Turn left after yo
 
 📌 **表达逻辑**：路线信息齐全——出门左转、经过一家店、银行在店后面、约五分钟，听者照着能走通。两处可以让指路更好用：`a shop` 在一条街上往往有好几家，补一个能认出来的特征（比如 a small shop on the corner）对方才能核对；`about 5 minutes` 补上交通方式，说 five minutes' walk，否则可能被理解成骑车或开车。
 
-## ✍️ 第二次作答
+### ✍️ 第二次作答
 
 The nearest bank is the Bank of Communications. It is next to our building. Turn left after you go out of the building then you will see a shop on the corner. The bank is at the behind the shop. It will take about 5 minutes' walk.
 

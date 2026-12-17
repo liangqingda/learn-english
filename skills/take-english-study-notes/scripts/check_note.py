@@ -1213,12 +1213,16 @@ NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
 MASTERED_DIR_NAME = "archived"
-# 过程笔记目录：记录一次输出练习的完整过程（题干→作答→讲解→小结），不是知识点笔记。
-# 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查。
+# 过程笔记目录：记录一个输出练习场景的完整过程（题面→各轮作答→讲解→共用小结），不是知识点笔记。
+# 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查：
+# 一轮练习是一个 `## 🎯 练习题目` 小节，作答是它下面的 `###` 子节，小结整份笔记只有一份、收尾。
 PROCESS_NOTE_DIRS = ("daily-english-output",)
-PROCESS_NOTE_SECTIONS = ("练习题目", "第一次作答", "第二次作答", "练习小结")
-PROCESS_NOTE_REQUIRED = ("练习题目", "第一次作答", "练习小结")
+PROCESS_NOTE_GROUP = "练习题目"
+PROCESS_NOTE_SUMMARY = "练习小结"
+PROCESS_NOTE_ATTEMPTS = ("第一次作答", "第二次作答")
 PROCESS_NOTE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+PROCESS_GROUP_TITLE_RE = re.compile(rf"^{PROCESS_NOTE_GROUP}(?P<num>[一二三四五六七八九十]+)?$")
+_CN_DIGITS = {char: value for value, char in enumerate("一二三四五六七八九", start=1)}
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
 INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
@@ -1344,12 +1348,42 @@ def is_process_note(path: Path) -> bool:
     return path.parent.name in PROCESS_NOTE_DIRS
 
 
-def check_process_note(path: Path) -> list[dict]:
-    """过程笔记的布局检查：四个固定小节加几条位置约束，不套知识点笔记模板。
+def cn_numeral(value: int) -> str:
+    """1 → 一、10 → 十、11 → 十一、21 → 二十一（与 `parse_cn_number` 互逆）。"""
+    digits = "一二三四五六七八九"
+    if value < 10:
+        return digits[value - 1]
+    tens, ones = divmod(value, 10)
+    head = "" if tens == 1 else digits[tens - 1]
+    tail = digits[ones - 1] if ones else ""
+    return f"{head}十{tail}"
 
-    只查结构，不判断内容：讲解是否交代了机制、错因是否成立、可选改进与真错的分界对不对，
-    脚本都判不了，留给写作者按 skill 自查。这里拦的是「文件长得不像一篇过程笔记」，
-    比如套了知识点笔记的追踪表、把完整正确版本提前给出、或小结整节空着。
+
+def parse_cn_number(text: str) -> int | None:
+    """中文序号转数字：`一` → 1、`十` → 10、`十二` → 12、`二十一` → 21；不成连写序号时返回 None。"""
+    if not text or any(char not in _CN_DIGITS and char != "十" for char in text):
+        return None
+    if text.count("十") > 1:
+        return None
+    if "十" not in text:
+        return _CN_DIGITS[text] if len(text) == 1 else None
+    tens, _separator, ones = text.partition("十")
+    if len(tens) > 1 or len(ones) > 1:
+        return None
+    if not tens:
+        return 10 + (_CN_DIGITS[ones] if ones else 0)
+    if not ones:
+        return _CN_DIGITS[tens] * 10
+    return _CN_DIGITS[tens] * 10 + _CN_DIGITS[ones]
+
+
+def check_process_note(path: Path) -> list[dict]:
+    """过程笔记的布局检查：一轮一个 `## 🎯 练习题目`，作答是它下面的 `###` 子节，小结共用一份。
+
+    只查结构，不判断内容：讲解是否交代了机制、错因是否成立、可选改进与真错的分界对不对、
+    这一轮的题面是不是真从笔记的知识点里来，脚本都判不了，留给写作者按 skill 自查。
+    这里拦的是「文件长得不像一篇过程笔记」：套知识点笔记的追踪表、把完整正确版本提前给出、
+    作答写成 `##`、多轮练习不编号、小结重复或不在最后。
     """
     issues: list[dict] = []
 
@@ -1360,83 +1394,174 @@ def check_process_note(path: Path) -> list[dict]:
         add(
             1,
             "过程笔记文件名必须是 `YYYY-MM-DD-HHMM-<short-ascii-topic>.md`"
-            "（例 `2026-12-18-0707-directions-to-bank.md`）：同一天练多次时靠时间戳区分场次",
+            "（例 `2026-12-18-0707-directions-to-bank.md`）：一个练习场景一份文件，同一场景后面再练也追加进这一份",
         )
 
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
-    heads: list[tuple[int, str]] = []
+    heads: list[tuple[int, int, str]] = []  # (行号, 级别, 比对名)
     for index, line in enumerate(lines):
-        if re.match(r"^# ", line):
-            add(index + 1, "过程笔记不加文档标题或轮次区块：文件直接从 `## 🎯 练习题目` 开始")
+        if not line.startswith("#"):
             continue
-        title = heading_title(line)
-        if title:
-            heads.append((index + 1, title))
-
-    section_display = {
-        "练习题目": "## 🎯 练习题目",
-        "第一次作答": "## ✍️ 第一次作答",
-        "第二次作答": "## ✍️ 第二次作答",
-        "练习小结": "## 🧠 练习小结",
-    }
-    for line_no, title in heads:
-        if title not in PROCESS_NOTE_SECTIONS:
+        level = len(line) - len(line.lstrip("#"))
+        line_no = index + 1
+        if level == 1:
+            add(line_no, "过程笔记不加文档标题或轮次区块：文件直接从 `## 🎯 练习题目` 开始")
+            continue
+        if level > 3:
             add(
                 line_no,
-                f"过程笔记只有四个小节（{' / '.join(section_display[t] for t in PROCESS_NOTE_SECTIONS)}），"
-                f"`## {title}` 不属于其中：这类文件记录一次输出练习，不写基础信息、讲解要点或菜单小节",
+                f"过程笔记的标题最多三级（`## 🎯 练习题目` / `## 🧠 练习小结` / `### ✍️ 第一次作答`）："
+                f"`{line.strip()}` 多开了一层，正文并回它所属的小节",
             )
-    seen: set[str] = set()
-    for title in PROCESS_NOTE_REQUIRED:
-        if title not in [t for _l, t in heads]:
-            add(1, f"缺少 `{section_display[title]}` 小节")
-    for line_no, title in heads:
-        if title in seen:
-            add(line_no, f"`{section_display[title]}` 只能有一节：一轮练习只有一次题干、一次作答、一份小结")
-        seen.add(title)
+            continue
+        heads.append((line_no, level, strip_leading_emoji(re.sub(r"^#+\s*", "", line).strip())))
 
-    order = [t for _l, t in heads if t in PROCESS_NOTE_SECTIONS]
-    if order != sorted(order, key=PROCESS_NOTE_SECTIONS.index):
-        add(
-            heads[0][0],
-            f"四个小节必须按 {' → '.join(section_display[t] for t in PROCESS_NOTE_SECTIONS)} 的顺序出现："
-            "题干在前，作答在后，小结收尾",
-        )
+    h2 = [(line_no, title) for line_no, level, title in heads if level == 2]
+    h3 = [(line_no, title) for line_no, level, title in heads if level == 3]
+    h2_lines = [line_no for line_no, _title in h2]
+    heading_lines = [line_no for line_no, _level, _title in heads]
 
-    def body_of(title: str) -> list[tuple[int, str]]:
-        start = next((l for l, t in heads if t == title), None)
-        if start is None:
-            return []
-        end = next((l for l, _t in heads if l > start), len(lines) + 1)
-        return [(l, lines[l - 1]) for l in range(start + 1, end)]
+    def group_stop(line_no: int) -> int:
+        """这一轮 `## 🎯 练习题目` 到下一个 `##` 为止：作答小节都落在这段里。"""
+        return next((n for n in h2_lines if n > line_no), len(lines) + 1)
 
-    prompt_body = body_of("练习题目")
-    if prompt_body and not any(CJK_RE.search(line) for _l, line in prompt_body):
-        add(prompt_body[0][0], "题干要带中文译文：英文 prompt 下面紧接一行中文翻译，读者才知道这道题在要求什么")
+    groups: list[tuple[int, int | None, str]] = []  # (行号, 序号, 标题)
+    summaries: list[int] = []
+    for line_no, title in h2:
+        if title in PROCESS_NOTE_ATTEMPTS:
+            add(
+                line_no,
+                f"`## {title}` 是练习题目的子节：写成 `### ✍️ {title}`，挂在这一轮 `## 🎯 练习题目` 之下",
+            )
+            continue
+        if title == PROCESS_NOTE_SUMMARY:
+            summaries.append(line_no)
+            continue
+        match = PROCESS_GROUP_TITLE_RE.match(title)
+        if not match:
+            add(
+                line_no,
+                f"过程笔记的小节只有两类：`## 🎯 练习题目`（一轮题面与作答）与 `## 🧠 练习小结`"
+                f"（整份笔记共用一份），`## {title}` 不属于其中：不写基础信息、讲解要点或菜单小节",
+            )
+            continue
+        numeral = match.group("num")
+        number = parse_cn_number(numeral) if numeral else None
+        if numeral and number is None:
+            add(line_no, f"`## {title}` 的序号读不出第几轮：按时间顺序写成 `练习题目一`、`练习题目二`…")
+            continue
+        groups.append((line_no, number, title))
 
-    first_body = body_of("第一次作答")
-    if first_body and not any(line.strip() for _l, line in first_body):
-        add(first_body[0][0], "`## ✍️ 第一次作答` 是空的：第一次作答的原文要逐字保留，讲解挂在它下面")
+    if not groups:
+        add(1, "缺少 `## 🎯 练习题目` 小节")
+    elif len(groups) == 1:
+        if groups[0][1] is not None:
+            add(
+                groups[0][0],
+                "这份笔记只有一轮练习，标题写 `## 🎯 练习题目`，不带序号：出现第二轮时，两轮按时间顺序"
+                "改写成 `## 🎯 练习题目一`、`## 🎯 练习题目二`",
+            )
+    else:
+        for position, (line_no, number, _title) in enumerate(groups, start=1):
+            if number != position:
+                add(
+                    line_no,
+                    f"同一份笔记有多轮练习时，每轮按时间顺序连续编号（第 {position} 轮应写作 "
+                    f"`## 🎯 练习题目{cn_numeral(position)}`）：不缺号、不重号，也不留没编号的一轮",
+                )
 
-    second_start = next((l for l, t in heads if t == "第二次作答"), None)
+    if not summaries:
+        add(1, "缺少 `## 🧠 练习小结` 小节")
+    else:
+        for line_no in summaries[1:]:
+            add(
+                line_no,
+                "`## 🧠 练习小结` 只有一份：同一场景的每轮练习共用同一份小结，新讲到的知识点补进这一节",
+            )
+        if h2 and h2[-1][0] not in summaries:
+            add(summaries[0], "`## 🧠 练习小结` 放在所有 `## 🎯 练习题目` 之后：它是整份笔记共用的一份，收尾")
+
+    attempts_by_group: dict[int, dict[str, list[int]]] = {}
+    for group_line, _number, _title in groups:
+        stop = group_stop(group_line)
+        attempts: dict[str, list[int]] = {label: [] for label in PROCESS_NOTE_ATTEMPTS}
+        for line_no, title in h3:
+            if not group_line < line_no < stop:
+                continue
+            if title not in attempts:
+                add(
+                    line_no,
+                    f"`### {title}` 不是练习题目下的作答小节：只有 `### ✍️ 第一次作答` 与 `### ✍️ 第二次作答`",
+                )
+                continue
+            attempts[title].append(line_no)
+        attempts_by_group[group_line] = attempts
+
+    for line_no, title in h3:
+        if not any(g < line_no < group_stop(g) for g, _number, _t in groups):
+            add(line_no, f"`### {title}` 要写在某一轮 `## 🎯 练习题目` 之下：作答是那一轮题面的子节")
+
+    def body_after(line_no: int) -> list[str]:
+        end = next((n for n in heading_lines if n > line_no), len(lines) + 1)
+        return [lines[n - 1] for n in range(line_no + 1, end)]
+
+    for group_line, _number, _title in groups:
+        stop = group_stop(group_line)
+        attempts = attempts_by_group[group_line]
+        first, second = attempts["第一次作答"], attempts["第二次作答"]
+        inner_h3 = [line_no for line_no, _t in h3 if group_line < line_no < stop]
+        prompt_end = inner_h3[0] if inner_h3 else stop
+        prompt_body = [(n, lines[n - 1]) for n in range(group_line + 1, prompt_end)]
+        if not any(line.strip() for _n, line in prompt_body):
+            add(
+                group_line,
+                "这一轮 `## 🎯 练习题目` 空着：题面（英文 prompt 加一行中文译文）写在作答小节之前",
+            )
+        elif not any(CJK_RE.search(line) for _n, line in prompt_body):
+            add(
+                prompt_body[0][0],
+                "题干要带中文译文：英文 prompt 下面紧接一行中文翻译，读者才知道这道题在要求什么",
+            )
+        if not first:
+            add(
+                group_line,
+                "这一轮 `## 🎯 练习题目` 下缺 `### ✍️ 第一次作答`：题面、第一次作答与讲解是一轮练习的最小单位",
+            )
+        for extra in first[1:]:
+            add(extra, "一轮练习只有一次 `### ✍️ 第一次作答`")
+        for extra in second[1:]:
+            add(extra, "一轮练习只有一次 `### ✍️ 第二次作答`")
+        if first and second and second[0] < first[0]:
+            add(second[0], "`### ✍️ 第二次作答` 写在 `### ✍️ 第一次作答` 之后：先看讲解再重写")
+        if first and not any(line.strip() for line in body_after(first[0])):
+            add(first[0], "`### ✍️ 第一次作答` 是空的：第一次作答的原文要逐字保留，讲解挂在它下面")
+        if second and not any(line.strip() for line in body_after(second[0])):
+            add(second[0], "`### ✍️ 第二次作答` 是空的：第二次作答的原文与讲解挂在它下面")
+
     for index, line in enumerate(lines):
         if not line.startswith("✨ **正确版本**："):
             continue
-        if second_start is None or index + 1 < second_start:
+        line_no = index + 1
+        owner = next((g for g, _number, _t in groups if g < line_no < group_stop(g)), None)
+        seconds = attempts_by_group.get(owner, {}).get("第二次作答", []) if owner else []
+        if not seconds or line_no < seconds[0]:
             add(
-                index + 1,
-                "完整正确版本只能写在 `## ✍️ 第二次作答` 之后：第一次作答只给局部改法和讲解，"
+                line_no,
+                "完整正确版本只能写在这一轮的 `### ✍️ 第二次作答` 之后：第一次作答只给局部改法和讲解，"
                 "整段范文要等学习者自己重写一遍再给",
             )
 
-    summary_body = body_of("练习小结")
-    if summary_body and not any(STRUCTURED_LINE_RE.match(line) for _l, line in summary_body):
-        add(
-            summary_body[0][0],
-            "`## 🧠 练习小结` 要逐条列出本轮讲过的知识点（有序 / 无序列表），不能写成整段散文，也不能空着",
-        )
+    if summaries:
+        summary_body = [(n, lines[n - 1]) for n in range(summaries[0] + 1, group_stop(summaries[0]))]
+        if not any(line.strip() for _n, line in summary_body):
+            add(summaries[0], "`## 🧠 练习小结` 不能空着：逐条列出每一轮讲过的知识点")
+        elif not any(STRUCTURED_LINE_RE.match(line) for _n, line in summary_body):
+            add(
+                summary_body[0][0],
+                "`## 🧠 练习小结` 要逐条列出讲过的知识点（有序 / 无序列表），不能写成整段散文",
+            )
     return issues
 
 

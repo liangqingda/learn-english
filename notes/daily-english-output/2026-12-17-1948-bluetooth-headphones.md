@@ -4,7 +4,7 @@ Describe a small purchase that made your daily life easier. What did you buy, an
 
 描述一件让日常生活更轻松的小物品。你买了什么？它带来了什么便利？
 
-## ✍️ 第一次作答
+### ✍️ 第一次作答
 
 I bought a lanya erji recently. It makes me easier to listen to music. For example, I can listen to music at subway or classroom and everywhere.
 
@@ -17,7 +17,7 @@ I bought a lanya erji recently. It makes me easier to listen to music. For examp
 - at subway or classroom and everywhere → on the subway, in the classroom, or almost anywhere
   - 英语把地铁这类公共交通当成一条可以站上去的线路或平面，用 on the subway；把教室看成有边界的内部空间，用 in the classroom。almost anywhere 表示几乎到处都可以。
 
-## ✍️ 第二次作答
+### ✍️ 第二次作答
 
 I bought a pair of Bluetooth headphones. They make it easier for me to listen. Because I can listen to music on the subway, in the classroom, or almost anywhere.
 
