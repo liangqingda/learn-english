@@ -13,9 +13,9 @@ I bought a lanya erji recently. It makes me easier to listen to music. For examp
 - lanya erji → a pair of Bluetooth headphones
   - 蓝牙耳机用 Bluetooth headphones，一副用 a pair of。
 - It makes me easier to listen → They make it easier for me to listen
-  - headphones 是复数，用 they。用 make it easier for someone to do something 表达做某事更容易。
+  - headphones 是复数，用 they。这里被评价的是"听音乐"这件事而不是"我"，所以宾语用形式宾语 it，真正的宾语是后面的 to listen to music；"对谁更容易"用 for me 交代，me 不能顶替 to listen 当宾语，所以是 make it easier for me to listen。
 - at subway or classroom and everywhere → on the subway, in the classroom, or almost anywhere
-  - 乘地铁用 on，在教室里用 in。almost anywhere 表示几乎到处都可以。
+  - 英语把地铁这类公共交通当成一条可以站上去的线路或平面，用 on the subway；把教室看成有边界的内部空间，用 in the classroom。almost anywhere 表示几乎到处都可以。
 
 ## ✍️ 第二次作答
 
@@ -24,7 +24,7 @@ I bought a pair of Bluetooth headphones. They make it easier for me to listen. B
 🔍 **错误讲解**：
 
 - They make it easier for me to listen. Because I can listen to music… → They make it easier for me to listen to music because I can listen on the subway, in the classroom, or almost anywhere.
-  - 书面语中 because 引导的原因从句通常需要主句。也可以用 For example 开始下一句。
+  - because 引导的是原因状语从句，从属从句不能单独成一个句子，必须挂在一个主句上，书面语里这层挂靠要显出来；口语中回答 why 时才这样单独说。也可以用 For example 开始下一句。
 
 ✨ **正确版本**：
 

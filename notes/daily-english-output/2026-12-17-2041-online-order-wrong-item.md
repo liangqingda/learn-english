@@ -13,7 +13,7 @@ I bought a English grammar book last week. I received a message told me It had a
 - a English grammar book → an English grammar book
   - 冠词 a / an 看后面单词开头的音素，不看字母。English 开头是元音音素 /ɪ/，所以要 an。
 - I received a message told me → I received a message saying (it had arrived)
-  - message 是名词，后面不能再直接跟一个限定动词。要说明"这条消息说了什么"，就得把它降级成修饰成分：现在分词短语 saying… 不带自己的主语，正好挂在 message 上，等于 a message that said…；想保留限定动词就得补关系词 that。原句把 told 直接放在名词后，等于一个名词后面挤了两个谓语。
+  - message 是名词，后面不能再直接跟一个限定动词。要说明"这条消息说了什么"，就得把它降级成一个修饰成分：现在分词短语 saying… 不带自己的主语，作后置定语修饰 message，等于 a message that said…；想保留限定动词就得补关系词 that，变成定语从句。原句把 told 直接放在名词后，等于一个名词后面挤了两个谓语。
 - It had arrived（句中大写） → it had arrived
   - 代词在句中不是句首，写小写。
 - took it from kuaidi shop → picked it up from the pickup point
@@ -48,7 +48,7 @@ I ordered an English grammar book last week. I received a message saying it had 
 
 ## 🧠 练习小结
 
-- **名词后接"消息内容"**：一个名词后面不能再直接跟限定动词，要么用现在分词短语挂在名词上，要么补关系词变从句。
+- **名词后接"消息内容"**：一个名词后面不能再直接跟限定动词，要么用现在分词短语作后置定语挂在名词上，要么补关系词变成定语从句。
   - I got an email saying the flight was delayed. = I got an email that said the flight was delayed.
 - **时间状语从句的位置决定它修饰谁**：先想清楚这个时间是在给哪个动作定时，再把它放到那个动作所在主句的前面；留在句末时，它会被离它最近的动词吸走。
   - When I opened the box, I found the wrong item.（发现发生在开箱时）

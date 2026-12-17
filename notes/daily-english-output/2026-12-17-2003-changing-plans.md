@@ -11,13 +11,13 @@ My original plan is I wanna exam government job, but I find it very difficult so
 🔍 **错误讲解**：
 
 - ❌ I wanna exam government job → ✅ I wanted to take the civil service exam
-  - 回顾原来的计划用过去时。参加考试用 take an exam。
+  - 计划属于过去，谓语要用过去时：I wanted to take…；用现在时说 I wanna… 会把它说成此刻仍然有效的打算。参加考试用 take an exam。
 - ❌ I finished it before beginning → ✅ I gave up before I even started
   - finish 表示完成，give up 表示放弃。
 - ❌ The instead is → ✅ Instead, I decided to…
-  - instead 是副词，可放在句首引出替代方案。
+  - instead 是副词，副词不能占据主语位置，所以不能像名词那样放在 is 前面当主语；把它移到句首作状语，引出替代方案。
 - ❌ continue current job → ✅ help me in my current job
-  - current job 前需要限定词。这里表达学习技能对现有工作的帮助。
+  - current job 同样是单数可数名词，不能裸用，需要限定词 my；这里表达学习技能对现有工作的帮助。
 
 ## ✍️ 第二次作答
 
@@ -26,10 +26,10 @@ My original plan was to continue current job. But I am going to be fired. It's t
 🔍 **错误讲解**：
 
 - ❌ continue current job → ✅ keep my current job
-  - 保住工作用 keep my job，名词前加 my。
+  - 保住工作用 keep my job：job 是单数可数名词，不能裸用，需要限定词 my 指明是哪一个。
 - I am going to be fired 语法正确，表示预计会被辞退。如果只是担心，可以说 I'm worried I might get fired。
 - ❌ It's too not steady → ✅ My job feels insecure
-  - too not 的组合在这里不自然。insecure 可以描述工作缺乏保障。
+  - too 修饰形容词、表示程度过高，否定词不能插在 too 和形容词之间；这里想说的是"不够稳定"，英语说 not steady enough，也可以直接换词，insecure 可以描述工作缺乏保障。
 - ❌ give up current job → ✅ quit my current job
   - 主动辞职通常用 quit。give up 常用于放弃计划或习惯。
 
@@ -46,7 +46,7 @@ My original plan was to keep my current job. But I'm worried I might get fired. 
 
 ## 🧠 练习小结
 
-- **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
+- **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划——计划已不属于现在，谓语用过去时 was。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
   - My original plan was to study abroad.（我原本打算出国学习。）
 - **参加考试**：用 `take an exam`。考公务员可说 `take the civil service exam`。
   - I'm going to take an exam next month.（我下个月要参加考试。）

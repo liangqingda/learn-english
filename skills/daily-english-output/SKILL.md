@@ -36,6 +36,14 @@ Keep process notes in `notes/daily-english-output/`, separate from the category 
 
 Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. Do not add the general English-learning menu to an unanswered output exercise.
 
+## Grammar in corrections
+
+Output practice runs into grammar more often than into any single word, and a corrected sentence is not a grammar lesson. When a correction turns on structure, the chat feedback and the note's 错误讲解 both owe the grammar itself.
+
+- Name the constituent and its role in this sentence with the grammatical term, then say what that role does there: a present-participle phrase as post-modifier to the noun before it (中文讲解写「现在分词短语作后置定语，修饰 message」), a time adverbial clause standing before the main clause. A bare replacement, or “这样写更自然”, leaves the learner unable to build the next sentence.
+- When a rule governs the sentence, state what the rule turns on — which element conditions which — so the sentence becomes an instance of the rule rather than the whole lesson.
+- Depth and wording follow `AGENTS.md`「Explaining from the mechanism」; this section decides what counts as taught, that rule decides how far the account must go.
+
 ## Process note format
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
