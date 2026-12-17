@@ -11,7 +11,7 @@ I bought a lanya erji recently. It makes me easier to listen to music. For examp
 🔍 **错误讲解**：
 
 - lanya erji → a pair of Bluetooth headphones
-  - 蓝牙耳机用 Bluetooth headphones，一副用 a pair of。
+  - 蓝牙耳机说 Bluetooth headphones：headphones 指两个耳罩，习惯用复数；一副是成对的两个个体，所以用 a pair of + 复数。lanya erji 是拼音，英文读者拿不到信息。
 - It makes me easier to listen → They make it easier for me to listen
   - headphones 是复数，用 they。这里被评价的是"听音乐"这件事而不是"我"，所以宾语用形式宾语 it，真正的宾语是后面的 to listen to music；"对谁更容易"用 for me 交代，me 不能顶替 to listen 当宾语，所以是 make it easier for me to listen。
 - at subway or classroom and everywhere → on the subway, in the classroom, or almost anywhere

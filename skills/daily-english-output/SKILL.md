@@ -20,13 +20,13 @@ Check this trigger before the general English-input rule in the repository's `AG
    - If the user explicitly requests an overlapping topic, respect the request and vary the task where possible. If no history exists, proceed with a fresh prompt.
 2. Ask for either 3–5 written sentences or about one minute of spoken English. For voice input, work with the transcription or audio content available in the conversation.
 3. Wait for the user's first attempt. Do not provide a model answer before it.
-4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement. Every correction carries its mechanism — what class the form belongs to, which slot it fills, and why the learner's version cannot fill it — per the repository's `AGENTS.md` section “Explaining from the mechanism”; a label such as “use the participle here” is not an explanation.
+4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement. Every correction carries the account「What an explanation owes」requires — a label such as “这里用 saying 更自然” is not an explanation.
 5. Ask the user to rewrite or say it once using the error explanations. Do not provide a complete corrected version before the second attempt. Keep the second attempt as the sole action surface until the user responds or explicitly stops.
 6. After the second attempt, briefly recognize what improved, explain remaining errors, and provide a corrected version of that attempt. Preserve any change of meaning and identify one reusable expression or pattern. If the user declines another attempt, close without pressure.
 
 ## Session notes and learning records
 
-Save each completed output-practice session as one Markdown process note in `notes/daily-english-output/`. Use a date-and-time filename in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form so multiple sessions on the same day remain distinct. Create the note after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, both attempts verbatim when provided, and error explanations for each attempt. Omit a complete corrected version for the first attempt. Include the complete corrected version after the second attempt when provided. Explain each substantive correction with the original wording, replacement, and reason. Distinguish clear errors from optional naturalness improvements and flag corrections that depend on intended meaning. Include a brief outcome. If the user stops before submitting an attempt, do not create a note for that incomplete session.
+Save each completed output-practice session as one Markdown process note in `notes/daily-english-output/`. Use a date-and-time filename in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form so multiple sessions on the same day remain distinct. Create the note after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, both attempts verbatim when provided, and error explanations for each attempt. Omit a complete corrected version for the first attempt. Include the complete corrected version after the second attempt when provided. Explain each substantive correction with the original wording, replacement, and the account「What an explanation owes」requires. Distinguish clear errors from optional naturalness improvements and flag corrections that depend on intended meaning. Include a brief outcome. If the user stops before submitting an attempt, do not create a note for that incomplete session.
 
 Keep process notes separate from reusable knowledge records. Do not turn the whole draft into a knowledge record. When an attempt reveals a reusable learning point or a genuine error in this explicit practice, follow `AGENTS.md` and `learn-from-english` rules to search and upsert only the substantive knowledge point in its owning category. A single mistake can require multiple categorized records. Do not duplicate those records in the process-note directory, and do not record ordinary conversation errors as study errors. The process note may mention the correction and link to the resulting knowledge-point record when available.
 
@@ -36,13 +36,21 @@ Keep process notes in `notes/daily-english-output/`, separate from the category 
 
 Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. Do not add the general English-learning menu to an unanswered output exercise.
 
-## Grammar in corrections
+## What an explanation owes
 
-Output practice runs into grammar more often than into any single word, and a corrected sentence is not a grammar lesson. When a correction turns on structure, the chat feedback and the note's 错误讲解 both owe the grammar itself.
+Output practice hands the learner knowledge points of several kinds, and every one of them owes an account that lets them use it again. A corrected sentence is not the explanation, and the rule's name is not the explanation either.
 
-- Name the constituent and its role in this sentence with the grammatical term, then say what that role does there: a present-participle phrase as post-modifier to the noun before it (中文讲解写「现在分词短语作后置定语，修饰 message」), a time adverbial clause standing before the main clause. A bare replacement, or “这样写更自然”, leaves the learner unable to build the next sentence.
-- When a rule governs the sentence, state what the rule turns on — which element conditions which — so the sentence becomes an instance of the rule rather than the whole lesson.
-- Depth and wording follow `AGENTS.md`「Explaining from the mechanism」; this section decides what counts as taught, that rule decides how far the account must go.
+- Every corrected point carries two parts: what the item is and what job it does in this sentence or exchange, then how the learner's version fails under that condition. The difference has to follow from the account, never from a verdict such as “不自然” or “这样更地道”.
+- The kind of item decides what the account must contain. The table below illustrates the kinds that keep recurring and does not fix the boundary: a kind it never lists is explained by the same principle — class, role or function, and the condition that decides it.
+- Depth follows `AGENTS.md`「Explaining from the mechanism」; how many points get this treatment is fixed by the session flow's limit, never by how much room an account needs.
+
+| 知识点类型 | 讲解要交代的内容 |
+| --- | --- |
+| 词义、词形 | 语境中的义项与边界、与易混词或易混词性的差别、拼写与词形变化 |
+| 短语、搭配 | 整体含义、能搭配什么与不能搭配什么、可替换说法、能否从字面推断 |
+| 语法结构 | 成分名称与它在句中的角色、由什么条件决定、换一个形式会怎样 |
+| 时态、语态、语气 | 时间或语气指向（含虚拟语气）、与句中其他动作或假设的关系、为什么这里用这个形式 |
+| 语用、语域 | 这句话在场合中的效果（礼貌、正式度、语气强弱），与另一种说法的差别 |
 
 ## Process note format
 
@@ -55,10 +63,10 @@ Start directly with the first section heading. Do not add a document title or H1
 - `## ✍️ 第二次作答` when provided
 - `## 🧠 练习小结`
 
-Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that states the mechanism — what class the form belongs to, where it sits in the clause, and why the original fails — rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after the second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for the prompt.
+Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after the second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for the prompt.
 
 Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 
 ## Summary coverage
 
-The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule and the mechanism behind it in Chinese and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.
+The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule and the account「What an explanation owes」requires in Chinese, and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.
