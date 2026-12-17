@@ -90,6 +90,22 @@ These rules apply to every skill that presents an English exercise and evaluates
 - Error recording is independent of the active skill and independent of review scoring. When a review exercise tests an existing record, score the current record only by whether the user demonstrated the target knowledge point. If the target knowledge point was answered correctly but the response contains a different English error, treat the current record as passed while recording that separate demonstrated error in the same `review-round` call (its `review` segment). Scenario dialogue corrections do not by themselves trigger review scoring unless the dialogue is explicitly being used as a scored review task.
 - Record only errors actually demonstrated in the submitted answer. Do not infer or invent additional weaknesses, and do not record an error merely because the overall score is below a threshold.
 
+# Explaining from the mechanism
+
+Every explanation of an error, a usage choice or a replacement carries the mechanism that decides the case, not only the name of the rule — wherever that explanation is given: chat feedback, a note's `## 讲解`, or a 错题讲解 block. A skill that deliberately keeps the chat reply to a verdict line and defers explanation to the note is unaffected until it actually explains something.
+
+- A mechanism is a statement about how the item behaves in the sentence: which class the word or structure belongs to, which slot it fills or must fill, which element it attaches to, what relation, sequence or scope it sets up — and therefore why the learner's form cannot do that job while the replacement can.
+- A rule or category name is a pointer to the mechanism, never a substitute for it: after naming it (现在分词, 后置定语, 不可数, 固定搭配), one sentence states what that form actually does in this sentence. Without that sentence the explanation has not been given, and labels such as “not natural here” or “that's the fixed phrase” are not mechanisms.
+- Depth governs how an explained point is worded, never how many points get explained: one mechanism taken all the way beats several rules named but left unexplained.
+- Reach for the mechanism that genuinely decides the case and verify it instead of defaulting to a familiar label; when two accounts are defensible, say which one the example supports rather than asserting a cause.
+
+Contrast — a real correction that stopped at a label:
+
+| 写法 | 判定 |
+| --- | --- |
+| 「用 saying / telling 来引出消息内容」 | ❌ 只报了规则名称，没说为什么能这样说，读者换一句话就不会用 |
+| `a message saying it had arrived`：message 是名词，后面不能直接再跟一个限定动词，所以“这条消息说了什么”只能降级成修饰成分：现在分词短语不带自己的主语，正好挂在 message 上，等于 `a message that said…`（要保留限定动词就得带关系词 that）。原句写 `told`，等于在名词后直接放了第二个谓语 | ✅ 给出结构类别、占据的位置与挂靠成分，并由此说明原句为什么错 |
+
 # Fixing reported problems
 
 - After fixing any problem the user points out, always run a horizontal check for the same class of problem before finishing: the rest of the same section, the other sections of the same file, the other files under the same directory, and any other artifact produced from the same template or skill.

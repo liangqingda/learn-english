@@ -254,6 +254,7 @@ python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<cat
 - 先讲当前语境，再讲一般规则。
 - 先讲高频用法，再讲少见例外。
 - 先解释差异，再给出结论。
+- 讲解落到机制，不把规则名称当原因：判据与对照见仓库根目录 `AGENTS.md`「Explaining from the mechanism」。
 - 使用自然英语造例句，不为展示语法而写生硬句子。
 - 不确定上下文时明确说明不确定性。
 - 不编造词源、使用频率或母语者习惯。
