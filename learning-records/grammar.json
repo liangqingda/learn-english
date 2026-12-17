@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 378,
+  "revision": 379,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -232,8 +232,8 @@
         "word-form"
       ],
       "first_learned_at": "2026-12-18T07:02:40+08:00",
-      "last_learned_at": "2026-12-18T07:02:40+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-18T07:07:08+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -1978,6 +1978,31 @@
       "review_history": [],
       "key": "surprising-surprised"
     },
+    "grammar:take-time-vs-five-minute-walk": {
+      "id": "grammar:take-time-vs-five-minute-walk",
+      "category": "grammar",
+      "key": "take-time-vs-five-minute-walk",
+      "status": "learning",
+      "title": "take 后面接时间量，不接「一段路」",
+      "explanation": "take 表示耗时，宾语位置放的是时间量本身：It takes about five minutes。five minutes' walk 是名词短语，指「一段五分钟的步行路程」，是路程，不是时长，塞进 take 的宾语位置就把路程当成了时间。要说步行五分钟，可以把名词短语放在表语位置：It's about a five-minute walk；也可以说 It takes about five minutes to walk there。",
+      "source": "It will take about 5 minutes' walk.",
+      "example": "It's about a five-minute walk.",
+      "tags": [
+        "noun-phrase",
+        "structure"
+      ],
+      "first_learned_at": "2026-12-18T07:07:08+08:00",
+      "last_learned_at": "2026-12-18T07:07:08+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "grammar:the-plus-adjective-is-noun-phrase-only": {
       "id": "grammar:the-plus-adjective-is-noun-phrase-only",
       "category": "grammar",
@@ -2026,6 +2051,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "the-smell-of-noun"
+    },
+    "grammar:then-is-adverb-not-conjunction": {
+      "id": "grammar:then-is-adverb-not-conjunction",
+      "category": "grammar",
+      "key": "then-is-adverb-not-conjunction",
+      "status": "learning",
+      "title": "then 是副词，连接两个分句要加 and 或断开",
+      "explanation": "after you go out of the building 是时间状语从句，挂在主句 Turn left 上；then you will see a shop 是另一个独立分句。英语里两个并列分句必须有连接成分，否则就是 run-on。then 是副词，只表示先后顺序，语法上不承担连接职责，所以 A then B 仍需要 and、分号或句号：Turn left …, and then you will see …。",
+      "source": "Turn left after you go out of the building then you will see a shop on the corner.",
+      "example": "Turn left after you go out of the building, and then you will see a shop on the corner.",
+      "tags": [
+        "clause",
+        "conjunction",
+        "punctuation"
+      ],
+      "first_learned_at": "2026-12-18T07:07:08+08:00",
+      "last_learned_at": "2026-12-18T07:07:08+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:third-person-singular-present-s": {
       "id": "grammar:third-person-singular-present-s",
