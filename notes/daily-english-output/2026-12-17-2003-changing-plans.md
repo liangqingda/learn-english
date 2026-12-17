@@ -1,12 +1,5 @@
 # 🗣️ 改变职业计划
 
-## 📋 基础信息
-
-| 项目 | 内容 |
-|---|---|
-| 练习主题 | 改变职业计划 |
-| 练习形式 | 英语输出与二次表达 |
-
 ## 🎯 练习题目
 
 Describe a time when you had to change your plans.
