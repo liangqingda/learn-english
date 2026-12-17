@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 370,
+  "revision": 371,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1087,6 +1087,30 @@
       ],
       "first_learned_at": "2026-12-11T23:05:03+08:00",
       "last_learned_at": "2026-12-11T23:05:03+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:modal-passive-needs-be": {
+      "id": "grammar:modal-passive-needs-be",
+      "category": "grammar",
+      "key": "modal-passive-needs-be",
+      "status": "learning",
+      "title": "情态动词后的被动漏掉 be，或写成主动",
+      "explanation": "cannot / can / must 后面接动词原形，要表达被动就得写成 cannot be + 过去分词。漏掉 be（only used、cannot exchange）会把动作的承受者说成执行者。",
+      "source": "The ticket only used for our shop and it cannot exchange for cash.",
+      "example": "This voucher can only be used in this store and cannot be exchanged for cash.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-17T20:32:48+08:00",
+      "last_learned_at": "2026-12-17T20:32:48+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

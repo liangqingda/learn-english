@@ -4,10 +4,10 @@
 <colgroup><col width="150"><col></colgroup>
 <tr><td>记录 ID / 试卷 ID</td><td>usage:cannot-vs-cant</td></tr>
 <tr><td>目标知识点</td><td>cannot 与 can't 的语域差异</td></tr>
-<tr><td>累计复习次数</td><td>—</td></tr>
-<tr><td>下次复习</td><td>—</td></tr>
+<tr><td>累计复习次数</td><td>3</td></tr>
+<tr><td>下次复习</td><td>2026-12-20 20:32</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-16 07:49</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-16 07:50</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-17 20:34</td></tr>
 </table>
 
 ## 📘 讲解
@@ -27,8 +27,236 @@
 
 复习历史：
 <!-- round-index -->
+- [2026-12-17 20:33 · 复习](#round-2026-12-17-2033)
 - [2026-12-16 07:49 · 复习](#round-2026-12-16-0749)
 <!-- /round-index -->
+
+# 🗓 2026-12-17 20:33 · 复习
+
+## 🧪 本轮习题 <a id="round-2026-12-17-2033"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-17 20:33</td></tr>
+<tr><td>本轮得分</td><td>7 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 4 处错误</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：下列哪种场合使用完整形式 cannot 比缩写 can't 更合适？
+
+- A. 给室友发语音，说今晚加班回不去
+- B. 银行官网上的信用卡使用条款
+- C. 给朋友回消息，说周末不能去爬山
+- D. 家庭群里说路上堵车会晚到一会儿
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：书面正式文本与口头闲聊的语域差别
+- **规则与机制**：
+  - 完整形式不带缩略痕迹，适合需要统一口径、长期沿用的正式文本。
+  - 缩写 can't 属于口语层。
+- **英语的表达逻辑**：
+  - 条款面对的是不特定读者，语气要稳、要经得起反复引用。
+  - 语音消息和家庭群聊是熟人之间的即时交流，缩写更自然。
+- **举一反三**：
+  - Visitors cannot park in the loading zone.（访客不得在装卸区停车。）
+  - I can't make it to dinner tonight.（我今晚来不了聚餐。）
+
+</details>
+
+---
+
+### 2. 语境判断
+
+**题目**：部门例会上，负责人放慢语速、一字一顿地说 “We cannot afford another delay.” 这里的完整形式是否自然？简要说明理由。
+
+**我的答案**：自然，没缩写起强调的作用
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：口语中重读完整形式表示强调
+- **规则与机制**：完整形式比缩写多出的音节可以逐字重读，说话人借它把态度压在否定词上。
+- **英语的表达逻辑**：cannot 是两个音节，可以整个放慢、逐音节加重，can't 只有一个音节，想放慢也放不下。
+- **举一反三**：
+  - You cannot be serious.（你不是认真的吧。）
+  - We cannot let this happen again.（绝不能让这种事再发生。）
+
+</details>
+
+---
+
+### 3. 改错
+
+**题目**：公司发给客户的邮件里有这样一句，其中一处与场合不符，只改这一处，句意不变。We can't accept returns after 30 days.
+
+**我的答案**：We cannot accept returns after 30 days.
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：对外邮件里的否定形式
+- **规则与机制**：面向客户的书面邮件属于正式文本，否定用完整形式 cannot。
+- **英语的表达逻辑**：邮件会被转发、存档，措辞要经得起反复引用，缩写显得随意。
+- **举一反三**：
+  - We cannot process your request without a receipt.（没有收据我们无法处理您的申请。）
+  - The office cannot issue refunds on weekends.（办公室周末无法办理退款。）
+
+</details>
+
+---
+
+### 4. 语境判断
+
+**题目**：朋友发来一条消息：“I'm afraid I'm unable to attend your party.” 从语域看，这句话有没有问题？简要说明。
+
+**我的答案**：没啥问题
+
+**判定**：❌ 错误
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：熟人之间的语域
+- **规则与机制**：be unable to 比 cannot 更书面，常用在通知、公函和需要保持距离的场合。
+- **英语的表达逻辑**：朋友之间的私信默认轻松直接，措辞越往书面靠越显得生分。
+- **举一反三**：
+  - Sorry, I can't make it to your party.（抱歉，你的聚会我来不了。）
+  - I can't come tonight — rain check?（今晚来不了，改天补上？）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：判断一句话是否贴合说话对象
+- **为什么错**：只核对了语法是否成立，没把“朋友发消息”这个场合算进去。
+- **英语的表达逻辑**：
+  - 语法正确不等于场合合适。
+  - unable to attend 常见于回复邀请函、请假邮件，朋友之间这样说会把关系推远。
+- **正确表达**：Sorry, I can't make it to your party.（抱歉，你的聚会我来不了。）
+- **举一反三**：
+  - Can't stay long tonight, sorry.（今晚待不了多久，抱歉。）
+  - I can't make it on Friday, sorry.（周五我去不了，抱歉。）
+
+</details>
+
+---
+
+### 5. 翻译
+
+**题目**：商场服务台要张贴一句告示，译成英文：本券仅限本店使用，不能兑换现金。
+
+**我的答案**：The ticket only used for our shop and it cannot exchange for cash.
+
+**判定**：⚠️ 部分正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：告示里说明物品怎么被处理
+- **规则与机制**：券是动作的承受者，句子以券作主语时用被动，情态动词后写成 cannot be + 过去分词。
+- **英语的表达逻辑**：
+  - 把券放在句首，读者一眼看到规定管的是什么。
+  - 被动让规定不针对某个人，符合告示的中立口吻。
+- **举一反三**：
+  - This coupon cannot be combined with other offers.（本券不可与其他优惠同享。）
+  - Gift cards cannot be exchanged for cash.（礼品卡不能兑换现金。）
+
+</details>
+
+<details>
+<summary>错题讲解 1</summary>
+
+- **考点**：情态动词后的被动语态
+- **为什么错**：两处都把被动写成了主动：only used 缺 be，cannot exchange 让券变成了去兑换的主语。
+- **英语的表达逻辑**：
+  - cannot 后面接动词原形，被动就补上 be，写成 cannot be + 过去分词。
+  - can be used、must be returned 都是这个形状。
+- **正确表达**：This voucher can only be used in this store and cannot be exchanged for cash.（本券仅限本店使用，不能兑换现金。）
+- **举一反三**：
+  - This pass must be shown at the gate.（本通行证须在门口出示。）
+  - Discounts cannot be applied after checkout.（结账后不可再使用折扣。）
+
+</details>
+
+<details>
+<summary>错题讲解 2</summary>
+
+- **考点**：券的英文用词
+- **为什么错**：ticket 指车票、门票这类乘车或入场凭证，不是商场发的兑换券。
+- **英语的表达逻辑**：
+  - voucher 强调可兑换的价值，coupon 强调可剪下抵扣的优惠。
+  - 本句说的是本店使用、不能兑现金，用 voucher 更贴切。
+- **正确表达**：This voucher can only be used in this store.（本券仅限本店使用。）
+- **举一反三**：
+  - Present this voucher at the counter.（请到柜台出示此券。）
+  - The coupon expires at the end of the month.（这张优惠券月底过期。）
+
+</details>
+
+---
+
+### 6. 综合运用
+
+**题目**：同一件事，两种说法。深夜的音乐从楼上传来，请写出：
+
+- ① 你发给楼上邻居的微信消息（口语）。
+- ② 物业贴在电梯里的通知（正式书面）。
+
+两处内容都是“晚上十一点以后不能放音乐”。
+
+**我的答案**：
+
+- ① Please don't play music after eleven o'clock at night.
+- ② Please do not play music after eleven o'clock at night.
+
+**判定**：⚠️ 部分正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：同一禁令的口头版与告示版
+- **规则与机制**：
+  - 口语用缩写 can't 配人称主语。
+  - 告示用 cannot 加被动，把规定落在“音乐”这件事上。
+- **英语的表达逻辑**：
+  - 微信是两个人之间的请求，主语是 you。
+  - 电梯通知面向全体住户，主语换成 Music，责任对象清楚，也不针对某一个人。
+- **举一反三**：
+  - You can't smoke in here.（这儿不能抽烟。）
+  - Smoking is not permitted in this building.（本楼禁止吸烟。）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：两种语域各自的句式
+- **为什么错**：
+  - 两版都用 please 请求句，只把 don't 换成 do not。
+  - 告示版仍是“请某人不要做”，没换成规定口吻，也没用上 cannot。
+- **英语的表达逻辑**：语域差别不只在缩不缩写，还在句子由“请求某人”变成“陈述规定”，告示常用 cannot be done 或 is not permitted。
+- **正确表达**：Music cannot be played after 11 p.m.（晚上十一点以后不得播放音乐。）
+- **举一反三**：
+  - You can't play music after 11 p.m., could you keep it down?（口语版：晚上十一点以后不能放音乐，能小点声吗？）
+  - Vehicles cannot be parked in this area.（告示版：本区域禁止停车。）
+
+</details>
+
+
+---
 
 # 🗓 2026-12-16 07:49 · 复习
 

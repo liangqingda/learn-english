@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 369,
+  "revision": 371,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1488,6 +1488,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "vast"
+    },
+    "vocabulary:voucher-not-ticket-for-coupon": {
+      "id": "vocabulary:voucher-not-ticket-for-coupon",
+      "category": "vocabulary",
+      "key": "voucher-not-ticket-for-coupon",
+      "status": "learning",
+      "title": "商场发的券用 voucher / coupon，不用 ticket",
+      "explanation": "ticket 指车票、门票这类入场或乘车凭证；可兑换、可抵扣的券说 voucher（强调可兑换的价值）或 coupon（强调可剪下抵扣的优惠）。",
+      "source": "The ticket only used for our shop and it cannot exchange for cash.",
+      "example": "This voucher can only be used in this store.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-17T20:32:48+08:00",
+      "last_learned_at": "2026-12-17T20:32:48+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:weather-vs-day": {
       "id": "vocabulary:weather-vs-day",
