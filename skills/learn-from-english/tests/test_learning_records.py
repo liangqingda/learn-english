@@ -245,7 +245,7 @@ class LearningRecordsTest(unittest.TestCase):
 
     def test_recategorize_refuses_while_a_note_file_exists(self) -> None:
         self.service.upsert(payload("usage", "note-bound-record"))
-        note_path = self.store.repo_root / "learning-record-notes" / "usage" / "usage-note-bound-record.md"
+        note_path = self.store.repo_root / "notes" / "usage" / "usage-note-bound-record.md"
         note_path.parent.mkdir(parents=True, exist_ok=True)
         note_path.write_text("记录 ID usage:note-bound-record\n", encoding="utf-8")
 
@@ -259,7 +259,7 @@ class LearningRecordsTest(unittest.TestCase):
         self.service.upsert(payload("usage", "mastered-note-record"))
         note_path = (
             self.store.repo_root
-            / "learning-record-notes"
+            / "notes"
             / "archived"
             / "usage-mastered-note-record.md"
         )

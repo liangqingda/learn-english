@@ -6,7 +6,7 @@
 
 - `learn-from-english`：讲解单词、短语、句子、长文本和英文错误信息，并批量保存本轮知识点。
 - `practice-learning-records`：选择到期或低分记录生成练习，在一次协调写操作中保存评分、状态变化和实际错题。
-- `take-english-study-notes`：`learning-record-notes/` 的唯一 owner（规则、模板、校验器、写入实现），前两个 skill 要落笔记时都调它。
+- `take-english-study-notes`：`notes/` 的唯一 owner（规则、模板、校验器、写入实现），前两个 skill 要落笔记时都调它。
 - 三级状态：`learning`、`familiar`、`mastered`。
 - 间隔复习：根据得分、连续高分和遗忘次数计算 `next_review_at`。
 - 掌握判定：复习中同一知识点累计 3 次达到 10 分后才进入 `mastered`。
@@ -30,7 +30,7 @@ skills/practice-learning-records/    复习、练习与套题的调度规则
 skills/take-english-study-notes/     复习笔记的写入与校验
 learning-records/                    学习中的规范记录
 mastered-learning-records/           已掌握的规范记录
-learning-record-notes/               复习笔记（可读副本）
+notes/               复习笔记（可读副本）
 ```
 
 skill 与数据目录在仓库根平级；脚本用「向上找 `contract.json`」定位仓库根，所以 skill 目录换位置不会把数据读写到别处。
@@ -194,11 +194,11 @@ python3 skills/learn-from-english/scripts/learning_records.py recategorize \
 python3 skills/learn-from-english/scripts/learning_records.py delete-record \
   --id errors:obsolete-pattern
 python3 skills/learn-from-english/scripts/learning_records.py delete-note \
-  --note learning-record-notes/errors/errors-obsolete-pattern.md
+  --note notes/errors/errors-obsolete-pattern.md
 ```
 
-`delete-record` 只删记录（未掌握、已掌握都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`（改动的那份分类 JSON）；同名笔记还在时额外回 `note_file`，提醒它已经成了指向空记录的孤儿。`delete-note` 删一篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 把那条记录一并删掉：`--note` 取仓库相对路径 `learning-record-notes/<category>/<category>-<slug>.md`，目录不在笔记分类里、前缀与目录不一致、文件不存在都直接拒绝；md 本身删不掉（权限、占用）时报错退出，
-记录一条都不动。记录那一半只在「记录 ID 的分类等于笔记分类、且 key 与文件名对得上」时才删——ID 写错或过期时保留记录并返回 `record_error`，不顺着一个错 ID 删掉别的知识点；`paper` 分类的套题笔记只删笔记文件（试卷本身不在这里删）。两者都走记录库的同一套事务写入（锁、revision、未掌握 / 已掌握拆分、原子替换），返回值里的 `record.file` 指出这次改了哪份 JSON，供调用方提交；服务层照旧不执行 Git 提交。笔记分类只认 `learning-record-notes/categories.json`：清单缺失或为空时 `delete-note` 直接拒绝，不猜兜底分类。记录那一半失败时默认仍以 `note_deleted: true` 退出 0（md 已经删了，原因在 `record_error`），加 `--strict` 则让它以退出码 1 收场，供按退出码判断的调用方使用。两个 `--keep-*` 开关让一边留下，所以一共有三种删法：`--keep-record` 只删 md（记录原样留在库里，`record_kept: true` 表示确实保留了一条本来会被删掉的记录，没有记录 ID 的笔记为 `false`，那个知识点之后仍可继续复习、只是不再有笔记做它的可读副本）；`--keep-note` 只删记录（md 原样留着，记录 ID 不属于这篇笔记或库里已经没有这条记录都直接报错，不让一次「只删记录」白按）；两个一起写等于什么都不删，拒绝执行。
+`delete-record` 只删记录（未掌握、已掌握都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`（改动的那份分类 JSON）；同名笔记还在时额外回 `note_file`，提醒它已经成了指向空记录的孤儿。`delete-note` 删一篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 把那条记录一并删掉：`--note` 取仓库相对路径 `notes/<category>/<category>-<slug>.md`，目录不在笔记分类里、前缀与目录不一致、文件不存在都直接拒绝；md 本身删不掉（权限、占用）时报错退出，
+记录一条都不动。记录那一半只在「记录 ID 的分类等于笔记分类、且 key 与文件名对得上」时才删——ID 写错或过期时保留记录并返回 `record_error`，不顺着一个错 ID 删掉别的知识点；`paper` 分类的套题笔记只删笔记文件（试卷本身不在这里删）。两者都走记录库的同一套事务写入（锁、revision、未掌握 / 已掌握拆分、原子替换），返回值里的 `record.file` 指出这次改了哪份 JSON，供调用方提交；服务层照旧不执行 Git 提交。笔记分类只认 `notes/categories.json`：清单缺失或为空时 `delete-note` 直接拒绝，不猜兜底分类。记录那一半失败时默认仍以 `note_deleted: true` 退出 0（md 已经删了，原因在 `record_error`），加 `--strict` 则让它以退出码 1 收场，供按退出码判断的调用方使用。两个 `--keep-*` 开关让一边留下，所以一共有三种删法：`--keep-record` 只删 md（记录原样留在库里，`record_kept: true` 表示确实保留了一条本来会被删掉的记录，没有记录 ID 的笔记为 `false`，那个知识点之后仍可继续复习、只是不再有笔记做它的可读副本）；`--keep-note` 只删记录（md 原样留着，记录 ID 不属于这篇笔记或库里已经没有这条记录都直接报错，不让一次「只删记录」白按）；两个一起写等于什么都不删，拒绝执行。
 
 
 ### 已掌握记录自动删除
@@ -235,7 +235,7 @@ python3 skills/learn-from-english/scripts/learning_records.py release-claim \
 python3 skills/learn-from-english/scripts/learning_records.py mastered-list
 ```
 
-菜单 option 以 `kind` 决定分派，并为 CLI 操作提供结构化 `action`；调用方不得从 label 或 ID 猜行为。`menu --pinned-record <id>`（或单独的 `--focus-only`）生成只属于一个知识点的菜单：`pinned-review` 加 5 个跟进方向、场景对话与小故事，复习这一条时按 `next-review --id <id>` 抽题（记录自身的状态与分类决定选取，已掌握的那条也能定点复习）；`--focus-only` 用于记录已退出复习库的笔记，菜单里没有可 pin 的对象，只剩其余三项。`scenario-dialogue` 与 `focus-story` 都是只读展示项（`writes: false`）：前者输出多轮场景对话，后者输出围绕 `focus` 的单线叙事小故事，两者都不计分、不写 `errors`。有习题的练习项（`starter-practice`、`practice: true` 的 `follow-up-learning`、`error-cluster-review`、`error-cluster-review-unclustered`）同样按 0 至 10 计分并输出得分行与判定表格，但得分只写 `learning-record-notes/` 的笔记：不调用 `complete-review`，不改分数、状态、复习次数与下次复习，因此笔记里不写 `分类 · 状态变化` 这一行（状态没变就不写）。`follow-up-directions` 是只读的导航父项，把 5 个跟进方向作为 `children` 一次列全（不再按 focus 哈希抽 2 个），选中子项仍按 `follow-up-learning` 分派；每个方向带 `practice` 字段，`true` 出题组并计分，`false` 只讲解、不出题。`action.status` 固定映射为 `next-review --status <value>`，`action.random: true` 映射为 `--random`。综合复习项与跟进方向项都可以带 `children`，顶层编号为 `1`，子项编号为 `1-1`。菜单还会报告 `available_count`、`claimed_count`、`busy` 和 `disabled`，避免把暂时都被领取的记录显示成可立即抽取。
+菜单 option 以 `kind` 决定分派，并为 CLI 操作提供结构化 `action`；调用方不得从 label 或 ID 猜行为。`menu --pinned-record <id>`（或单独的 `--focus-only`）生成只属于一个知识点的菜单：`pinned-review` 加 5 个跟进方向、场景对话与小故事，复习这一条时按 `next-review --id <id>` 抽题（记录自身的状态与分类决定选取，已掌握的那条也能定点复习）；`--focus-only` 用于记录已退出复习库的笔记，菜单里没有可 pin 的对象，只剩其余三项。`scenario-dialogue` 与 `focus-story` 都是只读展示项（`writes: false`）：前者输出多轮场景对话，后者输出围绕 `focus` 的单线叙事小故事，两者都不计分、不写 `errors`。有习题的练习项（`starter-practice`、`practice: true` 的 `follow-up-learning`、`error-cluster-review`、`error-cluster-review-unclustered`）同样按 0 至 10 计分并输出得分行与判定表格，但得分只写 `notes/` 的笔记：不调用 `complete-review`，不改分数、状态、复习次数与下次复习，因此笔记里不写 `分类 · 状态变化` 这一行（状态没变就不写）。`follow-up-directions` 是只读的导航父项，把 5 个跟进方向作为 `children` 一次列全（不再按 focus 哈希抽 2 个），选中子项仍按 `follow-up-learning` 分派；每个方向带 `practice` 字段，`true` 出题组并计分，`false` 只讲解、不出题。`action.status` 固定映射为 `next-review --status <value>`，`action.random: true` 映射为 `--random`。综合复习项与跟进方向项都可以带 `children`，顶层编号为 `1`，子项编号为 `1-1`。菜单还会报告 `available_count`、`claimed_count`、`busy` 和 `disabled`，避免把暂时都被领取的记录显示成可立即抽取。
 
 选题先考虑是否到期，再考虑到期时间、掌握分、遗忘次数和稳定 ID。普通继续复习按低分与遗忘次数加权；已掌握复习使用随机抽查。完整套题入口使用 `mastered-list` 返回已掌握素材。
 
@@ -262,19 +262,19 @@ python3 skills/learn-from-english/scripts/learning_records.py paper-menu
 
 ### 复习笔记
 
-`learning-record-notes/` 下的 Markdown 笔记是可读副本，按分类分目录存放
-（`learning-record-notes/<category>/<category>-<slug>.md`，目录名与文件名前缀一致），也只能通过脚本写入。
+`notes/` 下的 Markdown 笔记是可读副本，按分类分目录存放
+（`notes/<category>/<category>-<slug>.md`，目录名与文件名前缀一致），也只能通过脚本写入。
 讲解写成文件级的 `## 讲解` 小节（紧跟 `## 基础信息`、在所有日期区块之前，一个知识点只有一份），同一知识点的复习继续追加到同一个文件：
 
 ```bash
 python3 skills/take-english-study-notes/scripts/note.py append \
-  --file learning-record-notes/errors/errors-back-west-spacing.md \
+  --file notes/errors/errors-back-west-spacing.md \
   --content-file - --check <<'EOF'
 # 2026-11-07 21:30 · 复习
 …本轮区块全文…
 EOF
 python3 skills/take-english-study-notes/scripts/note.py replace \
-  --file learning-record-notes/errors/errors-back-west-spacing.md \
+  --file notes/errors/errors-back-west-spacing.md \
   --heading "# 2026-11-07 21:30 · 复习" \
   --content-file - <<'EOF'
 # 2026-11-07 21:30 · 复习
@@ -284,7 +284,7 @@ EOF
 
 `write` 给整篇编辑的调用方（如外部编辑器的「保存」）：`--file <笔记>` + `--content-file -` 接全文，候选正文先原子落盘再交给校验器，**校验不过就立刻回滚成保存前的正文并返回 `check.issues`**（进程退出码 1，`written: false`），仓库里不会留下被拒的稿子；`note_status` 为 `unverified` 表示校验器不可用、正文照写。它不做块合并，也不替你重排轮次——需要改某一块仍用 `append` / `replace`。
 
-区块走标准输入，不落中间文件；确需文件时用 `mktemp` 生成唯一路径，**不要**用 `/tmp/note-block.md` 这类固定路径，否则并行会话会互相覆盖内容源。`append` 在 `learning-record-notes/.notes.lock` 上取排他锁，锁内完成“读现有文件 → 追加 `---` 分隔 → `os.replace` 原子替换”，因此多个会话同时写同一个笔记文件不会互相覆盖。判重按「标题 + 正文」：同标题同内容返回 `appended: false, duplicate: true`（不要重试）；同标题但内容不同不会丢内容，命令会把时间顺延到不冲突且保持升序的分钟并返回 `heading_adjusted: true` 与新的 `heading`。同一轮里隔天再练同一菜单项时，题组仍写进文件最新那个日期区块（不按今天的日期新建区块，区块标题保持本轮开始那天），日期标题不变；同一天存在多个区块、或同一区块里同一菜单项被选中第二次时，小节标题按该天的顺序自动编号（`## <选项原文> - 01`、` - 02`，单份不带后缀），一节一表、题号各从 1 起。每份带习题的菜单项小节（含 `## 本轮习题`）在自己的标题下先写三行表 `生成时间` / `本轮得分` / `题量与错题数`：`生成时间` 由写入脚本按实际落盘时刻自动盖章（可以晚于轮次标题时间，但不允许更早，后续重写原样保留），它是这一节真实发生时间的唯一来源。小节还会自动带上派生内容：标题行右侧挂一个隐藏锚点 `<a id="practice-<date>-<HHMM>-<8 hex>"></a>`（日期与时间取自该节的 `生成时间`；同一菜单项当天有多份小节时末尾再拼 ` - 01` / ` - 02` 序号；渲染时不可见，点击直接落在标题上），文件级同名小节的讲解内容之后放一行 `复习历史：` + 一块 `<!-- practice-index -->` … `<!-- /practice-index -->` 索引块，按时间倒序列出该菜单项全部习题小节的链接（新的在前）；`## 讲解` 的讲解内容之后另有一行 `复习历史：` + 一块 `<!-- round-index -->` … `<!-- /round-index -->` 复习目录，列出每个日期区块的 `## 本轮习题`（各自也在标题行右侧带 `round-` 锚点）。习题索引条目的时间取自该小节的 `生成时间`（`<日期> <HH:MM> · <复习|练习|套题>`），所以点开链接能看到这一节真正写在几点；`round-index` 里 `## 本轮习题` 的条目仍与日期区块标题同口径。同一天同一菜单项有多份时在末尾按时间先后补 ` - 01`、` - 02`。这些都在每次写入和 `check --all --fix` 时按真实小节重建，不要手写。`append-section` 用同一把锁把单个 `## <菜单项>` 小节插到既有区块最前（`## 本轮习题` 之后、既有小节之前，区块内小节按落盘时间倒序、新的在前），区块其余内容一字不动，因此给已有区块补一节不需要整块重写；`append-part` 是它的小粒度版本：只往某个既有小节的末尾补一段（故意给同一个小节多补几道 `### <n>. <题型>` 题时用；同一菜单项再选一次应当用 `append-section` 新建带序号的同标题小节，不再并节；故事 / 对话原文的第二次生成走 `append-explain-part`，写进文件级讲解区并按 `故事原文 2 · <标题>`、`场景对话原文 2 · <标题>` 编号（每段原文都必须带标题，缺标题会被写入命令拒绝），不新建小节；`replace` 只用于修正本轮自己写错的区块，一次只允许改一个小节（批量迁移逐节加 `--rewrite-section`，返回 `modified_sections`），并在锁内自动保留新内容没有带上的既有小节（返回 `preserved_sections`），只有 `--drop-section` 显式列出的小节才允许真的删除。
+区块走标准输入，不落中间文件；确需文件时用 `mktemp` 生成唯一路径，**不要**用 `/tmp/note-block.md` 这类固定路径，否则并行会话会互相覆盖内容源。`append` 在 `notes/.notes.lock` 上取排他锁，锁内完成“读现有文件 → 追加 `---` 分隔 → `os.replace` 原子替换”，因此多个会话同时写同一个笔记文件不会互相覆盖。判重按「标题 + 正文」：同标题同内容返回 `appended: false, duplicate: true`（不要重试）；同标题但内容不同不会丢内容，命令会把时间顺延到不冲突且保持升序的分钟并返回 `heading_adjusted: true` 与新的 `heading`。同一轮里隔天再练同一菜单项时，题组仍写进文件最新那个日期区块（不按今天的日期新建区块，区块标题保持本轮开始那天），日期标题不变；同一天存在多个区块、或同一区块里同一菜单项被选中第二次时，小节标题按该天的顺序自动编号（`## <选项原文> - 01`、` - 02`，单份不带后缀），一节一表、题号各从 1 起。每份带习题的菜单项小节（含 `## 本轮习题`）在自己的标题下先写三行表 `生成时间` / `本轮得分` / `题量与错题数`：`生成时间` 由写入脚本按实际落盘时刻自动盖章（可以晚于轮次标题时间，但不允许更早，后续重写原样保留），它是这一节真实发生时间的唯一来源。小节还会自动带上派生内容：标题行右侧挂一个隐藏锚点 `<a id="practice-<date>-<HHMM>-<8 hex>"></a>`（日期与时间取自该节的 `生成时间`；同一菜单项当天有多份小节时末尾再拼 ` - 01` / ` - 02` 序号；渲染时不可见，点击直接落在标题上），文件级同名小节的讲解内容之后放一行 `复习历史：` + 一块 `<!-- practice-index -->` … `<!-- /practice-index -->` 索引块，按时间倒序列出该菜单项全部习题小节的链接（新的在前）；`## 讲解` 的讲解内容之后另有一行 `复习历史：` + 一块 `<!-- round-index -->` … `<!-- /round-index -->` 复习目录，列出每个日期区块的 `## 本轮习题`（各自也在标题行右侧带 `round-` 锚点）。习题索引条目的时间取自该小节的 `生成时间`（`<日期> <HH:MM> · <复习|练习|套题>`），所以点开链接能看到这一节真正写在几点；`round-index` 里 `## 本轮习题` 的条目仍与日期区块标题同口径。同一天同一菜单项有多份时在末尾按时间先后补 ` - 01`、` - 02`。这些都在每次写入和 `check --all --fix` 时按真实小节重建，不要手写。`append-section` 用同一把锁把单个 `## <菜单项>` 小节插到既有区块最前（`## 本轮习题` 之后、既有小节之前，区块内小节按落盘时间倒序、新的在前），区块其余内容一字不动，因此给已有区块补一节不需要整块重写；`append-part` 是它的小粒度版本：只往某个既有小节的末尾补一段（故意给同一个小节多补几道 `### <n>. <题型>` 题时用；同一菜单项再选一次应当用 `append-section` 新建带序号的同标题小节，不再并节；故事 / 对话原文的第二次生成走 `append-explain-part`，写进文件级讲解区并按 `故事原文 2 · <标题>`、`场景对话原文 2 · <标题>` 编号（每段原文都必须带标题，缺标题会被写入命令拒绝），不新建小节；`replace` 只用于修正本轮自己写错的区块，一次只允许改一个小节（批量迁移逐节加 `--rewrite-section`，返回 `modified_sections`），并在锁内自动保留新内容没有带上的既有小节（返回 `preserved_sections`），只有 `--drop-section` 显式列出的小节才允许真的删除。
 
 `skills/take-english-study-notes/scripts/note.py` 是复习笔记的统一入口，写入与校验都在 `take-english-study-notes` 内完成（`note_store.py` 负责锁与原子替换，`check_note.py` 负责校验），不需要安装其他 skill 才能写。唯一跨 skill 依赖是只读的记录事实：追踪表比对通过 `learning_records.py record-tracking --id <id>` 取回期望值（按 `$LEARN_ENGLISH_CLI`、仓库内同级目录、安装位依次查找），取不到时返回 `tracking_skipped` 而不阻断写入。写入命令会自己完成三件事：撞上已有笔记时拒绝另建文件并给出应复用的路径；校验不过时自动执行可安全修复项再复检（`auto_fixed`）；把追踪表与规范记录逐字段比对，不一致时返回 `tracking_mismatch` 与 `tracking_expected`，其中记录直接拥有的 `累计复习次数` / `下次复习` 会按记录值自动回填（`basic_info_synced`），其余字段仍需调用方修正；已有笔记顶部停在旧值时用 `note.py sync --file <笔记>` 就地修复。本地体检用 `note.py check --all`。笔记里的双链 `[[<category>:<key>|<原文>]]`（`|` 后是这一处原话，表格里写成 `\|`）只允许指向**已经有笔记文件**的记录，断链、指向自己、写在日期区块里都算 issue；正文里残留的裸记录 ID 一律在 `advisories` 里以 `跨笔记引用` 列出——目标已有笔记的改写成双链，还没有笔记的删掉（目标没有笔记就不写引用）。目标笔记后来才建立时，用 `note.py relink --section "<小节>" --link "<原文>=<category:key>"` 把讲解区那一处提法本身换成双链（原话放进 `|` 后面当显示文字，前后不加「见」、不加括注，句子其余文字不动，也不整节重写）。讲解落盘后 `explain` 的返回里带 `mention_audit`，`note.py link-scan --file <笔记>` 也能单独列出别的笔记讲解区里还没加双链的同族提法（跳过同节已链、折叠原文块与已经链过本记录的行；一行里链的是别的记录不算链过，裸提照样报出），列出的每一条都要落判：符合判据的补链，不符合的说明不链的理由；反方向由 `explain`、`append-explain-section` 返回里的 `link_audit`（或 `note.py link-scan --file <笔记> --outbound`）报出——本篇讲解提到别的记录却留成纯文本时，那一侧没有别的检查会看到。`--check` 结果放进 `check` 字段，并用 `check_ok` / `note_status` 区分写入与合规：`valid` 通过，`invalid` 表示写入成功但校验未过（进程退出码 1），`unverified` 表示校验器不可用。笔记格式的唯一规则来源是 `skills/take-english-study-notes/references/note-format.md`（追加与改写细则在 `note-format-append.md`，校验与迁移在 `note-format-validation.md`），版式以 `templates/review-note.md` 为准。一轮有作答的复习用 `learning_records.py review-round` 一次完成评分、写笔记、校验与后续菜单，不必逐条调用。日期区块里第一个二级标题就是该轮题组标题：没有菜单项标题的题组用兜底标题 `## 本轮习题`，题目自带菜单项标题时直接用那个标题，本轮信息表就挂在它的标题之下、第一题之前（`生成时间` / 本轮得分 / 题量与错题数；`分类 · 状态变化` 只在这轮真的改了记录状态时才插进 `生成时间` 之后，没改就整行不写）；同一区块里另有带习题的菜单项小节时，那些小节各写一张三行表（`生成时间` / `本轮得分` / `题量与错题数`），永远不带 `分类 · 状态变化`。有习题的菜单项一律 0 至 10 计分，得分只写笔记；`分类 · 状态变化` 只在这轮真的改了记录状态时出现，练习轮次和状态没动的轮次整行不写。
 
@@ -313,7 +313,7 @@ python3 skills/learn-from-english/scripts/learning_records.py familiar-list --br
 python3 skills/learn-from-english/scripts/learning_records.py snapshot --record "<record-id>"
 python3 skills/learn-from-english/scripts/learning_records.py snapshot --notes
 python3 skills/take-english-study-notes/scripts/note.py sections \
-  --file "learning-record-notes/<category>/<category>-<slug>.md" --section "## <section title>"
+  --file "notes/<category>/<category>-<slug>.md" --section "## <section title>"
 ```
 
 `search` 默认检索全部状态，按相关度排序，并返回 `matched_fields`、`snippet` 和 `relevance`；调用方可以用重复的 `--status` 限制范围。`list` 的 `--status` 默认只列 `learning`，传 `--status all` 可一次查 learning / familiar / mastered；`familiar-list` / `mastered-list` 仍按各自状态只查一类。`stats` 在基础总数与事件之外返回 `snapshot_totals`、`daily`、`by_category`、`score_distribution`、`due_backlog`、`mastered_random_pool`、`lapse_count` 和 `mastery_count`；其中 `due_backlog` 只统计仍需调度的 learning/familiar 记录，已掌握记录作为随机抽查池单列。
@@ -345,10 +345,10 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 | --- | --- | --- |
 | `contractVersion` | `2` | 契约版本；其余字段任一变化都要 +1 |
 | `python` | `python3` | 调用下面三个脚本命令的解释器 |
-| `notesDir` | `learning-record-notes` | 笔记目录（相对仓库根） |
+| `notesDir` | `notes` | 笔记目录（相对仓库根） |
 | `recordsDir` | `learning-records` | 学习中的记录目录（仅读） |
 | `masteredRecordsDir` | `mastered-learning-records` | 已掌握的记录目录（仅读） |
-| `categoriesFile` | `learning-record-notes/categories.json` | 分类清单唯一来源 |
+| `categoriesFile` | `notes/categories.json` | 分类清单唯一来源 |
 | `commands.writeNote` | `skills/take-english-study-notes/scripts/note.py write` | 整篇写入。传入 `--expected-sha256` 时在锁内核对原文件哈希，文件变化或消失则返回 `ECONFLICT` 并以 3 退出 |
 | `commands.deleteNote` | `skills/learn-from-english/scripts/learning_records.py delete-note` | 删笔记连同它的记录 |
 | `commands.deleteRecord` | `skills/learn-from-english/scripts/learning_records.py delete-record` | 只删记录，笔记文件不动 |
@@ -377,7 +377,7 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 │   └── vocabulary.json
 ├── exam-papers/
 │   └── <paper_id>.json
-├── learning-record-notes/
+├── notes/
 │   ├── categories.json
 │   ├── README.md
 │   └── <category>/

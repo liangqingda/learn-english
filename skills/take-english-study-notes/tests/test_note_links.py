@@ -13,7 +13,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 import check_note  # noqa: E402
 
-NOTES_DIR = "learning-record-notes"
+NOTES_DIR = "notes"
 OWN_ID = "errors:a-little-bit-of-noun-missing-of"
 OWN_NOTE = "errors-a-little-bit-of-noun-missing-of.md"
 TARGET_ID = "errors:a-little-bit-earlier-comparative"

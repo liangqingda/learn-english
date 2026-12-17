@@ -30,7 +30,7 @@ from pathlib import Path
 from typing import Any
 
 
-NOTES_DIR_NAME = "learning-record-notes"
+NOTES_DIR_NAME = "notes"
 CACHE_DIR_NAME = ".cache"
 CACHE_FILE_NAME = "snapshot.json"
 SNAPSHOT_SCHEMA = 1

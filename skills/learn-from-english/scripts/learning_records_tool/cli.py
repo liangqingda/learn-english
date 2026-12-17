@@ -456,7 +456,7 @@ def build_parser() -> argparse.ArgumentParser:
     delete_note.add_argument(
         "--note",
         required=True,
-        help="repo-relative note path, e.g. learning-record-notes/errors/errors-foo.md",
+        help="repo-relative note path, e.g. notes/errors/errors-foo.md",
     )
     delete_note.add_argument(
         "--strict",

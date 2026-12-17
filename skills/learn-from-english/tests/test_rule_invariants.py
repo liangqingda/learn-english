@@ -407,7 +407,7 @@ class MenuItemNoteTest(unittest.TestCase):
 
     def test_mixed_filename_prefix_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            notes = Path(directory) / "learning-record-notes"
+            notes = Path(directory) / "notes"
             notes.mkdir()
             # 散落在笔记目录根下：先被「必须放进分类目录」拦下
             path = notes / "misc-a-price-to-pay.md"
@@ -624,11 +624,11 @@ class RepoContractTest(unittest.TestCase):
         self.assertEqual(contract["contractVersion"], 4)
         self.assertEqual(contract["python"], "python3")
         self.assertEqual(contract["skillsDir"], "skills")
-        self.assertEqual(contract["notesDir"], "learning-record-notes")
+        self.assertEqual(contract["notesDir"], "notes")
         self.assertEqual(contract["recordsDir"], "learning-records")
         self.assertEqual(contract["masteredRecordsDir"], "mastered-learning-records")
         self.assertEqual(
-            contract["categoriesFile"], "learning-record-notes/categories.json"
+            contract["categoriesFile"], "notes/categories.json"
         )
         # 契约声明「能读到」的路径必须真的能读到，否则外部工具按它取数只会空手而归
         for relative in (

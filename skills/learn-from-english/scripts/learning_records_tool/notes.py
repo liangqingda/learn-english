@@ -21,7 +21,7 @@ from .models import CATEGORIES, RecordError
 from .service import RecordService
 
 
-NOTES_DIR = "learning-record-notes"
+NOTES_DIR = "notes"
 # 归档目录：里面的笔记保留原分类前缀（`archived/errors-x.md`），删除时按前缀认分类。
 MASTERED_DIR_NAME = "archived"
 NOTE_SUFFIX = ".md"
@@ -60,7 +60,7 @@ class NoteDeletionService:
         self.records = records
 
     def categories(self) -> tuple[str, ...]:
-        """笔记允许的分类，只认 ``learning-record-notes/categories.json``。
+        """笔记允许的分类，只认 ``notes/categories.json``。
 
         删除是破坏性操作，清单读不到就**拒绝**而不是猜一套兜底值：清单缺失时
         任何猜出来的分类都可能放行一篇本不该动的笔记。
@@ -85,7 +85,7 @@ class NoteDeletionService:
         return keys
 
     def resolve(self, note: str) -> Path:
-        """把入参收敛成 ``learning-record-notes/<category>/<category>-<slug>.md``。"""
+        """把入参收敛成 ``notes/<category>/<category>-<slug>.md``。"""
         raw = Path(note)
         path = raw if raw.is_absolute() else self.repo_root / raw
         path = path.resolve()

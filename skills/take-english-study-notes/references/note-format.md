@@ -1,6 +1,6 @@
 # 复习笔记格式与写入规则
 
-本文件是 `learning-record-notes/` 笔记的**唯一规则来源**；`SKILL.md`、`README.md`、`learning-record-notes/README.md`
+本文件是 `notes/` 笔记的**唯一规则来源**；`SKILL.md`、`README.md`、`notes/README.md`
 只做指引，不再复述细则。版式本身以 `skills/take-english-study-notes/templates/review-note.md` 为准，校验规则由
 `skills/take-english-study-notes/scripts/check_note.py` 强制执行。三处冲突时按「模板 → 校验器 → 本文件」的顺序取用。
 
@@ -50,21 +50,21 @@
   `follow-up-learning` 练习、`error-clusters` 专题练习、互动角色扮演里用户实际作答的题组同样计分，
   但得分只写进笔记（`本轮得分` 填 `x / 10`、`分类 · 状态变化` 整行不写），不调用 `complete-review`。
   纯展示项（场景对话脚本、小故事、讲解）不产生题组，也就没有本轮得分。
-- 笔记按分类分目录存放：`learning-record-notes/<category>/<category>-<slug>.md`，目录名必须等于文件名前缀
+- 笔记按分类分目录存放：`notes/<category>/<category>-<slug>.md`，目录名必须等于文件名前缀
   （`errors/errors-out-west.md`、`paper/paper-cet6-xxx.md`）。目录与文件名前缀不一致、或直接放在
-  `learning-record-notes/` 根下都会被校验器拒绝；`categories.json` 与 `README.md` 留在根目录。
+  `notes/` 根下都会被校验器拒绝；`categories.json` 与 `README.md` 留在根目录。
   归档目录 `archived/` 是唯一例外：它不是分类，里面的笔记保留原分类前缀（`archived/errors-out-west.md`），
   只由 `note.py master` / `note.py restore` 进出，手工 `mv` 不算数。
-- 文件名不带日期：`learning-record-notes/<category>/<category>-<slug>.md`。`category` 只能取 `learning-record-notes/categories.json`
+- 文件名不带日期：`notes/<category>/<category>-<slug>.md`。`category` 只能取 `notes/categories.json`
   里声明的键（现有 `vocabulary`、`phrases`、`grammar`、`usage`、`errors`；套题用 `paper`）；一轮练习即使实质考查 ≥2 个分类，
   也只写「锚点记录」所在的分类——锚点取本轮错得最多、
   或主要考查的那一条记录，它的记录 ID 就决定文件名；禁止 `mixed`、`misc`、`practice` 等自造前缀。
-  写入命令仍接受旧式平铺路径（`learning-record-notes/<category>-<slug>.md`）：`NoteStore.resolve`
+  写入命令仍接受旧式平铺路径（`notes/<category>-<slug>.md`）：`NoteStore.resolve`
   会按文件名前缀算出分类目录，并在第一次写入时把旧文件移进去。
-- **分类清单只有一份**：键、中文标题、展示顺序与 `hidden` 都由 `learning-record-notes/categories.json` 定义。
+- **分类清单只有一份**：键、中文标题、展示顺序与 `hidden` 都由 `notes/categories.json` 定义。
   改标题、调列顺序、把某类从看板藏起来只改这个文件，不要再抄一份到笔记正文、复习菜单或其他项目
   （`my-dashboard` 的英语页直接读它来排看板列）。**新增一个全新分类**除了改该文件，还要新建同名目录
-  （`learning-record-notes/<new-key>/`）、同步本节的
+  （`notes/<new-key>/`）、同步本节的
   分类列表、`check_note.py` 的分类集合和下面的「各分类必写栏」——校验器靠那里拦自造前缀。
   别处读到的不在清单里的前缀，说明这里是唯一漏改的地方。
 - `slug` 取记录 `id` 或 `paper_id` 的语义部分，只保留小写字母、数字、连字符。记录 `key` 与 `slug`

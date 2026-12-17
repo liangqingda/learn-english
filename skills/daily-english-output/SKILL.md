@@ -22,11 +22,11 @@ Check this trigger before the general English-input rule in the repository's `AG
 
 ## Session notes and learning records
 
-Save each completed output-practice session as one Markdown process note in the dedicated `daily-english-output/` directory at the repository root. Use a date-and-time filename in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form so multiple sessions on the same day remain distinct. Create the note after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, the user's first attempt, concise feedback and corrections, the revised version offered, the user's second attempt when provided, and a brief outcome. If the user stops before submitting an attempt, do not create a note for that incomplete session.
+Save each completed output-practice session as one Markdown process note in `notes/daily-english-output/`. Use a date-and-time filename in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form so multiple sessions on the same day remain distinct. Create the note after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, the user's first attempt, concise feedback and corrections, the revised version offered, the user's second attempt when provided, and a brief outcome. If the user stops before submitting an attempt, do not create a note for that incomplete session.
 
 Keep process notes separate from reusable knowledge records. Do not turn the whole draft into a knowledge record. When an attempt reveals a reusable learning point or a genuine error in this explicit practice, follow `AGENTS.md` and `learn-from-english` rules to search and upsert only the substantive knowledge point in its owning category. A single mistake can require multiple categorized records. Do not duplicate those records in the process-note directory, and do not record ordinary conversation errors as study errors. The process note may mention the correction and link to the resulting knowledge-point record when available.
 
-Create the dedicated directory when needed and keep these session notes out of `learning-record-notes/`, whose category and validation rules are for knowledge-point review notes.
+Keep process notes in `notes/daily-english-output/`, separate from the category folders used for knowledge-point review notes.
 
 ## Style
 

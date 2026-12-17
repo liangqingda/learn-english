@@ -38,7 +38,7 @@ REPO_ROOT = _repo_root()
 SCRIPT = SCRIPT_DIR / "learning_records.py"
 NOTE_CLI = REPO_ROOT / "skills" / "take-english-study-notes" / "scripts" / "note.py"
 
-NOTE_FILE = "learning-record-notes/errors/errors-out-west.md"
+NOTE_FILE = "notes/errors/errors-out-west.md"
 
 EXPLAIN = """## 基础信息
 

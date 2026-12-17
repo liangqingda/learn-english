@@ -1,4 +1,6 @@
-# learning-record-notes
+# notes
+
+`daily-english-output/` 保存已完成的日常英语输出练习过程记录。它们是过程档案，不属于知识点笔记分类，不使用 `note.py` 格式校验；可复用错误仍分别进入下方分类笔记。
 
 每次英语讲解、每一轮有实际作答的复习、聚焦练习或完整套题，豆包都会在此目录写 Markdown 笔记，用于事后复盘；同一个知识点的讲解与之后的复习都写在同一个文件里。
 
@@ -41,7 +43,7 @@
 
 ```bash
 python3 skills/take-english-study-notes/scripts/note.py append \
-  --file learning-record-notes/<category>/<category>-<slug>.md \
+  --file notes/<category>/<category>-<slug>.md \
   --content-file - --check <<'EOF'
 # 🗓 <YYYY-MM-DD HH:MM> · 复习
 …本轮区块全文…

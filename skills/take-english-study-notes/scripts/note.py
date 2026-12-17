@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""笔记（`learning-record-notes/<category>/<category>-<slug>.md`）的统一入口：规则、模板、校验、写入都在本 skill 内。
+"""笔记（`notes/<category>/<category>-<slug>.md`）的统一入口：规则、模板、校验、写入都在本 skill 内。
 
 用法：
     python3 skills/take-english-study-notes/scripts/note.py explain --file <note.md> --content-file - [--update] [--check]
@@ -18,13 +18,13 @@
     python3 skills/take-english-study-notes/scripts/note.py master --file <note.md>
     python3 skills/take-english-study-notes/scripts/note.py restore --file <note.md>
     python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
-    python3 skills/take-english-study-notes/scripts/note.py check learning-record-notes/<category>/<category>-<slug>.md
+    python3 skills/take-english-study-notes/scripts/note.py check notes/<category>/<category>-<slug>.md
 
-`master` / `restore` 只在 `learning-record-notes/archived/` 与分类目录之间挪文件：文件名保留原分类前缀，
-正文、记录 ID 与复习索引都不动；分类目录见 `learning-record-notes/README.md`。
+`master` / `restore` 只在 `notes/archived/` 与分类目录之间挪文件：文件名保留原分类前缀，
+正文、记录 ID 与复习索引都不动；分类目录见 `notes/README.md`。
 
 `write` 是整篇写入（编辑器场景）：候选正文先落盘再校验，校验不过立刻回滚到保存前的版本，
-仓库里不会留下被拒的稿子。写入全程在 `learning-record-notes/.notes.lock` 排他锁内完成，
+仓库里不会留下被拒的稿子。写入全程在 `notes/.notes.lock` 排他锁内完成，
 调用方不自己改写文件。
 追踪字段（记录 ID、目标知识点、累计复习次数、下次复习、分类 · 状态变化、本轮得分）在写入后自动与
 规范记录比对；记录事实由 learn-from-english 的 `learning_records.py record-tracking` 提供，
@@ -442,7 +442,7 @@ def build_parser() -> argparse.ArgumentParser:
     explain = subparsers.add_parser(
         "explain", help="create a note with the file-level '## 讲解' section (one per knowledge point)"
     )
-    explain.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    explain.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     explain.add_argument("--content-file", required=True, help="raw Markdown (基础信息 + 讲解) path or - for stdin")
     explain.add_argument(
         "--update",
@@ -453,7 +453,7 @@ def build_parser() -> argparse.ArgumentParser:
     explain.set_defaults(handler=handle_explain)
 
     append = subparsers.add_parser("append", help="append one round block under an exclusive lock")
-    append.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    append.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     append.add_argument("--content-file", required=True, help="raw Markdown block path or - for stdin")
     append.add_argument("--check", action="store_true", help="run the validator and tracking compare afterwards")
     append.set_defaults(handler=handle_append)
@@ -461,7 +461,7 @@ def build_parser() -> argparse.ArgumentParser:
     append_section = subparsers.add_parser(
         "append-section", help="append one '## section' inside an existing round block"
     )
-    append_section.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    append_section.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     append_section.add_argument("--heading", required=True, help="exact level-1 heading line of the target round")
     append_section.add_argument("--content-file", required=True, help="raw '## ...' Markdown section path or - for stdin")
     append_section.add_argument("--check", action="store_true", help="run the validator afterwards")
@@ -471,7 +471,7 @@ def build_parser() -> argparse.ArgumentParser:
         "append-part",
         help="append a body fragment to the end of an existing '## section' (repeat story / dialogue)",
     )
-    append_part.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    append_part.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     append_part.add_argument("--heading", required=True, help="exact level-1 heading line of the target round")
     append_part.add_argument("--section", required=True, help="exact '## ...' section title to append into")
     append_part.add_argument("--content-file", required=True, help="raw Markdown fragment path or - for stdin")
@@ -482,7 +482,7 @@ def build_parser() -> argparse.ArgumentParser:
         "append-explain-section",
         help="append one '## section' to the file-level explanation area (after '## 讲解')",
     )
-    append_explain_section.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    append_explain_section.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     append_explain_section.add_argument("--content-file", required=True, help="raw '## ...' Markdown section path or - for stdin")
     append_explain_section.add_argument(
         "--rewrite",
@@ -496,7 +496,7 @@ def build_parser() -> argparse.ArgumentParser:
         "append-explain-part",
         help="append a body fragment to a file-level '## section' (repeat story / dialogue)",
     )
-    append_explain_part.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    append_explain_part.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     append_explain_part.add_argument("--section", required=True, help="exact '## ...' title in the explanation area")
     append_explain_part.add_argument("--content-file", required=True, help="raw Markdown fragment path or - for stdin")
     append_explain_part.add_argument("--check", action="store_true", help="run the validator afterwards")
@@ -506,7 +506,7 @@ def build_parser() -> argparse.ArgumentParser:
         "relink",
         help="turn one mention inside an explanation section into a `[[<category>:<key>|<原文>]]` link (the mention itself becomes the displayed text)",
     )
-    relink.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    relink.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     relink.add_argument("--section", required=True, help="exact '## ...' title in the explanation area")
     relink.add_argument(
         "--link",
@@ -531,7 +531,7 @@ def build_parser() -> argparse.ArgumentParser:
         "link-scan",
         help="list bare same-family mentions of this note in other notes' explanation areas (read-only)",
     )
-    link_scan.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    link_scan.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     link_scan.add_argument(
         "--outbound",
         action="store_true",
@@ -540,7 +540,7 @@ def build_parser() -> argparse.ArgumentParser:
     link_scan.set_defaults(handler=handle_link_scan)
 
     replace = subparsers.add_parser("replace", help="replace one existing round block in place")
-    replace.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    replace.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     replace.add_argument("--heading", required=True, help="exact level-1 heading line of the round to replace")
     replace.add_argument("--content-file", required=True, help="raw Markdown block path or - for stdin")
     replace.add_argument(
@@ -561,7 +561,7 @@ def build_parser() -> argparse.ArgumentParser:
     write = subparsers.add_parser(
         "write", help="replace a whole note file, keeping it only if the validator accepts it"
     )
-    write.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    write.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     write.add_argument("--content-file", required=True, help="full Markdown note path or - for stdin")
     write.add_argument("--expected-sha256", help="require matching original file digest under lock")
     write.set_defaults(handler=handle_write)
@@ -569,14 +569,14 @@ def build_parser() -> argparse.ArgumentParser:
     sync = subparsers.add_parser(
         "sync", help="rewrite the file-level 累计复习次数 / 下次复习 rows from the record store"
     )
-    sync.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    sync.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     sync.add_argument("--check", action="store_true", help="run the validator and tracking compare afterwards")
     sync.set_defaults(handler=handle_sync)
 
     sections = subparsers.add_parser(
         "sections", help="index one note's round blocks and '##' sections (read-only)"
     )
-    sections.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    sections.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     sections.add_argument("--heading", help="only this exact level-1 heading line")
     sections.add_argument("--section", help="report has_section for this '## ...' title")
     sections.set_defaults(handler=handle_sections)
@@ -586,15 +586,15 @@ def build_parser() -> argparse.ArgumentParser:
     listing.set_defaults(handler=handle_list)
 
     master = subparsers.add_parser(
-        "master", help="move one note into the archive (learning-record-notes/archived/)"
+        "master", help="move one note into the archive (notes/archived/)"
     )
-    master.add_argument("--file", required=True, help="learning-record-notes/<category>/<category>-<slug>.md")
+    master.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")
     master.set_defaults(handler=handle_master)
 
     restore = subparsers.add_parser(
         "restore", help="move one archived note back to its category directory"
     )
-    restore.add_argument("--file", required=True, help="learning-record-notes/archived/<category>-<slug>.md")
+    restore.add_argument("--file", required=True, help="notes/archived/<category>-<slug>.md")
     restore.set_defaults(handler=handle_restore)
 
     return parser

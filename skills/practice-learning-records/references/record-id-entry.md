@@ -8,14 +8,14 @@
 这条 ID 本身就是复习触发：它带英文、又像一条查询参数，但不要按英文讲解或命令查询去回答，也不走 `AGENTS.md` 的工程语境豁免。
 
 先确认它确实是知识点记录 ID：分类必须是知识点记录的五个分类之一（`vocabulary`、`phrases`、`grammar`、`usage`、`errors`），
-`key` 只含小写 ASCII 字母、数字与连字符。`paper` 是 `learning-record-notes/categories.json` 里的套题笔记分类（`hidden: true`），
+`key` 只含小写 ASCII 字母、数字与连字符。`paper` 是 `notes/categories.json` 里的套题笔记分类（`hidden: true`），
 `paper:<...>` 形态不是知识点记录，不按这条规则处理。不符合这个形态、或同一句话里还有别的文字时，这条规则不成立，按普通规则处理那条消息。
 
 1. 取记录事实：先跑
    `python3 skills/learn-from-english/scripts/learning_records.py list --category <category> --status all --brief` 按 `id` 精确筛出
    `title`、`explanation`、`source`、`example`、`status`（口径见 `SKILL.md`「数据边界」）。`mastered` 的 source/example
    是补齐值，出题只用 `title` 与 `explanation` 并另造新语境。这些查询都不增加学习或复习次数。
-2. 定位笔记文件：路径固定为 `learning-record-notes/<category>/<category>-<key>.md`（现有笔记的文件名后缀一律等于记录 `key`），
+2. 定位笔记文件：路径固定为 `notes/<category>/<category>-<key>.md`（现有笔记的文件名后缀一律等于记录 `key`），
    再用 `python3 skills/learn-from-english/scripts/learning_records.py snapshot --record <id>` 的 `record_file` 复核；
    `record_file: null` 可能只是缓存落后，也可能表示这轮才第一次建笔记，落盘前用文件是否真的存在来分辨，不要凭它断言笔记不存在。
 3. 笔记还没有建过时，本轮由 `review-round` 的 `note` 段带 `explain.content` 建文件（`## 基础信息` 的 `记录 ID` 写用户给的这条 ID），

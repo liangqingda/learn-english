@@ -1,13 +1,13 @@
 """Lock-protected append and replace for human-readable review notes.
 
-Notes under ``learning-record-notes/`` are a readable copy, not a canonical
+Notes under ``notes/`` are a readable copy, not a canonical
 data source, so they are never validated by the record store. They are still
 written by several conversations at once, which makes a plain
 read-modify-write cycle destructive: two sessions that both read the same
 file and then write it back silently drop one round.
 
 This module owns every note mutation and makes the whole cycle exclusive:
-a single advisory ``flock`` on ``learning-record-notes/.notes.lock`` covers
+a single advisory ``flock`` on ``notes/.notes.lock`` covers
 read, compose, and the atomic ``os.replace`` that publishes the new file.
 Callers never rewrite the file themselves.
 """
@@ -38,13 +38,13 @@ class NoteError(Exception):
     """Any refusal or failure raised by the note writer."""
 
 
-NOTES_DIR_NAME = "learning-record-notes"
+NOTES_DIR_NAME = "notes"
 # 归档目录：笔记挪进来后保留原分类前缀（`archived/errors-xxx.md`），
 # 记录 ID、复习索引与按路径引用都不变；它不是分类，不进 `categories.json`。
 MASTERED_DIR_NAME = "archived"
 LOCK_FILE_NAME = ".notes.lock"
-# 笔记按分类分目录存放（`learning-record-notes/errors/errors-xxx.md`），目录名就是文件名前缀；
-# 分类键本身由 `learning-record-notes/categories.json` 定义、由 `check_note.py` 校验，
+# 笔记按分类分目录存放（`notes/errors/errors-xxx.md`），目录名就是文件名前缀；
+# 分类键本身由 `notes/categories.json` 定义、由 `check_note.py` 校验，
 # 写入器只强制「目录名 == 文件名前缀」，不再抄一份分类表。
 # slug 只允许小写 ASCII 字母、数字与连字符；中文主题要意译成英文短语（与 check_note 一致）。
 SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
@@ -1311,7 +1311,7 @@ class NoteStore:
         """Resolve a note path to ``<notes>/<category>/<category>-<slug>.md``.
 
         Accepts the canonical relative form, an absolute path, a bare file
-        name, and the pre-directory form ``learning-record-notes/<name>.md``:
+        name, and the pre-directory form ``notes/<name>.md``:
         the category directory is always derived from the file name prefix, so
         an old flat path keeps working and the file is moved into its category
         directory the first time it is touched.
@@ -2831,7 +2831,7 @@ class NoteStore:
         return self._validator_report(self.resolve(path), fix=fix)
 
     def set_mastered(self, path: str, mastered: bool = True) -> dict[str, Any]:
-        """把一篇笔记挪进 / 挪出归档目录 `learning-record-notes/archived/`。
+        """把一篇笔记挪进 / 挪出归档目录 `notes/archived/`。
 
         只挪文件、不改正文：文件名保留原分类前缀（`archived/errors-xxx.md`），
         记录 ID、复习索引与按路径引用都不变。目标位置已有同名文件时拒绝，

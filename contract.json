@@ -2,10 +2,10 @@
   "contractVersion": 4,
   "python": "python3",
   "skillsDir": "skills",
-  "notesDir": "learning-record-notes",
+  "notesDir": "notes",
   "recordsDir": "learning-records",
   "masteredRecordsDir": "mastered-learning-records",
-  "categoriesFile": "learning-record-notes/categories.json",
+  "categoriesFile": "notes/categories.json",
   "commands": {
     "writeNote": {
       "script": "skills/take-english-study-notes/scripts/note.py",

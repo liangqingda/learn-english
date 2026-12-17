@@ -14,13 +14,13 @@
 2. 追加：
    ```bash
    python3 skills/take-english-study-notes/scripts/note.py append \
-     --file learning-record-notes/<category>/<category>-<slug>.md \
+     --file notes/<category>/<category>-<slug>.md \
      --content-file - --check <<'EOF'
    # 🗓 <YYYY-MM-DD HH:MM> · 复习
    …本轮区块全文…
    EOF
    ```
-3. 命令在 `learning-record-notes/.notes.lock` 上取排他锁，锁内完成「读现有文件 → 把本轮区块插到 `## 讲解` 之后、所有旧区块之前并补 `---` 分隔 → 原子替换」。
+3. 命令在 `notes/.notes.lock` 上取排他锁，锁内完成「读现有文件 → 把本轮区块插到 `## 讲解` 之后、所有旧区块之前并补 `---` 分隔 → 原子替换」。
 4. 返回值语义：
    - `appended: true, heading_adjusted: false`：正常写入。
    - `appended: true, heading_adjusted: true`：这一分钟已被另一轮占用，或直接写入会打乱最新在前的顺序，
@@ -33,7 +33,7 @@
      并按固定档位落位（讲解型小节 → 场景对话 → 小故事；同一档内排在已有一节的后面）。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-explain-section \
-       --file learning-record-notes/<category>/<category>-<slug>.md \
+       --file notes/<category>/<category>-<slug>.md \
        --content-file - --check <<'EOF'
      ## <菜单项原文>
      **讲解要点**：
@@ -54,7 +54,7 @@
        命令会自动把第一段的 summary 改成 `<base> 1 · <标题>`，其余按顺序编号，标题逐段保留；缺标题的折叠块会被写入命令直接拒绝。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-explain-part \
-       --file learning-record-notes/<category>/<category>-<slug>.md \
+       --file notes/<category>/<category>-<slug>.md \
        --section "## <文件级小节标题>" --content-file - --check <<'EOF'
      <details>
      <summary>场景对话原文 2 · 九点那间会议室</summary>
@@ -69,7 +69,7 @@
      当轮没有讲解内容时，骨架小节只留标题，正文由索引重建挂上「复习历史」`practice-index`，不需要手工再写一节。
      ```bash
      python3 skills/take-english-study-notes/scripts/note.py append-section \
-       --file learning-record-notes/<category>/<category>-<slug>.md \
+       --file notes/<category>/<category>-<slug>.md \
        --heading "# <目标区块标题>" \
        --content-file - --check <<'EOF'
      ## <菜单项原文>
@@ -85,7 +85,7 @@
    写入命令会自动把 `笔记更新时间` 刷成本次写入的分钟（追加、区块替换、追加小节都算），不要手工改这一行：
    ```bash
    python3 skills/take-english-study-notes/scripts/note.py replace \
-     --file learning-record-notes/<category>/<category>-<slug>.md \
+     --file notes/<category>/<category>-<slug>.md \
      --heading "# <本轮标题>" \
      --content-file - --check <<'EOF'
    # <本轮标题>
@@ -102,7 +102,7 @@
 
 7. 讲解笔记用讲解命令创建（只有 `基础信息 + ## 讲解`，没有日期区块；后续复习再 `append` 追加）：
    ```bash
-   python3 skills/take-english-study-notes/scripts/note.py explain      --file learning-record-notes/<category>/<category>-<slug>.md      --content-file - --check <<'EOF'
+   python3 skills/take-english-study-notes/scripts/note.py explain      --file notes/<category>/<category>-<slug>.md      --content-file - --check <<'EOF'
    ## 📋 基础信息
    …追踪表…
    ## 📘 讲解
@@ -131,7 +131,7 @@
    文件里已有 `## 讲解` 时，本轮区块插在整个文件级讲解区（`## 讲解` 与只讲解的菜单小节）之后；若文件已有日期区块，本轮与旧区块之间写一行 `---`。
 9. 只修顶部 `累计复习次数` / `下次复习` 两行（记录级字段）用同步命令，不要用 `replace` 去改整个区块：
    ```bash
-   python3 skills/take-english-study-notes/scripts/note.py sync --file learning-record-notes/<category>/<category>-<slug>.md [--check]
+   python3 skills/take-english-study-notes/scripts/note.py sync --file notes/<category>/<category>-<slug>.md [--check]
    ```
    - 值来自 `record-tracking`，只改「基础信息」表里的这两行，日期区块里的同名行一个字都不动，返回 `synced`。
    - `append` / `replace` 写完后也会自动回填这两行（`basic_info_synced`），所以日常复习不需要额外跑这一条；

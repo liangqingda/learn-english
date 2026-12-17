@@ -4,15 +4,15 @@
 ## 从笔记相对路径打开知识点的菜单
 
 用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径，形如
-`learning-record-notes/errors/errors-before-begin-gerund-or-clause.md`（也接受带仓库根前缀的写法、迁移前的平铺写法
-`learning-record-notes/errors-before-begin-gerund-or-clause.md`（按文件名前缀解析到同一个笔记文件），以及归档路径
-`learning-record-notes/archived/errors-before-begin-gerund-or-clause.md`）时，只做两件事：定位它对应的知识点，然后展示脚本生成的后续菜单。
+`notes/errors/errors-before-begin-gerund-or-clause.md`（也接受带仓库根前缀的写法、迁移前的平铺写法
+`notes/errors-before-begin-gerund-or-clause.md`（按文件名前缀解析到同一个笔记文件），以及归档路径
+`notes/archived/errors-before-begin-gerund-or-clause.md`）时，只做两件事：定位它对应的知识点，然后展示脚本生成的后续菜单。
 
 这一轮**不出题、不判分、不领取 claim、不写笔记**，也不要把这条路径当成文件操作或查询去回答。它仍是复习触发，不走
 `AGENTS.md` 的工程语境豁免；要做到「直接看到菜单」，而不是先看到一组题再等作答。
 
 1. 先跑 `python3 skills/take-english-study-notes/scripts/note.py sections --file <path>` 取 `record_id`。
-   文件不存在、不在 `learning-record-notes/` 下、是 `README.md`、或返回不出 `record_id` 时，如实说明定位不到知识点，
+   文件不存在、不在 `notes/` 下、是 `README.md`、或返回不出 `record_id` 时，如实说明定位不到知识点，
    并给出可用路径提示（`python3 skills/take-english-study-notes/scripts/note.py list` 的输出），不要猜记录、不要凭空造知识点。
 2. 用返回的 `record_id` 取 `title` 作为菜单焦点：`learning_records.py list --category <category> --status all --brief` 按 id 精确筛出
    `title`、`status`（口径见 `SKILL.md`「数据边界」）；要确认记录→笔记的对应关系再跑

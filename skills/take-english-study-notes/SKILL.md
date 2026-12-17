@@ -1,12 +1,12 @@
 ---
 name: take-english-study-notes
-description: 复习笔记（`learning-record-notes/*.md`）的唯一 owner：何时写、文件名、版式骨架、追踪字段口径、写入命令、校验与迁移全在这里。`learn-from-english` 讲解后要落讲解笔记、`practice-learning-records` 复习/练习/套题后要追加笔记，都调用本 skill 的 `scripts/note.py`，不要各自拼格式或直接写文件。
+description: 复习笔记（`notes/*.md`）的唯一 owner：何时写、文件名、版式骨架、追踪字段口径、写入命令、校验与迁移全在这里。`learn-from-english` 讲解后要落讲解笔记、`practice-learning-records` 复习/练习/套题后要追加笔记，都调用本 skill 的 `scripts/note.py`，不要各自拼格式或直接写文件。
 ---
 
 # 复习笔记（take-english-study-notes）
 
-一个知识点一个 Markdown 文件，放在仓库根 `learning-record-notes/` 下**按分类分的子目录**里
-（`learning-record-notes/errors/errors-out-west.md`），目录名与文件名前缀必须一致，`categories.json` 与 `README.md`
+一个知识点一个 Markdown 文件，放在仓库根 `notes/` 下**按分类分的子目录**里
+（`notes/errors/errors-out-west.md`），目录名与文件名前缀必须一致，`categories.json` 与 `README.md`
 留在目录根。笔记是**可读副本，不是规范数据源**：
 不参与 `validate`、统计、抽题或调度，缺失或被删除都不影响评分与复习计划，但它是给人读的唯一入口，
 所以版式必须能被校验器机检、被多会话并发安全写入。
@@ -30,25 +30,25 @@ description: 复习笔记（`learning-record-notes/*.md`）的唯一 owner：何
 ## 唯一入口
 
 ```bash
-python3 skills/take-english-study-notes/scripts/note.py write          --file learning-record-notes/<category>/<category>-<slug>.md --content-file -
-python3 skills/take-english-study-notes/scripts/note.py explain        --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--update] [--check]
-python3 skills/take-english-study-notes/scripts/note.py append         --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--check]
-python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file learning-record-notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
-python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
-python3 skills/take-english-study-notes/scripts/note.py relink --file learning-record-notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
-python3 skills/take-english-study-notes/scripts/note.py link-scan --file learning-record-notes/<category>/<category>-<slug>.md [--outbound]
-python3 skills/take-english-study-notes/scripts/note.py append-section --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
-python3 skills/take-english-study-notes/scripts/note.py append-part    --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
-python3 skills/take-english-study-notes/scripts/note.py replace        --file learning-record-notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
-python3 skills/take-english-study-notes/scripts/note.py sections       --file learning-record-notes/<category>/<category>-<slug>.md [--heading "<# ...>"] [--section "## <小节标题>"]
-python3 skills/take-english-study-notes/scripts/note.py sync           --file learning-record-notes/<category>/<category>-<slug>.md [--check]
+python3 skills/take-english-study-notes/scripts/note.py write          --file notes/<category>/<category>-<slug>.md --content-file -
+python3 skills/take-english-study-notes/scripts/note.py explain        --file notes/<category>/<category>-<slug>.md --content-file - [--update] [--check]
+python3 skills/take-english-study-notes/scripts/note.py append         --file notes/<category>/<category>-<slug>.md --content-file - [--check]
+python3 skills/take-english-study-notes/scripts/note.py append-explain-section --file notes/<category>/<category>-<slug>.md --content-file - [--rewrite] [--check]
+python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
+python3 skills/take-english-study-notes/scripts/note.py relink --file notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
+python3 skills/take-english-study-notes/scripts/note.py link-scan --file notes/<category>/<category>-<slug>.md [--outbound]
+python3 skills/take-english-study-notes/scripts/note.py append-section --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
+python3 skills/take-english-study-notes/scripts/note.py append-part    --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
+python3 skills/take-english-study-notes/scripts/note.py replace        --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
+python3 skills/take-english-study-notes/scripts/note.py sections       --file notes/<category>/<category>-<slug>.md [--heading "<# ...>"] [--section "## <小节标题>"]
+python3 skills/take-english-study-notes/scripts/note.py sync           --file notes/<category>/<category>-<slug>.md [--check]
 python3 skills/take-english-study-notes/scripts/note.py list           [--record <id>]
-python3 skills/take-english-study-notes/scripts/note.py master         --file learning-record-notes/<category>/<category>-<slug>.md
-python3 skills/take-english-study-notes/scripts/note.py restore        --file learning-record-notes/archived/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py master         --file notes/<category>/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py restore        --file notes/archived/<category>-<slug>.md
 python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 ```
 
-- 写入全程在 `learning-record-notes/.notes.lock` 排他锁内完成「读 → 拼装 → `os.replace` 原子替换」，调用方不自己改写文件。
+- 写入全程在 `notes/.notes.lock` 排他锁内完成「读 → 拼装 → `os.replace` 原子替换」，调用方不自己改写文件。
 - 禁止用 `Write` 或任何编辑器直接改笔记；也禁止先落固定路径（如 `/tmp/note-block.md`）的临时内容文件，并行会话会互相覆盖。
 - 写之前先 `sections` 查目标文件已有哪些轮次与 `##` 小节，再决定 `append-explain-section`（文件级讲解小节首次写入）、
   `append-explain-part`（往文件级小节末尾补第二段故事 / 对话原文）、`append-section`（往日期区块最前插入带习题的菜单项，区块内小节按落盘时间倒序、新的在前）、
@@ -159,7 +159,7 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 
 ## 校验
 
-`check --all` 用 `$LEARN_ENGLISH_REPO_ROOT`（缺省取本脚本所在仓库根）定位 `learning-record-notes/`，跳过 `README.md`；改动后本地跑这一条。
+`check --all` 用 `$LEARN_ENGLISH_REPO_ROOT`（缺省取本脚本所在仓库根）定位 `notes/`，跳过 `README.md`；改动后本地跑这一条。
 
 - `ok: true` 才算通过；`invalid` 表示写入成功但校验未过（进程退出码 1），用 `replace` 就地修正本轮区块。
 - `--all` 另返回 `missing_notes`：还没有笔记文件的记录，含 `count`、`by_category` 与按分类轮流取样的前 50 条 `records`。
@@ -191,4 +191,4 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 
 - `learn-from-english`：记录库、菜单、讲解正文；讲解要落笔记时调本 skill 的 `explain`。
 - `practice-learning-records`：复习、练习、套题评分；要落笔记时调本 skill 的 `append` / `append-explain-section` / `append-explain-part` / `append-section` / `append-part` / `replace`。
-- 本 skill 不读抽题调度、不算分、不改规范记录，只写 `learning-record-notes/` 下的可读副本。
+- 本 skill 不读抽题调度、不算分、不改规范记录，只写 `notes/` 下的可读副本。

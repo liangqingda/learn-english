@@ -69,7 +69,7 @@ class NoteAppendTest(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.repo = Path(self.directory.name)
         self.store = NoteStore(self.repo)
-        self.note = self.repo / "learning-record-notes" / "errors" / "errors-out-west.md"
+        self.note = self.repo / "notes" / "errors" / "errors-out-west.md"
 
     def tearDown(self) -> None:
         self.directory.cleanup()
@@ -749,33 +749,33 @@ class NoteAppendTest(unittest.TestCase):
 
     def test_relative_and_bare_paths_resolve_to_notes_dir(self) -> None:
         result = self.store.append("errors-out-west.md", round_block())
-        self.assertEqual(result["file"], "learning-record-notes/errors/errors-out-west.md")
+        self.assertEqual(result["file"], "notes/errors/errors-out-west.md")
         self.assertTrue(self.note.exists())
 
     def test_flat_path_is_moved_into_its_category_directory(self) -> None:
         """迁移前的平铺路径仍可用：第一次被引用时文件落进分类目录。"""
-        legacy = self.repo / "learning-record-notes" / "errors-out-west.md"
+        legacy = self.repo / "notes" / "errors-out-west.md"
         legacy.parent.mkdir(parents=True)
         legacy.write_text("old\n", encoding="utf-8")
-        resolved = self.store.resolve("learning-record-notes/errors-out-west.md")
+        resolved = self.store.resolve("notes/errors-out-west.md")
         self.assertEqual(
             resolved,
-            (self.repo / "learning-record-notes" / "errors" / "errors-out-west.md").resolve(),
+            (self.repo / "notes" / "errors" / "errors-out-west.md").resolve(),
         )
         self.assertTrue(resolved.is_file())
         self.assertFalse(legacy.exists())
         self.assertEqual(
-            self.store.relative(resolved), "learning-record-notes/errors/errors-out-west.md"
+            self.store.relative(resolved), "notes/errors/errors-out-west.md"
         )
 
     def test_category_directory_must_match_the_filename_prefix(self) -> None:
         with self.assertRaises(NoteError):
             self.store.append(
-                "learning-record-notes/phrases/errors-out-west.md", round_block()
+                "notes/phrases/errors-out-west.md", round_block()
             )
         with self.assertRaises(NoteError):
             self.store.append(
-                "learning-record-notes/errors/phrases-out-west.md", round_block()
+                "notes/errors/phrases-out-west.md", round_block()
             )
 
 
@@ -802,7 +802,7 @@ class NoteAppendTest(unittest.TestCase):
             _normalize_block(round_block() + "\n" + round_block("2026-11-08 10:00"))
 
     def test_path_must_stay_inside_notes_dir(self) -> None:
-        outside = self.repo / "learning-record-notes" / "nested" / "x.md"
+        outside = self.repo / "notes" / "nested" / "x.md"
         with self.assertRaises(NoteError):
             self.store.append(str(outside), round_block())
         with self.assertRaises(NoteError):
@@ -820,17 +820,17 @@ class NoteAppendTest(unittest.TestCase):
                 self.store.append(name, round_block())
 
     def test_symlink_target_is_rejected(self) -> None:
-        self.repo.joinpath("learning-record-notes").mkdir(parents=True)
+        self.repo.joinpath("notes").mkdir(parents=True)
         target = self.repo / "victim.md"
         target.write_text("# 🗓 2026-11-07 21:00 · 复习\n", encoding="utf-8")
-        link = self.repo / "learning-record-notes" / "errors-victim.md"
+        link = self.repo / "notes" / "errors-victim.md"
         os.symlink(target, link)
         with self.assertRaises(NoteError):
             self.store.append(str(link), round_block())
 
     def test_lock_file_exists_after_first_write(self) -> None:
         self.store.append(self.note, round_block())
-        self.assertTrue((self.repo / "learning-record-notes" / ".notes.lock").exists())
+        self.assertTrue((self.repo / "notes" / ".notes.lock").exists())
 
     def test_append_bumps_the_file_level_updated_at(self) -> None:
         self.store.append(self.note, round_block("2026-11-07 21:00"))
@@ -922,7 +922,7 @@ class NoteAppendTest(unittest.TestCase):
     def test_sync_basic_info_requires_an_existing_note(self) -> None:
         with self.assertRaises(NoteError):
             self.store.sync_basic_info(
-                self.repo / "learning-record-notes" / "errors" / "errors-out-west.md",
+                self.repo / "notes" / "errors" / "errors-out-west.md",
                 {"累计复习次数": "1"},
             )
 
@@ -989,7 +989,7 @@ class NoteAppendTest(unittest.TestCase):
                     str(SCRIPT),
                     "append",
                     "--file",
-                    "learning-record-notes/errors/errors-out-west.md",
+                    "notes/errors/errors-out-west.md",
                     "--content-file",
                     str(path),
                 ],
@@ -1095,7 +1095,7 @@ class NoteWriteEntireTest(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.repo = Path(self.directory.name)
         self.store = NoteStore(self.repo)
-        self.note = self.repo / "learning-record-notes" / "errors" / "errors-out-west.md"
+        self.note = self.repo / "notes" / "errors" / "errors-out-west.md"
         self.note.parent.mkdir(parents=True, exist_ok=True)
         self.note.write_text(
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"), encoding="utf-8"
@@ -1119,7 +1119,7 @@ class NoteWriteEntireTest(unittest.TestCase):
 
     def test_accepts_a_valid_full_note(self) -> None:
         result = self.store.write_entire(
-            "learning-record-notes/errors/errors-out-west.md", self.baseline
+            "notes/errors/errors-out-west.md", self.baseline
         )
 
         self.assertTrue(result["written"])
@@ -1135,7 +1135,7 @@ class NoteWriteEntireTest(unittest.TestCase):
         broken = self.baseline.replace("</details>", "")
 
         result = self.store.write_entire(
-            "learning-record-notes/errors/errors-out-west.md", broken
+            "notes/errors/errors-out-west.md", broken
         )
 
         self.assertFalse(result["ok"])
@@ -1147,7 +1147,7 @@ class NoteWriteEntireTest(unittest.TestCase):
         self.assertEqual(self.note.read_text(encoding="utf-8"), self.baseline)
 
     def test_rejection_of_a_new_file_leaves_no_file_behind(self) -> None:
-        target = "learning-record-notes/grammar/grammar-present-perfect.md"
+        target = "notes/grammar/grammar-present-perfect.md"
 
         result = self.store.write_entire(target, "## 📘 讲解\n\n没有基础信息表\n")
 
@@ -1162,7 +1162,7 @@ class NoteCliTest(unittest.TestCase):
         self.directory = tempfile.TemporaryDirectory()
         self.addCleanup(self.directory.cleanup)
         self.repo = Path(self.directory.name)
-        self.note = self.repo / "learning-record-notes" / "errors" / "errors-out-west.md"
+        self.note = self.repo / "notes" / "errors" / "errors-out-west.md"
 
     def run_cli(self, args: list[str], stdin_text: str | None = None) -> subprocess.CompletedProcess:
         environment = dict(os.environ, LEARN_ENGLISH_REPO_ROOT=str(self.repo))
@@ -1180,7 +1180,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1205,7 +1205,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "write",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1228,7 +1228,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "write",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1243,7 +1243,7 @@ class NoteCliTest(unittest.TestCase):
     def test_cli_append_section_stamps_the_generated_time(self) -> None:
         """新小节落盘时由写入器盖章 `生成时间`：调用方没写也一定有这一行。"""
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text_with_explanation(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         section = extra_section("## 🗂 扩展练习", "第一题的题干").strip("\n") + "\n"
@@ -1251,7 +1251,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-section",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1275,7 +1275,7 @@ class NoteCliTest(unittest.TestCase):
     def test_cli_append_part_adds_a_second_exercise_and_still_validates(self) -> None:
         """append-part 只在既有小节里补写题目：小节数不变，笔记仍然通过校验。"""
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text_with_explanation(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         section = extra_section("## 🗂 扩展练习", "第一题的题干").strip("\n") + "\n"
@@ -1283,7 +1283,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-section",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1309,7 +1309,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-part",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--section",
@@ -1331,14 +1331,14 @@ class NoteCliTest(unittest.TestCase):
 
     def test_cli_append_part_rejects_a_new_section_heading(self) -> None:
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         completed = self.run_cli(
             [
                 "append-part",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--section",
@@ -1356,7 +1356,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1374,7 +1374,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1395,7 +1395,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1411,7 +1411,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1421,15 +1421,15 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west-again.md",
+                "notes/errors/errors-out-west-again.md",
                 "--content-file",
                 "-",
             ],
             block_text(heading="2026-11-10 09:00 · 复习", answer="west"),
         )
         self.assertEqual(refused.returncode, 2)
-        self.assertIn("already has a note at learning-record-notes/errors/errors-out-west.md", refused.stderr)
-        self.assertFalse((self.repo / "learning-record-notes" / "errors" / "errors-out-west-again.md").exists())
+        self.assertIn("already has a note at notes/errors/errors-out-west.md", refused.stderr)
+        self.assertFalse((self.repo / "notes" / "errors" / "errors-out-west-again.md").exists())
 
     def test_cli_replace_block_rewrites_only_that_round(self) -> None:
         for heading in ("2026-11-09 09:00 · 复习", "2026-11-10 09:00 · 复习"):
@@ -1437,7 +1437,7 @@ class NoteCliTest(unittest.TestCase):
                 [
                     "append",
                     "--file",
-                    "learning-record-notes/errors/errors-out-west.md",
+                    "notes/errors/errors-out-west.md",
                     "--content-file",
                     "-",
                 ],
@@ -1448,7 +1448,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "replace",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1467,7 +1467,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1479,7 +1479,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "replace",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1500,7 +1500,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1512,7 +1512,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "replace",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--drop-section",
@@ -1532,7 +1532,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1544,7 +1544,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-section",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1562,7 +1562,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-section",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1578,7 +1578,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1590,7 +1590,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append-section",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1619,7 +1619,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1637,7 +1637,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "replace",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--content-file",
@@ -1653,7 +1653,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "replace",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--heading",
                 "# 🗓 2026-11-09 09:00 · 复习",
                 "--rewrite-section",
@@ -1678,7 +1678,7 @@ class NoteCliTest(unittest.TestCase):
     def test_cli_append_syncs_stale_record_rows(self) -> None:
         """写入后顶部两行自动回填成规范记录的值，不再只报 tracking_mismatch。"""
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         install_stub_record_store(
@@ -1694,7 +1694,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1712,7 +1712,7 @@ class NoteCliTest(unittest.TestCase):
     def test_cli_still_reports_a_row_the_record_does_not_own(self) -> None:
         """身份行（记录 ID / 目标知识点）不由同步覆盖，不一致照样报出来。"""
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         install_stub_record_store(
@@ -1728,7 +1728,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
                 "--check",
@@ -1743,7 +1743,7 @@ class NoteCliTest(unittest.TestCase):
     def test_cli_sync_repairs_a_stale_header(self) -> None:
         """已有笔记可用 sync 子命令就地修复顶部的记录级两行。"""
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         install_stub_record_store(
@@ -1759,7 +1759,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "sync",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--check",
             ]
         )
@@ -1775,11 +1775,11 @@ class NoteCliTest(unittest.TestCase):
 
     def test_cli_sync_skips_when_the_record_store_is_missing(self) -> None:
         self.run_cli(
-            ["append", "--file", "learning-record-notes/errors/errors-out-west.md", "--content-file", "-"],
+            ["append", "--file", "notes/errors/errors-out-west.md", "--content-file", "-"],
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
         )
         completed = self.run_cli(
-            ["sync", "--file", "learning-record-notes/errors/errors-out-west.md"]
+            ["sync", "--file", "notes/errors/errors-out-west.md"]
         )
         self.assertEqual(completed.returncode, 0, completed.stderr)
         payload = json.loads(completed.stdout)
@@ -1803,7 +1803,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1814,7 +1814,7 @@ class NoteCliTest(unittest.TestCase):
         try:
             result = note.verify_tracking(
                 NoteStore(self.repo),
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
@@ -1839,7 +1839,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1859,7 +1859,7 @@ class NoteCliTest(unittest.TestCase):
         try:
             result = note.verify_tracking(
                 NoteStore(self.repo),
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
@@ -1885,7 +1885,7 @@ class NoteCliTest(unittest.TestCase):
             [
                 "append",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "--content-file",
                 "-",
             ],
@@ -1900,7 +1900,7 @@ class NoteCliTest(unittest.TestCase):
         try:
             clean = note.verify_tracking(
                 NoteStore(self.repo),
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "# 🗓 2026-11-09 09:00 · 复习",
             )
             self.assertEqual(clean, {})
@@ -1913,7 +1913,7 @@ class NoteCliTest(unittest.TestCase):
             self.note.write_text(text, encoding="utf-8")
             dirty = note.verify_tracking(
                 NoteStore(self.repo),
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
                 "# 🗓 2026-11-09 09:00 · 复习",
             )
         finally:
@@ -1942,75 +1942,75 @@ class NoteMasteryTest(unittest.TestCase):
         self.addCleanup(self.directory.cleanup)
         self.repo = Path(self.directory.name)
         self.store = NoteStore(self.repo)
-        self.note = self.repo / "learning-record-notes" / "errors" / "errors-out-west.md"
+        self.note = self.repo / "notes" / "errors" / "errors-out-west.md"
         self.note.parent.mkdir(parents=True, exist_ok=True)
         self.note.write_text(
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
             encoding="utf-8",
         )
         self.archived = (
-            self.repo / "learning-record-notes" / "archived" / "errors-out-west.md"
+            self.repo / "notes" / "archived" / "errors-out-west.md"
         )
 
     def test_master_moves_the_file_and_keeps_the_category_prefix(self) -> None:
         before = self.note.read_text(encoding="utf-8")
 
         result = self.store.set_mastered(
-            "learning-record-notes/errors/errors-out-west.md"
+            "notes/errors/errors-out-west.md"
         )
 
         self.assertTrue(result["moved"])
         self.assertEqual(
-            result["file"], "learning-record-notes/archived/errors-out-west.md"
+            result["file"], "notes/archived/errors-out-west.md"
         )
         self.assertFalse(self.note.exists())
         # 只挪位置，正文一个字节不动
         self.assertEqual(self.archived.read_text(encoding="utf-8"), before)
 
     def test_a_mastered_note_stays_in_the_archive_when_written_again(self) -> None:
-        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+        self.store.set_mastered("notes/errors/errors-out-west.md")
 
         # 拿分类目录的规范路径再写一次：解析到归档目录那一份，不在分类目录另起副本
         self.store.append(
-            "learning-record-notes/errors/errors-out-west.md", round_block()
+            "notes/errors/errors-out-west.md", round_block()
         )
 
         self.assertFalse(self.note.exists())
         self.assertIn("第 1 轮", self.archived.read_text(encoding="utf-8"))
 
     def test_restore_moves_the_note_back_to_its_category_directory(self) -> None:
-        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+        self.store.set_mastered("notes/errors/errors-out-west.md")
 
         result = self.store.set_mastered(
-            "learning-record-notes/archived/errors-out-west.md", mastered=False
+            "notes/archived/errors-out-west.md", mastered=False
         )
 
         self.assertTrue(result["moved"])
         self.assertEqual(
-            result["file"], "learning-record-notes/errors/errors-out-west.md"
+            result["file"], "notes/errors/errors-out-west.md"
         )
         self.assertTrue(self.note.is_file())
         self.assertFalse(self.archived.exists())
 
     def test_mastering_twice_is_a_no_op(self) -> None:
-        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+        self.store.set_mastered("notes/errors/errors-out-west.md")
 
         again = self.store.set_mastered(
-            "learning-record-notes/archived/errors-out-west.md"
+            "notes/archived/errors-out-west.md"
         )
 
         self.assertFalse(again["moved"])
         self.assertTrue(self.archived.is_file())
 
     def test_a_second_copy_in_the_category_directory_is_refused(self) -> None:
-        self.store.set_mastered("learning-record-notes/errors/errors-out-west.md")
+        self.store.set_mastered("notes/errors/errors-out-west.md")
         self.note.write_text(
             block_text(heading="2026-11-09 09:00 · 复习", answer="west"),
             encoding="utf-8",
         )
 
         with self.assertRaises(NoteError):
-            self.store.resolve("learning-record-notes/errors/errors-out-west.md")
+            self.store.resolve("notes/errors/errors-out-west.md")
 
     def test_validator_accepts_the_archive_and_still_rejects_a_made_up_directory(
         self,
@@ -2019,16 +2019,16 @@ class NoteMasteryTest(unittest.TestCase):
 
         self.assertEqual(
             check_note.check_filename(
-                self.repo / "learning-record-notes" / "archived" / "errors-out-west.md"
+                self.repo / "notes" / "archived" / "errors-out-west.md"
             ),
             [],
         )
         stray = check_note.check_filename(
-            self.repo / "learning-record-notes" / "archived2" / "errors-out-west.md"
+            self.repo / "notes" / "archived2" / "errors-out-west.md"
         )
         self.assertTrue(stray)
         mismatched = check_note.check_filename(
-            self.repo / "learning-record-notes" / "archived" / "grammar-out-west.md"
+            self.repo / "notes" / "archived" / "grammar-out-west.md"
         )
         # 归档目录不承载分类，前缀写 grammar 也只是语法笔记，不再报「目录名不等于前缀」
         self.assertEqual(mismatched, [])
@@ -2042,7 +2042,7 @@ class NoteMasteryTest(unittest.TestCase):
                 str(SCRIPT),
                 "master",
                 "--file",
-                "learning-record-notes/errors/errors-out-west.md",
+                "notes/errors/errors-out-west.md",
             ],
             capture_output=True,
             text=True,
@@ -2054,7 +2054,7 @@ class NoteMasteryTest(unittest.TestCase):
         payload = json.loads(completed.stdout)
         self.assertTrue(payload["moved"])
         self.assertEqual(
-            payload["file"], "learning-record-notes/archived/errors-out-west.md"
+            payload["file"], "notes/archived/errors-out-west.md"
         )
 
 

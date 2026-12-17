@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""校验 learning-record-notes 下的复习笔记是否符合固定模板。
+"""校验 notes 下的复习笔记是否符合固定模板。
 
 用法：
     python3 skills/take-english-study-notes/scripts/check_note.py <note.md> [<note.md> ...]
     python3 skills/take-english-study-notes/scripts/check_note.py --all
     python3 skills/take-english-study-notes/scripts/check_note.py --all --fix
 
-`--all` 校验默认 notes 目录（`$LEARN_ENGLISH_REPO_ROOT/learning-record-notes`）下的全部笔记，并额外返回
+`--all` 校验默认 notes 目录（`$LEARN_ENGLISH_REPO_ROOT/notes`）下的全部笔记，并额外返回
 `missing_notes`（还没有笔记文件的记录清单：笔记按需生成，这一项只报告、不算校验错误）与
 `note_links`（笔记之间 `[[<category>:<key>|<原文>]]` 双链的现状，同样只报告）；
 双链指向没有笔记文件的记录、指向自己、写在日期区块里都是 issue，`--fix` 不碰链接；
@@ -1208,7 +1208,7 @@ def validate_menu_section(
 
 MENU_FIELD_RE = re.compile(r"^\*\*(讲解要点|举一反三)\*\*：")
 MENU_CHILD_RE = re.compile(r"^(?:\s{2,}|\t)(?:[-*] |\d+\. )")
-NOTE_DIR_NAME = "learning-record-notes"
+NOTE_DIR_NAME = "notes"
 NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper")
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
@@ -2522,7 +2522,7 @@ def note_file_present(notes_dir: Path, identifier: str) -> bool:
 
 
 def record_store_root(note_path: Path) -> Path | None:
-    """从笔记路径往上找既在 `learning-record-notes/` 里、又有记录库的那一层；找不到返回 None。
+    """从笔记路径往上找既在 `notes/` 里、又有记录库的那一层；找不到返回 None。
 
     单独拷出来的笔记和测试用的临时目录都没有记录库，这时只查不依赖记录库的规则（写法、日期区块），
     不把「查不到记录」当成断链——那是校验环境的缺失，不是笔记的错。

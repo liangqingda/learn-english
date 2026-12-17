@@ -47,7 +47,7 @@ CATEGORIES_JSON = {
 
 def write_categories(root: Path) -> None:
     """笔记分类清单：删除只认它，测试里按真实仓库的形态铺一份。"""
-    directory = root / "learning-record-notes"
+    directory = root / "notes"
     directory.mkdir(parents=True, exist_ok=True)
     (directory / "categories.json").write_text(
         json.dumps(CATEGORIES_JSON, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -109,12 +109,12 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_removes_the_note_and_its_record(self) -> None:
         self.records.upsert(payload("errors", "demo"))
-        note = self.write_note("learning-record-notes/errors/errors-demo.md", note_text("errors:demo"))
+        note = self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
 
-        result = self.deletions.delete("learning-record-notes/errors/errors-demo.md")
+        result = self.deletions.delete("notes/errors/errors-demo.md")
 
         self.assertFalse(note.exists())
-        self.assertEqual(result["note"], "learning-record-notes/errors/errors-demo.md")
+        self.assertEqual(result["note"], "notes/errors/errors-demo.md")
         self.assertEqual(result["record_id"], "errors:demo")
         self.assertIsNone(result["record_error"])
         self.assertEqual(result["record"]["file"], "learning-records/errors.json")
@@ -125,10 +125,10 @@ class NoteDeletionTest(unittest.TestCase):
         """归档目录里的笔记也能删：分类取文件名前缀，记录照常一起删。"""
         self.records.upsert(payload("errors", "demo"))
         note = self.write_note(
-            "learning-record-notes/archived/errors-demo.md", note_text("errors:demo")
+            "notes/archived/errors-demo.md", note_text("errors:demo")
         )
 
-        result = self.deletions.delete("learning-record-notes/archived/errors-demo.md")
+        result = self.deletions.delete("notes/archived/errors-demo.md")
 
         self.assertFalse(note.exists())
         self.assertEqual(result["record_id"], "errors:demo")
@@ -138,10 +138,10 @@ class NoteDeletionTest(unittest.TestCase):
     def test_delete_note_can_keep_the_record(self) -> None:
         """只删 Markdown：记录留在库里，之后还能继续复习这个知识点。"""
         self.records.upsert(payload("errors", "demo"))
-        note = self.write_note("learning-record-notes/errors/errors-demo.md", note_text("errors:demo"))
+        note = self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
 
         result = self.deletions.delete(
-            "learning-record-notes/errors/errors-demo.md", keep_record=True
+            "notes/errors/errors-demo.md", keep_record=True
         )
 
         self.assertFalse(note.exists())
@@ -152,10 +152,10 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_with_keep_record_reports_when_there_was_no_record(self) -> None:
         """没有记录 ID 的笔记勾了保留也只是删 md，`record_kept` 不冒充「保留了一条记录」。"""
-        self.write_note("learning-record-notes/errors/errors-plain.md", note_text(""))
+        self.write_note("notes/errors/errors-plain.md", note_text(""))
 
         result = self.deletions.delete(
-            "learning-record-notes/errors/errors-plain.md", keep_record=True
+            "notes/errors/errors-plain.md", keep_record=True
         )
 
         self.assertFalse(result["record_kept"])
@@ -164,10 +164,10 @@ class NoteDeletionTest(unittest.TestCase):
     def test_delete_note_can_keep_the_note_and_delete_only_the_record(self) -> None:
         """只删记录：md 原样留着，记录退出复习库。"""
         self.records.upsert(payload("errors", "demo"))
-        note = self.write_note("learning-record-notes/errors/errors-demo.md", note_text("errors:demo"))
+        note = self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
 
         result = self.deletions.delete(
-            "learning-record-notes/errors/errors-demo.md", keep_note=True
+            "notes/errors/errors-demo.md", keep_note=True
         )
 
         self.assertTrue(note.exists())
@@ -178,7 +178,7 @@ class NoteDeletionTest(unittest.TestCase):
     def test_delete_note_refuses_to_keep_both_sides(self) -> None:
         with self.assertRaises(RecordError) as caught:
             self.deletions.delete(
-                "learning-record-notes/errors/errors-demo.md",
+                "notes/errors/errors-demo.md",
                 keep_record=True,
                 keep_note=True,
             )
@@ -187,11 +187,11 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_keep_note_refuses_when_the_note_has_no_record(self) -> None:
         """只删记录时找不到记录就是失败：不能让一次「只删记录」白按。"""
-        note = self.write_note("learning-record-notes/errors/errors-plain.md", note_text(""))
+        note = self.write_note("notes/errors/errors-plain.md", note_text(""))
 
         with self.assertRaises(RecordError):
             self.deletions.delete(
-                "learning-record-notes/errors/errors-plain.md", keep_note=True
+                "notes/errors/errors-plain.md", keep_note=True
             )
 
         self.assertTrue(note.exists())
@@ -200,9 +200,9 @@ class NoteDeletionTest(unittest.TestCase):
         self.records.upsert(payload("grammar", "demo"))
         for _ in range(3):
             self.records.complete_review("grammar:demo", 10)
-        self.write_note("learning-record-notes/grammar/grammar-demo.md", note_text("grammar:demo"))
+        self.write_note("notes/grammar/grammar-demo.md", note_text("grammar:demo"))
 
-        result = self.deletions.delete("learning-record-notes/grammar/grammar-demo.md")
+        result = self.deletions.delete("notes/grammar/grammar-demo.md")
 
         self.assertEqual(result["record"]["file"], "mastered-learning-records/grammar.json")
         self.assertTrue(result["record"]["mastered"])
@@ -210,9 +210,9 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_keeps_the_record_when_the_id_does_not_match_the_file(self) -> None:
         self.records.upsert(payload("errors", "other"))
-        note = self.write_note("learning-record-notes/errors/errors-demo.md", note_text("errors:other"))
+        note = self.write_note("notes/errors/errors-demo.md", note_text("errors:other"))
 
-        result = self.deletions.delete("learning-record-notes/errors/errors-demo.md")
+        result = self.deletions.delete("notes/errors/errors-demo.md")
 
         self.assertFalse(note.exists())
         self.assertIsNone(result["record"])
@@ -222,11 +222,11 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_without_a_record_id_only_removes_the_note(self) -> None:
         note = self.write_note(
-            "learning-record-notes/usage/usage-demo.md",
+            "notes/usage/usage-demo.md",
             "## 讲解\n\nno basic table here\n",
         )
 
-        result = self.deletions.delete("learning-record-notes/usage/usage-demo.md")
+        result = self.deletions.delete("notes/usage/usage-demo.md")
 
         self.assertFalse(note.exists())
         self.assertEqual(result["record_id"], "")
@@ -234,10 +234,10 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_skips_paper_ids(self) -> None:
         note = self.write_note(
-            "learning-record-notes/paper/paper-demo.md", note_text("paper-2026-01-01-abc")
+            "notes/paper/paper-demo.md", note_text("paper-2026-01-01-abc")
         )
 
-        result = self.deletions.delete("learning-record-notes/paper/paper-demo.md")
+        result = self.deletions.delete("notes/paper/paper-demo.md")
 
         self.assertFalse(note.exists())
         self.assertIsNone(result["record"])
@@ -250,21 +250,21 @@ class NoteDeletionTest(unittest.TestCase):
         with self.assertRaises(RecordError):
             self.deletions.delete("README.md")
         with self.assertRaises(RecordError):
-            self.deletions.delete("learning-record-notes/../README.md")
+            self.deletions.delete("notes/../README.md")
         with self.assertRaises(RecordError):
-            self.deletions.delete("learning-record-notes/errors/other-demo.md")
+            self.deletions.delete("notes/errors/other-demo.md")
 
     def test_delete_note_leaves_the_record_alone_when_the_file_cannot_be_removed(
         self,
     ) -> None:
         self.records.upsert(payload("errors", "demo"))
         self.write_note(
-            "learning-record-notes/errors/errors-demo.md", note_text("errors:demo")
+            "notes/errors/errors-demo.md", note_text("errors:demo")
         )
 
         with mock.patch.object(Path, "unlink", side_effect=OSError("read-only")):
             with self.assertRaises(RecordError) as caught:
-                self.deletions.delete("learning-record-notes/errors/errors-demo.md")
+                self.deletions.delete("notes/errors/errors-demo.md")
 
         self.assertIn("cannot delete note file", str(caught.exception))
         # md 没删掉，记录也不能先被删掉
@@ -272,15 +272,15 @@ class NoteDeletionTest(unittest.TestCase):
 
     def test_delete_note_rejects_a_missing_note(self) -> None:
         with self.assertRaises(RecordError):
-            self.deletions.delete("learning-record-notes/errors/errors-missing.md")
+            self.deletions.delete("notes/errors/errors-missing.md")
 
     def test_delete_note_refuses_when_the_category_list_is_missing(self) -> None:
         """破坏性操作读不到分类清单就拒绝，不猜一套兜底分类。"""
-        note = self.write_note("learning-record-notes/errors/errors-demo.md", note_text("errors:demo"))
-        (self.root / "learning-record-notes" / "categories.json").unlink()
+        note = self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
+        (self.root / "notes" / "categories.json").unlink()
 
         with self.assertRaises(RecordError) as caught:
-            self.deletions.delete("learning-record-notes/errors/errors-demo.md")
+            self.deletions.delete("notes/errors/errors-demo.md")
 
         self.assertIn("cannot read note categories", str(caught.exception))
         self.assertTrue(note.exists())
@@ -297,7 +297,7 @@ class DeleteCliTest(unittest.TestCase):
         store.initialize(empty_database())
         RecordService(store).upsert(payload("errors", "cli"))
         write_categories(self.root)
-        self.note = self.root / "learning-record-notes/errors/errors-cli.md"
+        self.note = self.root / "notes/errors/errors-cli.md"
         self.note.parent.mkdir(parents=True)
         self.note.write_text(note_text("errors:cli"), encoding="utf-8")
 
@@ -313,7 +313,7 @@ class DeleteCliTest(unittest.TestCase):
 
     def test_delete_note_prints_json_and_removes_both(self) -> None:
         completed = self.run_cli(
-            "delete-note", "--note", "learning-record-notes/errors/errors-cli.md"
+            "delete-note", "--note", "notes/errors/errors-cli.md"
         )
 
         self.assertEqual(completed.returncode, 0, completed.stderr)
@@ -330,7 +330,7 @@ class DeleteCliTest(unittest.TestCase):
         completed = self.run_cli(
             "delete-note",
             "--note",
-            "learning-record-notes/errors/errors-cli.md",
+            "notes/errors/errors-cli.md",
             "--keep-record",
         )
 
@@ -346,7 +346,7 @@ class DeleteCliTest(unittest.TestCase):
         completed = self.run_cli(
             "delete-note",
             "--note",
-            "learning-record-notes/errors/errors-cli.md",
+            "notes/errors/errors-cli.md",
             "--keep-note",
         )
 
@@ -359,7 +359,7 @@ class DeleteCliTest(unittest.TestCase):
 
     def test_delete_note_fails_loudly_on_an_unknown_note(self) -> None:
         completed = self.run_cli(
-            "delete-note", "--note", "learning-record-notes/errors/errors-gone.md"
+            "delete-note", "--note", "notes/errors/errors-gone.md"
         )
 
         self.assertNotEqual(completed.returncode, 0)
@@ -379,12 +379,12 @@ class DeleteCliTest(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(completed.stdout)
         self.assertEqual(
-            result["note_file"], "learning-record-notes/errors/errors-cli.md"
+            result["note_file"], "notes/errors/errors-cli.md"
         )
 
     def test_delete_record_reports_a_mastered_note_it_leaves_behind(self) -> None:
         """笔记归档后也要报出来：删记录不该悄悄留下一份没人认领的 md。"""
-        archived = self.root / "learning-record-notes/archived/errors-cli.md"
+        archived = self.root / "notes/archived/errors-cli.md"
         archived.parent.mkdir(parents=True, exist_ok=True)
         self.note.rename(archived)
 
@@ -393,7 +393,7 @@ class DeleteCliTest(unittest.TestCase):
         self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(completed.stdout)
         self.assertEqual(
-            result["note_file"], "learning-record-notes/archived/errors-cli.md"
+            result["note_file"], "notes/archived/errors-cli.md"
         )
 
     def test_delete_note_strict_turns_a_record_failure_into_a_non_zero_exit(self) -> None:
@@ -401,7 +401,7 @@ class DeleteCliTest(unittest.TestCase):
         self.note.write_text(note_text("errors:other"), encoding="utf-8")
 
         completed = self.run_cli(
-            "delete-note", "--note", "learning-record-notes/errors/errors-cli.md", "--strict"
+            "delete-note", "--note", "notes/errors/errors-cli.md", "--strict"
         )
 
         self.assertEqual(completed.returncode, 1)

@@ -16,7 +16,7 @@ Payload (``review-round --input -``)::
       "review": {"id": "...", "score": 6, "errors": [...],
                  "claim_owner": "...", "claim_token": "..."},        # optional
       "note": {
-        "file": "learning-record-notes/errors/errors-out-west.md",
+        "file": "notes/errors/errors-out-west.md",
         "date": "2026-11-16", "time": "21:30", "kind": "复习",
         "body": "## 本轮习题\\n\\n<table ...>...</table>",             # 不含 `# 标题` 行
         "explain": {"content": "...", "update": true},              # 文件缺 `## 讲解` 时必填

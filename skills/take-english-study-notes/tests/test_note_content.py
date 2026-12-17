@@ -17,7 +17,7 @@ REPO_ROOT = find_repo_root(Path(__file__))
 
 import check_note  # noqa: E402
 
-NOTES_DIR = "learning-record-notes"
+NOTES_DIR = "notes"
 
 # 固定标题的标准图标（`## 📋 基础信息`）只是装饰：比较两个版本是否"只换了位置"时先剥掉
 HEADING_ICON_RE = re.compile(r"^(#+)\s+[^\w\u4e00-\u9fff]+\s*")
@@ -1966,7 +1966,7 @@ class NoteEntryPointTest(unittest.TestCase):
                 [
                     "append",
                     "--file",
-                    "learning-record-notes/errors/errors-out-west.md",
+                    "notes/errors/errors-out-west.md",
                     "--content-file",
                     "-",
                     "--check",

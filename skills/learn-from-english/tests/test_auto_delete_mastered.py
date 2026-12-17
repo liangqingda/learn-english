@@ -50,7 +50,7 @@ class MasteredAutoDeleteTest(unittest.TestCase):
         )
 
     def write_note(self, category: str, key: str) -> Path:
-        path = self.root / "learning-record-notes" / category / f"{category}-{key}.md"
+        path = self.root / "notes" / category / f"{category}-{key}.md"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("## 基础信息\n\n## 讲解\n", encoding="utf-8")
         return path
@@ -207,7 +207,7 @@ class MasteredAutoDeleteTest(unittest.TestCase):
             {
                 "review": {"id": "usage:polite-request", "score": 10},
                 "note": {
-                    "file": "learning-record-notes/usage/usage-polite-request.md",
+                    "file": "notes/usage/usage-polite-request.md",
                     "date": "2026-11-17",
                     "time": "21:30",
                     "kind": "复习",

@@ -7,10 +7,10 @@
 ```bash
 python3 skills/take-english-study-notes/scripts/note.py check --all          # 全量校验默认 notes 目录
 python3 skills/take-english-study-notes/scripts/note.py check --all --fix    # 先修无争议项再校验
-python3 skills/take-english-study-notes/scripts/note.py check learning-record-notes/<category>/<category>-<slug>.md
+python3 skills/take-english-study-notes/scripts/note.py check notes/<category>/<category>-<slug>.md
 ```
 
-`--all` 用 `$LEARN_ENGLISH_REPO_ROOT`（缺省取本脚本所在仓库根）定位 `learning-record-notes/`，逐个分类子目录
+`--all` 用 `$LEARN_ENGLISH_REPO_ROOT`（缺省取本脚本所在仓库根）定位 `notes/`，逐个分类子目录
 （`errors/`、`phrases/`、`grammar/`、`usage/`、`vocabulary/`、`paper/`）与归档目录 `archived/` 收集 `.md`，跳过 `README.md`；
 残留在目录根下的平铺笔记也会被收进来，并由校验器报「必须放进分类目录」；
 改动后本地跑这一条。`--fix` 只处理无争议问题：行尾空格、`我的答案` 的题号前缀、缺失的区块 `---` 分隔、
@@ -21,7 +21,7 @@ python3 skills/take-english-study-notes/scripts/note.py check learning-record-no
 并用 `auto_fixed` 回传改了什么。追踪字段的身份值（记录 ID、目标知识点、状态变化、本轮得分、累计复习次数、下次复习）
 同样由写入命令自动比对，不一致时返回 `tracking_mismatch` 与 `tracking_expected`。
 
-`--all` 的返回里还有一节 `missing_notes`：记录库里还没有笔记文件的记录（按 `learning-record-notes/<category>/<category>-<key>.md` 判断是否存在，
+`--all` 的返回里还有一节 `missing_notes`：记录库里还没有笔记文件的记录（按 `notes/<category>/<category>-<key>.md` 判断是否存在，
 归档目录里的同名文件也算「有笔记」），
 只做体检报告、不参与 `ok` 判定——笔记按需生成，这类记录属正常状态。字段为 `count`、`by_category`（各分类缺失条数）、
 `records`（按分类轮流取样的前 50 条，避免 `errors` 占多数时其他分类一条都看不到）、`truncated`。

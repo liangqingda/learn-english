@@ -1,6 +1,6 @@
 ---
 name: practice-learning-records
-description: 从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `learning-record-notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或其知识点记录 ID 找到那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `learning-record-notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 跳过菜单、直接对那一条记录出题，笔记路径跳过初始菜单、只打开该知识点的后续菜单而不出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。除 review、hi、practice、笔记路径与记录 ID 之外的英文输入（含 hello 等单词）一律由 learn-from-english 讲解，本 Skill 不拦截其它英文触发词。
+description: 从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或其知识点记录 ID 找到那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 跳过菜单、直接对那一条记录出题，笔记路径跳过初始菜单、只打开该知识点的后续菜单而不出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。除 review、hi、practice、笔记路径与记录 ID 之外的英文输入（含 hello 等单词）一律由 learn-from-english 讲解，本 Skill 不拦截其它英文触发词。
 ---
 
 # 复习英语学习记录
@@ -61,7 +61,7 @@ python3 skills/learn-from-english/scripts/learning_records.py next-review --path
 
 ## 会话效率
 
-只读选择（option 带 `writes: false`，即 `scenario-dialogue`、`focus-story`、`follow-up-directions`、`status`、`error-clusters`、`explain-current-exercise`、`paper-history`、`historical-unanswered-paper`）只展示内容或查询结果，不核对仓库状态：不运行 `git status`、`git log`、`git diff`，不扫描 `learning-record-notes/` 目录，不用 grep 判断小节是否存在。直接根据当前对话和快照作答。
+只读选择（option 带 `writes: false`，即 `scenario-dialogue`、`focus-story`、`follow-up-directions`、`status`、`error-clusters`、`explain-current-exercise`、`paper-history`、`historical-unanswered-paper`）只展示内容或查询结果，不核对仓库状态：不运行 `git status`、`git log`、`git diff`，不扫描 `notes/` 目录，不用 grep 判断小节是否存在。直接根据当前对话和快照作答。
 
 需要知道“仓库现在到哪了”（HEAD、笔记文件清单、记录→笔记文件映射、某个文件已有哪些区块和小节）时，只运行一次 `snapshot`，不要用多条 `ls` / `git` / `grep` 拼出同一个答案：
 
@@ -101,7 +101,7 @@ payload 只有四段，缺省段跳过：
 
 ## 练习计分
 
-`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、`error-cluster-review`、`error-cluster-review-unclustered` 的题组照常按 0 至 10 计分，但得分只写进 `learning-record-notes/` 的笔记，不改 `learning-records/`、`mastered-learning-records/`；笔记锚点、`分类 · 状态变化` 的写与不写、错题入库与后续菜单见 `references/practice-scoring.md`。记录仍在而笔记文件缺失（被 `delete-note --keep-record` 删掉或从未建过）时，按该文件「笔记锚点」的重建顺序先建文件再落本轮，`note does not exist` 不等于这轮不写笔记。
+`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、`error-cluster-review`、`error-cluster-review-unclustered` 的题组照常按 0 至 10 计分，但得分只写进 `notes/` 的笔记，不改 `learning-records/`、`mastered-learning-records/`；笔记锚点、`分类 · 状态变化` 的写与不写、错题入库与后续菜单见 `references/practice-scoring.md`。记录仍在而笔记文件缺失（被 `delete-note --keep-record` 删掉或从未建过）时，按该文件「笔记锚点」的重建顺序先建文件再落本轮，`note does not exist` 不等于这轮不写笔记。
 
 ## 选择复习记录
 
@@ -241,14 +241,14 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 两件事分开管，都必须走脚本，不得自己改 `learning-records/`、`mastered-learning-records/` 或直接删笔记文件：
 
 - `python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"`：只删记录（learning 与 mastered 都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`。用户明确说“删掉这条知识点、但笔记留着”时用它。
-- `python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "learning-record-notes/<category>/<category>-<slug>.md"`：删这篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 一起删记录，是用户说“删掉某篇笔记／某条知识点”时的默认入口。路径必须在 `learning-record-notes/` 下、目录必须在 `categories.json` 的分类里、文件名必须以 `<category>-` 开头；先删 md，md 删不掉就整件事不做并把原因说出来；笔记里的记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`，不要顺着错 ID 删别人的知识点；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。要是用户只想删笔记、把这条记录留在复习库，加 `--keep-record`（`record_kept: true` 表示确实保留了一条）；只想删记录、把笔记留作练习材料，加 `--keep-note`；两个不能一起写。
+- `python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "notes/<category>/<category>-<slug>.md"`：删这篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 一起删记录，是用户说“删掉某篇笔记／某条知识点”时的默认入口。路径必须在 `notes/` 下、目录必须在 `categories.json` 的分类里、文件名必须以 `<category>-` 开头；先删 md，md 删不掉就整件事不做并把原因说出来；笔记里的记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`，不要顺着错 ID 删别人的知识点；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。要是用户只想删笔记、把这条记录留在复习库，加 `--keep-record`（`record_kept: true` 表示确实保留了一条）；只想删记录、把笔记留作练习材料，加 `--keep-note`；两个不能一起写。
 
 **已掌握记录自动删除**：mastered 记录被抽查（`complete-review`，含 `review-round` 的 `review` 段）时，脚本自己维护 `mastered_ten_streak`：本次 10 分就 +1，不是 10 分就清零；连击达到 3 次时把记录从 `mastered-learning-records/` 删除——**只删记录，笔记 md 原样保留**（之后仍可用笔记路径打开这个知识点的菜单，见 `references/note-path-entry.md`，只是不再有记录可写）。进入 mastered 的那一次 10 分同样计入连击、记作第 1 次，所以正常节奏是入档后再连做 2 轮满分（连续 3 次 10 分）就退出记录库。
 
 - 返回 `deleted: true` 且带 `deleted_record`（`id` / `category` / `key` / `title` / `ten_streak` / `file`）；没有 `note` 字段，笔记不在这一步被改动。
 - `review-round` 已经自动处理：本轮带了 `note` 段时，命中的那次不再按记录口径补区块，返回 `note_skipped: {"reason": "record-auto-deleted", ...}`（没带 `note` 段就不出现该字段）；此时文件原样留着，不要补写笔记、不要重建 `## 讲解`。
 - 记录已删时本轮照常给得分行与判定表格，并在表格后加一句说明：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可用笔记路径打开该知识点的菜单；后续菜单照常生成。
-- 笔记 md 保留在原处：不要再删它、不要把它移出 `learning-record-notes/`，也不要因为记录没了就把它当孤儿清理。
+- 笔记 md 保留在原处：不要再删它、不要把它移出 `notes/`，也不要因为记录没了就把它当孤儿清理。
 
 ## 评分后的回复
 
@@ -259,7 +259,7 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 3. 后续菜单：运行 `menu --context review-complete --focus "<本轮知识点>"`，按返回 `options` 的 `label`、`kind` 原样渲染；菜单前一行 `➡️ 接下来可以回复数字：` 之前必须先放一个 `---`。菜单是否分组按范围判定（见仓库根目录 `AGENTS.md` 的英语学习菜单一节）：只含这一条知识点的菜单平铺展示、不显示分组标题，带复习库级入口的菜单才把 `Popular Menus` 排在前面、其余按 `group` 归入 `Other Menus`；编号、子项与 emoji 规则同那一节，`disabled: true` 的项照样渲染但不执行。
 4. 最终 attribution block：本轮是题组首次展示时还需要的 `Picked from` 来源行（来源已在出题那轮写过的不重复）、`*Committed -- <message>*` 提交行、`*Generated by practice-learning-records skill*` 技能行，顺序与分隔符按仓库根目录 `AGENTS.md` 执行。
 
-以下内容一律不写进聊天，因为它们已经落在 `learning-record-notes/` 的笔记里：
+以下内容一律不写进聊天，因为它们已经落在 `notes/` 的笔记里：
 
 - 小结、总结、逐条解析、逐题的考点、错误机制、英语表达逻辑、正确表达（`references/error-explanation.md` 的五步模板只用于笔记的 `错题讲解` 折叠块）；
 - 状态变化说明、下次复习时间、最关键建议、本轮写入的文件与字段等过程说明；
@@ -268,11 +268,11 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 
 只有三种情况允许在得分行、判定表格与后续菜单之外加文字：写入失败时读 `references/failure-recovery.md`，只显示重试/放弃两个动作（此时不显示后续菜单）；用户随后明确要求讲某道题时，读 `references/error-explanation.md` 并按其模板补讲该题，此时不重发判定表格；`note_status` 为 `unverified` 或笔记追踪字段与记录不一致时，用一句话如实说明（不展开细节）。
 
-`知识点讲解` 与 `错题讲解` 都是笔记（`learning-record-notes/`）里的强制折叠块，聊天里不再展开。
+`知识点讲解` 与 `错题讲解` 都是笔记（`notes/`）里的强制折叠块，聊天里不再展开。
 
 ## 生成本轮学习笔记
 
-每一轮有实际作答的复习、聚焦练习或套题结束后，在记录所在分类的目录里写一份笔记 `learning-record-notes/<category>/<category>-<slug>.md`。笔记的骨架、字段、锚点与索引、菜单小节写法**全部**以 `take-english-study-notes` 为准：`skills/take-english-study-notes/references/note-format.md` 定骨架与字段，需要补写、补段或改写时看同目录 `note-format-append.md`，跑校验或修派生索引看同目录 `note-format-validation.md`；本 skill 不复述这些细则。
+每一轮有实际作答的复习、聚焦练习或套题结束后，在记录所在分类的目录里写一份笔记 `notes/<category>/<category>-<slug>.md`。笔记的骨架、字段、锚点与索引、菜单小节写法**全部**以 `take-english-study-notes` 为准：`skills/take-english-study-notes/references/note-format.md` 定骨架与字段，需要补写、补段或改写时看同目录 `note-format-append.md`，跑校验或修派生索引看同目录 `note-format-validation.md`；本 skill 不复述这些细则。
 
 本 skill 只保留五条口径：
 
@@ -301,7 +301,7 @@ python3 skills/learn-from-english/scripts/learning_records.py stats --period 30d
 ## 数据边界
 
 - 菜单、查询和查看历史不增加学习或复习次数。
-- `learning-record-notes/` 下的笔记是可读副本，不是规范数据源：不参与 `validate`、统计、抽题和调度，删除或缺失不影响任何评分、状态与下次复习时间；也不得从笔记反向修改 `learning-records/`、`mastered-learning-records/` 或 `exam-papers/`。
+- `notes/` 下的笔记是可读副本，不是规范数据源：不参与 `validate`、统计、抽题和调度，删除或缺失不影响任何评分、状态与下次复习时间；也不得从笔记反向修改 `learning-records/`、`mastered-learning-records/` 或 `exam-papers/`。
 - `follow-up-learning` 的菜单选择本身不增加复习次数；只有实际引入并写入的新知识点才增加对应学习记录的 `learned_count` 或创建新记录。
 - 重复学习同一知识点会增加 `learned_count`；只用更丰富的新内容补全较弱字段并合并标签，不用较弱内容覆盖完整讲解。
 - 每个复习题组只调用一次 `complete-review`，不能按小题重复计分；练习轮次（`starter-practice`、`practice: true` 的 `follow-up-learning`、错题聚类练习）不调用 `complete-review`，得分只写笔记，见「练习计分」。
