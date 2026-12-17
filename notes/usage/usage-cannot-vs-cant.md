@@ -4,10 +4,10 @@
 <colgroup><col width="150"><col></colgroup>
 <tr><td>记录 ID / 试卷 ID</td><td>usage:cannot-vs-cant</td></tr>
 <tr><td>目标知识点</td><td>cannot 与 can't 的语域差异</td></tr>
-<tr><td>累计复习次数</td><td>3</td></tr>
-<tr><td>下次复习</td><td>2026-12-20 20:32</td></tr>
+<tr><td>累计复习次数</td><td>4</td></tr>
+<tr><td>下次复习</td><td>2026-12-24 21:14</td></tr>
 <tr><td>笔记生成时间</td><td>2026-12-16 07:49</td></tr>
-<tr><td>笔记更新时间</td><td>2026-12-17 20:34</td></tr>
+<tr><td>笔记更新时间</td><td>2026-12-17 21:15</td></tr>
 </table>
 
 ## 📘 讲解
@@ -27,9 +27,279 @@
 
 复习历史：
 <!-- round-index -->
-- [2026-12-17 20:33 · 复习](#round-2026-12-17-2033)
+- [2026-12-17 21:12 · 复习 - 02](#round-2026-12-17-2112)
+- [2026-12-17 20:33 · 复习 - 01](#round-2026-12-17-2033)
 - [2026-12-16 07:49 · 复习](#round-2026-12-16-0749)
 <!-- /round-index -->
+
+# 🗓 2026-12-17 21:12 · 复习
+
+## 🧪 本轮习题 <a id="round-2026-12-17-2112"></a>
+
+<table style="border-collapse:collapse;width:auto">
+<colgroup><col width="150"><col></colgroup>
+<tr><td>生成时间</td><td>2026-12-17 21:14</td></tr>
+<tr><td>分类 · 状态变化</td><td>usage · learning → familiar</td></tr>
+<tr><td>本轮得分</td><td>8 / 10</td></tr>
+<tr><td>题量与错题数</td><td>6 题 / 5 处错误</td></tr>
+</table>
+
+### 1. 单项选择
+
+**题目**：下面四个由句子与出处组成的搭配里，有一处语气跟场合不搭，选出来。
+
+- A. 住院部走廊的告示：Visitors cannot enter the ward after 9 p.m.
+- B. 发给朋友的微信：I can't stay long tonight, sorry.
+- C. 租房合同的补充条款：The tenant can't keep pets on the premises.
+- D. 给同事的语音留言：Sorry, I can't make the 3 o'clock call.
+
+**我的答案**：C
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：书面正式文本与日常口头场合的否定形式选择
+- **规则与机制**：
+  - 合同条款属于长期存档、要反复引用的书面文本，否定用完整形式 `cannot`。
+  - `can't` 带缩略痕迹，属于口语层。
+- **英语的表达逻辑**：
+  - 条款面对不特定读者，措辞不能显得随意。
+  - 微信与语音留言是熟人之间的即时交流，缩写更自然。
+- **举一反三**：
+  - The lease cannot be transferred without the landlord's consent.（未经房东同意，租约不得转让。）
+  - Guests can't use the gym after ten.（客人十点以后不能用健身房。）
+
+</details>
+
+---
+
+### 2. 改写
+
+**题目**：部门主管在周会上说了下面这句话，会议纪要需要留下书面记录。把这段话改写成一两句适合写进纪要的书面表达，不改变原意。
+
+“We can't take on any new projects till June, and honestly we can't promise the May deadline either.”
+
+**我的答案**：We cannot take on any new projects till June, and honestly we cannot promise the May deadline either.
+
+**判定**：⚠️ 部分正确（两处 can't 都展开了，口头用词照原样留在纪要里）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：把口头发言改写成书面纪要
+- **规则与机制**：
+  - 纪要留事实与承诺，不留说话现场的口语标记。
+  - 否定一律用完整形式 `cannot`，缩写在书面记录里没有位置。
+- **英语的表达逻辑**：
+  - `until` 是书面形式，`till` 是它的口语形式，纪要统一写 `until`。
+  - `honestly` 是说话人对在场听众拉近距离的插话，不承载会议内容。
+- **举一反三**：
+  - We cannot take on new projects until June.（六月之前我们不能再接新项目。）
+  - The team cannot promise a May delivery date.（团队无法承诺五月的交付日期。）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：改写书面语时除缩写外还要清掉口语标记
+- **为什么错**：只把两处 can't 换成 cannot，把 till、honestly 这些口语成分原样搬进了纪要。
+- **英语的表达逻辑**：
+  - 口语里的短形式和语气词服务于现场交流，转成记录后只留说清楚的事实。
+  - 同一个意思在书面语里有专门的形式：till → until。
+- **正确表达**：We cannot take on any new projects until June, and we cannot promise the May deadline either.
+- **举一反三**：
+  - The report cannot be circulated until the client approves it.（客户批准之前，报告不能外发。）
+  - The vendor cannot confirm a delivery date yet.（供应商暂时无法确认交货日期。）
+
+</details>
+
+---
+
+### 3. 单项选择
+
+**题目**：公司准备把下面这句草稿写进节前通知，希望语气更正式、意思不变，选择最佳的改法。
+
+We can't guarantee same-day delivery during the holidays.
+
+- A. We can't guarantee same-day delivery during the holidays.
+- B. We cannot guarantee same-day delivery during the holidays.
+- C. We may not guarantee same-day delivery during the holidays.
+- D. We must not guarantee same-day delivery during the holidays.
+
+**我的答案**：B
+
+**判定**：✅ 正确
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：同一情态否定在正式通知里的写法
+- **规则与机制**：
+  - 通知是书面文本，否定用完整形式 `cannot`。
+  - `may not` 说的是不被允许，`must not` 说的是被禁止，两个都换了意思。
+- **英语的表达逻辑**：
+  - `cannot` 否定的是做得到，跟 `guarantee` 搭配正好表示公司没法作出承诺。
+  - 许可与义务是另一套情态，换进去读者会以为公司在讲规定。
+- **举一反三**：
+  - We cannot hold your reservation beyond 6 p.m.（预订只保留到下午六点。）
+  - Passengers may not board without a ticket.（无票乘客不得上车。）
+  - Staff must not share customer data.（员工不得共享客户数据。）
+
+</details>
+
+---
+
+### 4. 翻译
+
+**题目**：中译英：特价机票不得改签，也不得退票。
+
+**我的答案**：The discounted ticket cannot be changed and exit.
+
+**判定**：⚠️ 部分正确（cannot be changed 用对了，and exit 既不是“退票”，也没跟前面的被动并列）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：票务条款里的否定规定
+- **规则与机制**：
+  - 条款用完整形式 `cannot`，不用缩写。
+  - 后面接 be + 过去分词，把规定落在票上，而不是某个乘客身上。
+- **英语的表达逻辑**：
+  - 两项规定用 `or` 连接更自然，因为改签和退票不会被同时执行。
+  - 退票是 `refund`，改签是 `change` 或 `rebook`。
+- **举一反三**：
+  - Promotional fares cannot be changed or refunded.（特价票不得改签、不得退票。）
+  - Seat selection cannot be changed after check-in.（值机后不能更改座位。）
+
+</details>
+
+<details>
+<summary>错题讲解 1</summary>
+
+- **考点**：退票的英文说法
+- **为什么错**：
+  - 用 exit 表达退票。
+  - exit 是出口、离场，跟把钱退回来无关。
+- **英语的表达逻辑**：`refund` 表示把钱退回去，票务条款里的退票就写 `refund` 或 `be refunded`。
+- **正确表达**：Discounted tickets cannot be refunded.
+- **举一反三**：
+  - The deposit cannot be refunded after 48 hours.（48 小时后押金不退。）
+  - Fees are refunded within seven working days.（费用在七个工作日内退回。）
+
+</details>
+
+<details>
+<summary>错题讲解 2</summary>
+
+- **考点**：情态动词后并列两个被动项
+- **为什么错**：cannot be changed and exit 把被动结构和动词原形并列，and 后面既没有 be 也没有过去分词。
+- **英语的表达逻辑**：
+  - 并列的两项要同类成分，不能一个是被动结构、一个是光杆动词。
+  - 两个被动项各自补齐 be + 过去分词，或用 `or` 连接两个过去分词、共享前面那个 be。
+- **正确表达**：Discounted tickets cannot be changed or refunded.
+- **举一反三**：
+  - This pass cannot be shared or transferred.（本通行证不得转借或转让。）
+  - The voucher cannot be copied or resold.（本券不得复制或转售。）
+
+</details>
+
+---
+
+### 5. 语境判断
+
+**题目**：银行要把一句提示录进电话客服的自动语音。下面两种写法，哪一种更适合播报？用一两句话说明理由。
+
+- ① Your card can't be processed right now.
+- ② Your card cannot be processed right now.
+
+**我的答案**：②
+
+**判定**：⚠️ 部分正确（选对了，没有给出理由）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：语音播报里为什么用完整形式
+- **规则与机制**：
+  - 自动语音没有上下文可依赖，同音近音的形式要避开。
+  - can't 词尾的 /t/ 在连读和电话音质里常被吞掉，听起来只剩 can，意思正好相反。
+- **英语的表达逻辑**：
+  - 完整形式两个音节都在，播报里不容易听漏。
+  - 银行对客户说话本身是正式场合，完整形式也符合语域。
+- **举一反三**：
+  - Your request cannot be completed at this time.（您的请求目前无法完成。）
+  - This number can't be reached from a mobile.（这个号码用手机打不通。）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：把语域判断的理由说出来
+- **为什么错**：只写了一个编号，没说明语音播报为什么该用完整形式。
+- **英语的表达逻辑**：
+  - 理由之一在声音：can't 的 /t/ 在电话里容易丢，听者可能听成 can。
+  - 理由之二在语域：服务提示本来就是正式场合，完整形式更稳。
+- **正确表达**：Your card cannot be processed right now.
+- **举一反三**：
+  - We cannot verify your identity over the phone.（我们无法在电话里核实您的身份。）
+  - The line cannot be connected at the moment.（线路暂时无法接通。）
+
+</details>
+
+---
+
+### 6. 短写作
+
+**题目**：你在一家书店工作。请写出两句话，都表示“打折商品不能用员工折扣”：
+
+- ① 发在员工群里提醒同事的一句。
+- ② 印在收银台立牌上的一句。
+
+**我的答案**：
+
+- ① The discounted goods can't use employee discount.
+- ② The discounted goods cannot be used for employee.
+
+**判定**：⚠️ 部分正确（两种形式对上了场合，句子都没说清谁在用折扣）
+
+<details>
+<summary>知识点讲解</summary>
+
+- **本题知识点**：折扣句子的主语与主被动
+- **规则与机制**：
+  - 折扣是被使用的对象，商品不能作 use 的主语；人作主语用主动，折扣作主语用被动。
+  - 员工折扣固定说 the staff discount 或 the employee discount，作用范围用 `use … on …` 引出。
+- **英语的表达逻辑**：
+  - 群里对同事说话，人作主语最直接。
+  - 立牌面向所有顾客，把折扣提到主语位置，规定读起来更客观。
+- **举一反三**：
+  - You can't use your staff card on reduced items.（员工卡不能用于降价商品。）
+  - The staff discount cannot be combined with other offers.（员工折扣不能与其他优惠同享。）
+
+</details>
+
+<details>
+<summary>错题讲解</summary>
+
+- **考点**：谁使用折扣，就让谁作主语
+- **为什么错**：
+  - ① 让商品作 use 的主语，变成“商品使用折扣”，主被动错位。
+  - ② be used for employee 里 for + 人 表示把东西给某人用，说不出折扣的适用范围。
+- **英语的表达逻辑**：
+  - 主动句让使用的人作主语，被动句让折扣作主语，两条都能说清这条规定。
+  - 折扣作用在哪些商品上，用 `on` 引出对象。
+- **正确表达**：The staff discount cannot be used on sale items.
+- **举一反三**：
+  - Staff discounts cannot be applied to gift cards.（员工折扣不适用于礼品卡。）
+  - You can't stack the staff discount with a coupon.（员工折扣不能和优惠券叠加。）
+
+</details>
+
+---
 
 # 🗓 2026-12-17 20:33 · 复习
 

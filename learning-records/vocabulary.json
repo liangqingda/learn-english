@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 372,
+  "revision": 377,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -975,6 +975,30 @@
       ],
       "first_learned_at": "2026-11-21T20:57:37+08:00",
       "last_learned_at": "2026-11-21T20:57:37+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:refund-not-exit": {
+      "id": "vocabulary:refund-not-exit",
+      "category": "vocabulary",
+      "key": "refund-not-exit",
+      "status": "learning",
+      "title": "退票说 refund，不是 exit",
+      "explanation": "refund 表示把钱退回来，票务条款里的退票写 refund 或 be refunded；exit 只表示出口、离场，与退款无关。",
+      "source": "The discounted ticket cannot be changed and exit.",
+      "example": "Discounted tickets cannot be refunded.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-17T21:14:09+08:00",
+      "last_learned_at": "2026-12-17T21:14:09+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

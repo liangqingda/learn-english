@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 372,
+  "revision": 377,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -563,6 +563,30 @@
       "mastered_at": null,
       "review_history": []
     },
+    "grammar:discount-sentence-subject": {
+      "id": "grammar:discount-sentence-subject",
+      "category": "grammar",
+      "key": "discount-sentence-subject",
+      "status": "learning",
+      "title": "折扣句子的主语与主被动",
+      "explanation": "折扣是被使用的对象，不能由商品作 use 的主语：人作主语用主动，折扣作主语用被动；for + 人 表示把东西给某人用，说不出折扣的适用范围。",
+      "source": "The discounted goods can't use employee discount. / The discounted goods cannot be used for employee.",
+      "example": "The staff discount cannot be used on sale items.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-17T21:14:09+08:00",
+      "last_learned_at": "2026-12-17T21:14:09+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "grammar:do-you-think-we-can": {
       "id": "grammar:do-you-think-we-can",
       "category": "grammar",
@@ -1111,6 +1135,30 @@
       ],
       "first_learned_at": "2026-12-17T20:32:48+08:00",
       "last_learned_at": "2026-12-17T20:32:48+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:modal-passive-parallel": {
+      "id": "grammar:modal-passive-parallel",
+      "category": "grammar",
+      "key": "modal-passive-parallel",
+      "status": "learning",
+      "title": "情态动词后并列两个被动项",
+      "explanation": "cannot 后面的被动要写成 be + 过去分词；两个被动项并列时各自补齐 be + 过去分词，或用 or 连接两个过去分词共享前面的 be，不能把被动结构和动词原形并列。",
+      "source": "The discounted ticket cannot be changed and exit.",
+      "example": "Discounted tickets cannot be changed or refunded.",
+      "tags": [
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-17T21:14:09+08:00",
+      "last_learned_at": "2026-12-17T21:14:09+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
