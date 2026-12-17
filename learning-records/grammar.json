@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 371,
+  "revision": 372,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1992,6 +1992,32 @@
       ],
       "first_learned_at": "2026-12-07T22:57:50+08:00",
       "last_learned_at": "2026-12-07T22:57:50+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:time-clause-position-decides-attachment": {
+      "id": "grammar:time-clause-position-decides-attachment",
+      "category": "grammar",
+      "key": "time-clause-position-decides-attachment",
+      "status": "learning",
+      "title": "时间状语从句的位置决定它修饰哪个动作",
+      "explanation": "英语里状语从句附着在它所在位置附近的那个谓语上，句末的时间状语从句默认修饰离它最近的动词。原句把 when 从句放在 “the book I bought” 之后，读者会把它读成修饰 bought，意思变成“我取件时买的书”，于是“发现”这件事失去了发生时间。把从句移到句首并用逗号隔开，它就框住后面的整个主句 “I found…”，说明发现发生在取件那一刻。判断办法：先想清楚这个时间状语是在给哪个动作定时，再把它放到那个动作所在主句的前面；如果只能留在句末，就要保证中间没有另一个动词会把它吸走。",
+      "source": "I found it wasn't the book I bought when I picked it up from the pickup point.",
+      "example": "When I picked it up from the pickup point, I found it wasn't the book I had ordered.",
+      "tags": [
+        "adverbial",
+        "ambiguity",
+        "clause-order"
+      ],
+      "first_learned_at": "2026-12-17T20:42:03+08:00",
+      "last_learned_at": "2026-12-17T20:42:03+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 371,
+  "revision": 372,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -406,6 +406,32 @@
       "first_learned_at": "2026-11-10T07:01:40+08:00",
       "last_learned_at": "2026-11-10T07:15:45+08:00",
       "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:contact-vs-contract-spelling": {
+      "id": "vocabulary:contact-vs-contract-spelling",
+      "category": "vocabulary",
+      "key": "contact-vs-contract-spelling",
+      "status": "learning",
+      "title": "contact 与 contract：联系 vs 收缩、合同",
+      "explanation": "contact 是“联系”，contract 是“收缩、感染（疾病）”或名词“合同”，两者只差词尾辅音，重音位置也不同：名词 contact 重音在前，动词 contract 重音在后。写 “contracted the seller”，动词位置上是“把卖家收缩了”，完全没有“跟卖家联系”的意思。跟某人取得联系用 contact someone 或 get in touch with someone。",
+      "source": "I contracted the seller and asked them to resend it.",
+      "example": "I contacted the seller and asked them to resend it.",
+      "tags": [
+        "confusable",
+        "spelling",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-17T20:42:03+08:00",
+      "last_learned_at": "2026-12-17T20:42:03+08:00",
+      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
