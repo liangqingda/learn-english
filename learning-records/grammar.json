@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 379,
+  "revision": 382,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1984,16 +1984,17 @@
       "key": "take-time-vs-five-minute-walk",
       "status": "learning",
       "title": "take 后面接时间量，不接「一段路」",
-      "explanation": "take 表示耗时，宾语位置放的是时间量本身：It takes about five minutes。five minutes' walk 是名词短语，指「一段五分钟的步行路程」，是路程，不是时长，塞进 take 的宾语位置就把路程当成了时间。要说步行五分钟，可以把名词短语放在表语位置：It's about a five-minute walk；也可以说 It takes about five minutes to walk there。",
+      "explanation": "take 表示耗时，宾语位置放的是时间量本身：It takes about five minutes。five minutes' walk 是名词短语，指「一段五分钟的步行路程」，是路程而不是时长；把它塞进 take 的宾语位置，就等于把路程当成时间用，句子因此不成立。要表达步行五分钟，有两条路：把名词短语放到表语位置，It's about a five-minute walk；或者让 take 继续管时间量，把步行这个动作另用不定式补出来，It takes about five minutes to walk there。两条都成立，区别在语气：指路、约时间时口语更常直接给路程（It's about a five-minute walk），后者把 walk there 又说了一遍，属于陈述耗时，信息重复、稍显啰嗦。用成合成形容词时 minute 取单数并加连字符：a five-minute walk。",
       "source": "It will take about 5 minutes' walk.",
       "example": "It's about a five-minute walk.",
       "tags": [
         "noun-phrase",
+        "nuance",
         "structure"
       ],
       "first_learned_at": "2026-12-18T07:07:08+08:00",
-      "last_learned_at": "2026-12-18T07:07:08+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-18T07:10:52+08:00",
+      "learned_count": 4,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,

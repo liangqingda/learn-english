@@ -56,5 +56,6 @@ The nearest bank is the Bank of Communications. It's next to our building. Turn 
   - Turn left at the corner, and then you'll see the bank. / Turn left at the corner. Then you'll see the bank.
 - **take 接时间量，不接「一段路」**：take five minutes 说的是耗时；five minutes' walk 是名词短语，指一段路程，作表语才合适。合成形容词里 minute 用单数、加连字符：a five-minute walk。
   - It's about a five-minute walk. / It takes about five minutes to walk there.
+  - 两种说法都对，区别在语气：指路、约时间时口语更常直接给出路程 `It's about a five-minute walk.`；`It takes about five minutes to walk there` 把动作 walk there 也说了出来，是陈述耗时，信息重复一遍，稍显啰嗦。
 - **专有名词不逐字直译**：机构名按官方英文名整块使用，交通银行是 Bank of Communications。
   - I have an account at the Bank of Communications.
