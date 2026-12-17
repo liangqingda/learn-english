@@ -48,3 +48,7 @@ Use a Chinese H1 title prefixed with `🗣️`, and icon-bearing section heading
 - `## 🎯 练习小结`
 
 Under each explanation use `🔍 **错误讲解**：` with one correction per bullet and a Chinese reason. Use `📌 **表达逻辑**：` for relevant meaning or context. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include Chinese translations for the prompt and corrected versions.
+
+## Summary coverage
+
+The final `## 🎯 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule in Chinese and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.

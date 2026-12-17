@@ -58,5 +58,23 @@ My original plan was to keep my current job. But I'm worried I might get fired. 
 
 ## 🎯 练习小结
 
-- 用 keep my job 表达保住工作。
-- 用 might get fired 表达可能被辞退，用 be going to be fired 表达预计被辞退。
+📌 **知识点汇总**：
+
+- **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
+  - My original plan was to study abroad.（我原本打算出国学习。）
+- **参加考试**：用 `take an exam`。考公务员可说 `take the civil service exam`。
+  - I'm going to take an exam next month.（我下个月要参加考试。）
+- **放弃计划**：`give up` 表示放弃，后接名词或动名词。 `finish` 表示完成。
+  - I gave up trying before I even started the course.（课程还没开始，我就放弃尝试了。）
+- **引出替代方案**：`Instead,` 放在句首引出新选择。也可以在句末用 `instead`。
+  - Instead, I decided to stay.（我转而决定留下。）
+  - I'll study at home instead.（我改在家学习。）
+- **保住工作与辞职**：`keep my current job` 表示保住现有工作，`quit my job` 表示主动辞职。单数可数名词 job 在这里需要限定词。
+  - I want to keep my job.（我想保住工作。）
+  - She quit her job last year.（她去年辞职了。）
+- **工作保障与可能性**：`job security` 指工作保障。`be going to be fired` 表示预计被辞退，`might get fired` 表示可能被辞退。
+  - I'm worried I might get fired.（我担心自己可能会被辞退。）
+- **表达程度**：`too + 形容词` 表示程度过高。描述工作缺乏保障可用 `insecure`。
+  - The exam was too difficult for me.（这场考试对我来说太难了。）
+- **学习技能的目的**：用 `improve my English and technical skills` 表示提升英语和技术能力。用 `to + 动词` 引出目的。
+  - I'm learning English to help me in my current job.（我学英语是为了做好现在的工作。）
