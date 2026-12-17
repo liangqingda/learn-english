@@ -1,4 +1,4 @@
-## 🎯 练习题目
+## 🎯 练习题目一
 
 A new colleague in your office needs to walk to the nearest bank. Give them clear directions from the office front door: which way to turn, what landmarks they will pass, and about how long it takes.
 
@@ -42,6 +42,46 @@ The nearest bank is the Bank of Communications. It's next to our building. Turn 
 
 <p class="noteTranslation">最近的银行是交通银行。它就在我们楼旁边。出门左转，然后你会看到转角有一家店。银行在那家店后面。走过去大约五分钟。</p>
 
+## 🎯 练习题目二
+
+You've just moved into a new flat, and you send a friend a photo of your living room. In 3–5 sentences, tell them what the room looks like: where the main pieces of furniture are, and what is easy to notice in the picture.
+
+你刚搬进新家，朋友想看看客厅的照片，于是你把照片发给对方，但没有配文字。用 3–5 句英文，把照片里的房间讲清楚：主要家具分别在哪里，照片里哪些东西一眼就能注意到。
+
+### ✍️ 第一次作答
+
+This is the photo of my new home's living room. There is a orange couch on the opposite TV. The table next to the couch is my study desk. The curtain is white and I like it very much. The floor is tile.
+
+🔍 **错误讲解**：
+
+- a orange → an orange
+  - orange 以元音音素 /ˈɔːr/ 开头；不定冠词按读音选择，辅音音素前用 a，元音音素前用 an，不看拼写。
+- on the opposite TV → opposite the TV
+  - opposite 在这里是方位介词，意思是「在…对面、隔着…相对」，后面直接跟名词宾语。原句加了 on，意思变成「在电视机上面」，沙发被写成了放在电视上。若要用形容词 opposite，需补足名词：on the opposite side of the TV；「沙发在电视对面」直接说 opposite the TV 最简洁。
+- The floor is tile → The floor is tiled
+  - tile 是可数名词「瓷砖」。说地面铺着什么材料，要用 -ed 分词形容词 tiled（铺了瓷砖的）作表语；直接说 is tile，等于把「瓷砖」这个名词当成地面本身，落不到「铺了瓷砖」的意思上。也可以说 The floor has tile flooring.
+
+📌 **表达逻辑**：房间布局讲到了沙发、桌子、窗帘和地面，朋友能对着照片核对。一处可选优化：The curtain 一般成对，说 The curtains 更自然；写 the curtain 指单独一块，不算硬错。
+
+### ✍️ 第二次作答
+
+This is the photo of my new home's living room. There is an orange couch opposite the TV. The table next to the couch is my study desk. The curtains is white and I like it very much. The floor is tiled.
+
+🔍 **错误讲解**：
+
+- The curtains is white → The curtains are white
+  - curtains 是复数主语，be 动词随主语变复数，用 are；is 只配单数名词。
+- I like it → I like them
+  - it 指代单数，them 指代复数；被指代的 curtains 是复数，代词的数必须与先行词一致，不能沿用单数代词。
+
+📌 **表达逻辑**：除了主谓与代词一致，`The table next to the couch is my study desk` 想表达「那张桌子兼作书桌」，可说 `The table beside the couch doubles as my study desk`；doubles as 表示「兼作」，原句不算错，只是 table 与 desk 的分工没说清。
+
+✨ **正确版本**：
+
+This is the photo of my new home's living room. There's an orange couch opposite the TV. The table next to the couch doubles as my study desk. The curtains are white and I like them very much. The floor is tiled.
+
+<p class="noteTranslation">这是我新家客厅的照片。橙色的沙发在电视对面。沙发旁边那张桌子兼作我的书桌。窗帘是白色的，我很喜欢。地面铺了瓷砖。</p>
+
 ## 🧠 练习小结
 
 - **beside 与 besides**：beside 是方位介词「在…旁边」（= next to），besides 是「除…之外、而且」，只差一个 s，但一个讲空间、一个讲逻辑。
@@ -59,3 +99,15 @@ The nearest bank is the Bank of Communications. It's next to our building. Turn 
   - 两种说法都对，区别在语气：指路、约时间时口语更常直接给出路程 `It's about a five-minute walk.`；`It takes about five minutes to walk there` 把动作 walk there 也说了出来，是陈述耗时，信息重复一遍，稍显啰嗦。
 - **专有名词不逐字直译**：机构名按官方英文名整块使用，交通银行是 Bank of Communications。
   - I have an account at the Bank of Communications.
+- **元音音素前用 an**：a/an 按读音选，不按拼写；orange 以元音音素开头，用 an orange couch。
+  - There is an orange couch opposite the TV.
+- **opposite 作介词直接接宾语**：opposite the TV 是「在电视对面」；前面加 on 会变成「在电视上面」；形容词 opposite 需带名词：on the opposite side of the TV。
+  - The couch is opposite the TV.
+- **材料表语用分词形容词 tiled**：tile 是可数名词「瓷砖」；说地面铺了什么，用 tiled（铺了瓷砖的）作表语，也可说 tile flooring。
+  - The floor is tiled.
+- **复数主语的谓语与代词同数一致**：复数主语配 are，指代它的代词用 them；数的一致同时管谓语形式和代词选择。
+  - The curtains are white and I like them.
+- **doubles as 表示「兼作」（可选）**：说某件家具同时充当另一个用途，用 doubles as；原句不算错，只是 table 与 desk 的分工没说清。
+  - The table beside the couch doubles as my study desk.
+- **成对物品常用复数（可选）**：窗帘等成对出现的东西说 curtains 更自然；单数 curtain 指单独一块，不算硬错。
+  - The curtains are white.

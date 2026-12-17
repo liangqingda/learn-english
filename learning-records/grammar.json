@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 382,
+  "revision": 383,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1329,6 +1329,31 @@
       "mastered_at": null,
       "review_history": []
     },
+    "grammar:opposite-preposition-direct-object": {
+      "id": "grammar:opposite-preposition-direct-object",
+      "category": "grammar",
+      "key": "opposite-preposition-direct-object",
+      "status": "learning",
+      "title": "opposite 作介词直接接宾语，不加 on",
+      "explanation": "opposite 在这里是方位介词，意思是「在…对面、隔着…相对」，后面直接跟名词宾语（opposite the TV）；在前面加 on 会变成「在电视机上面」。若把 opposite 当形容词用，必须补足名词：on the opposite side of the TV。",
+      "source": "There is a orange couch on the opposite TV.",
+      "example": "There is an orange couch opposite the TV.",
+      "tags": [
+        "preposition",
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-18T07:49:55+08:00",
+      "last_learned_at": "2026-12-18T07:49:55+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
     "grammar:out-of-missing-preposition": {
       "id": "grammar:out-of-missing-preposition",
       "category": "grammar",
@@ -1532,6 +1557,31 @@
       ],
       "first_learned_at": "2026-11-22T13:21:33+08:00",
       "last_learned_at": "2026-11-22T13:21:33+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:plural-subject-be-verb-and-pronoun-agreement": {
+      "id": "grammar:plural-subject-be-verb-and-pronoun-agreement",
+      "category": "grammar",
+      "key": "plural-subject-be-verb-and-pronoun-agreement",
+      "status": "learning",
+      "title": "复数主语配 are，指代代词用 them：谓语与代词同数一致",
+      "explanation": "主语是复数名词（curtains）时，be 动词随主语变复数，用 are 不用 is；后文指代这个复数名词的代词也要保持同数，用 them 不用 it。数的一致同时管谓语形式和代词选择。",
+      "source": "The curtains is white and I like it very much.",
+      "example": "The curtains are white and I like them very much.",
+      "tags": [
+        "agreement",
+        "review-error"
+      ],
+      "first_learned_at": "2026-12-18T07:49:55+08:00",
+      "last_learned_at": "2026-12-18T07:49:55+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

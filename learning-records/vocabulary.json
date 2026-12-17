@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 378,
+  "revision": 383,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1529,6 +1529,31 @@
       ],
       "first_learned_at": "2026-11-22T11:53:24+08:00",
       "last_learned_at": "2026-11-22T11:53:24+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:tile-vs-tiled-flooring-adjective": {
+      "id": "vocabulary:tile-vs-tiled-flooring-adjective",
+      "category": "vocabulary",
+      "key": "tile-vs-tiled-flooring-adjective",
+      "status": "learning",
+      "title": "tile（名词）与 tiled（分词形容词）：说铺了瓷砖用 tiled",
+      "explanation": "tile 是可数名词「瓷砖」；说地面铺着什么材料，表语位置要用 -ed 分词形容词 tiled（铺了瓷砖的），也可以说 tile flooring。直接说 is tile，是把「瓷砖」这个名词当成地面本身，落不到「铺了瓷砖」的意思上。",
+      "source": "The floor is tile.",
+      "example": "The floor is tiled.",
+      "tags": [
+        "review-error",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-18T07:49:55+08:00",
+      "last_learned_at": "2026-12-18T07:49:55+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

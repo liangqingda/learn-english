@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 331,
+  "revision": 383,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -126,16 +126,16 @@
       "key": "a-vs-an-before-vowel-sound",
       "status": "learning",
       "title": "元音音素前误用 a（应为 an）",
-      "explanation": "不定冠词看的是读音而不是拼写：old 以元音音素开头，所以写 an old chair；a 只用在辅音音素前。",
-      "source": "a old chair",
+      "explanation": "不定冠词看读音而不是拼写：orange 以元音音素开头，写 an orange couch；a 只用在辅音音素前。",
+      "source": "There is a orange couch opposite the TV.",
       "example": "There was only an old chair outside the shop.",
       "tags": [
         "article",
         "review-error"
       ],
       "first_learned_at": "2026-11-16T07:22:57+08:00",
-      "last_learned_at": "2026-11-16T07:22:57+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-18T07:49:55+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
