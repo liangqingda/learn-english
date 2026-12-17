@@ -19,12 +19,6 @@ My original plan is I wanna exam government job, but I find it very difficult so
 - ❌ continue current job → ✅ help me in my current job
   - current job 前需要限定词。这里表达学习技能对现有工作的帮助。
 
-✨ **正确版本**：
-
-My original plan was to take the civil service exam. But I realized how difficult it would be, so I gave up before I even started. Instead, I decided to improve my English and technical skills to help me in my current job.
-
-<p class="noteTranslation">我原本打算考公务员，后来发现难度太大，还没开始就放弃了。我转而决定提升英语和技术能力，帮助自己做好现在的工作。</p>
-
 ## ✍️ 第二次作答
 
 My original plan was to continue current job. But I am going to be fired. It's too not steady. So I intend to give up current job. Instead, I decided to take the civil service exam.
