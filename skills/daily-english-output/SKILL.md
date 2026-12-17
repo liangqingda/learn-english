@@ -1,0 +1,29 @@
+---
+name: daily-english-output
+description: Run a short, user-initiated English writing or speaking output session with focused feedback and a second attempt.
+---
+
+# Daily English Output
+
+## Trigger and precedence
+
+This skill starts only when the user's message begins with the standalone command `output`, case-insensitively, after optional leading whitespace. The token must end at the message boundary or be followed by whitespace, `:`, or `：`. Examples include `output`, `output:`, and `output: describe your morning`. Do not trigger on the token embedded in another word, later in a sentence, or solely because the user asks for an English exercise in other wording.
+
+Check this trigger before the general English-input rule in the repository's `AGENTS.md`. When it matches, route the message here and do not also invoke `learn-from-english` for the same message. A leading `learn:` continues to override this route and explicitly requests the general learning flow.
+
+## Session flow
+
+1. Treat text after `output` and its optional separator as an optional topic. If no topic is supplied, offer one concrete everyday prompt suited to a short response.
+2. Ask for either 3–5 written sentences or about one minute of spoken English. For voice input, work with the transcription or audio content available in the conversation.
+3. Wait for the user's first attempt. Do not provide a model answer before it.
+4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement.
+5. Provide a revised version based on the user's own ideas and ask them to rewrite or say it once. Keep this as the sole action surface until the second attempt or an explicit request to stop.
+6. After the second attempt, briefly recognize what improved and identify one reusable expression or pattern. If the user declines another attempt, close without pressure.
+
+## Records
+
+Do not create a dated repository file for every ordinary session. Keep the exercise in conversation unless the user asks to save it. Do not turn the whole draft into a knowledge record. When the attempt reveals a reusable learning point or a genuine error in an explicitly requested exercise, follow `AGENTS.md` and `learn-from-english` rules to search and upsert only the substantive knowledge point. Never record ordinary conversation errors as study errors.
+
+## Style
+
+Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. Do not add the general English-learning menu to an unanswered output exercise.
