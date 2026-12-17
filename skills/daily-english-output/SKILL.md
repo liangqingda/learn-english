@@ -36,7 +36,7 @@ Use accessible English appropriate to the user's level, with brief Chinese expla
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
 
-Use a Chinese H1 title prefixed with `🗣️`. Use these section headings in order
+Start directly with the first section heading. Do not add a document title or H1 heading. Use these section headings in order
 
 - `## 🎯 练习题目`
 - `## ✍️ 第一次作答`
