@@ -1213,6 +1213,12 @@ NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
 MASTERED_DIR_NAME = "archived"
+# 过程笔记目录：记录一次输出练习的完整过程（题干→作答→讲解→小结），不是知识点笔记。
+# 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查。
+PROCESS_NOTE_DIRS = ("daily-english-output",)
+PROCESS_NOTE_SECTIONS = ("练习题目", "第一次作答", "第二次作答", "练习小结")
+PROCESS_NOTE_REQUIRED = ("练习题目", "第一次作答", "练习小结")
+PROCESS_NOTE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
 INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
@@ -1333,11 +1339,114 @@ def check_filename(path: Path) -> list[dict]:
     return issues
 
 
+def is_process_note(path: Path) -> bool:
+    """过程笔记按目录认，不按文件名认：它没有分类前缀，也不对应任何知识点记录。"""
+    return path.parent.name in PROCESS_NOTE_DIRS
+
+
+def check_process_note(path: Path) -> list[dict]:
+    """过程笔记的布局检查：四个固定小节加几条位置约束，不套知识点笔记模板。
+
+    只查结构，不判断内容：讲解是否交代了机制、错因是否成立、可选改进与真错的分界对不对，
+    脚本都判不了，留给写作者按 skill 自查。这里拦的是「文件长得不像一篇过程笔记」，
+    比如套了知识点笔记的追踪表、把完整正确版本提前给出、或小结整节空着。
+    """
+    issues: list[dict] = []
+
+    def add(line_no: int, message: str) -> None:
+        issues.append({"line": line_no, "message": message})
+
+    if not PROCESS_NOTE_FILENAME_RE.match(path.name):
+        add(
+            1,
+            "过程笔记文件名必须是 `YYYY-MM-DD-HHMM-<short-ascii-topic>.md`"
+            "（例 `2026-12-18-0707-directions-to-bank.md`）：同一天练多次时靠时间戳区分场次",
+        )
+
+    text = path.read_text(encoding="utf-8")
+    lines = text.splitlines()
+
+    heads: list[tuple[int, str]] = []
+    for index, line in enumerate(lines):
+        if re.match(r"^# ", line):
+            add(index + 1, "过程笔记不加文档标题或轮次区块：文件直接从 `## 🎯 练习题目` 开始")
+            continue
+        title = heading_title(line)
+        if title:
+            heads.append((index + 1, title))
+
+    section_display = {
+        "练习题目": "## 🎯 练习题目",
+        "第一次作答": "## ✍️ 第一次作答",
+        "第二次作答": "## ✍️ 第二次作答",
+        "练习小结": "## 🧠 练习小结",
+    }
+    for line_no, title in heads:
+        if title not in PROCESS_NOTE_SECTIONS:
+            add(
+                line_no,
+                f"过程笔记只有四个小节（{' / '.join(section_display[t] for t in PROCESS_NOTE_SECTIONS)}），"
+                f"`## {title}` 不属于其中：这类文件记录一次输出练习，不写基础信息、讲解要点或菜单小节",
+            )
+    seen: set[str] = set()
+    for title in PROCESS_NOTE_REQUIRED:
+        if title not in [t for _l, t in heads]:
+            add(1, f"缺少 `{section_display[title]}` 小节")
+    for line_no, title in heads:
+        if title in seen:
+            add(line_no, f"`{section_display[title]}` 只能有一节：一轮练习只有一次题干、一次作答、一份小结")
+        seen.add(title)
+
+    order = [t for _l, t in heads if t in PROCESS_NOTE_SECTIONS]
+    if order != sorted(order, key=PROCESS_NOTE_SECTIONS.index):
+        add(
+            heads[0][0],
+            f"四个小节必须按 {' → '.join(section_display[t] for t in PROCESS_NOTE_SECTIONS)} 的顺序出现："
+            "题干在前，作答在后，小结收尾",
+        )
+
+    def body_of(title: str) -> list[tuple[int, str]]:
+        start = next((l for l, t in heads if t == title), None)
+        if start is None:
+            return []
+        end = next((l for l, _t in heads if l > start), len(lines) + 1)
+        return [(l, lines[l - 1]) for l in range(start + 1, end)]
+
+    prompt_body = body_of("练习题目")
+    if prompt_body and not any(CJK_RE.search(line) for _l, line in prompt_body):
+        add(prompt_body[0][0], "题干要带中文译文：英文 prompt 下面紧接一行中文翻译，读者才知道这道题在要求什么")
+
+    first_body = body_of("第一次作答")
+    if first_body and not any(line.strip() for _l, line in first_body):
+        add(first_body[0][0], "`## ✍️ 第一次作答` 是空的：第一次作答的原文要逐字保留，讲解挂在它下面")
+
+    second_start = next((l for l, t in heads if t == "第二次作答"), None)
+    for index, line in enumerate(lines):
+        if not line.startswith("✨ **正确版本**："):
+            continue
+        if second_start is None or index + 1 < second_start:
+            add(
+                index + 1,
+                "完整正确版本只能写在 `## ✍️ 第二次作答` 之后：第一次作答只给局部改法和讲解，"
+                "整段范文要等学习者自己重写一遍再给",
+            )
+
+    summary_body = body_of("练习小结")
+    if summary_body and not any(STRUCTURED_LINE_RE.match(line) for _l, line in summary_body):
+        add(
+            summary_body[0][0],
+            "`## 🧠 练习小结` 要逐条列出本轮讲过的知识点（有序 / 无序列表），不能写成整段散文，也不能空着",
+        )
+    return issues
+
+
 def check(path: Path) -> list[dict]:
     issues: list[dict] = []
     if path.name.lower() == "readme.md":
         # 目录说明文件不是轮次笔记，不参与模板校验
         return issues
+    if is_process_note(path):
+        return check_process_note(path)
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
@@ -2790,7 +2899,7 @@ def link_report(root: Path) -> dict:
     bare_ids = 0
     if notes_dir.is_dir():
         for path in all_note_paths(root):
-            if not path.is_file():
+            if not path.is_file() or is_process_note(path):
                 continue
             text = path.read_text(encoding="utf-8")
             source = note_record_id(path) or path.stem
@@ -3492,7 +3601,7 @@ def main(argv: list[str]) -> int:
             report["ok"] = False
             report["issues"].append({"file": str(path), "line": 0, "message": "文件不存在"})
             continue
-        if args.fix:
+        if args.fix and not is_process_note(path):
             before = path.read_text(encoding="utf-8")
             after, fixes = apply_safe_fixes(before)
             if fixes:
@@ -3502,6 +3611,9 @@ def main(argv: list[str]) -> int:
         for issue in check(path):
             report["ok"] = False
             report["issues"].append({"file": str(path), **issue})
+        if is_process_note(path):
+            # 篇幅 / 节奏与提法审计都是给知识点笔记的：过程笔记没有记录 ID，套上去只会全年飘红
+            continue
         report["advisories"].extend(
             {"file": str(path), **item} for item in advisories(path)
         )

@@ -22,7 +22,7 @@ Check this trigger before the general English-input rule in the repository's `AG
 3. Wait for the user's first attempt. Do not provide a model answer before it.
 4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement. Every correction carries the account「What an explanation owes」requires — a label such as “这里用 saying 更自然” is not an explanation.
 5. Ask the user to rewrite or say it once using the error explanations. Do not provide a complete corrected version before the second attempt. Keep the second attempt as the sole action surface until the user responds or explicitly stops.
-6. After the second attempt, briefly recognize what improved, explain remaining errors, and provide a corrected version of that attempt. Preserve any change of meaning and identify one reusable expression or pattern. If the user declines another attempt, close without pressure.
+6. After the second attempt, briefly recognize what improved, explain remaining errors, and provide a corrected version of that attempt. Preserve any change of meaning and identify one reusable expression or pattern — the summary owes that pattern an entry like every other taught point. If the user declines another attempt, close without pressure.
 
 ## Session notes and learning records
 
@@ -67,6 +67,16 @@ Immediately after each attempt, write `🔍 **错误讲解**：` followed by one
 
 Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 
+`note.py check --all` knows this directory: it validates a process note against the four sections and the placement rules above instead of the knowledge-note template, so a process note no longer reports missing 基础信息 / round blocks. What it cannot judge is whether an entry explains anything, whether a correction's reason holds, or whether an optional refinement was really optional — those stay with the writer.
+
 ## Summary coverage
 
-The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule and the account「What an explanation owes」requires in Chinese, and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.
+The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session, and its unit of coverage is **a point actually taught**, not a category of knowledge. Review both attempts, the corrections, the corrected version and the takeaway you named in the chat.
+
+- Parity runs both ways. Every point the chat explained — including a judgement attached to an optional refinement, such as which of two correct phrasings this speaker would reach for and why — gets its own entry here, carrying the account「What an explanation owes」requires. In the other direction, no entry may assert something the chat never explained: this note records the session, it is not a place to add teaching the learner never saw.
+- A point that was only named, or skipped as too obvious, is not a taught point: explain it in the chat first, or leave it out of both.
+- One entry per knowledge point: merge repeats, even when several corrections landed on the same expression.
+- An optional refinement keeps that status in the note too. What it owes is the condition that makes the better wording work, not a claim that the learner was wrong.
+- Give a new English example with a Chinese translation when it helps the reader reuse the point.
+
+The note checker cannot see whether an entry really explains anything; it can only see that the section is a list. Parity with what was taught is the writer's own check, and the gap this rule closes is the one where an example survived in the note while the reason behind it stayed in the chat. This pushes nothing extra into the chat: feedback there stays short and focused, and the note is where the full set of taught points lives.

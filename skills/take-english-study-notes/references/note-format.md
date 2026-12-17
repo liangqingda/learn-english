@@ -16,6 +16,11 @@
   2. 本轮用到了带习题的菜单项、或要补场景对话 / 小故事时，用 `append-explain-section` / `append-explain-part` 写文件级小节；带习题菜单项的 `**讲解要点**` 只写一次，重建时最容易被漏掉，漏了只补这一节（`append-explain-section` 返回 `duplicate: true` 就停手）；
   3. 最后用 `append` 开日期区块、`append-section` 写本轮习题小节。
   直接对不存在的文件跑 `append` / `append-section` 会报 `note does not exist`，那不是“这轮不写笔记”，只是漏了第 1 步。
+- **过程笔记是另一类文件**：`notes/daily-english-output/` 记录一次输出练习的过程（题干→作答→讲解→小结），
+  不对应任何知识点记录，因此不进 `categories.json`、不写 `## 基础信息` 与轮次区块，文件名用
+  `YYYY-MM-DD-HHMM-<topic>.md`。分类目录的命名规则、追踪字段与本文件的轮次结构都不适用于它；
+  `check --all` 按目录认出这类文件，只校验它自己的小节与位置，不套下面的模板。它的写作要求归
+  `skills/daily-english-output/SKILL.md`，这里只登记「它不是知识点笔记」这一条边界。
 - 讲解笔记由 `learn-from-english` 在首次讲解后写：本轮实质讲解的每条记录各写一份，用 `note.py explain` 创建。
   讲解是**文件级固定小节** `## 讲解`，紧跟 `## 基础信息` 表格之后、位于所有日期区块之前：一个知识点只有一次首次讲解，
   复习才会多轮，所以讲解不参与轮次编号；之后这条记录的每次复习继续用 `note.py append` 把新日期区块插到同一个文件最前
