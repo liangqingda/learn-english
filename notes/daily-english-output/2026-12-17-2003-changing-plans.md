@@ -44,7 +44,7 @@ My original plan was to keep my current job. But I'm worried I might get fired. 
 
 <p class="noteTranslation">我原本想保住现在的工作，但担心会被辞退。这份工作没什么保障，所以我决定辞职转去考公务员。</p>
 
-## 🎯 练习小结
+## 🧠 练习小结
 
 - **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
   - My original plan was to study abroad.（我原本打算出国学习。）

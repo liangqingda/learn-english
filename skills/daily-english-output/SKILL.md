@@ -41,12 +41,12 @@ Start directly with the first section heading. Do not add a document title or H1
 - `## 🎯 练习题目`
 - `## ✍️ 第一次作答`
 - `## ✍️ 第二次作答` when provided
-- `## 🎯 练习小结`
+- `## 🧠 练习小结`
 
 Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after the second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for the prompt.
 
-Put the knowledge-point list directly under `## 🎯 练习小结` without an additional summary label.
+Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 
 ## Summary coverage
 
-The final `## 🎯 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule in Chinese and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.
+The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole session. Review both attempts, the corrections and the corrected versions. Cover each distinct transferable point actually taught, including grammar, collocations, word meaning and contextual distinctions where relevant. Merge repeated points. For each point, state the rule in Chinese and give a new English example with a Chinese translation when useful. Keep the chat feedback focused while preserving the full set of learned points in the note. Omit unrelated material and avoid treating optional refinements as errors.
