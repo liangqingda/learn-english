@@ -13,7 +13,11 @@ Check this trigger before the general English-input rule in the repository's `AG
 
 ## Session flow
 
-1. Treat text after `output` and its optional separator as an optional topic. If no topic is supplied, offer one concrete everyday prompt suited to a short response.
+1. Treat text after `output` and its optional separator as an optional topic. Before presenting a prompt, check for repetition.
+   - Read the prompts in completed notes under `notes/daily-english-output/` (excluding the README) and check the current conversation for prompts already offered.
+   - Compare the situation and communicative task, including paraphrases and translations. A different wording or setting alone does not make the same task fresh.
+   - If no topic is supplied, choose a concrete everyday prompt that differs in situation and task where possible. If it overlaps, generate another candidate and check again before showing it.
+   - If the user explicitly requests an overlapping topic, respect the request and vary the task where possible. If no history exists, proceed with a fresh prompt.
 2. Ask for either 3–5 written sentences or about one minute of spoken English. For voice input, work with the transcription or audio content available in the conversation.
 3. Wait for the user's first attempt. Do not provide a model answer before it.
 4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement.
