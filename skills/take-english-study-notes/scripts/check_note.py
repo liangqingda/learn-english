@@ -1562,6 +1562,15 @@ def check_process_note(path: Path) -> list[dict]:
                 summary_body[0][0],
                 "`## 🧠 练习小结` 要逐条列出讲过的知识点（有序 / 无序列表），不能写成整段散文",
             )
+        # 引用只走一个方向：小结条目指向已有笔记的知识点，题面与作答保持原样。
+        check_links(
+            path,
+            text,
+            add,
+            region=(summaries[0], group_stop(summaries[0])),
+            region_message="过程笔记的引用只写在 `## 🧠 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
+            forbid_dated=False,
+        )
     return issues
 
 
@@ -2770,8 +2779,20 @@ def record_store_root(note_path: Path) -> Path | None:
     return None
 
 
-def check_links(path: Path, text: str, add) -> None:
-    """双链的硬错误：写法不对、断链、指向自己、写在日期区块里。"""
+def check_links(
+    path: Path,
+    text: str,
+    add,
+    *,
+    region: tuple[int, int] | None = None,
+    region_message: str = "",
+    forbid_dated: bool = True,
+) -> None:
+    """双链的硬错误：写法不对、断链、指向自己、写在日期区块里、落在允许的小节之外。
+
+    `region` 是左开右闭的行号区间，过程笔记靠它把引用关在 `## 🧠 练习小结` 里；
+    过程笔记没有日期区块，传 `forbid_dated=False`。
+    """
     found = link_targets(text)
     if not found:
         return
@@ -2784,6 +2805,9 @@ def check_links(path: Path, text: str, add) -> None:
         None,
     )
     for line_no, inner in found:
+        if region is not None and not (region[0] < line_no < region[1]):
+            add(line_no, region_message)
+            continue
         target, label = split_link(inner)
         if label is None or not label.strip():
             add(
@@ -2798,7 +2822,7 @@ def check_links(path: Path, text: str, add) -> None:
                 f"双链要写成 `[[<category>:<key>|<原文>]]`：`|` 前面原样放记录 ID，不带路径或空格（当前 `[[{inner}]]`）",
             )
             continue
-        if dated_line is not None and line_no >= dated_line:
+        if forbid_dated and dated_line is not None and line_no >= dated_line:
             add(line_no, "日期区块不写链接：双链只放在 `## 📘 讲解` 里讲这一点的条目内，历史区块不再改写")
             continue
         if own_id is not None and target == own_id:
@@ -3737,7 +3761,11 @@ def main(argv: list[str]) -> int:
             report["ok"] = False
             report["issues"].append({"file": str(path), **issue})
         if is_process_note(path):
-            # 篇幅 / 节奏与提法审计都是给知识点笔记的：过程笔记没有记录 ID，套上去只会全年飘红
+            # 篇幅 / 节奏与提法审计都是给知识点笔记的：过程笔记没有记录 ID，套上去只会全年飘红；
+            # 只剩裸记录 ID 这一条体检对它同样成立——引用写不成双链时也不该留 ID 占位。
+            report["advisories"].extend(
+                {"file": str(path), **item} for item in link_advisories(path)
+            )
             continue
         report["advisories"].extend(
             {"file": str(path), **item} for item in advisories(path)

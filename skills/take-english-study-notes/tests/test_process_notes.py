@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -213,6 +214,71 @@ class ProcessNoteValidationTest(unittest.TestCase):
             path.write_text(process_note(), encoding="utf-8")
             self.assertFalse(check_note.is_process_note(path))
             self.assertTrue(check_note.check(path))
+
+
+class ProcessNoteLinkTest(unittest.TestCase):
+    """过程笔记的引用只进小结，且只指向已经有笔记的知识点笔记。"""
+
+    TARGET_ID = "phrases:pick-up-a-parcel"
+    NO_NOTE_ID = "phrases:no-note-yet"
+    MISSING_ID = "phrases:not-in-the-store"
+
+    def setUp(self) -> None:
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.root = Path(self._tmp.name)
+        (self.root / "notes" / PROCESS_DIR).mkdir(parents=True)
+        (self.root / "notes" / "phrases").mkdir(parents=True)
+        (self.root / "learning-records").mkdir(parents=True)
+        (self.root / "learning-records" / "phrases.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "revision": 1,
+                    "category": "phrases",
+                    "records": {i: {"id": i} for i in (self.TARGET_ID, self.NO_NOTE_ID)},
+                }
+            ),
+            encoding="utf-8",
+        )
+        (self.root / "notes" / "phrases" / "phrases-pick-up-a-parcel.md").write_text(
+            "# placeholder\n", encoding="utf-8"
+        )
+
+    def check(self, text: str) -> list[dict]:
+        path = self.root / "notes" / PROCESS_DIR / GOOD_NAME
+        path.write_text(text, encoding="utf-8")
+        return check_note.check(path)
+
+    def messages(self, text: str) -> str:
+        return "\n".join(issue["message"] for issue in self.check(text))
+
+    def summary_note(self, entry: str) -> str:
+        return note_with(round_block(), summary=False) + "\n## 🧠 练习小结\n\n" + entry + "\n"
+
+    def test_link_to_existing_note_in_summary_passes(self) -> None:
+        text = self.summary_note(
+            f"- **pick up a parcel**：取快递说 pick up，取件点是 the pickup point（[[{self.TARGET_ID}|the pickup point]]）"
+        )
+        self.assertEqual(self.check(text), [])
+
+    def test_link_outside_the_summary_is_rejected(self) -> None:
+        text = note_with(
+            round_block(first=f"Picked it up at [[{self.TARGET_ID}|the pickup point]] yesterday."),
+        )
+        self.assertIn("引用只写在 `## 🧠 练习小结` 里", self.messages(text))
+
+    def test_link_must_carry_its_display_text(self) -> None:
+        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.TARGET_ID}]]")
+        self.assertIn("`|` 后面写这一处的原话", self.messages(text))
+
+    def test_link_to_record_without_a_note_is_rejected(self) -> None:
+        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.NO_NOTE_ID}|the pickup point]]")
+        self.assertIn("还没有笔记文件", self.messages(text))
+
+    def test_link_to_unknown_record_is_rejected(self) -> None:
+        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.MISSING_ID}|the pickup point]]")
+        self.assertIn("不存在的记录", self.messages(text))
 
 
 if __name__ == "__main__":
