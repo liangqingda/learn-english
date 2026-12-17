@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 377,
+  "revision": 378,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -82,7 +82,7 @@
       "key": "article-the-before-specific-noun",
       "status": "learning",
       "title": "特指名词前的定冠词 the（the noise / the smell）",
-      "explanation": "指双方都能指认的那一个具体事物时必须加 the；去掉后变成泛指，与原来的句意不符。",
+      "explanation": "指双方都能指认的那一个具体事物时必须加 the；去掉后变成泛指，与原来的句意不符。说话人和听者都知道是哪一栋楼、哪一处噪音时，要用 the + 单数可数名词。",
       "source": "She says she can't stand noise from the building site next door.",
       "example": "She says she can't stand the noise from the building site next door.",
       "tags": [
@@ -90,8 +90,8 @@
         "review-error"
       ],
       "first_learned_at": "2026-11-18T20:55:34+08:00",
-      "last_learned_at": "2026-11-18T20:55:34+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-18T07:02:40+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -208,6 +208,31 @@
       "tags": [],
       "first_learned_at": "2026-12-17T19:49:09+08:00",
       "last_learned_at": "2026-12-17T19:49:09+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:behind-is-preposition": {
+      "id": "grammar:behind-is-preposition",
+      "category": "grammar",
+      "key": "behind-is-preposition",
+      "status": "learning",
+      "title": "behind 直接接宾语，不说 at the behind of",
+      "explanation": "behind 本身是介词，表示「在…后面」，后面直接跟名词短语：behind the shop。在它前面加 the 就把它当成了名词，而名词 behind 在英语里指「臀部」，不是「后面」；再用 at … of 去套一个方位，等于把这个身体部位当成一个位置来指，英语里没有这种结构。中文「在商店的后面」里的「后面」是名词，但英语对应的形态是介词短语，不是 at the + 名词 + of。",
+      "source": "The bank is at the behind of the shop.",
+      "example": "The bank is behind the shop.",
+      "tags": [
+        "preposition",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-18T07:02:40+08:00",
+      "last_learned_at": "2026-12-18T07:02:40+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 377,
+  "revision": 378,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -221,6 +221,31 @@
       ],
       "first_learned_at": "2026-12-08T21:12:33+08:00",
       "last_learned_at": "2026-12-08T21:12:33+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:beside-vs-besides": {
+      "id": "vocabulary:beside-vs-besides",
+      "category": "vocabulary",
+      "key": "beside-vs-besides",
+      "status": "learning",
+      "title": "beside（在…旁边）与 besides（除…之外）",
+      "explanation": "beside 是方位介词，表示「在…旁边」，后面直接接名词：beside the building，口语更常说 next to the building。besides 是「除…之外、而且」，用来追加或排除信息，不表示位置。两者只差一个 s，一个讲空间关系，一个讲逻辑关系，所以「在我们楼旁边」只能用 beside / next to。",
+      "source": "It is besides our building.",
+      "example": "It is next to our building.",
+      "tags": [
+        "preposition",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-18T07:02:40+08:00",
+      "last_learned_at": "2026-12-18T07:02:40+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
@@ -1130,6 +1155,31 @@
       "mastered_at": null,
       "review_history": [],
       "key": "searing"
+    },
+    "vocabulary:see-vs-look": {
+      "id": "vocabulary:see-vs-look",
+      "category": "vocabulary",
+      "key": "see-vs-look",
+      "status": "learning",
+      "title": "see（看见）与 look（主动看）",
+      "explanation": "look 是主动把视线投向某处，不及物，要带宾语必须加 at：look at the shop。see 是「看见」，指某物进入视野这个结果，可以直接带宾语：you will see a shop。指路时说的是「拐过去之后商店出现在你眼前」，讲的是看见的结果，所以用 see。",
+      "source": "you will look a shop",
+      "example": "Turn left out of the building and you will see a small shop.",
+      "tags": [
+        "verb",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-18T07:02:40+08:00",
+      "last_learned_at": "2026-12-18T07:02:40+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:service-as-verb-maintenance": {
       "id": "vocabulary:service-as-verb-maintenance",
