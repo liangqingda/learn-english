@@ -121,6 +121,7 @@ python3 skills/learn-from-english/scripts/learning_records.py delete-note --note
 - `delete-record` 只删记录（learning 与 mastered 都认），笔记保持不动；返回 `id` / `category` / `status` / `file`（被改写的分类 JSON），同名笔记还在时另回 `note_file`。它同时清掉这条记录上未过期的复习领取凭据，凭据不会残留指向已删记录。用户要“记录删了、笔记留着”时用它。
 - `delete-note` 是默认入口：删笔记并顺着笔记「基础信息」里的 `记录 ID` 一起删记录。路径必须在 `notes/` 下、目录必须是 `categories.json` 的分类或归档目录 `archived/`（后者按文件名前缀认分类）、文件名必须以 `<category>-` 开头，否则直接拒绝；先删 md，md 删不掉（权限、占用）就整件事不做并报错；记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。用户要求“只删笔记、记录留着”时给它加 `--keep-record`：md 照删，记录原样留在库里、之后仍可继续复习，返回值里 `record_kept: true` 表示确实保留了一条本来会被删掉的记录（没有记录 ID 的笔记为 `false`）；要求“只删记录、笔记留着”时加 `--keep-note`：md 不动，找不到这条记录或记录 ID 不属于这篇笔记都直接报错；两个一起写等于什么都不删，会被拒绝。
 - 两个命令都走记录库事务，不要用 `git restore`、手工回退分类文件或直接删 JSON 代替。删除是写操作：成功后才按仓库根目录 `AGENTS.md` 的提交约定提交。
+- 删除会顺手收拾引用：md 或记录少了一边，别处指着它的 `[[<category>:<key>|<原文>]]` 就点空了，所以两条命令删完都会调 `note.py unlink --record <id>`，把那些链接换回 `|` 后面那句原话（只写了 ID 的 `[[<id>]]` 直接去掉），别处笔记的正文、例句、表格一概不动。结果挂在返回值的 `link_cleanup` 上（`removed` 是还原处数、`files` 逐篇列出）；脚本缺失或跑不起来时它是 `ok: null` 加 `skipped` 原因，删除本身照样算成功——把原因如实告诉用户，别把「引用没收拾」说成「没删成」。这一步幂等，同一个 id 重跑找不到链接就返回 `changed: false`，所以清理不干净时重跑同一条命令，不要手工改笔记。
 
 **已掌握记录自动删除**：mastered 记录被抽查时，连续第 3 次 10 分会删掉这条**记录**，笔记 md 保留（之后仍可用笔记路径打开这个知识点的菜单，只是不再有记录可写）。完整口径（连击怎么数、`review-round` 为什么会返回 `note_skipped`、记录没了怎么按笔记路径打开菜单）只在 `skills/practice-learning-records/SKILL.md` 的「删除记录与笔记」与 `references/note-path-entry.md` 维护；这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记还在，并如实说明。
 

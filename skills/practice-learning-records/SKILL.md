@@ -242,10 +242,11 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 
 - `python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"`：只删记录（learning 与 mastered 都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`。用户明确说“删掉这条知识点、但笔记留着”时用它。
 - `python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "notes/<category>/<category>-<slug>.md"`：删这篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 一起删记录，是用户说“删掉某篇笔记／某条知识点”时的默认入口。路径必须在 `notes/` 下、目录必须在 `categories.json` 的分类里、文件名必须以 `<category>-` 开头；先删 md，md 删不掉就整件事不做并把原因说出来；笔记里的记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`，不要顺着错 ID 删别人的知识点；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。要是用户只想删笔记、把这条记录留在复习库，加 `--keep-record`（`record_kept: true` 表示确实保留了一条）；只想删记录、把笔记留作练习材料，加 `--keep-note`；两个不能一起写。
+- 两条命令删完都会收拾引用：别处指向这条记录的 `[[<category>:<key>|<原文>]]` 被还原成 `|` 后面那句原话（`note.py unlink`，返回在 `link_cleanup` 里），所以删除之后不用再去别的笔记里手工拆链。`link_cleanup` 的 `ok` 为 `null` 只表示那一步没跑成（附 `skipped` 原因），删除本身照旧算成功——如实说明哪一半没做。
 
 **已掌握记录自动删除**：mastered 记录被抽查（`complete-review`，含 `review-round` 的 `review` 段）时，脚本自己维护 `mastered_ten_streak`：本次 10 分就 +1，不是 10 分就清零；连击达到 3 次时把记录从 `mastered-learning-records/` 删除——**只删记录，笔记 md 原样保留**（之后仍可用笔记路径打开这个知识点的菜单，见 `references/note-path-entry.md`，只是不再有记录可写）。进入 mastered 的那一次 10 分同样计入连击、记作第 1 次，所以正常节奏是入档后再连做 2 轮满分（连续 3 次 10 分）就退出记录库。
 
-- 返回 `deleted: true` 且带 `deleted_record`（`id` / `category` / `key` / `title` / `ten_streak` / `file`）；没有 `note` 字段，笔记不在这一步被改动。
+- 返回 `deleted: true` 且带 `deleted_record`（`id` / `category` / `key` / `title` / `ten_streak` / `file`）；没有 `note` 字段，笔记不在这一步被改动。记录既然没了，别处指向它的双链也会被还原成原文（`link_cleanup`），这和显式删除走的是同一条收尾。
 - `review-round` 已经自动处理：本轮带了 `note` 段时，命中的那次不再按记录口径补区块，返回 `note_skipped: {"reason": "record-auto-deleted", ...}`（没带 `note` 段就不出现该字段）；此时文件原样留着，不要补写笔记、不要重建 `## 讲解`。
 - 记录已删时本轮照常给得分行与判定表格，并在表格后加一句说明：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可用笔记路径打开该知识点的菜单；后续菜单照常生成。
 - 笔记 md 保留在原处：不要再删它、不要把它移出 `notes/`，也不要因为记录没了就把它当孤儿清理。

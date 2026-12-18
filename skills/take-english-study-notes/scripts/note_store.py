@@ -53,6 +53,15 @@ SLUG_FILE_RE = re.compile(r"^[a-z0-9][a-z0-9\-]*\.md$")
 LINK_ID_PATTERN = re.compile(r"^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$")
 # 正文里已有的双链：只取方括号里的记录 ID，供反方向扫描判断「这一节链过它没有」。
 LINK_TARGET_RE = re.compile(r"\[\[([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)")
+# 完整双链：`[[<category>:<key>|<原文>]]`。删除收尾要把整段换回 `|` 后面的原话，
+# 所以显示文字单独成组；替换用函数而不是模板串，原话里的反斜杠不会被当成转义。
+# 表格单元格里的分隔符写作 `\|`（`[[id\|原文]]`），分隔符前的反斜杠要一起吃掉，
+# 否则表格里的链接会漏掉——那正是引用最常出现的位置。
+FULL_LINK_RE = re.compile(
+    r"\[\[([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)\\?\|([^\[\]\n]+)\]\]"
+)
+# 只写了 ID 的双链：本来就不合写法，目标没了更没东西可显示，删除收尾时整段去掉。
+BARE_LINK_RE = re.compile(r"\[\[([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)\]\]")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
@@ -1205,6 +1214,37 @@ def _bump_updated_at(text: str, when: datetime) -> str:
 HEADING_KIND_RE = re.compile(
     rf"^# (?:{LEAD_EMOJI_CLASS}\s*)?{STAMP_PATTERN} · (?P<kind>复习|练习|套题)$"
 )
+
+
+def _degrade_links(text: str, targets: set[str]) -> tuple[str, int]:
+    """把指向 ``targets`` 的双链还原成原文，返回新正文与还原处数。
+
+    链接只是一层跳转，句子本来就是按 ``|`` 后面的原话写的：目标没了，把这层去掉，
+    意思一点不丢，读者也不会点进一篇不存在的笔记。只写了 ID 的 ``[[id]]`` 本来就不合
+    写法，删掉后没有可显示的原话，整段去掉。
+
+    整篇都处理，包括日期区块：那里的链接同样会让校验一直红着，而「保留一个指向已删目标的
+    链接」比改一处历史区块更糟。这是历史区块唯一允许被改的情况。
+    """
+    count = 0
+
+    def restore(match: re.Match[str]) -> str:
+        nonlocal count
+        if match.group(1) not in targets:
+            return match.group(0)
+        count += 1
+        return match.group(2)
+
+    def drop(match: re.Match[str]) -> str:
+        nonlocal count
+        if match.group(1) not in targets:
+            return match.group(0)
+        count += 1
+        return ""
+
+    text = FULL_LINK_RE.sub(restore, text)
+    text = BARE_LINK_RE.sub(drop, text)
+    return text, count
 
 
 def _sync_basic_rows(
@@ -2415,6 +2455,53 @@ class NoteStore:
             "results": results,
             "blocks": blocks,
             "bytes": len(composed.encode("utf-8")),
+        }
+
+    def unlink_targets(self, record_ids: list[str]) -> dict[str, Any]:
+        """把指向这些记录的双链还原成原文：删除知识点之后的收尾步骤。
+
+        删除一边（笔记 md 或记录）之后，别处仍指着它的 `[[<category>:<key>|<原文>]]`
+        就成了一条点不过去的链接：读者跳进空处，校验器也一直报「指向的记录还没有笔记文件」
+        或「指向不存在的记录」。所以删除的调用方在自己那边删完之后调这一步，把整篇范围内的
+        这类链接换回它显示的那句原话（口径见 `_degrade_links`）。
+
+        不变的是别处笔记的正文结构与结论：只动链接这一层括号，句子、例句、表格都原样留着，
+        所以这一步可以在删除后重复跑——已经还原过的地方找不到链接，返回 `changed: false`。
+        """
+        wanted: list[str] = []
+        for identifier in record_ids:
+            identifier = identifier.strip()
+            if not identifier:
+                continue
+            if not LINK_ID_PATTERN.match(identifier):
+                raise NoteError(
+                    "unlink 的目标要写成 `<category>:<key>`，方括号里放的就是记录 ID"
+                    f"（当前 {identifier!r}）"
+                )
+            if identifier not in wanted:
+                wanted.append(identifier)
+        if not wanted:
+            raise NoteError("unlink needs at least one --record <category:key>")
+        targets = set(wanted)
+        changed: list[dict[str, Any]] = []
+        removed = 0
+        with self._exclusive_lock():
+            for path in self._note_paths():
+                text = self._read(path)
+                if not text:
+                    continue
+                restored, count = _degrade_links(text, targets)
+                if not count:
+                    continue
+                self._write(path, _bump_updated_at(restored, datetime.now()))
+                changed.append({"file": self.relative(path), "links_removed": count})
+                removed += count
+        return {
+            "ok": True,
+            "record_ids": wanted,
+            "removed": removed,
+            "files": changed,
+            "changed": bool(changed),
         }
 
     def mention_audit(self, path: str) -> dict[str, Any]:

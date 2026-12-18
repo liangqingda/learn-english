@@ -2847,9 +2847,9 @@ def check_links(
         if notes_dir is None:
             continue
         if target not in known:
-            add(line_no, f"双链指向不存在的记录：`[[{target}|…]]`（记录库里没有这个 ID）")
+            add(line_no, f"双链指向不存在的记录：`[[{target}|…]]`（记录库里没有这个 ID；跑 `note.py unlink --record {target}` 把引用还原成原文）")
         elif not note_file_present(notes_dir, target):
-            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}|…]]`（先把那篇笔记写出来，或删掉这条引用）")
+            add(line_no, f"双链指向的记录还没有笔记文件：`[[{target}|…]]`（先把那篇笔记写出来，或跑 `note.py unlink --record {target}` 把引用还原成原文）")
 
 
 def link_advisories(path: Path) -> list[dict]:

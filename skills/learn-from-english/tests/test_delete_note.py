@@ -13,7 +13,7 @@ SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from learning_records_tool.models import RecordError, empty_database  # noqa: E402
-from learning_records_tool.notes import NoteDeletionService  # noqa: E402
+from learning_records_tool.notes import NoteDeletionService, cleanup_links  # noqa: E402
 from learning_records_tool.service import RecordService  # noqa: E402
 from learning_records_tool.store import RecordStore  # noqa: E402
 
@@ -285,6 +285,72 @@ class NoteDeletionTest(unittest.TestCase):
         self.assertIn("cannot read note categories", str(caught.exception))
         self.assertTrue(note.exists())
 
+    def test_delete_note_restores_links_to_the_deleted_record(self) -> None:
+        """两边都删之后，别处那条点空的双链要还原成它显示的原话。"""
+        self.records.upsert(payload("errors", "demo"))
+        self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
+
+        with mock.patch(
+            "learning_records_tool.notes.cleanup_links",
+            return_value={"ok": True, "changed": True, "removed": 2},
+        ) as cleanup:
+            result = self.deletions.delete("notes/errors/errors-demo.md")
+
+        cleanup.assert_called_once_with(self.deletions.repo_root, ["errors:demo"])
+        self.assertEqual(result["link_cleanup"]["removed"], 2)
+
+    def test_delete_note_keep_record_still_restores_links(self) -> None:
+        """记录留着、md 删掉：链接指向的笔记没了，同样点空，也要还原。"""
+        self.records.upsert(payload("errors", "demo"))
+        self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
+
+        with mock.patch(
+            "learning_records_tool.notes.cleanup_links", return_value={"ok": True}
+        ) as cleanup:
+            self.deletions.delete("notes/errors/errors-demo.md", keep_record=True)
+
+        cleanup.assert_called_once_with(self.deletions.repo_root, ["errors:demo"])
+
+    def test_delete_note_keep_note_restores_links_because_the_record_is_gone(self) -> None:
+        self.records.upsert(payload("errors", "demo"))
+        self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
+
+        with mock.patch(
+            "learning_records_tool.notes.cleanup_links", return_value={"ok": True}
+        ) as cleanup:
+            self.deletions.delete("notes/errors/errors-demo.md", keep_note=True)
+
+        cleanup.assert_called_once_with(self.deletions.repo_root, ["errors:demo"])
+
+    def test_delete_note_leaves_valid_links_alone_when_the_id_points_elsewhere(
+        self,
+    ) -> None:
+        """ID 与文件对不上时记录还留着：它自己的笔记也许好好的，不能拆好链接。"""
+        self.records.upsert(payload("errors", "other"))
+        other = self.write_note("notes/errors/errors-other.md", note_text("errors:other"))
+        self.write_note("notes/errors/errors-demo.md", note_text("errors:other"))
+
+        with mock.patch(
+            "learning_records_tool.notes.cleanup_links",
+            return_value={"ok": True, "changed": False},
+        ) as cleanup:
+            result = self.deletions.delete("notes/errors/errors-demo.md")
+
+        self.assertIsNotNone(result["record_error"])
+        self.assertTrue(other.exists())
+        cleanup.assert_called_once_with(self.deletions.repo_root, [""])
+
+    def test_delete_note_survives_a_missing_note_script(self) -> None:
+        """临时仓库里没有 note.py：收尾按跳过回报，删除本身照样成功。"""
+        self.records.upsert(payload("errors", "demo"))
+        self.write_note("notes/errors/errors-demo.md", note_text("errors:demo"))
+
+        result = self.deletions.delete("notes/errors/errors-demo.md")
+
+        self.assertTrue(result["note_deleted"])
+        self.assertIsNone(result["link_cleanup"]["ok"])
+        self.assertEqual(result["link_cleanup"]["skipped"], "note script not found")
+
 
 class DeleteCliTest(unittest.TestCase):
     """CLI surface: my-dashboard 靠 stdout 的 JSON 与退出码判断结果。"""
@@ -410,6 +476,60 @@ class DeleteCliTest(unittest.TestCase):
         self.assertTrue(result["note_deleted"])
         self.assertIn("记录 ID 与笔记文件不一致", result["record_error"])
         self.assertFalse(result["ok"])
+
+
+class CleanupLinksTest(unittest.TestCase):
+    """`cleanup_links` 只负责触发 note.py，并把它的结果原样带回去。"""
+
+    def setUp(self) -> None:
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary_directory.cleanup)
+        self.root = Path(self.temporary_directory.name)
+
+    def stub_script(self, body: str) -> Path:
+        script = (
+            self.root / "skills" / "take-english-study-notes" / "scripts" / "note.py"
+        )
+        script.parent.mkdir(parents=True, exist_ok=True)
+        script.write_text(body, encoding="utf-8")
+        return script
+
+    def test_cleanup_hands_every_record_id_to_the_note_script(self) -> None:
+        self.stub_script(
+            "import json, sys\n"
+            "print(json.dumps({'ok': True, 'changed': False, 'removed': 0,"
+            " 'record_ids': sys.argv[3::2]}))\n"
+        )
+
+        result = cleanup_links(self.root, ["errors:first", "errors:first", "phrases:x"])
+
+        self.assertTrue(result["ok"])
+        # 同一个 ID 只传一次；空串丢掉，免得把 `--record ''` 喂给脚本
+        self.assertEqual(result["record_ids"], ["errors:first", "phrases:x"])
+
+    def test_cleanup_reports_a_missing_script_as_skipped(self) -> None:
+        result = cleanup_links(self.root, ["errors:first"])
+
+        self.assertIsNone(result["ok"])
+        self.assertEqual(result["skipped"], "note script not found")
+
+    def test_cleanup_keeps_the_failure_out_of_the_deletion_result(self) -> None:
+        self.stub_script(
+            "import json, sys\n"
+            "print(json.dumps({'ok': False, 'error': 'boom'}))\n"
+            "sys.exit(1)\n"
+        )
+
+        result = cleanup_links(self.root, ["errors:first"])
+
+        self.assertFalse(result["ok"])
+        self.assertEqual(result["error"], "boom")
+
+    def test_cleanup_without_records_does_nothing(self) -> None:
+        result = cleanup_links(self.root, ["", ""])
+
+        self.assertTrue(result["ok"])
+        self.assertFalse(result["changed"])
 
 
 if __name__ == "__main__":

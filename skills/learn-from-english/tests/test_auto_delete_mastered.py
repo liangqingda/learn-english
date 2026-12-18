@@ -7,6 +7,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
@@ -92,6 +93,32 @@ class MasteredAutoDeleteTest(unittest.TestCase):
         self.assertNotIn("note_error", second)
         self.assertNotIn("usage:polite-request", self.records.records())
         self.assertEqual(self.records.summary()["totals"]["mastered"], 0)
+
+    def test_auto_delete_also_restores_the_links_pointing_at_it(self) -> None:
+        """记录没了，别处指向它的双链也点空了：自动删除同样要走引用收尾。"""
+        self.mark_mastered("usage:polite-request")
+        self.write_note("usage", "polite-request")
+        self.records.complete_review("usage:polite-request", 10)
+
+        with mock.patch(
+            "learning_records_tool.notes.cleanup_links",
+            return_value={"ok": True, "changed": True, "removed": 1},
+        ) as cleanup:
+            second = self.records.complete_review("usage:polite-request", 10)
+
+        self.assertTrue(second["deleted"])
+        cleanup.assert_called_once_with(self.store.repo_root, ["usage:polite-request"])
+        self.assertEqual(second["link_cleanup"]["removed"], 1)
+
+    def test_a_review_that_deletes_nothing_reports_no_link_cleanup(self) -> None:
+        self.mark_mastered("usage:polite-request")
+
+        with mock.patch("learning_records_tool.notes.cleanup_links") as cleanup:
+            result = self.records.complete_review("usage:polite-request", 10)
+
+        self.assertFalse(result["deleted"])
+        cleanup.assert_not_called()
+        self.assertNotIn("link_cleanup", result)
 
     def test_a_lower_score_resets_the_streak(self) -> None:
         self.mark_mastered("usage:polite-request")

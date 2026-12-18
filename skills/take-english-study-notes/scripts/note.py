@@ -9,6 +9,7 @@
     python3 skills/take-english-study-notes/scripts/note.py append-explain-part --file <note.md> --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py relink --file <note.md> --section "## ..." --link "<原文>=<category:key>" [--link ...] [--check]
     python3 skills/take-english-study-notes/scripts/note.py link-scan --file <note.md>
+    python3 skills/take-english-study-notes/scripts/note.py unlink --record <category:key> [--record ...]
     python3 skills/take-english-study-notes/scripts/note.py append-part --file <note.md> --heading "<# ...>" --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py replace --file <note.md> --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
     python3 skills/take-english-study-notes/scripts/note.py write --file <note.md> --content-file -
@@ -332,6 +333,11 @@ def handle_link_scan(args: argparse.Namespace) -> dict[str, Any]:
     return note.outbound_mentions(args.file) if args.outbound else note.mention_audit(args.file)
 
 
+def handle_unlink(args: argparse.Namespace) -> dict[str, Any]:
+    """把指向已删除记录的双链还原成原文：删除收尾，整篇范围内跑。"""
+    return store().unlink_targets(args.record)
+
+
 def handle_replace(args: argparse.Namespace) -> dict[str, Any]:
     note = store()
     result = note.replace_block(
@@ -538,6 +544,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="reverse direction: bare mentions of other records inside this note's explanation area",
     )
     link_scan.set_defaults(handler=handle_link_scan)
+
+    unlink = subparsers.add_parser(
+        "unlink",
+        help="restore links to deleted records back to their displayed text, across every note",
+    )
+    unlink.add_argument(
+        "--record",
+        action="append",
+        required=True,
+        metavar="<category:key>",
+        help="record id whose links must be restored; repeat for several ids",
+    )
+    unlink.set_defaults(handler=handle_unlink)
 
     replace = subparsers.add_parser("replace", help="replace one existing round block in place")
     replace.add_argument("--file", required=True, help="notes/<category>/<category>-<slug>.md")

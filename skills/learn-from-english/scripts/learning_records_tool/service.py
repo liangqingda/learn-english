@@ -693,12 +693,32 @@ class RecordService:
 
         # 自动删除只清记录：笔记 md 原样保留，之后仍可按笔记路径练习这个知识点，
         # 只是不再有记录可写——所以这里不再删文件，也不再回 note / note_error。
-        return self.store.transaction_releasing_claim(
+        result = self.store.transaction_releasing_claim(
             identifier,
             operation,
             claim_owner=claim_owner,
             claim_token=claim_token,
         )
+        # 自动删掉的记录会让别处指向它的双链点空，所以删除的收尾在服务层统一补齐，
+        # 不指望每一个调用方（review / review-round / complete-review）各自记得。
+        return self._with_link_cleanup(result)
+
+    def _with_link_cleanup(self, result: dict[str, Any]) -> dict[str, Any]:
+        """删记录之后把指向它的双链还原成原文，结果挂在 ``link_cleanup`` 上。
+
+        延迟导入：``notes`` 依赖本模块的 ``RecordService``，模块层互相导入会成环。
+        收尾失败不翻转删除结果——记录已经删了，这一步只是把引用收拾干净，
+        它的状态单独报给调用方。
+        """
+        if not result.get("deleted"):
+            return result
+        identifier = (result.get("deleted_record") or {}).get("id")
+        if not identifier:
+            return result
+        from .notes import cleanup_links
+
+        result["link_cleanup"] = cleanup_links(self.store.repo_root, [str(identifier)])
+        return result
 
     def rescore(self, identifier: str, score: float) -> dict[str, Any]:
         """Correct the most recent review score and replay derived review state.

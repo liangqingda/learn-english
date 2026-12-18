@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -25,6 +27,9 @@ NOTES_DIR = "notes"
 # 归档目录：里面的笔记保留原分类前缀（`archived/errors-x.md`），删除时按前缀认分类。
 MASTERED_DIR_NAME = "archived"
 NOTE_SUFFIX = ".md"
+# 笔记写入归 take-english-study-notes 管（它自己有 notes/.notes.lock），
+# 所以删除后收拾引用只触发那条命令，不在这里自己改笔记文件。
+NOTE_SCRIPT = Path("skills") / "take-english-study-notes" / "scripts" / "note.py"
 
 # 「基础信息」表里的记录行：`<tr><td>记录 ID / 试卷 ID</td><td>errors:foo</td></tr>`
 # 一行取不到就当作「这篇没有记录（如试卷笔记先不认）」，不靠猜。
@@ -49,6 +54,47 @@ def record_id_from_text(text: str) -> str:
     """从笔记正文里取「基础信息」表的记录 ID；取不到回空串。"""
     match = RECORD_ID_RE.search(text)
     return match.group(1).strip() if match else ""
+
+
+def cleanup_links(repo_root: Path | str, record_ids: list[str]) -> dict[str, Any]:
+    """删除之后把指向这些记录的双链还原成原文，返回 note.py 的结果。
+
+    删除一边（md 或记录）之后，别处仍指着它的 `[[<category>:<key>|<原文>]]` 就点空了：
+    读者跳进空处，校验器也一直报「指向的记录还没有笔记文件」或「指向不存在的记录」。
+    这一步把那些链接换回它显示的那句原话，删除才算真正收尾。
+
+    脚本缺失、跑不起来或输出读不出来时按「跳过」回报并说明原因，不翻转删除结果：
+    记录和 md 已经删掉的事实，不能因为收尾步骤跑不了就变成失败。
+    """
+    wanted = [identifier for identifier in dict.fromkeys(record_ids) if identifier]
+    if not wanted:
+        return {"ok": True, "changed": False, "removed": 0, "files": [], "record_ids": []}
+    script = Path(repo_root) / NOTE_SCRIPT
+    if not script.is_file():
+        return {"ok": None, "skipped": "note script not found", "record_ids": wanted}
+    command = [sys.executable, str(script), "unlink"]
+    for identifier in wanted:
+        command.extend(["--record", identifier])
+    try:
+        completed = subprocess.run(command, capture_output=True, text=True, check=False)
+    except OSError as exc:
+        return {"ok": None, "skipped": f"cannot run note script: {exc}", "record_ids": wanted}
+    try:
+        payload = json.loads(completed.stdout or "{}")
+    except json.JSONDecodeError:
+        return {
+            "ok": None,
+            "skipped": "note script returned unreadable output",
+            "record_ids": wanted,
+            "output": completed.stdout.strip()[:400],
+        }
+    if completed.returncode != 0:
+        return {
+            "ok": False,
+            "record_ids": wanted,
+            "error": payload.get("error") or completed.stderr.strip()[:400],
+        }
+    return payload
 
 
 class NoteDeletionService:
@@ -124,6 +170,17 @@ class NoteDeletionService:
             return None
         return match.group(1)
 
+    def _note_exists_for(self, record_id: str) -> bool:
+        """这条记录自己在两处（分类目录 / 归档目录）还有没有一篇笔记。"""
+        category = self.record_category(record_id)
+        if category is None:
+            return False
+        key = record_id.split(":", 1)[1]
+        return any(
+            path.is_file()
+            for path in note_path_candidates(self.repo_root, category, key)
+        )
+
     def _record_target(self, path: Path, record_id: str) -> str | None:
         """确认这条记录确实属于这篇笔记；属于就回分类，不属于回 None。
 
@@ -196,6 +253,10 @@ class NoteDeletionService:
                 "record": record,
                 "record_kept": record_kept,
                 "record_error": record_error,
+                # 记录没了，别处指向它的双链就点空了：md 留着也要把引用收干净
+                "link_cleanup": cleanup_links(
+                    self.repo_root, [record_id] if category is not None else []
+                ),
             }
 
         try:
@@ -227,6 +288,14 @@ class NoteDeletionService:
                 f"{record_id}"
             )
 
+        # 引用收尾只在目标真的点不过去时才做：ID 与文件对不上时记录还留着，
+        # 它自己的笔记也许好好的，那时把别处的链接降级就是把好链接拆了。
+        cleanup_target = (
+            record_id
+            if category is not None
+            and (record_error is None or not self._note_exists_for(record_id))
+            else ""
+        )
         return {
             "note": path.relative_to(self.repo_root).as_posix(),
             "note_deleted": True,
@@ -234,4 +303,6 @@ class NoteDeletionService:
             "record": record,
             "record_kept": record_kept,
             "record_error": record_error,
+            # md 删掉了（默认连带记录一起删）：指向它的双链一律还原成原文
+            "link_cleanup": cleanup_links(self.repo_root, [cleanup_target]),
         }

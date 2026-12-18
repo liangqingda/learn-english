@@ -38,6 +38,7 @@ python3 skills/take-english-study-notes/scripts/note.py append-explain-section -
 python3 skills/take-english-study-notes/scripts/note.py append-explain-part    --file notes/<category>/<category>-<slug>.md --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py relink --file notes/<category>/<category>-<slug>.md --section "## <小节标题>" --link "<原文>=<category:key>" [--link ...] [--check]
 python3 skills/take-english-study-notes/scripts/note.py link-scan --file notes/<category>/<category>-<slug>.md [--outbound]
+python3 skills/take-english-study-notes/scripts/note.py unlink --record <category:key> [--record ...]
 python3 skills/take-english-study-notes/scripts/note.py append-section --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py append-part    --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --section "## <小节标题>" --content-file - [--check]
 python3 skills/take-english-study-notes/scripts/note.py replace        --file notes/<category>/<category>-<slug>.md --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
@@ -126,6 +127,10 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 形态（提法本身写成链接、原话放在 `|` 后面，不加「见」、不加括注）、数量与升级见 `references/note-format.md` 的「跨笔记引用」，
 本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
 目标还没有笔记时就不写这条引用，也不在正文留裸记录 ID；日期区块不写链接。
+目标被删掉时不用人记着回来拆链：`delete-record` / `delete-note` 删完会调 `note.py unlink --record <id>`，
+把指向它的链接还原成 `|` 后面那句原话（只写 ID 的 `[[id]]` 因为没有原话可显示，整段去掉），整篇范围内跑、幂等，
+别处正文、例句、表格一概不动。`check --all` 报「指向不存在的记录」或「指向的记录还没有笔记文件」就是这条收尾没跑或没跑干净：
+重跑 `unlink`，不要手工改笔记。日期区块里的旧链接也在还原范围内——留着它校验会一直红着。
 目标笔记是后来才建立的：用 `relink` 把那一处提法换成链接，原话落到 `|` 后面当显示文字
 （`[[phrases:go-off|go off]]`，表格里自动写成 `\|`），前后不加「见」、不加括注，句子其余文字不动；
 带反引号的写法连反引号一起换、显示文字取反引号里的原文，不带反引号时按两侧非字母数字定位。

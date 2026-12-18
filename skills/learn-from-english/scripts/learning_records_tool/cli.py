@@ -12,7 +12,7 @@ from typing import Any
 from .cache import DEFAULT_MAX_AGE_SECONDS, get_snapshot, git_head
 from .menu import annotate_writes
 from .models import CATEGORIES, STATUSES, RecordError, record_id
-from .notes import NoteDeletionService, note_path_candidates
+from .notes import NoteDeletionService, cleanup_links, note_path_candidates
 from .papers import PAPER_STATUSES, PaperService
 from .round_flow import finish_round
 from .service import RecordService
@@ -130,6 +130,9 @@ def handle_delete_record(args: argparse.Namespace) -> dict[str, Any]:
         )
         if note_file is not None:
             result["note_file"] = note_file.relative_to(REPO_ROOT).as_posix()
+    # 记录删了但笔记还留着时，记录这一半照样点不过去：别处的双链要还原成原文，
+    # 否则每写一次 `note.py check --all` 都报「指向不存在的记录」。
+    result["link_cleanup"] = cleanup_links(REPO_ROOT, [args.id])
     return result
 
 
