@@ -1213,15 +1213,18 @@ NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
 MASTERED_DIR_NAME = "archived"
-# 过程笔记目录：记录一个输出练习场景的完整过程（题面→各轮作答→讲解→共用小结），不是知识点笔记。
+# 过程笔记目录：记录一个输出练习场景的完整过程（场景一行→题面→各轮作答→讲解→共用小结），不是知识点笔记。
 # 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查：
-# 一轮练习是一个 `## 🎯 练习题目` 小节，作答是它下面的 `###` 子节，小结整份笔记只有一份、收尾。
+# 首行是 `> **场景**：…` 交代练的是什么事，一轮练习是一个 `## 🎯 练习题目` 小节，
+# 作答是它下面的 `###` 子节，小结整份笔记只有一份、收尾。
 PROCESS_NOTE_DIRS = ("daily-english-output",)
 PROCESS_NOTE_GROUP = "练习题目"
 PROCESS_NOTE_SUMMARY = "练习小结"
 PROCESS_NOTE_ATTEMPTS = ("第一次作答", "第二次作答")
 PROCESS_NOTE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 PROCESS_GROUP_TITLE_RE = re.compile(rf"^{PROCESS_NOTE_GROUP}(?P<num>[一二三四五六七八九十]+)?$")
+# 文件第一行的场景说明：一行引用，说清这份笔记练的是哪件事，回练时靠它认场景。
+PROCESS_SCENE_RE = re.compile(r"^>\s*(?:\*\*)?场景(?:\*\*)?：\s*\S")
 _CN_DIGITS = {char: value for value, char in enumerate("一二三四五六七八九", start=1)}
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
@@ -1400,6 +1403,16 @@ def check_process_note(path: Path) -> list[dict]:
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
+    # 开头的场景行：一行引用说清这次练的是哪件事，最先读到的是它，而不是某一轮的题面。
+    first_line_no = next((index + 1 for index, line in enumerate(lines) if line.strip()), 1)
+    first_text = lines[first_line_no - 1].strip() if lines else ""
+    if not PROCESS_SCENE_RE.match(first_text):
+        add(
+            first_line_no,
+            "文件第一行用一行引用交代这份笔记练的是哪件事：`> **场景**：<一两句中文，写清场合与要办成的事>`，"
+            "下面再接 `## 🎯 练习题目`；这份记录回练时靠它认场景",
+        )
+
     heads: list[tuple[int, int, str]] = []  # (行号, 级别, 比对名)
     for index, line in enumerate(lines):
         if not line.startswith("#"):
@@ -1407,7 +1420,10 @@ def check_process_note(path: Path) -> list[dict]:
         level = len(line) - len(line.lstrip("#"))
         line_no = index + 1
         if level == 1:
-            add(line_no, "过程笔记不加文档标题或轮次区块：文件直接从 `## 🎯 练习题目` 开始")
+            add(
+                line_no,
+                "过程笔记不加文档标题：文件以 `> **场景**：…` 开头说明练的是哪件事，再接 `## 🎯 练习题目`",
+            )
             continue
         if level > 3:
             add(

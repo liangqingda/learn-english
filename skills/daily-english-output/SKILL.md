@@ -42,14 +42,16 @@ A recorded note is the source of the practice, not the practice itself: its scen
 One scenario, one file: a note records one situation and the knowledge it taught, and every later round of practice on that knowledge appends to the same file.
 
 ```text
-## 🎯 练习题目                  one round; 练习题目一 / 二 … from the second round on
+> **场景**：这次练的是哪件事      one line at the top: the situation, in Chinese
+## 🎯 练习题目                    one round; 练习题目一 / 二 … from the second round on
 prompt + Chinese translation
-### ✍️ 第一次作答              the attempt, then 🔍 错误讲解
-### ✍️ 第二次作答              when provided: the attempt, 🔍 错误讲解, ✨ 正确版本
-## 🎯 练习题目二                the next round, appended below
-## 🧠 练习小结                  one shared summary, last
+### ✍️ 第一次作答                 the attempt, then 🔍 错误讲解
+### ✍️ 第二次作答                 when provided: the attempt, 🔍 错误讲解, ✨ 正确版本
+## 🎯 练习题目二                  the next round, appended below
+## 🧠 练习小结                    one shared summary, last
 ```
 
+- The first line is the scenario blockquote, and it is what a reader meets before any round: one or two Chinese sentences naming the situation and what the learner has to get done in it. It belongs to the file, not to a round — a later round is appended below it and never rewrites it. A drill reads it to know what this note is about, together with the prompts.
 - Heading levels carry the structure: a round is `##`, its attempts are `###`; nothing goes deeper, and the file has no title heading.
 - Numbering: a file with one round writes `## 🎯 练习题目`; from the second round on, every round is numbered in time order `## 🎯 练习题目一`, `## 🎯 练习题目二`, … and the first one is renamed when the second arrives. Rounds are appended chronologically, newest at the bottom.
 - One `## 🧠 练习小结` closes the file and is shared by every round: new knowledge points are added to that section, never to a second summary.
@@ -88,7 +90,7 @@ Output practice hands the learner knowledge points of several kinds, and every o
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
 
-The file starts directly with `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
+Below that scenario line, write `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
 
 Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 

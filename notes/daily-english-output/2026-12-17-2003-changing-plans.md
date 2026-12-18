@@ -1,3 +1,5 @@
+> **场景**：讲一次不得不改变计划的经历——原本打算做什么、为什么改、后来怎么安排。
+
 ## 🎯 练习题目
 
 Describe a time when you had to change your plans.

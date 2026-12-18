@@ -16,7 +16,7 @@
   2. 本轮用到了带习题的菜单项、或要补场景对话 / 小故事时，用 `append-explain-section` / `append-explain-part` 写文件级小节；带习题菜单项的 `**讲解要点**` 只写一次，重建时最容易被漏掉，漏了只补这一节（`append-explain-section` 返回 `duplicate: true` 就停手）；
   3. 最后用 `append` 开日期区块、`append-section` 写本轮习题小节。
   直接对不存在的文件跑 `append` / `append-section` 会报 `note does not exist`，那不是“这轮不写笔记”，只是漏了第 1 步。
-- **过程笔记是另一类文件**：`notes/daily-english-output/` 记录一个输出练习场景的完整过程（题面→各轮作答→讲解→
+- **过程笔记是另一类文件**：`notes/daily-english-output/` 记录一个输出练习场景的完整过程（场景一行→题面→各轮作答→讲解→
   共用小结），同一场景后来再练也追加进同一份文件，不对应任何知识点记录，因此不进 `categories.json`、
   不写 `## 基础信息` 与轮次区块，文件名用 `YYYY-MM-DD-HHMM-<topic>.md`。分类目录的命名规则、追踪字段与本文件的
   轮次结构都不适用于它；`check --all` 按目录认出这类文件，只校验它自己的分组、子节与位置，不套下面的模板。

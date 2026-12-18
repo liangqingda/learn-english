@@ -1,3 +1,5 @@
+> **场景**：聊一件让日常更省事的小物件——说清买了什么、它替你解决了什么麻烦。
+
 ## 🎯 练习题目
 
 Describe a small purchase that made your daily life easier. What did you buy, and how has it helped you?

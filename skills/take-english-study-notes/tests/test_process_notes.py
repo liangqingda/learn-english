@@ -22,6 +22,8 @@ GOOD_NAME = "2026-12-18-0707-directions-to-bank.md"
 
 SUMMARY = "- **beside 与 besides**：一个讲空间、一个讲逻辑。\n  - The bank is beside the post office.\n"
 
+SCENE = "> **场景**：在街上给同事指路去最近的银行，说清方向、路口和沿途能看到的地标。"
+
 PROMPT = ("Give a colleague directions to the nearest bank.", "给同事指一下去最近银行的路。")
 
 
@@ -59,8 +61,9 @@ def round_block(
     return parts
 
 
-def note_with(*blocks: list[str], summary: bool = True) -> str:
-    parts = [line for block in blocks for line in block]
+def note_with(*blocks: list[str], summary: bool = True, scene: bool = True) -> str:
+    parts = [SCENE, ""] if scene else []
+    parts += [line for block in blocks for line in block]
     if summary:
         parts += ["## 🧠 练习小结", "", SUMMARY]
     return "\n".join(parts) + "\n"
@@ -101,7 +104,22 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("过程笔记文件名必须是", self.messages(process_note(), name="directions-to-bank.md"))
 
     def test_document_title_is_rejected(self) -> None:
-        self.assertIn("过程笔记不加文档标题", self.messages("# 银行指路\n\n" + process_note()))
+        text = process_note().replace("## 🎯 练习题目", "# 银行指路\n\n## 🎯 练习题目", 1)
+        self.assertIn("过程笔记不加文档标题", self.messages(text))
+
+    def test_scene_line_opens_the_file(self) -> None:
+        """开篇一行交代这份笔记练的是哪件事，回练时靠它认场景。"""
+        self.assertIn("文件第一行用一行引用交代", self.messages(note_with(round_block(), scene=False)))
+
+    def test_scene_line_must_come_first(self) -> None:
+        text = "\n".join(round_block() + ["", SCENE, ""]) + "\n## 🧠 练习小结\n\n" + SUMMARY + "\n"
+        self.assertIn("文件第一行用一行引用交代", self.messages(text))
+
+    def test_scene_line_needs_a_description(self) -> None:
+        text = note_with(round_block(), scene=False).replace(
+            "## 🎯 练习题目", "> **场景**：\n\n## 🎯 练习题目", 1
+        )
+        self.assertIn("文件第一行用一行引用交代", self.messages(text))
 
     def test_knowledge_note_sections_are_rejected(self) -> None:
         """基础信息、讲解要点、菜单小节都属知识点笔记，不能出现在过程笔记里。"""

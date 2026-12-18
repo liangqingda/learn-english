@@ -1,3 +1,5 @@
+> **场景**：在街上给同事指路去最近的银行——说清方向、路口和沿途能看到的地标。
+
 ## 🎯 练习题目一
 
 A new colleague in your office needs to walk to the nearest bank. Give them clear directions from the office front door: which way to turn, what landmarks they will pass, and about how long it takes.

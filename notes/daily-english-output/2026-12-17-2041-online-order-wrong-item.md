@@ -1,3 +1,5 @@
+> **场景**：给卖家写信说明订单出了问题——订的是哪件、实际收到的是什么、希望对方怎么处理。
+
 ## 🎯 练习题目
 
 You ordered something online, and the box that arrived had the wrong item inside. Write 3–5 sentences to the seller: what you ordered, what actually came, and what you want them to do about it.
