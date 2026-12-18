@@ -29,20 +29,20 @@ Neither entry also runs `learn-from-english` for the same message. A bare note p
 
 ## Drill on a recorded note
 
-A recorded note is the source of the practice, not the practice itself: its scenario has already been written once, and what the learner wants now is more output built on what that note taught.
+A recorded note is the source of the practice, not the practice itself: the situations it has used are already on the page, and what the learner wants now is more output built on what that note taught.
 
 1. Read the note first: every `## 🎯 练习题目` group with its prompt and the attempts beneath it, and every entry of `## 🧠 练习小结`. The summary holds what was taught; the groups hold what was already asked and how each attempt failed.
 2. Choose the points this round targets, in this order: points no earlier round in this note has drilled yet, taken in the summary's order; once every point has had a round, the points whose errors survived into the learner's second attempt. Take only as many as one situation can carry naturally — usually one to three — and never repeat a combination and kind of situation an earlier round already used.
 3. Write one new prompt: a concrete situation and communicative task that differs in situation and task from every prompt in this note and from the prompts of other completed notes. The situation itself must force the target points — the message that has to be passed on, the order in which two things happened, the person being asked for something — so the prompt never names the structure or tells the learner which grammar to use. Ask for 3–5 written sentences or about one minute of spoken English, and add the Chinese translation.
 4. Run the same attempt loop as the session flow: wait for the first attempt, keep feedback to clear errors, ask for the second attempt, then recognize what improved, give the corrected version of that attempt and name one reusable point. Nothing from the note is shown before the attempt, and the per-attempt limit of two improvements still applies.
-5. After the second attempt, or after an explicit stop, append this round to the note the user sent. The same scenario never gets a second file, and the learner continues by sending the same path again.
+5. After the second attempt, or after an explicit stop, append this round to the note the user sent. One thread stays in one file, and the learner continues by sending the same path again.
 
 ## Process note layout
 
-One scenario, one file: a note records one situation and the knowledge it taught, and every later round of practice on that knowledge appends to the same file.
+One practice thread, one file: a note gathers the rounds that drill one topic — the same knowledge points coming back in situations that differ from round to round — and every later round appends to that file.
 
 ```text
-> **场景**：这次练的是哪件事      one line at the top: the situation, in Chinese
+> **练什么**：这一份练什么        one line at the top: the scope, in Chinese
 ## 🎯 练习题目                    one round; 练习题目一 / 二 … from the second round on
 prompt + Chinese translation
 ### ✍️ 第一次作答                 the attempt, then 🔍 错误讲解
@@ -51,7 +51,7 @@ prompt + Chinese translation
 ## 🧠 练习小结                    one shared summary, last
 ```
 
-- The first line is the scenario blockquote, and it is what a reader meets before any round: one or two Chinese sentences naming the situation and what the learner has to get done in it. It belongs to the file, not to a round — a later round is appended below it and never rewrites it. A drill reads it to know what this note is about, together with the prompts.
+- The first line states what this file practices: the topic and the kind of information every round has to get across, in one Chinese sentence. It is not a round's situation — that lives in the round's own prompt, and later rounds deliberately take different ones, so a line written around the first prompt stops being true as soon as the second round arrives. When a round widens the scope, widen this line with it. A drill reads it, together with the prompts, to know what this file is about.
 - Heading levels carry the structure: a round is `##`, its attempts are `###`; nothing goes deeper, and the file has no title heading.
 - Numbering: a file with one round writes `## 🎯 练习题目`; from the second round on, every round is numbered in time order `## 🎯 练习题目一`, `## 🎯 练习题目二`, … and the first one is renamed when the second arrives. Rounds are appended chronologically, newest at the bottom.
 - One `## 🧠 练习小结` closes the file and is shared by every round: new knowledge points are added to that section, never to a second summary.
@@ -90,7 +90,7 @@ Output practice hands the learner knowledge points of several kinds, and every o
 
 Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
 
-Below that scenario line, write `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
+Below that scope line, write `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
 
 Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
 

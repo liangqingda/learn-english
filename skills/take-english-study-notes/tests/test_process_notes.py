@@ -1,6 +1,6 @@
 """过程笔记（`notes/daily-english-output/`）的布局校验：自带一套规则，不套知识点笔记模板。
 
-一个练习场景一份文件：一轮练习是 `## 🎯 练习题目`，作答是它下面的 `###` 子节，小结整份笔记只有一份。
+一组练习一份文件：一轮练习是 `## 🎯 练习题目`，作答是它下面的 `###` 子节，小结整份笔记只有一份。
 本文件锁住两件事：过程笔记按自己的分组 / 子节 / 编号校验，以及那几条真正的布局错误仍然拦得住。
 """
 
@@ -22,7 +22,7 @@ GOOD_NAME = "2026-12-18-0707-directions-to-bank.md"
 
 SUMMARY = "- **beside 与 besides**：一个讲空间、一个讲逻辑。\n  - The bank is beside the post office.\n"
 
-SCENE = "> **场景**：在街上给同事指路去最近的银行，说清方向、路口和沿途能看到的地标。"
+SCOPE = "> **练什么**：位置与方位——说清某处怎么走、某个东西在哪儿；每轮换一个具体场合。"
 
 PROMPT = ("Give a colleague directions to the nearest bank.", "给同事指一下去最近银行的路。")
 
@@ -61,8 +61,8 @@ def round_block(
     return parts
 
 
-def note_with(*blocks: list[str], summary: bool = True, scene: bool = True) -> str:
-    parts = [SCENE, ""] if scene else []
+def note_with(*blocks: list[str], summary: bool = True, scope: bool = True) -> str:
+    parts = [SCOPE, ""] if scope else []
     parts += [line for block in blocks for line in block]
     if summary:
         parts += ["## 🧠 练习小结", "", SUMMARY]
@@ -93,7 +93,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertEqual(self.check(process_note(second=None)), [])
 
     def test_two_rounds_share_one_summary(self) -> None:
-        """同一场景练第二轮：新开一个带序号的练习题目，小结仍然只有一份。"""
+        """同一主题练第二轮：新开一个带序号的练习题目，小结仍然只有一份。"""
         text = note_with(
             round_block("## 🎯 练习题目一"),
             round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
@@ -107,17 +107,17 @@ class ProcessNoteValidationTest(unittest.TestCase):
         text = process_note().replace("## 🎯 练习题目", "# 银行指路\n\n## 🎯 练习题目", 1)
         self.assertIn("过程笔记不加文档标题", self.messages(text))
 
-    def test_scene_line_opens_the_file(self) -> None:
-        """开篇一行交代这份笔记练的是哪件事，回练时靠它认场景。"""
-        self.assertIn("文件第一行用一行引用交代", self.messages(note_with(round_block(), scene=False)))
+    def test_scope_line_opens_the_file(self) -> None:
+        """开篇一行交代这一份练什么，覆盖后面每一轮，而不是第一轮的场合。"""
+        self.assertIn("文件第一行用一行引用交代", self.messages(note_with(round_block(), scope=False)))
 
-    def test_scene_line_must_come_first(self) -> None:
-        text = "\n".join(round_block() + ["", SCENE, ""]) + "\n## 🧠 练习小结\n\n" + SUMMARY + "\n"
+    def test_scope_line_must_come_first(self) -> None:
+        text = "\n".join(round_block() + ["", SCOPE, ""]) + "\n## 🧠 练习小结\n\n" + SUMMARY + "\n"
         self.assertIn("文件第一行用一行引用交代", self.messages(text))
 
-    def test_scene_line_needs_a_description(self) -> None:
-        text = note_with(round_block(), scene=False).replace(
-            "## 🎯 练习题目", "> **场景**：\n\n## 🎯 练习题目", 1
+    def test_scope_line_needs_a_description(self) -> None:
+        text = note_with(round_block(), scope=False).replace(
+            "## 🎯 练习题目", "> **练什么**：\n\n## 🎯 练习题目", 1
         )
         self.assertIn("文件第一行用一行引用交代", self.messages(text))
 

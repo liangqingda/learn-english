@@ -1213,9 +1213,9 @@ NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
 MASTERED_DIR_NAME = "archived"
-# 过程笔记目录：记录一个输出练习场景的完整过程（场景一行→题面→各轮作答→讲解→共用小结），不是知识点笔记。
+# 过程笔记目录：记录一组输出练习的完整过程（练什么一行→题面→各轮作答→讲解→共用小结），不是知识点笔记。
 # 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查：
-# 首行是 `> **场景**：…` 交代练的是什么事，一轮练习是一个 `## 🎯 练习题目` 小节，
+# 首行是 `> **练什么**：…` 交代这一份练的范围，一轮练习是一个 `## 🎯 练习题目` 小节，
 # 作答是它下面的 `###` 子节，小结整份笔记只有一份、收尾。
 PROCESS_NOTE_DIRS = ("daily-english-output",)
 PROCESS_NOTE_GROUP = "练习题目"
@@ -1223,8 +1223,8 @@ PROCESS_NOTE_SUMMARY = "练习小结"
 PROCESS_NOTE_ATTEMPTS = ("第一次作答", "第二次作答")
 PROCESS_NOTE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
 PROCESS_GROUP_TITLE_RE = re.compile(rf"^{PROCESS_NOTE_GROUP}(?P<num>[一二三四五六七八九十]+)?$")
-# 文件第一行的场景说明：一行引用，说清这份笔记练的是哪件事，回练时靠它认场景。
-PROCESS_SCENE_RE = re.compile(r"^>\s*(?:\*\*)?场景(?:\*\*)?：\s*\S")
+# 文件第一行的范围说明：一行引用，说清这一份练的是什么范围（不是某一轮的场合），回练时靠它认这一份。
+PROCESS_SCOPE_RE = re.compile(r"^>\s*\*\*练什么\*\*：\s*\S")
 _CN_DIGITS = {char: value for value, char in enumerate("一二三四五六七八九", start=1)}
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
@@ -1397,20 +1397,20 @@ def check_process_note(path: Path) -> list[dict]:
         add(
             1,
             "过程笔记文件名必须是 `YYYY-MM-DD-HHMM-<short-ascii-topic>.md`"
-            "（例 `2026-12-18-0707-directions-to-bank.md`）：一个练习场景一份文件，同一场景后面再练也追加进这一份",
+            "（例 `2026-12-18-0707-directions-to-bank.md`）：同一主题一份文件，后面再练也追加进这一份",
         )
 
     text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
-    # 开头的场景行：一行引用说清这次练的是哪件事，最先读到的是它，而不是某一轮的题面。
+    # 开头的范围行：一行引用交代这一份练什么，覆盖后面每一轮，而不是第一轮的场合。
     first_line_no = next((index + 1 for index, line in enumerate(lines) if line.strip()), 1)
     first_text = lines[first_line_no - 1].strip() if lines else ""
-    if not PROCESS_SCENE_RE.match(first_text):
+    if not PROCESS_SCOPE_RE.match(first_text):
         add(
             first_line_no,
-            "文件第一行用一行引用交代这份笔记练的是哪件事：`> **场景**：<一两句中文，写清场合与要办成的事>`，"
-            "下面再接 `## 🎯 练习题目`；这份记录回练时靠它认场景",
+            "文件第一行用一行引用交代这一份练什么：`> **练什么**：<话题、要交代的信息；能覆盖整份笔记，"
+            "不写某一轮的场合>`，下面再接 `## 🎯 练习题目`；回练时先读这一行",
         )
 
     heads: list[tuple[int, int, str]] = []  # (行号, 级别, 比对名)
@@ -1422,7 +1422,7 @@ def check_process_note(path: Path) -> list[dict]:
         if level == 1:
             add(
                 line_no,
-                "过程笔记不加文档标题：文件以 `> **场景**：…` 开头说明练的是哪件事，再接 `## 🎯 练习题目`",
+                "过程笔记不加文档标题：文件以 `> **练什么**：…` 开头交代这一份练什么，再接 `## 🎯 练习题目`",
             )
             continue
         if level > 3:
@@ -1494,7 +1494,7 @@ def check_process_note(path: Path) -> list[dict]:
         for line_no in summaries[1:]:
             add(
                 line_no,
-                "`## 🧠 练习小结` 只有一份：同一场景的每轮练习共用同一份小结，新讲到的知识点补进这一节",
+                "`## 🧠 练习小结` 只有一份：这一份笔记的每轮练习共用同一份小结，新讲到的知识点补进这一节",
             )
         if h2 and h2[-1][0] not in summaries:
             add(summaries[0], "`## 🧠 练习小结` 放在所有 `## 🎯 练习题目` 之后：它是整份笔记共用的一份，收尾")
