@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 385,
+  "revision": 386,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -553,32 +553,6 @@
       ],
       "first_learned_at": "2026-11-16T21:02:16+08:00",
       "last_learned_at": "2026-11-16T21:02:16+08:00",
-      "learned_count": 1,
-      "mastery_score": 0.0,
-      "review_count": 0,
-      "high_score_streak": 0,
-      "last_reviewed_at": null,
-      "next_review_at": null,
-      "lapse_count": 0,
-      "mastered_at": null,
-      "review_history": []
-    },
-    "phrases:at-meals-no-article": {
-      "id": "phrases:at-meals-no-article",
-      "category": "phrases",
-      "key": "at-meals-no-article",
-      "status": "learning",
-      "title": "at breakfast / at lunch：三餐作时间点用 at，不加 the",
-      "explanation": "breakfast / lunch / dinner 在句中充当时间点，和 at 搭配：at breakfast 就是「吃早饭那会儿」。in 要求后面是有边界的容器或时间段（in the morning、in the kitchen），一顿饭不是容器，in the breakfast 落不到任何时间上。三餐名前一般不加 the。想强调「边吃边做」用 over breakfast，over 表示在某个活动进行的过程中。",
-      "source": "I read it in the breakfast today.",
-      "example": "I was reading it at breakfast this morning.",
-      "tags": [
-        "preposition",
-        "review-error",
-        "time-expression"
-      ],
-      "first_learned_at": "2026-12-18T19:40:41+08:00",
-      "last_learned_at": "2026-12-18T19:40:41+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
