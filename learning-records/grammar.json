@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 385,
+  "revision": 387,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1893,32 +1893,6 @@
       "first_learned_at": "2026-11-21T17:53:06+08:00",
       "last_learned_at": "2026-11-21T18:50:47+08:00",
       "learned_count": 2,
-      "mastery_score": 0.0,
-      "review_count": 0,
-      "high_score_streak": 0,
-      "last_reviewed_at": null,
-      "next_review_at": null,
-      "lapse_count": 0,
-      "mastered_at": null,
-      "review_history": []
-    },
-    "grammar:reported-thought-tense-backshift": {
-      "id": "grammar:reported-thought-tense-backshift",
-      "category": "grammar",
-      "key": "reported-thought-tense-backshift",
-      "status": "learning",
-      "title": "I found + 宾语从句：当时的想法按过去时写",
-      "explanation": "主句 found 在过去，宾语从句说的是那一刻心里的想法或发现，时间也落在过去，英语把这种转述性的内容按当时的时间来写，情态动词退一步：can → could。I can't find it 单独成立，指的是现在还找不到；放进 I found 后面就时间错位，同一个「找不到」被安在两个时间点上。",
-      "source": "I found I can't find it.",
-      "example": "When I got home, I found I couldn't find it.",
-      "tags": [
-        "reported-thought",
-        "review-error",
-        "tense"
-      ],
-      "first_learned_at": "2026-12-18T19:40:41+08:00",
-      "last_learned_at": "2026-12-18T19:40:41+08:00",
-      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
