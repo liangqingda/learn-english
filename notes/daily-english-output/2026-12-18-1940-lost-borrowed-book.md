@@ -43,7 +43,7 @@ Tom, I can't find the English book I borrowed from you last week. I was reading 
 ## 🧠 练习小结
 
 - **三餐作时间点用 at**：breakfast / lunch / dinner 在句中当时间点，前接 at，不加 the；in 要的是容器或时间段，一顿饭不是容器。想强调「边吃边做」用 over。
-  - I was reading it at [[phrases:at-meals-no-article|at breakfast]]. / We went over the plan over breakfast.
+  - I was reading it at breakfast. / We went over the plan over breakfast.
 - **到家说 get home**：back 是方向副词，不能作谓语；get 表示到达，get home 才有谓语。home 作副词时前面不加 to。
   - [[phrases:get-home|When I got home]], I found it was gone.
 - **过去进行时铺背景**：was / were + -ing 把动作铺成正在进行、还没结束的背景，一般过去时表示插进来、一步完成的事。句中有 In the middle of reading 这类「一半」的框架时，背景动作要用进行时。

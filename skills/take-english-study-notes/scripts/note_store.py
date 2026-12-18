@@ -62,6 +62,9 @@ FULL_LINK_RE = re.compile(
 )
 # 只写了 ID 的双链：本来就不合写法，目标没了更没东西可显示，删除收尾时整段去掉。
 BARE_LINK_RE = re.compile(r"\[\[([a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*)\]\]")
+# 链接左边紧挨着的词、显示文字开头的词：还原时若两者是同一个，那个词只留句子自己写的那一份。
+PRE_LINK_WORD_RE = re.compile(r"([A-Za-z][A-Za-z'’-]*)[^A-Za-z'’\-]*$")
+LINK_HEAD_WORD_RE = re.compile(r"\s*([A-Za-z][A-Za-z'’-]*)")
 DIVIDER = "---"
 # 24 小时制时间戳：小时 00–23、分钟 00–59，不写上午/下午。
 STAMP_PATTERN = r"\d{4}-\d{2}-\d{2} ([01]\d|2[0-3]):[0-5]\d"
@@ -914,7 +917,7 @@ def _normalize_detail_summaries(text: str) -> str:
 
 
 def _link_markup(identifier: str, label: str, *, in_table: bool) -> str:
-    """双链的写法：`[[<id>|<原文>]]`——`|` 后面是读者看到的原话，不是记录 ID。
+    r"""双链的写法：`[[<id>|<原文>]]`——`|` 后面是读者看到的原话，不是记录 ID。
 
     表格单元格里分隔符写成 `\|`，否则竖线会把单元格截成两格。
     """
@@ -929,7 +932,7 @@ def _sits_in_table(body: str, index: int) -> bool:
 
 
 def _insert_link(body: str, text: str, identifier: str) -> tuple[str, int, bool]:
-    """把一处提法本身换成双链，返回「新正文、替换条数、是否早就链过」。
+    r"""把一处提法本身换成双链，返回「新正文、替换条数、是否早就链过」。
 
     被引的那一段文字由双链顶替，而且原话留在 `|` 后面当显示文字：
     `` `go off` `` 换成 ``[[phrases:go-off|go off]]``，读者看到的还是 `go off`，句子其余文字一字不动。
@@ -1216,6 +1219,38 @@ HEADING_KIND_RE = re.compile(
 )
 
 
+def repeated_word_before(before: str, label: str) -> str | None:
+    """链接左边紧挨着的词又被显示文字写了一遍时，返回那个词。
+
+    `at [[phrases:at-meals-no-article|at breakfast]]` 渲染出来是「at at breakfast」：
+    显示文字应当是句中那一段原文，句子已经写出来的 `at` 不能再包进链接里。
+    只看同一行、同一单元格——换行与表格竖线（`|`）都是边界，竖线另一侧的词不算「紧挨着」，
+    读者看到的本来就是两段。中文标签、纯标点不参与判断。
+    """
+    tail = before.rsplit("\n", 1)[-1]
+    tail = re.split(r"(?<!\\)\|", tail)[-1]
+    left = PRE_LINK_WORD_RE.search(tail)
+    head = LINK_HEAD_WORD_RE.match(label)
+    if not left or not head:
+        return None
+    if left.group(1).lower() != head.group(1).lower():
+        return None
+    return left.group(1)
+
+
+def _drop_repeated_head(restored_before: str, original: str) -> str:
+    """把原话开头的词去掉一个，当它和链接左边紧挨着的词是同一个。
+
+    这种链接本来就写多了一层：`… at [[phrases:at-meals-no-article|at breakfast]]` 渲染出来
+    是「at at breakfast」。目标删掉、`|` 后面那句原话放回去时，重复的那个词让给句子自己
+    （句子里已经写着），只补它没写过的那半，否则还原出来的句子也带着双词。
+    """
+    repeated = repeated_word_before(restored_before, original)
+    if repeated is None:
+        return original
+    return original[LINK_HEAD_WORD_RE.match(original).end():].lstrip()
+
+
 def _degrade_links(text: str, targets: set[str]) -> tuple[str, int]:
     """把指向 ``targets`` 的双链还原成原文，返回新正文与还原处数。
 
@@ -1227,13 +1262,19 @@ def _degrade_links(text: str, targets: set[str]) -> tuple[str, int]:
     链接」比改一处历史区块更糟。这是历史区块唯一允许被改的情况。
     """
     count = 0
-
-    def restore(match: re.Match[str]) -> str:
-        nonlocal count
+    pieces: list[str] = []
+    cursor = 0
+    for match in FULL_LINK_RE.finditer(text):
+        before = text[cursor:match.start()]
+        cursor = match.end()
         if match.group(1) not in targets:
-            return match.group(0)
+            pieces.append(before + match.group(0))
+            continue
         count += 1
-        return match.group(2)
+        pieces.append(before)
+        pieces.append(_drop_repeated_head("".join(pieces[-3:]), match.group(2)))
+    pieces.append(text[cursor:])
+    text = "".join(pieces)
 
     def drop(match: re.Match[str]) -> str:
         nonlocal count
@@ -1242,7 +1283,6 @@ def _degrade_links(text: str, targets: set[str]) -> tuple[str, int]:
         count += 1
         return ""
 
-    text = FULL_LINK_RE.sub(restore, text)
     text = BARE_LINK_RE.sub(drop, text)
     return text, count
 

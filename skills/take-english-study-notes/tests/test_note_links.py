@@ -122,6 +122,20 @@ class LinkValidationTest(unittest.TestCase):
             with self.subTest(raw=raw):
                 self.assertIn("双链要写成", self.messages(note_text(f"- 同类错见 {raw}")))
 
+    def test_link_label_repeating_the_word_before_it_is_rejected(self) -> None:
+        """显示文字把左边已有的词又包了一遍：渲染成 `at at breakfast`，同一个词出现两次。"""
+        text = note_text(f"- I was reading it at [[{TARGET_ID}|at breakfast]]")
+        self.assertIn("把前一个词又写了一遍", self.messages(text))
+
+    def test_link_label_not_repeating_the_word_before_it_passes(self) -> None:
+        text = note_text(f"- I was reading it [[{TARGET_ID}|at breakfast]]")
+        self.assertEqual([issue["message"] for issue in self.check(text)], [])
+
+    def test_word_in_the_previous_table_cell_is_not_a_repeat(self) -> None:
+        """表格里前一格也写着 at：两格之间有竖线，读者看到的是两段，不算重复。"""
+        text = note_text(f"| 时间点 | at |\n| 例句 | [[{TARGET_ID}\\|at breakfast]] |")
+        self.assertEqual([issue["message"] for issue in self.check(text)], [])
+
     def test_without_record_store_only_placement_rules_apply(self) -> None:
         notes = self.root / NOTES_DIR
         (notes / "errors" / OWN_NOTE).unlink(missing_ok=True)

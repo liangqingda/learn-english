@@ -44,6 +44,7 @@ from note_store import (  # noqa: E402
     find_repo_root,
     generated_at,
     generated_at_by_line,
+    repeated_word_before,
     section_index_labels,
     practice_anchor_id,
     round_anchor_id,
@@ -2744,8 +2745,17 @@ def link_targets(text: str) -> list[tuple[int, str]]:
     return found
 
 
+def link_spans(text: str) -> list[tuple[int, int, str]]:
+    """同 `link_targets`，但多给一个行内起始列——检查「前一个词」时要看链接左边写了什么。"""
+    spans: list[tuple[int, int, str]] = []
+    for index, line in enumerate(text.split("\n"), start=1):
+        for match in LINK_RE.finditer(line):
+            spans.append((index, match.start(), match.group(1)))
+    return spans
+
+
 def split_link(inner: str) -> tuple[str, str | None]:
-    """把 `[[…]]` 里的内容拆成记录 ID 与显示文字；没有 `|` 时显示文字是 None。
+    r"""把 `[[…]]` 里的内容拆成记录 ID 与显示文字；没有 `|` 时显示文字是 None。
 
     分隔符可以是 `|`，也可以是表格里为保住单元格而写的 `\|`——两者语义相同，
     第一个分隔符之前是 ID，之后原样是读者要看到的那段文字。
@@ -2809,9 +2819,10 @@ def check_links(
     `region` 是左开右闭的行号区间，过程笔记靠它把引用关在 `## 🧠 练习小结` 里；
     过程笔记没有日期区块，传 `forbid_dated=False`。
     """
-    found = link_targets(text)
+    found = link_spans(text)
     if not found:
         return
+    lines = text.split("\n")
     root = record_store_root(path)
     notes_dir = root / NOTE_DIR_NAME if root is not None else None
     known = set(record_ids(root)) if root is not None else set()
@@ -2820,7 +2831,7 @@ def check_links(
         (index for index, line in enumerate(text.split("\n"), start=1) if SECTION_RE.match(line)),
         None,
     )
-    for line_no, inner in found:
+    for line_no, start, inner in found:
         if region is not None and not (region[0] < line_no < region[1]):
             add(line_no, region_message)
             continue
@@ -2843,6 +2854,16 @@ def check_links(
             continue
         if own_id is not None and target == own_id:
             add(line_no, f"笔记不能链接到自己：`[[{target}]]` 指向的就是本篇")
+            continue
+        repeated = repeated_word_before(lines[line_no - 1][:start], label)
+        if repeated is not None:
+            add(
+                line_no,
+                f"双链把前一个词又写了一遍：左边已经有 `{repeated}`，`[[{target}|{label.strip()}]]` 渲染成"
+                f"「{repeated} {label.strip()}」，同一个词出现两次；让链接往前挪、把那个 `{repeated}` 一起包进来"
+                f"（整句里只留一处），或者把显示文字收窄成链接真正多出来的那一段"
+                f"（`[[{target}|{label.strip()[len(repeated):].strip()}]]`）",
+            )
             continue
         if notes_dir is None:
             continue

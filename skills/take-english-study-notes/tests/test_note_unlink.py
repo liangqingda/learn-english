@@ -116,6 +116,23 @@ class UnlinkTest(unittest.TestCase):
         self.assertEqual(result["removed"], 1)
         self.assertIn("| as soon as | 时间从句 |", self.read_own())
 
+    def test_unlink_does_not_write_the_word_before_the_link_twice(self) -> None:
+        """链接把句子已写着的词也包了进来：还原时那个词只留句子自己那份。"""
+        self.write_own(f"- I was reading it at [[{GONE_ID}|at breakfast]].\n")
+
+        self.store.unlink_targets([GONE_ID])
+
+        self.assertIn("- I was reading it at breakfast.", self.read_own())
+        self.assertNotIn("at at", self.read_own())
+
+    def test_unlink_keeps_a_word_that_only_sits_in_the_previous_cell(self) -> None:
+        """表格竖线是边界：前一格里的 at 与这一格的原话不是同一个词，不能吃掉。"""
+        self.write_own(f"| at | [[{GONE_ID}\\|at breakfast]] |\n")
+
+        self.store.unlink_targets([GONE_ID])
+
+        self.assertIn("| at | at breakfast |", self.read_own())
+
     def test_unlink_is_idempotent(self) -> None:
         self.write_own(f"- 见 [[{GONE_ID}|as soon as]]\n")
 

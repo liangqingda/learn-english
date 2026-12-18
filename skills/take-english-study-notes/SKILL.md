@@ -127,6 +127,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 形态（提法本身写成链接、原话放在 `|` 后面，不加「见」、不加括注）、数量与升级见 `references/note-format.md` 的「跨笔记引用」，
 本文件只列写入时必须守的三条：目标记录**必须有笔记文件**，否则 `check --all` 报「双链指向的记录还没有笔记文件」；
 目标还没有笔记时就不写这条引用，也不在正文留裸记录 ID；日期区块不写链接。
+另有一条最常犯的写法错：显示文字不能把左边已写着的词再包一遍（`at [[…|at breakfast]]` 渲染成「at at breakfast」），
+链接只覆盖句里出现一次的那一段；`check --all` 报「把前一个词又写了一遍」就是它，改法见 `references/note-format.md` 的「形态」。
 目标被删掉时不用人记着回来拆链：`delete-record` / `delete-note` 删完会调 `note.py unlink --record <id>`，
 把指向它的链接还原成 `|` 后面那句原话（只写 ID 的 `[[id]]` 因为没有原话可显示，整段去掉），整篇范围内跑、幂等，
 别处正文、例句、表格一概不动。`check --all` 报「指向不存在的记录」或「指向的记录还没有笔记文件」就是这条收尾没跑或没跑干净：
