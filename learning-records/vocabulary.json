@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 383,
+  "revision": 384,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -688,6 +688,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "early-bird"
+    },
+    "vocabulary:ed-suffix-pronunciation": {
+      "id": "vocabulary:ed-suffix-pronunciation",
+      "category": "vocabulary",
+      "key": "ed-suffix-pronunciation",
+      "status": "learning",
+      "title": "-ed 结尾读音：/t/ /d/ /ɪd/ 三档",
+      "explanation": "规则看词干（去掉 -ed 后的部分）最后一个音的清浊，与拼写字母无关：清辅音（/t/、/d/ 除外）后读 /t/（talked /tɔːkt/、stopped、washed）；浊辅音和元音后读 /d/（played、called、opened）；词干以 /t/ 或 /d/ 结尾时读 /ɪd/，多出一个音节（wanted、needed、decided）。talked 的词干 talk 收在清辅音 /k/，所以读 /tɔːkt/，结尾不是 /d/。这个 /t/ 是过去时的唯一标记，后接元音时还会连到下一音节（talked about → /tɔːk.təˌbaʊt/），不能省读。",
+      "source": "He talked about economic revival to shipyard workers in Marnette.",
+      "example": "He talked about economic revival.（他谈到了经济复苏。）",
+      "tags": [
+        "past-tense",
+        "pronunciation",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-18T13:08:22+08:00",
+      "last_learned_at": "2026-12-18T13:08:22+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:ethnic-group": {
       "id": "vocabulary:ethnic-group",
