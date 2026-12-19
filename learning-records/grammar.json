@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 387,
+  "revision": 388,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -234,6 +234,32 @@
       "first_learned_at": "2026-12-18T07:02:40+08:00",
       "last_learned_at": "2026-12-18T07:07:08+08:00",
       "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:by-gerund-means-method": {
+      "id": "grammar:by-gerund-means-method",
+      "category": "grammar",
+      "key": "by-gerund-means-method",
+      "status": "learning",
+      "title": "by + 动名词：用动作表示手段",
+      "explanation": "by 引出的是手段，而手段由动作承担，所以后面接动名词：by taking a weekend class。名词（a class）指事件或场所，不能直接充当手段，写成 by weekend English class 等于把一个事件当成手段。对照 in + 名词表场所：方式用 by + 动名词，场所用 in + 名词。",
+      "source": "My original plan was learning English by weekend English class I signed up last month.",
+      "example": "I keep my English going by watching one short video a day.",
+      "tags": [
+        "gerund",
+        "preposition",
+        "verb-pattern"
+      ],
+      "first_learned_at": "2026-12-19T14:01:08+08:00",
+      "last_learned_at": "2026-12-19T14:01:08+08:00",
+      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -1993,6 +2019,32 @@
       ],
       "first_learned_at": "2026-11-08T16:21:04+08:00",
       "last_learned_at": "2026-11-08T16:21:04+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:singular-countable-needs-determiner": {
+      "id": "grammar:singular-countable-needs-determiner",
+      "category": "grammar",
+      "key": "singular-countable-needs-determiner",
+      "status": "learning",
+      "title": "单数可数名词不能裸用：要带 a / the / my",
+      "explanation": "class、job 这类单数可数名词指的是“一个”，语法上必须由限定词交代是哪一个（a weekend class、the class、my job）。裸用会让名词失去指称对象，读者不知道说的是哪一门课、哪份工作；复数或不可数名词才可以不带限定词直接出现。",
+      "source": "by weekend English class / give up current job",
+      "example": "I stopped going to the class after two lessons.",
+      "tags": [
+        "article",
+        "determiner",
+        "noun"
+      ],
+      "first_learned_at": "2026-12-19T14:01:08+08:00",
+      "last_learned_at": "2026-12-19T14:01:08+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

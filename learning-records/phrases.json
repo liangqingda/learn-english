@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 386,
+  "revision": 388,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1034,6 +1034,31 @@
       ],
       "first_learned_at": "2026-11-12T07:26:10+08:00",
       "last_learned_at": "2026-11-12T07:26:10+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:get-by-with": {
+      "id": "phrases:get-by-with",
+      "category": "phrases",
+      "key": "get-by-with",
+      "status": "learning",
+      "title": "get by with + 名词：靠某物勉强应付",
+      "explanation": "get by 表示“勉强过得去、凑合应付”，主语是靠它应付过去的人；靠什么应付由 with 引出，后面接资源（free online classes、one salary），不接课程或事件本身。与 manage 的差别在于 get by 只表示“够用、能过去”，不表示做成了某件具体的事。",
+      "source": "Because I found it could get by free online class totally.",
+      "example": "I can get by with free online classes.",
+      "tags": [
+        "collocation",
+        "preposition"
+      ],
+      "first_learned_at": "2026-12-19T14:01:08+08:00",
+      "last_learned_at": "2026-12-19T14:01:08+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
@@ -2498,6 +2523,31 @@
       "mastered_at": null,
       "review_history": [],
       "key": "set-the-table-arrange-place-settings"
+    },
+    "phrases:sign-up-for": {
+      "id": "phrases:sign-up-for",
+      "category": "phrases",
+      "key": "sign-up-for",
+      "status": "learning",
+      "title": "sign up for + 课程/活动：报名参加要带 for",
+      "explanation": "sign up 表示“报名参加某个课程、活动或服务”时，对象由 for 引出：sign up for a class、sign up for a course。for 属于动词本身的搭配，关系从句里也不能省——the class (that) I signed up for；去掉 for，动词和报名对象之间就没有连接成分了。",
+      "source": "the weekend English class I signed up last month",
+      "example": "I signed up for a weekend English class last month.",
+      "tags": [
+        "collocation",
+        "preposition"
+      ],
+      "first_learned_at": "2026-12-19T14:01:08+08:00",
+      "last_learned_at": "2026-12-19T14:01:08+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "phrases:smoke-from-not-of": {
       "id": "phrases:smoke-from-not-of",
