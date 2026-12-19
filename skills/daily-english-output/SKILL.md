@@ -72,19 +72,7 @@ Use accessible English appropriate to the user's level, with brief Chinese expla
 
 ## What an explanation owes
 
-Output practice hands the learner knowledge points of several kinds, and every one of them owes an account that lets them use it again. A corrected sentence is not the explanation, and the rule's name is not the explanation either.
-
-- Every corrected point carries two parts: what the item is and what job it does in this sentence or exchange, then how the learner's version fails under that condition. The difference has to follow from the account, never from a verdict such as “不自然” or “这样更地道”.
-- The kind of item decides what the account must contain. The table below illustrates the kinds that keep recurring and does not fix the boundary: a kind it never lists is explained by the same principle — class, role or function, and the condition that decides it.
-- Depth follows `AGENTS.md`「Explaining from the mechanism」; how many points get this treatment is fixed by the session flow's limit, never by how much room an account needs.
-
-| 知识点类型 | 讲解要交代的内容 |
-| --- | --- |
-| 词义、词形 | 语境中的义项与边界、与易混词或易混词性的差别、拼写与词形变化 |
-| 短语、搭配 | 整体含义、能搭配什么与不能搭配什么、可替换说法、能否从字面推断 |
-| 语法结构 | 成分名称与它在句中的角色、由什么条件决定、换一个形式会怎样 |
-| 时态、语态、语气 | 时间或语气指向（含虚拟语气）、与句中其他动作或假设的关系、为什么这里用这个形式 |
-| 语用、语域 | 这句话在场合中的效果（礼貌、正式度、语气强弱），与另一种说法的差别 |
+Output practice adds no criterion of its own. Every corrected point is explained the way `AGENTS.md`「Explaining from the mechanism」requires: what the item is and what job it does in this sentence or exchange, then how the learner's version fails under that condition. A label such as “不自然” or “这里更地道” is not an explanation, and neither is the rule's name on its own. Depth follows that section; how many points receive this treatment is fixed by the session flow's limit of two, never by how much room an account needs.
 
 ## Process note format
 

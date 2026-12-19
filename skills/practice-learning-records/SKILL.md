@@ -38,7 +38,7 @@ python3 skills/learn-from-english/scripts/learning_records.py menu --context ini
 
 ## practice 直接随机出题
 
-用户消息（去掉首尾空白）整条只是英文单词 `practice`（忽略大小写）时，直接开始一轮普通复习：不运行 `menu`、不展示任何菜单。抽题范围与初始菜单的 `1-1` / `1-2` / `1-3` 完全相同，即 `vocabulary`、`phrases`、`grammar`、`usage`、`errors` 五个分类中 `learning` 状态的记录（当前 301 条），再由 `--random` 按低分与遗忘次数加权抽取，所以这一轮落在哪个分类、哪个知识点是随机的。
+用户消息（去掉首尾空白）整条只是英文单词 `practice`（忽略大小写）时，直接开始一轮普通复习：不运行 `menu`、不展示任何菜单。抽题范围与初始菜单的 `1-1` / `1-2` / `1-3` 完全相同，即 `vocabulary`、`phrases`、`grammar`、`usage`、`errors` 五个分类中 `learning` 状态的记录（条数以 `list --status learning` 的结果为准，不写死数字），再由 `--random` 按低分与遗忘次数加权抽取，所以这一轮落在哪个分类、哪个知识点是随机的。
 
 1. 先生成当前对话专属 owner，再运行：
 
@@ -216,9 +216,9 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 }
 ```
 
-`errors` 里每一条先判型再落库（规则见仓库根目录 `AGENTS.md` 的「Exercise and dialogue error recording」）：拼写 / 词形 / 词义写 `vocabulary`，搭配与固定表达写 `phrases`，结构、时态、句型写 `grammar`，语气 / 语域 / 场景选择写 `usage`，错句放 `source`、`key` 按知识点命名；只有判不出类型、或只剩一次性证据价值的错误才省略 `category`（缺省即 `errors`）。一句错答案里有两处不同性质的错误时，写成两条不同 `category` 的条目，不要合并成一条 `errors`。
+`errors` 里每一条先判型再落库，判型规则只在仓库根目录 `AGENTS.md` 的「Exercise and dialogue error recording」维护：错句放 `source`、`key` 按知识点命名；只有判不出类型、或只剩一次性证据价值的错误才省略 `category`（缺省即 `errors`）。
 
-完全正确时传入空 `errors`。只记录用户实际展示并已解释的错误，不推断其他弱点。整个命令先校验评分和所有错误，再在本机写锁保护下逐个原子替换受影响的分类文件：任一输入无效时不会开始写入；跨文件写入中途失败时会尽力回滚本轮已替换的文件，但这不是单次文件系统事务。
+完全正确时传入空 `errors`。只记录用户实际展示并已解释的错误，不推断其他弱点。整个命令先校验评分和所有错误，再落盘；事务、锁与回滚语义只在 `README.md`「协调写入与回滚」维护，这里不复述。
 
 一次成功的 `complete-review` 可能同时改动当前目标所属分类文件与若干条错题落库的分类文件（`errors.json` 只是其中可能的一个，错题按判型进了 `vocabulary` / `phrases` / `grammar` / `usage` 时会改到那些文件）；以命令返回成功为准确认记录已保存，再运行 `git status --short` 检查所有实际受影响的规范文件。提交时只暂存本轮确实改动的文件，但不能只暂存 `errors.json` 而遗漏目标分类文件与错题所在的分类文件。若工作区原本已有其他改动，先区分来源并保留它们；若用户随后要求放弃本轮结果，只撤销本轮事务产生的文件变化。
 
@@ -238,18 +238,13 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 
 ## 删除记录与笔记
 
-两件事分开管，都必须走脚本，不得自己改 `learning-records/`、`mastered-learning-records/` 或直接删笔记文件：
+两件事分开管，都必须走脚本：`delete-record --id "<category>:<key>"` 只删记录、笔记不动；`delete-note --note ...` 删笔记并顺着笔记的 `记录 ID` 删记录，是用户说「删掉某篇笔记／某条知识点」时的默认入口。三条删法、拒绝口径、`link_cleanup` 拆链收尾只在仓库根目录 `AGENTS.md`「Deletion of records and notes」与 `README.md`「删除记录与笔记」维护，这里不复述。
 
-- `python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"`：只删记录（learning 与 mastered 都认），笔记文件保持不动，返回 `id` / `category` / `status` / `file`。用户明确说“删掉这条知识点、但笔记留着”时用它。
-- `python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "notes/<category>/<category>-<slug>.md"`：删这篇笔记，并顺着笔记「基础信息」里的 `记录 ID` 一起删记录，是用户说“删掉某篇笔记／某条知识点”时的默认入口。路径必须在 `notes/` 下、目录必须在 `categories.json` 的分类里、文件名必须以 `<category>-` 开头；先删 md，md 删不掉就整件事不做并把原因说出来；笔记里的记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`，不要顺着错 ID 删别人的知识点；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。要是用户只想删笔记、把这条记录留在复习库，加 `--keep-record`（`record_kept: true` 表示确实保留了一条）；只想删记录、把笔记留作练习材料，加 `--keep-note`；两个不能一起写。
-- 两条命令删完都会收拾引用：别处指向这条记录的 `[[<category>:<key>|<原文>]]` 被还原成 `|` 后面那句原话（`note.py unlink`，返回在 `link_cleanup` 里），所以删除之后不用再去别的笔记里手工拆链。`link_cleanup` 的 `ok` 为 `null` 只表示那一步没跑成（附 `skipped` 原因），删除本身照旧算成功——如实说明哪一半没做。
+本 skill 只保留与复习流程耦合的三条：
 
-**已掌握记录自动删除**：mastered 记录被抽查（`complete-review`，含 `review-round` 的 `review` 段）时，脚本自己维护 `mastered_ten_streak`：本次 10 分就 +1，不是 10 分就清零；连击达到 3 次时把记录从 `mastered-learning-records/` 删除——**只删记录，笔记 md 原样保留**（之后仍可用笔记路径打开这个知识点的菜单，见 `references/note-path-entry.md`，只是不再有记录可写）。进入 mastered 的那一次 10 分同样计入连击、记作第 1 次，所以正常节奏是入档后再连做 2 轮满分（连续 3 次 10 分）就退出记录库。
-
-- 返回 `deleted: true` 且带 `deleted_record`（`id` / `category` / `key` / `title` / `ten_streak` / `file`）；没有 `note` 字段，笔记不在这一步被改动。记录既然没了，别处指向它的双链也会被还原成原文（`link_cleanup`），这和显式删除走的是同一条收尾。
-- `review-round` 已经自动处理：本轮带了 `note` 段时，命中的那次不再按记录口径补区块，返回 `note_skipped: {"reason": "record-auto-deleted", ...}`（没带 `note` 段就不出现该字段）；此时文件原样留着，不要补写笔记、不要重建 `## 讲解`。
-- 记录已删时本轮照常给得分行与判定表格，并在表格后加一句说明：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可用笔记路径打开该知识点的菜单；后续菜单照常生成。
-- 笔记 md 保留在原处：不要再删它、不要把它移出 `notes/`，也不要因为记录没了就把它当孤儿清理。
+- **已掌握记录自动删除**：`mastered` 记录被抽查时脚本自己维护 `mastered_ten_streak`，连击 3 次 10 分就从 `mastered-learning-records/` 删掉记录、笔记 md 原样保留；进 mastered 的那次 10 分算第 1 次。计数与常量见 `README.md`「已掌握记录自动删除」。
+- `review-round` 命中自动删除时返回 `note_skipped: {"reason": "record-auto-deleted", ...}`（没带 `note` 段则不出现），此时不补写笔记、不重建 `## 讲解`、不动那篇 md；返回 `deleted: true` 且带 `deleted_record`、没有 `note` 字段。
+- 本轮照常给得分行与判定表格，并在表格后加一句：该知识点已连续 3 次满分、记录已退出复习库，笔记保留、之后仍可用笔记路径打开该知识点的菜单；后续菜单照常生成。把笔记当孤儿清理、或移出 `notes/` 都不允许。
 
 ## 评分后的回复
 

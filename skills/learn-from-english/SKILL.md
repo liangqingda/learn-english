@@ -9,9 +9,9 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 
 ## 触发前强制检查
 
-先去除用户消息的首尾空白。只要消息中含有任何英文内容——单词、短语、句子、段落、混合内容，甚至单独的英文单词如 `hello` 或单个英文字母——就使用本 Skill 讲解，不因输入过短而转交或跳过。
+先去除用户消息的首尾空白：只要消息中含有任何英文内容——单词、短语、句子、段落、混合内容，甚至单独的 `hello` 或单个英文字母——就用本 Skill 讲解，不因输入过短而转交或跳过。
 
-唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），仅为一条复习笔记的相对路径（形如 `notes/errors/errors-before-begin-gerund-or-clause.md`，可带反引号或引号），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`，可带反引号或引号）时，立即停止本 Skill，改用 `practice-learning-records`；此类输入不属于本 Skill 的讲解范围。其中 review、hi 打开复习初始菜单，practice 则跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 则跳过菜单、直接对那一条记录出题，笔记路径则跳过初始菜单、只展示该知识点的后续菜单而不出题。**这条笔记路径与记录 ID 检查先于下面的工程语境判断**：整条只是笔记路径或记录 ID 时按复习处理，不要当成文件操作或查询。另一类不进入教学的是工程语境：消息是代码块、文件路径、shell 或 Git 命令、`repo`/`skill`/`commit`/`test`/`API` 这类标识符，或带 `#dev` 前缀时，按仓库根目录 `AGENTS.md` 的「Engineering-context exemption」处理该工程任务，不产出英语讲解。**这项判断看形态，不看像不像**：命令只有以命令形态出现（带子命令、参数、选项，或写在反引号里）才算信号；只是字面上与某个命令同形的短语（如 `pull in`、`check out`）仍属英语表达，按本 Skill 讲解，不得推定为 `git pull` 之类操作；这类输入意图不明时也不构成跳过讲解的理由，没有具体信号就按英语触发。凡出现其它英文内容，即使伴随中文“你好”“复习”，也仍按本 Skill 处理，把其中的英语作为学习材料。
+不进本 Skill 的输入只有两类，判据与出口都只在仓库根目录 `AGENTS.md` 维护，这里不复述：整条只是 `你好`、`复习`、`review`、`hi`、`practice`、一条复习笔记的相对路径或一条 `<category>:<key>` 记录 ID（交 `practice-learning-records`），以及工程语境（代码块、文件路径、shell 或 Git 命令、`repo`/`skill`/`commit` 这类标识符、`#dev` 前缀）。判断看形态、不看字面相似：与命令同形的短语（`pull in`、`check out`）仍是英语表达；消息里还有其它英文时，照样按本 Skill 讲解。
 
 ## 完成核心流程
 
@@ -65,7 +65,7 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 - `phrases`：短语、固定表达和搭配。
 - `grammar`：语法规则或可复用句型。
 - `usage`：只装「语用判断」——语气、语域、礼貌程度、自然度或场景选择，且这条记录本身就是那次判断，必须有对比对象（同一个意思的两种说法差在哪，或一句话在某个场合是否得体）。能挂到具体词义或结构的差别不算：词义 / 词形辨析进 `vocabulary`，固定搭配与介词搭配进 `phrases`，连词、时态、句型机制进 `grammar`；某个词或短语顺带的语域差别，写进该词／短语自己的记录（讲解里加语域栏、`tags` 标 `register` 或 `nuance`），不再为同一个表达另开一条 `usage` 记录。
-- `errors`：只有判不出知识类型、或只剩「这一句错了」证据价值的一次性错误才用它。可迁移的错误先判型再落库：拼写 / 词形 / 词义 → `vocabulary`，搭配与固定表达 → `phrases`，结构、时态、句型 → `grammar`，语气 / 语域 / 场景选择 → `usage`；错句放该记录的 `source`，`key` 按知识点命名。一句错答案里同时有拼写和时态问题时，各写一条对应分类的记录，不要都塞进 `errors`。
+- `errors`：只有判不出知识类型、或只剩「这一句错了」证据价值的一次性错误才用它。可迁移的错误按仓库根目录 `AGENTS.md`「Exercise and dialogue error recording」的判型落库；错句放该记录的 `source`，`key` 按知识点命名。
 
 **一个表达一条记录（先搜后写）**：写入前先运行 `python3 skills/learn-from-english/scripts/learning_records.py search --query "<本轮表达>"`
 确认是否已有记录。命中就把本轮新讲的层面（搭配、语域、典型错法）补进同一条记录的 `explanation`、`example` 与 `tags`，
@@ -111,19 +111,11 @@ python3 skills/learn-from-english/scripts/learning_records.py search --query <te
 
 ## 删除记录与笔记
 
-用户明确要求删除某条知识点或某篇学习笔记时才动删除，且只能走下面两条命令，不得直接编辑分类 JSON、不得自己 `rm` 笔记文件：
+用户明确要求删除某条知识点或某篇学习笔记时才动删除，且只走 `learning_records.py` 的 `delete-record` 与 `delete-note`。命令的三条删法、各种拒绝口径、删完的 `link_cleanup` 收尾只在仓库根目录 `AGENTS.md`「Deletion of records and notes」与 `README.md`「删除记录与笔记」维护，这里不复述。
 
-```bash
-python3 skills/learn-from-english/scripts/learning_records.py delete-record --id "<category>:<key>"
-python3 skills/learn-from-english/scripts/learning_records.py delete-note --note "notes/<category>/<category>-<slug>.md"
-```
+本 skill 只补一条自己的职责：`delete-record` 同时清掉这条记录上未过期的复习领取凭据，凭据不会残留指向已删记录。
 
-- `delete-record` 只删记录（learning 与 mastered 都认），笔记保持不动；返回 `id` / `category` / `status` / `file`（被改写的分类 JSON），同名笔记还在时另回 `note_file`。它同时清掉这条记录上未过期的复习领取凭据，凭据不会残留指向已删记录。用户要“记录删了、笔记留着”时用它。
-- `delete-note` 是默认入口：删笔记并顺着笔记「基础信息」里的 `记录 ID` 一起删记录。路径必须在 `notes/` 下、目录必须是 `categories.json` 的分类或归档目录 `archived/`（后者按文件名前缀认分类）、文件名必须以 `<category>-` 开头，否则直接拒绝；先删 md，md 删不掉（权限、占用）就整件事不做并报错；记录 ID 与文件名对不上时只删笔记、保留记录并回传 `record_error`；试卷笔记（ID 不是 `<五类>:<key>` 形态）只删文件。用户要求“只删笔记、记录留着”时给它加 `--keep-record`：md 照删，记录原样留在库里、之后仍可继续复习，返回值里 `record_kept: true` 表示确实保留了一条本来会被删掉的记录（没有记录 ID 的笔记为 `false`）；要求“只删记录、笔记留着”时加 `--keep-note`：md 不动，找不到这条记录或记录 ID 不属于这篇笔记都直接报错；两个一起写等于什么都不删，会被拒绝。
-- 两个命令都走记录库事务，不要用 `git restore`、手工回退分类文件或直接删 JSON 代替。删除是写操作：成功后才按仓库根目录 `AGENTS.md` 的提交约定提交。
-- 删除会顺手收拾引用：md 或记录少了一边，别处指着它的 `[[<category>:<key>|<原文>]]` 就点空了，所以两条命令删完都会调 `note.py unlink --record <id>`，把那些链接换回 `|` 后面那句原话（只写了 ID 的 `[[<id>]]` 直接去掉），别处笔记的正文、例句、表格一概不动。结果挂在返回值的 `link_cleanup` 上（`removed` 是还原处数、`files` 逐篇列出）；脚本缺失或跑不起来时它是 `ok: null` 加 `skipped` 原因，删除本身照样算成功——把原因如实告诉用户，别把「引用没收拾」说成「没删成」。这一步幂等，同一个 id 重跑找不到链接就返回 `changed: false`，所以清理不干净时重跑同一条命令，不要手工改笔记。
-
-**已掌握记录自动删除**：mastered 记录被抽查时，连续第 3 次 10 分会删掉这条**记录**，笔记 md 保留（之后仍可用笔记路径打开这个知识点的菜单，只是不再有记录可写）。完整口径（连击怎么数、`review-round` 为什么会返回 `note_skipped`、记录没了怎么按笔记路径打开菜单）只在 `skills/practice-learning-records/SKILL.md` 的「删除记录与笔记」与 `references/note-path-entry.md` 维护；这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记还在，并如实说明。
+**已掌握记录自动删除**只在 `README.md`「已掌握记录自动删除」与 `skills/practice-learning-records/SKILL.md` 维护。这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记 md 还在，并如实说明；不要替它删笔记，也不要因为记录没了就把笔记当孤儿清理。
 
 ## 改记录标题
 
