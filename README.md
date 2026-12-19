@@ -28,6 +28,7 @@ skills/                              三个 skill 的实体（.agents/skills/ �
 skills/learn-from-english/           记录读写、菜单与评分的 CLI
 skills/practice-learning-records/    复习、练习与套题的调度规则
 skills/take-english-study-notes/     复习笔记的写入与校验
+docs/                                规范文档的落点与写法约定（判据见 best-docs skill）
 learning-records/                    学习中的规范记录
 mastered-learning-records/           已掌握的规范记录
 notes/               复习笔记（可读副本）

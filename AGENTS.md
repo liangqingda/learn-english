@@ -12,9 +12,9 @@
 
 These rules govern how this repository's own rule documents are written (skill `SKILL.md`, `references/`, `templates/`, `AGENTS.md`, `README.md`).
 
-- State the general criterion first: what kind of thing the rule covers, and the transferable condition or decision flow that applies to new members of that kind. Concrete words, phrases, commands, or sentences are illustrations only, placed in a parenthetical or a sample/contrast table after the rule; they must not carry the rule boundary. When a new member of the same kind appears, the rule should still apply without a doc edit.
-- Do not extend a rule word by word after each observed mistake. If a mistake exposes a gap, write or sharpen the general criterion instead of adding another listed item; historical mistakes may stay in a sample table as contrast only, and the rule's scope does not grow with the sample list.
-- Closed identifier sets are exempt: category keys, menu kinds, command names, field labels, question-type names, CLI flags, and file-format placeholders are fixed values the validator matches literally; listing them is the rule itself, not an example.
+- General writing criteria live in the `best-docs` skill; this repository does not restate them.
+- Which document face a rule belongs to, and what to re-check after writing it, is `docs/doc-writing.md`.
+- Values the validator matches literally (`categories.json` category keys, menu kinds, command names, question-type names, field labels) are listed verbatim: the closed set is the rule itself, not an example.
 
 # English learning menus
 
