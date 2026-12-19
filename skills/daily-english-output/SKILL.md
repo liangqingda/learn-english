@@ -1,99 +1,99 @@
 ---
 name: daily-english-output
-description: Run a short, user-initiated English writing or speaking output session with focused feedback and a second attempt, and drill a recorded session note by asking new output questions drawn from its knowledge points.
+description: 承接用户主动发起的一次简短英语书面或口头输出练习：出题、按首次作答给聚焦反馈、要求带着讲解再写一遍；也支持打开一份已完成的练习过程笔记，围绕它讲过的知识点现出不重复的新输出题并追加成新一轮。
 ---
 
-# Daily English Output
+# 每日英语输出
 
-## Trigger and precedence
+## 触发与优先级
 
-This skill has two entries, and both are decided before the general English-input rule in the repository's `AGENTS.md`.
+本 skill 有两个入口，二者都在仓库 `AGENTS.md` 的通用英语触发规则之前判定。
 
-- **Fresh session.** The trimmed message begins with the standalone command `output`, case-insensitively, after optional leading whitespace. The token must end at the message boundary or be followed by whitespace, `:`, or `：`. Examples include `output`, `output:`, and `output: describe your morning`. Do not trigger on the token embedded in another word, later in a sentence, or solely because the user asks for an English exercise in other wording.
-- **Drill on a recorded note.** The trimmed message, with optional backticks or quotes removed, is exactly one relative path to a file under `notes/daily-english-output/`; a repository-root prefix is also accepted. One path and nothing else: any other word, a second path or a question beside it does not match this entry.
+- **新开一轮。** 去除首尾空白后，消息以独立的 `output` 命令开头（忽略大小写）；这个词必须结束在消息边界，或后面紧跟空白、`:`、`：`。例如 `output`、`output:`、`output: describe your morning`。出现在别的单词内部、出现在句子中间，或用户只是换个说法要一份英语练习，都不触发。
+- **按已记录的笔记追加练习。** 去除首尾空白、并去掉可选的反引号或引号后，消息恰好是一条位于 `notes/daily-english-output/` 下文件的相对路径；带仓库根目录前缀也接受。只能是一条路径、别无他物：多一个词、再来一条路径、或顺带问一句，都不算这个入口。
 
-Neither entry also runs `learn-from-english` for the same message. A bare note path is a practice trigger, not a file operation, so the engineering-context exemption in `AGENTS.md` does not remove it from this skill. A leading `learn:` still overrides both and explicitly requests the general learning flow.
+两个入口都不对同一条消息再跑 `learn-from-english`。单独的笔记路径是练习入口，不是文件操作，所以 `AGENTS.md` 的工程语境豁免不会把它从本 skill 拿走。开头的 `learn:` 仍然覆盖两者，显式要求走通用学习流程。
 
-## Session flow
+## 会话流程
 
-1. Treat text after `output` and its optional separator as an optional topic. Before presenting a prompt, check for repetition.
-   - Read the prompts in completed notes under `notes/daily-english-output/` (excluding the README) and check the current conversation for prompts already offered.
-   - Compare the situation and communicative task, including paraphrases and translations. A different wording or setting alone does not make the same task fresh.
-   - If no topic is supplied, choose a concrete everyday prompt that differs in situation and task where possible. If it overlaps, generate another candidate and check again before showing it.
-   - If the user explicitly requests an overlapping topic, respect the request and vary the task where possible. If no history exists, proceed with a fresh prompt.
-2. Ask for either 3–5 written sentences or about one minute of spoken English. For voice input, work with the transcription or audio content available in the conversation.
-3. Wait for the user's first attempt. Do not provide a model answer before it.
-4. Give concise, encouraging feedback. Preserve the user's meaning and voice. Correct clear errors, then highlight at most two useful improvements in grammar, vocabulary, collocation, or natural phrasing. If the response is already sound, say so and offer one optional refinement. Every correction carries the account「What an explanation owes」requires — a label such as “这里用 saying 更自然” is not an explanation.
-5. Ask the user to rewrite or say it once using the error explanations. Do not provide a complete corrected version before the second attempt. Keep the second attempt as the sole action surface until the user responds or explicitly stops.
-6. After the second attempt, briefly recognize what improved, explain remaining errors, and provide a corrected version of that attempt. Preserve any change of meaning and identify one reusable expression or pattern — the summary owes that pattern an entry like every other taught point. If the user declines another attempt, close without pressure.
+1. 把 `output` 之后、可选分隔符之后的文字当作可选题材；出题前先查重。
+   - 读 `notes/daily-english-output/` 下已完成笔记里的题目（README 除外），并检查当前对话里已经出过的题目。
+   - 比较情境与交际任务，把改写与翻译也算重叠；只换个措辞或场景，不算新任务。
+   - 用户没给题材时，挑一个具体的生活化题目，尽量让情境与任务都不同；若与已有的重叠，再换一个候选、重新查重后才给出。
+   - 用户明确要求重叠题材时，尊重该要求，尽量在任务上做出差异；没有任何历史时，直接出一个新题目。
+2. 要求写 3–5 句，或说约一分钟的口语。语音输入时，按对话里可得的转写或音频内容处理。
+3. 等用户首次作答；作答之前不给范文。
+4. 给简短、鼓励式的反馈，保留用户的原意与语气。改掉明确的错误，再点出至多两点有用的改进（语法、词汇、搭配或更自然的说法）。作答本身已经不错就直说，并给一条可选的润色。每处纠正都要给出「讲解的交付要求」一节要求的说明——只写「这里用 saying 更自然」这类标签不算讲解。
+5. 要求用户带着错误讲解再写一遍或再说一遍；第二次作答之前不给完整正确版本。在用户作答或明确喊停之前，第二次作答是唯一的操作面。
+6. 第二次作答后，先点出改好了什么，再讲剩下的错误，并给出这一版的正确版本。用户改了意思要保留该变化，并点出一条可复用的表达或句式——小结要为这条表达留一条词条，与其它讲过的知识点一样。用户不想再来一遍时，不带压力地收尾。
 
-## Drill on a recorded note
+## 按已记录的笔记追加练习
 
-A recorded note is the source of the practice, not the practice itself: the situations it has used are already on the page, and what the learner wants now is more output built on what that note taught.
+已记录的笔记是练习的出处，不是练习本身：它用过哪些情境已经写在纸上，学习者现在要的是在那份笔记讲过的东西上再做输出。
 
-1. Read the note first: every `## 🎯 练习题目` group with its prompt and the attempts beneath it, and every entry of `## 🧠 练习小结`. The summary holds what was taught; the groups hold what was already asked and how each attempt failed.
-2. Choose the points this round targets, in this order: points no earlier round in this note has drilled yet, taken in the summary's order; once every point has had a round, the points whose errors survived into the learner's second attempt. Take only as many as one situation can carry naturally — usually one to three — and never repeat a combination and kind of situation an earlier round already used.
-3. Write one new prompt: a concrete situation and communicative task that differs in situation and task from every prompt in this note and from the prompts of other completed notes. The situation itself must force the target points — the message that has to be passed on, the order in which two things happened, the person being asked for something — so the prompt never names the structure or tells the learner which grammar to use. Ask for 3–5 written sentences or about one minute of spoken English, and add the Chinese translation.
-4. Run the same attempt loop as the session flow: wait for the first attempt, keep feedback to clear errors, ask for the second attempt, then recognize what improved, give the corrected version of that attempt and name one reusable point. Nothing from the note is shown before the attempt, and the per-attempt limit of two improvements still applies.
-5. After the second attempt, or after an explicit stop, append this round to the note the user sent. One thread stays in one file, and the learner continues by sending the same path again.
+1. 先读笔记：每个 `## 🎯 练习题目` 组连题目与下面的作答，以及 `## 🧠 练习小结` 的每一条。小结装的是讲过的内容，各组装的是已经问过的题与每次作答错在哪。
+2. 按此顺序选本轮要练的点：先取本笔记此前轮次还没练过的点，按小结里的顺序；所有点都练过一轮之后，取那些错误延续到第二次作答的点。只取一个情境能自然承载的数量——通常一到三个——并且不得重复此前轮次用过的情境类型组合。
+3. 出一道新题：具体情境加交际任务，且与该笔记已有题目、其他已完成笔记的题目都不同。情境本身要逼出目标点——必须转达的那句话、两件事发生的先后、向某人提出的请求——题目里不得点名结构，也不告诉学习者该用哪个语法。要求写 3–5 句或说约一分钟口语，并附中文翻译。
+4. 走与新开一轮相同的作答回路：等首次作答，反馈只改明确错误，要求第二次作答，然后点出改好了什么、给出这一版的正确版本、点出一条可复用点。作答之前不展示笔记里的任何内容，每次作答最多两点改进的限制同样适用。
+5. 第二次作答之后，或用户明确喊停之后，把这一轮追加到用户发来的那份笔记里。一条练习线只占一个文件，学习者下次再发同一条路径就接着练。
 
-## Process note layout
+## 过程笔记的版式骨架
 
-One practice thread, one file: a note gathers the rounds that drill one topic — the same knowledge points coming back in situations that differ from round to round — and every later round appends to that file.
+一条练习线一个文件：一份笔记收的是围绕同一个主题的多轮练习——同样的知识点在多轮里以互不相同的情境反复出现——之后每一轮都追加到这份文件。
 
 ```text
-> **练什么**：这一份练什么        one line at the top: the scope, in Chinese
-## 🎯 练习题目                    one round; 练习题目一 / 二 … from the second round on
-prompt + Chinese translation
-### ✍️ 第一次作答                 the attempt, then 🔍 错误讲解
-### ✍️ 第二次作答                 when provided: the attempt, 🔍 错误讲解, ✨ 正确版本
-## 🎯 练习题目二                  the next round, appended below
-## 🧠 练习小结                    one shared summary, last
+> **练什么**：这一份练什么        首行一句中文，写清范围
+## 🎯 练习题目                    一轮一节；从第二轮起写 练习题目一 / 二 …
+题目 + 中文翻译
+### ✍️ 第一次作答                 作答，随后是 🔍 错误讲解
+### ✍️ 第二次作答                 如果有：作答、🔍 错误讲解、✨ 正确版本
+## 🎯 练习题目二                  下一轮，追加在下面
+## 🧠 练习小结                    一份共用的小结，放最后
 ```
 
-- The first line states what this file practices: the topic and the kind of information every round has to get across, in one Chinese sentence. It is not a round's situation — that lives in the round's own prompt, and later rounds deliberately take different ones, so a line written around the first prompt stops being true as soon as the second round arrives. When a round widens the scope, widen this line with it. A drill reads it, together with the prompts, to know what this file is about.
-- Heading levels carry the structure: a round is `##`, its attempts are `###`; nothing goes deeper, and the file has no title heading.
-- Numbering: a file with one round writes `## 🎯 练习题目`; from the second round on, every round is numbered in time order `## 🎯 练习题目一`, `## 🎯 练习题目二`, … and the first one is renamed when the second arrives. Rounds are appended chronologically, newest at the bottom.
-- One `## 🧠 练习小结` closes the file and is shared by every round: new knowledge points are added to that section, never to a second summary.
-- `✨ **正确版本**：` follows that round's own second attempt; the first attempt gets error explanations and local corrections only.
-- `🔍 **错误讲解**：`, `📌 **表达逻辑**：` and `✨ **正确版本**：` stay bold labels inside the attempt section and never become headings.
+- 首行说明这份文件练什么：主题，以及每一轮都必须传达出去的那类信息，一句中文。它不是某一轮的情境——情境待在那一轮自己的题目里，后面几轮有意换用别的情境，所以照第一道题写的一句话，第二轮一进来就不成立了。某一轮扩大了范围，这句话跟着扩。做练习的人读它连同题目，判断这份文件在练什么。
+- 层级承担结构：一轮是 `##`，它的作答是 `###`；不再往下分，文件也没有标题行。
+- 编号：只有一轮时写 `## 🎯 练习题目`；从第二轮起，每轮按时间顺序编号 `## 🎯 练习题目一`、`## 🎯 练习题目二`……，第二轮进来时把第一轮改成带编号的名字。轮次按时间追加，最新的在下面。
+- 文件以一份 `## 🧠 练习小结` 收尾，所有轮次共用：新知识点加进这一节，不另开第二份小结。
+- `✨ **正确版本**：` 紧跟该轮自己的第二次作答；第一次作答只给错误讲解与局部更正。
+- `🔍 **错误讲解**：`、`📌 **表达逻辑**：`、`✨ **正确版本**：` 是留在作答小节里的加粗标签，永远不做成标题。
 
-## Session notes and learning records
+## 过程笔记与学习记录
 
-Record every completed round in a process note under `notes/daily-english-output/`. A fresh session creates the file with a date-and-time name in `YYYY-MM-DD-HHMM-<short-ascii-topic>.md` form; a drill appends its round to the note the user sent. Write after the user's second attempt, or after they explicitly stop following feedback. Include the prompt, both attempts verbatim when provided, and error explanations for each attempt. Omit a complete corrected version for the first attempt. Include the complete corrected version after the second attempt when provided. Explain each substantive correction with the original wording, replacement, and the account「What an explanation owes」requires. Distinguish clear errors from optional naturalness improvements and flag corrections that depend on intended meaning. Include a brief outcome for the round. If the user stops before submitting an attempt, add no round to the file, and create no file for a fresh session.
+每一轮完成的练习都记进 `notes/daily-english-output/` 下的一份过程笔记。新开一轮时按「日期时间 + 简短 ASCII 主题」命名文件，形如 `YYYY-MM-DD-HHMM-<short-ascii-topic>.md`；追加练习则写进用户发来的那一份。写入时机是用户第二次作答之后，或用户看过反馈后明确喊停。写入内容包含题目、提供时的两次作答原文、每次作答的错误讲解。第一次作答不给完整正确版本；第二次作答若有，给出完整正确版本。每处实质更正要写清原句、替换，以及本文件「讲解的交付要求」一节要求的说明。区分明确错误与可选的润色，标出依赖本意的更正，并给这一轮一句结果。用户一次作答都没交就停下时，不往文件里加轮次，新开一轮时也不建文件。
 
-Keep process notes separate from reusable knowledge records. Do not turn the whole draft into a knowledge record. When an attempt reveals a reusable learning point or a genuine error in this explicit practice, follow `AGENTS.md` and `learn-from-english` rules to search and upsert only the substantive knowledge point in its owning category. A single mistake can require multiple categorized records. Do not duplicate those records in the process-note directory, and do not record ordinary conversation errors as study errors. The process note may mention the correction and link to the resulting knowledge-point record when available.
+过程笔记与可复用的知识点记录分开。不要把整篇草稿变成知识点记录。某次作答暴露出可复用的学习点，或这次显式练习里出现真正的错误时，按 `AGENTS.md` 与 `learn-from-english` 的规则，只把那一个实质知识点按其所属分类检索并 upsert。同一处错误可能需要在多个分类各记一条。不要把记录复制进过程笔记目录，也不要把普通对话里的错误当成学习错误记录。过程笔记可以提到这处更正，并在知识点记录存在时链过去。
 
-Keep process notes in `notes/daily-english-output/`, separate from the category folders used for knowledge-point review notes.
+过程笔记留在 `notes/daily-english-output/`，与用于知识点复习的分类子目录分开。
 
-## Style
+## 风格
 
-Use accessible English appropriate to the user's level, with brief Chinese explanations when useful. Focus on communication and one or two high-value changes rather than exhaustive correction. A drill prompt is still one output task, not a grammar drill: the learner writes to communicate, and the target points come back because the situation needs them. Do not add the general English-learning menu to an unanswered output exercise.
+用适合用户水平的通俗英语，需要时给简短中文说明。聚焦沟通与一两处高价值改动，不逐句纠错。练习的题目仍然是一次输出任务，不是语法专项：学习者写是为了表达，目标点是情境逼出来的。未作答的输出练习后面不接通用英语学习菜单。
 
-## What an explanation owes
+## 讲解的交付要求
 
-Output practice adds no criterion of its own. Every corrected point is explained the way `AGENTS.md`「Explaining from the mechanism」requires: what the item is and what job it does in this sentence or exchange, then how the learner's version fails under that condition. A label such as “不自然” or “这里更地道” is not an explanation, and neither is the rule's name on its own. Depth follows that section; how many points receive this treatment is fixed by the session flow's limit of two, never by how much room an account needs.
+输出练习不另立判据。每一处被纠正的点，都按 `AGENTS.md`「Explaining from the mechanism」的要求讲：这个说法是什么、在这句话或这轮对话里干什么活，然后说明学习者的版本在这个条件下为什么不行。「不自然」「这里更地道」这类标签不算讲解，光报规则名称也不算。深度按该节执行；多少个点享受这种讲解由会话流程的「最多两点」决定，而不是由一条说明需要多少篇幅决定。
 
-## Process note format
+## 过程笔记的写作格式
 
-Write explanations, correction reasons and outcomes in Simplified Chinese. Keep English attempts and corrected versions in English. Follow the visual conventions in `skills/take-english-study-notes/references/note-format.md` (视觉标识) and the Chinese explanation style of `templates/review-note.md` in that skill. Process notes remain in `notes/daily-english-output/` and omit the 基础信息 section and knowledge-record tracking fields.
+讲解、更正理由与结果用简体中文写；英语作答与正确版本保持英文。视觉标识按 `skills/take-english-study-notes/references/note-format.md`（视觉标识），中文讲解风格参照该 skill 的 `templates/review-note.md`。过程笔记留在 `notes/daily-english-output/`，不写 基础信息 一节，也不带知识点记录的追踪字段。
 
-Below that scope line, write `## 🎯 练习题目`. Immediately after each attempt, write `🔍 **错误讲解**：` followed by one correction per bullet and a Chinese reason that carries the account「What an explanation owes」requires for that kind of item, rather than only the replacement or the rule's name. Use `📌 **表达逻辑**：` when meaning or context needs clarification. Only after that round's second attempt, write `✨ **正确版本**：` followed by the corrected English and its Chinese translation. For the first attempt, provide error explanations and local corrections only. These labels stay in the attempt section without separate headings. Preserve the user's original attempts verbatim and distinguish optional refinements from errors. Include a Chinese translation for each round's prompt.
+范围说明那一行之下写 `## 🎯 练习题目`。每次作答之后紧跟 `🔍 **错误讲解**：`，每条更正一条，配一句中文理由，写出本文件「讲解的交付要求」对这类条目要求的说明，而不是只给替换说法或规则名。需要澄清意思或语境时用 `📌 **表达逻辑**：`。只在该轮第二次作答之后，才写 `✨ **正确版本**：`，随后是改好的英文与中文翻译。第一次作答只给错误讲解与局部更正。这些标签留在作答小节内，不另起标题。用户原始作答原样保留，并区分可选润色与错误。每轮题目都要给中文翻译。
 
-Put the knowledge-point list directly under `## 🧠 练习小结` without an additional summary label.
+知识点列表直接写在 `## 🧠 练习小结` 之下，不加额外的小结标签。
 
-`note.py check --all` knows this directory: it validates the round groups, the attempt sub-sections, the numbering of several rounds, the single shared summary and where `✨ **正确版本**` may appear, instead of the knowledge-note template, so a process note no longer reports missing 基础信息 / round blocks. What it cannot judge is whether an entry explains anything, whether a correction's reason holds, whether an optional refinement was really optional, or whether this round's prompt really came from the note's knowledge points — those stay with the writer.
+`note.py check --all` 认得这个目录：它校验轮次分组、作答小节、多轮编号、共用小结只有一份，以及 `✨ **正确版本**` 允许出现的位置，而不套知识点笔记的模板，所以过程笔记不再报缺 基础信息 或缺轮次区块。它判不了的是：某条到底讲清没说清、更正的理据成不成立、可选润色是否真的可选、本轮题目是否真的出自这份笔记的知识点——这些留给写的人。
 
-## Summary coverage
+## 小结的覆盖
 
-The final `## 🧠 练习小结` is a reusable Chinese knowledge summary of the whole note, and its unit of coverage is **a point actually taught**, not a category of knowledge. Review every round's attempts, corrections, corrected versions and the takeaway you named in the chat.
+文件末尾的 `## 🧠 练习小结` 是整份笔记可复用的中文知识小结，它的覆盖单位是**真正讲过的点**，不是某一类知识。要逐轮回看每次作答、更正、正确版本，以及你在对话里点出的那条收获。
 
-- The summary accumulates across rounds. A point a later round exercises again extends its existing entry (a fresher example, a sharper condition) instead of opening a second one, and a point first taught in a later round gets its own new entry.
-- An entry links to the review note of its point whenever that note exists: the mention itself becomes `[[<category>:<key>|<原文>]]`, by the criterion, format and one-way direction that `skills/take-english-study-notes/references/note-format.md`「跨笔记引用」owns. A point whose note does not exist yet stays plain text.
-- Parity runs both ways, round by round. Every point the chat explained — including a judgement attached to an optional refinement, such as which of two correct phrasings this speaker would reach for and why — gets an entry here, carrying the account「What an explanation owes」requires. In the other direction, no entry may assert something no round ever explained: this note records the sessions, it is not a place to add teaching the learner never saw. A round that teaches nothing new leaves the section as it is.
-- A point that was only named, or skipped as too obvious, is not a taught point: explain it in the chat first, or leave it out of both.
-- One entry per knowledge point: merge repeats, even when several corrections landed on the same expression.
-- An optional refinement keeps that status in the note too. What it owes is the condition that makes the better wording work, not a claim that the learner was wrong.
-- Give a new English example with a Chinese translation when it helps the reader reuse the point.
+- 小结跨轮累积。后面某一轮再练到的点，扩展它已有的词条（更新的例子、更明确的条件），不另开一条；后面某轮才第一次讲到的点，新开一条自己的词条。
+- 该点的复习笔记存在时，词条要链过去：被提到的那个说法本身变成 `[[<category>:<key>|<原文>]]`，判据、格式与单向方向归 `skills/take-english-study-notes/references/note-format.md`「跨笔记引用」。该点还没有笔记时，保持纯文本。
+- 对齐是双向的，逐轮核对。对话里讲过的每一个点——包括挂在可选润色上的一条判断，比如两个都对的说法里这位说话人会用哪个、为什么——都要在这里有一条词条，并带上本文件「讲解的交付要求」要求的说明。反方向也一样：任何词条不得断言某轮从未讲过的东西；这份笔记记录的是练习经过，不是补讲学习者没看过的地方。某轮没有讲新东西时，这一节保持原样。
+- 只被点过名、或因「太显然」跳过的点不算讲过：先在对话里讲，否则两边都不写。
+- 一个知识点一条词条：重复的合并，即使多处理落在同一个说法上。
+- 可选润色在笔记里也保持可选身份：它欠的是让更好的说法成立的那个条件，而不是宣称学习者错了。
+- 能帮读者复用这个点时，给一个新英文例句并配中文翻译。
 
-The note checker cannot see whether an entry really explains anything; it can only see that the section is a list. Parity with what was taught is the writer's own check, and the gap this rule closes is the one where an example survived in the note while the reason behind it stayed in the chat. This pushes nothing extra into the chat: feedback there stays short and focused, and the note is where the full set of taught points lives.
+笔记校验器看不出某条词条是否真的讲清了什么，只能看出这一节是个列表。与讲过的内容是否对齐，靠写的人自己核对；这条规则要堵的是那个缺口——例子留在笔记里，背后的理由却留在对话里。这一点不给对话加负担：那里的反馈依旧短而聚焦，完整的讲过点集合住在笔记里。

@@ -19,6 +19,8 @@
 
 分层归属（通用判据 → 对应 skill；跨 agent 通用 → `~/AGENTS.md`；豆包专属 → `~/Doubao/AGENTS.md`；只在本仓库成立 → 本仓库）见 `~/AGENTS.md` 与 `best-docs`，本文不展开。
 
+**优先级：本仓库文档高于任何全局文件。** 英语学习、练习与复习规则只在本仓库维护（`AGENTS.md`、`docs/`、`skills/`）；`~/AGENTS.md`、`~/Doubao/AGENTS.md` 不再写这类规则，出现冲突以本仓库为准。
+
 确认落在本仓库之后，按顺序问，第一个答「是」就停在那层：
 
 1. 只在某一个 skill 的流程里成立 → 写进那个 skill 的 `SKILL.md`。
