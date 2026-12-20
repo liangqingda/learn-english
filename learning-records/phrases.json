@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 388,
+  "revision": 398,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2564,6 +2564,31 @@
       "first_learned_at": "2026-11-20T07:50:00+08:00",
       "last_learned_at": "2026-11-20T07:52:47+08:00",
       "learned_count": 2,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:sports-day": {
+      "id": "phrases:sports-day",
+      "category": "phrases",
+      "key": "sports-day",
+      "status": "learning",
+      "title": "sports day：学校运动会的固定说法",
+      "explanation": "学校运动会的固定说法是 sports day：sports 用复数作定语，后接 day 指举行赛事的那一天；美式学校也说 field day。sport meeting 是从「运动会」逐字直译出来的组合。",
+      "source": "my daughter's sport meeting",
+      "example": "Her school sports day is next Friday.（她学校下周五开运动会。）",
+      "tags": [
+        "collocation",
+        "noun-phrase"
+      ],
+      "first_learned_at": "2026-12-20T19:32:47+08:00",
+      "last_learned_at": "2026-12-20T19:32:47+08:00",
+      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,

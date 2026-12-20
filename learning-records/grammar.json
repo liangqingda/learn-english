@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 389,
+  "revision": 396,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -880,6 +880,31 @@
       "mastered_at": null,
       "review_history": [],
       "key": "have-got-possession-present"
+    },
+    "grammar:if-clause-cannot-stand-alone": {
+      "id": "grammar:if-clause-cannot-stand-alone",
+      "category": "grammar",
+      "key": "if-clause-cannot-stand-alone",
+      "status": "learning",
+      "title": "if 条件从句不能单独成句",
+      "explanation": "if 从句是状语从句，自带主谓却不是完整句子：它只交代条件，结果要由主句给出。单独写成一个句子，读者拿到条件却等不到主句，句子就断了。要独立表达「行不行你说」，写 Let me know if ...；留在原处就用逗号接在主句末尾。",
+      "source": "I could give you a hand with the on-call shift on Tuesday instead. If that works for you.",
+      "example": "I could cover the on-call shift for you on Tuesday instead, if that works for you.",
+      "tags": [
+        "clause",
+        "sentence-structure"
+      ],
+      "first_learned_at": "2026-12-20T19:32:18+08:00",
+      "last_learned_at": "2026-12-20T19:32:18+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:ill-volunteer-to-do-something": {
       "id": "grammar:ill-volunteer-to-do-something",
@@ -2149,6 +2174,31 @@
       "first_learned_at": "2026-12-18T07:07:08+08:00",
       "last_learned_at": "2026-12-18T07:10:52+08:00",
       "learned_count": 4,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:that-morning-time-phrase": {
+      "id": "grammar:that-morning-time-phrase",
+      "category": "grammar",
+      "key": "that-morning-time-phrase",
+      "status": "learning",
+      "title": "that morning：某一天的上午不写成 that day morning",
+      "explanation": "morning 要靠「哪一天」来限定时，英语用 that morning（等于 the morning of that day）：指示词 that 直接限定 morning。that day 本身已是完整的副词性时间短语，不能再当 morning 的定语，两个时间名词叠起来不成立。",
+      "source": "I've promised to take part in my daughter's sport meeting that day morning.",
+      "example": "I've promised to be at my daughter's sports day that morning.（我答应了那天上午去女儿的运动会。）",
+      "tags": [
+        "noun-phrase",
+        "time-phrase"
+      ],
+      "first_learned_at": "2026-12-20T19:32:18+08:00",
+      "last_learned_at": "2026-12-20T19:32:18+08:00",
+      "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,

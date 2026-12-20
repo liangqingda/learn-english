@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 389,
+  "revision": 396,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1555,6 +1555,31 @@
       ],
       "first_learned_at": "2026-11-08T16:21:04+08:00",
       "last_learned_at": "2026-11-08T16:21:04+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:take-part-in-vs-be-at": {
+      "id": "vocabulary:take-part-in-vs-be-at",
+      "category": "vocabulary",
+      "key": "take-part-in-vs-be-at",
+      "status": "learning",
+      "title": "take part in（参赛、参与）与 be at（到场）",
+      "explanation": "take part in 表示作为参加者进入活动内部，主语是活动里的一份子、要出力；到场观看或陪同的人不在活动内部，用 be at / go to，送某人过去则用 take sb to。家长去孩子的运动会属于到场，不属于参赛。",
+      "source": "I've promised to take part in my daughter's sport meeting.",
+      "example": "I'll be at my daughter's sports day that morning. She's taking part in the 100-metre race.（那天上午我会在女儿的运动会现场。她要参加一百米赛跑。）",
+      "tags": [
+        "verb-pattern",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-20T19:32:18+08:00",
+      "last_learned_at": "2026-12-20T19:32:18+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
