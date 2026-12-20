@@ -30,6 +30,8 @@ I'm so sorry about not being able to help you, because I have promised I'll take
 - 上一轮两处都落地了：about 后面换成动名词短语 not being able to help you，整个短语作介词宾语，不再硬塞从句；丈夫那句换成 ask my husband to help you，说成请求而不是迫使。
 - 可选润色：I have promised I'll take my child to class → I've promised to take my child to class
   - promise 可以直接带 to 不定式作宾语，不定式的逻辑主语就是句子主语 I，所以 promise to take 已经把「我答应、我去送」说全；换成 that 从句（I'll take …）等于把同一个主语和时态再交代一遍，句子更长而信息没增加。口语里 promise to 更常用，have 也缩成 've。
+- 可选润色：Instead, I can ask my husband to help you → I can ask my husband to help you instead
+  - instead 是副词，标记「被替换掉的那件事」与「顶上来那件事」。放句首时它对照的是前面整整一句（我帮不了你），读起来像另起一段转折；放到替代动作后面，它直接贴住那个动作，听者一眼看到「我拿出来的是这一个替代」。要让替代方案贴着自己的动作出现，就放句末。
 
 ✨ **正确版本**：
 
@@ -47,3 +49,5 @@ I'm so sorry about not being able to help you, because I've promised to take my 
   - I take my child to class every Tuesday morning.
 - **promise to do sth（可选）**：promise 可直接带 to 不定式，主语同时是不定式的逻辑主语，比 that 从句紧凑。
   - I've promised to take my child to class tomorrow morning.
+- **instead 放在替代动作后面（可选）**：instead 标记被替换的事与顶上来的事；句首的 instead 对照前面整句、偏向另起转折，句末的 instead 贴住替代动作、更像提议。
+  - I can't make it on Saturday, but I can ask my husband to help you instead.
