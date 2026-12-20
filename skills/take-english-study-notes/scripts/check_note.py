@@ -1214,10 +1214,10 @@ NOTE_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors", "paper
 # 归档目录：不是分类，不进 categories.json。笔记挪进来后保留原分类前缀（`archived/errors-x.md`），
 # 记录 ID、复习索引与按路径引用的地方都不变；分类目录「目录名等于文件名前缀」的规则不适用于它。
 MASTERED_DIR_NAME = "archived"
-# 过程笔记目录：记录一组输出练习的完整过程（练什么一行→题面→各轮作答→讲解→共用小结），不是知识点笔记。
+# 过程笔记目录：记录一组输出练习的完整过程（练什么一行→题面→各轮作答→讲解→本轮小结），不是知识点笔记。
 # 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查：
 # 首行是 `> **练什么**：…` 交代这一份练的范围，一轮练习是一个 `## 🎯 练习题目` 小节，
-# 作答是它下面的 `###` 子节，小结整份笔记只有一份、收尾。
+# 作答与小结都是它下面的 `###` 子节，每轮各有一节小结、收这一轮自己的尾。
 PROCESS_NOTE_DIRS = ("daily-english-output",)
 PROCESS_NOTE_GROUP = "练习题目"
 PROCESS_NOTE_SUMMARY = "练习小结"
@@ -1382,12 +1382,15 @@ def parse_cn_number(text: str) -> int | None:
 
 
 def check_process_note(path: Path) -> list[dict]:
-    """过程笔记的布局检查：一轮一个 `## 🎯 练习题目`，作答是它下面的 `###` 子节，小结共用一份。
+    """过程笔记的布局检查：一轮一个 `## 🎯 练习题目`，作答与小结是它下面的 `###` 子节。
+
+    小结按轮走：每一轮在自己的 `## 🎯 练习题目` 下用一节 `### 📝 练习小结` 收尾，记这一轮讲过的点，
+    文件级的共用小结不存在。
 
     只查结构，不判断内容：讲解是否交代了机制、错因是否成立、可选改进与真错的分界对不对、
-    这一轮的题面是不是真从笔记的知识点里来，脚本都判不了，留给写作者按 skill 自查。
+    这一轮的题面是不是真从笔记的知识点里来、小结里的条目是不是真出自这一轮，脚本都判不了，留给写作者按 skill 自查。
     这里拦的是「文件长得不像一篇过程笔记」：套知识点笔记的追踪表、把完整正确版本提前给出、
-    作答写成 `##`、多轮练习不编号、小结重复或不在最后。
+    作答或小结写成 `##`、多轮练习不编号、某轮缺小结、小结重复或不在这一轮末尾。
     """
     issues: list[dict] = []
 
@@ -1429,7 +1432,7 @@ def check_process_note(path: Path) -> list[dict]:
         if level > 3:
             add(
                 line_no,
-                f"过程笔记的标题最多三级（`## 🎯 练习题目` / `## 📝 练习小结` / `### ✍️ 第一次作答`）："
+                f"过程笔记的标题最多三级（`## 🎯 练习题目` / `### ✍️ 第一次作答` / `### 📝 练习小结`）："
                 f"`{line.strip()}` 多开了一层，正文并回它所属的小节",
             )
             continue
@@ -1445,7 +1448,6 @@ def check_process_note(path: Path) -> list[dict]:
         return next((n for n in h2_lines if n > line_no), len(lines) + 1)
 
     groups: list[tuple[int, int | None, str]] = []  # (行号, 序号, 标题)
-    summaries: list[int] = []
     for line_no, title in h2:
         if title in PROCESS_NOTE_ATTEMPTS:
             add(
@@ -1454,14 +1456,18 @@ def check_process_note(path: Path) -> list[dict]:
             )
             continue
         if title == PROCESS_NOTE_SUMMARY:
-            summaries.append(line_no)
+            add(
+                line_no,
+                "`## 📝 练习小结` 是每一轮练习的子节，不是文件级小节：写成 `### 📝 练习小结`，"
+                "挂在该轮 `## 🎯 练习题目` 之下，收这一轮讲过的点",
+            )
             continue
         match = PROCESS_GROUP_TITLE_RE.match(title)
         if not match:
             add(
                 line_no,
-                f"过程笔记的小节只有两类：`## 🎯 练习题目`（一轮题面与作答）与 `## 📝 练习小结`"
-                f"（整份笔记共用一份），`## {title}` 不属于其中：不写基础信息、讲解要点或菜单小节",
+                f"过程笔记的 `##` 小节只有一类：`## 🎯 练习题目`（一轮题面、作答与本轮小结），"
+                f"`## {title}` 不属于其中：不写基础信息、讲解要点或菜单小节",
             )
             continue
         numeral = match.group("num")
@@ -1489,36 +1495,35 @@ def check_process_note(path: Path) -> list[dict]:
                     f"`## 🎯 练习题目{cn_numeral(position)}`）：不缺号、不重号，也不留没编号的一轮",
                 )
 
-    if not summaries:
-        add(1, "缺少 `## 📝 练习小结` 小节")
-    else:
-        for line_no in summaries[1:]:
-            add(
-                line_no,
-                "`## 📝 练习小结` 只有一份：这一份笔记的每轮练习共用同一份小结，新讲到的知识点补进这一节",
-            )
-        if h2 and h2[-1][0] not in summaries:
-            add(summaries[0], "`## 📝 练习小结` 放在所有 `## 🎯 练习题目` 之后：它是整份笔记共用的一份，收尾")
-
     attempts_by_group: dict[int, dict[str, list[int]]] = {}
+    summaries_by_group: dict[int, list[int]] = {}
     for group_line, _number, _title in groups:
         stop = group_stop(group_line)
         attempts: dict[str, list[int]] = {label: [] for label in PROCESS_NOTE_ATTEMPTS}
+        summaries: list[int] = []
         for line_no, title in h3:
             if not group_line < line_no < stop:
+                continue
+            if title == PROCESS_NOTE_SUMMARY:
+                summaries.append(line_no)
                 continue
             if title not in attempts:
                 add(
                     line_no,
-                    f"`### {title}` 不是练习题目下的作答小节：只有 `### ✍️ 第一次作答` 与 `### ✍️ 第二次作答`",
+                    f"`### {title}` 不是练习题目下的子节：只有 `### ✍️ 第一次作答`、`### ✍️ 第二次作答` "
+                    f"与这一轮的 `### 📝 练习小结`",
                 )
                 continue
             attempts[title].append(line_no)
         attempts_by_group[group_line] = attempts
+        summaries_by_group[group_line] = summaries
 
     for line_no, title in h3:
         if not any(g < line_no < group_stop(g) for g, _number, _t in groups):
-            add(line_no, f"`### {title}` 要写在某一轮 `## 🎯 练习题目` 之下：作答是那一轮题面的子节")
+            add(
+                line_no,
+                f"`### {title}` 要写在某一轮 `## 🎯 练习题目` 之下：作答与小结都是那一轮的子节",
+            )
 
     def body_after(line_no: int) -> list[str]:
         end = next((n for n in heading_lines if n > line_no), len(lines) + 1)
@@ -1557,6 +1562,30 @@ def check_process_note(path: Path) -> list[dict]:
         if second and not any(line.strip() for line in body_after(second[0])):
             add(second[0], "`### ✍️ 第二次作答` 是空的：第二次作答的原文与讲解挂在它下面")
 
+        summaries = summaries_by_group[group_line]
+        if not summaries:
+            add(
+                group_line,
+                "这一轮缺 `### 📝 练习小结`：每轮练习在自己的 `## 🎯 练习题目` 下用一节小结收尾，记这一轮讲过的点",
+            )
+            continue
+        for extra in summaries[1:]:
+            add(extra, "一轮练习只有一节 `### 📝 练习小结`")
+        summary_line = summaries[0]
+        if inner_h3 and inner_h3[-1] != summary_line:
+            add(
+                summary_line,
+                "`### 📝 练习小结` 放在这一轮最后：`### ✍️ 第二次作答`（有的话）之后，收这一轮的尾",
+            )
+        summary_body = [(n, lines[n - 1]) for n in range(summary_line + 1, group_stop(summary_line))]
+        if not any(line.strip() for _n, line in summary_body):
+            add(summary_line, "`### 📝 练习小结` 不能空着：逐条列出这一轮讲过的点")
+        elif not any(STRUCTURED_LINE_RE.match(line) for _n, line in summary_body):
+            add(
+                summary_body[0][0],
+                "`### 📝 练习小结` 要逐条列出讲过的点（有序 / 无序列表），不能写成整段散文",
+            )
+
     for index, line in enumerate(lines):
         if not line.startswith("✨ **正确版本**："):
             continue
@@ -1570,22 +1599,19 @@ def check_process_note(path: Path) -> list[dict]:
                 "整段范文要等学习者自己重写一遍再给",
             )
 
-    if summaries:
-        summary_body = [(n, lines[n - 1]) for n in range(summaries[0] + 1, group_stop(summaries[0]))]
-        if not any(line.strip() for _n, line in summary_body):
-            add(summaries[0], "`## 📝 练习小结` 不能空着：逐条列出每一轮讲过的知识点")
-        elif not any(STRUCTURED_LINE_RE.match(line) for _n, line in summary_body):
-            add(
-                summary_body[0][0],
-                "`## 📝 练习小结` 要逐条列出讲过的知识点（有序 / 无序列表），不能写成整段散文",
-            )
-        # 引用只走一个方向：小结条目指向已有笔记的知识点，题面与作答保持原样。
+    # 引用只走一个方向：小结条目指向已有笔记的知识点，题面与作答保持原样。
+    # 小结按轮走，落点是每一轮自己的 `### 📝 练习小结`；这些区间一个都不含链接时什么都不报。
+    summary_regions = tuple(
+        (line_no, group_stop(line_no))
+        for line_no in (n for group in summaries_by_group.values() for n in group)
+    )
+    if summary_regions:
         check_links(
             path,
             text,
             add,
-            region=(summaries[0], group_stop(summaries[0])),
-            region_message="过程笔记的引用只写在 `## 📝 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
+            regions=summary_regions,
+            region_message="过程笔记的引用只写在每一轮的 `### 📝 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
             forbid_dated=False,
         )
     return issues
@@ -2811,17 +2837,19 @@ def check_links(
     add,
     *,
     region: tuple[int, int] | None = None,
+    regions: tuple[tuple[int, int], ...] | None = None,
     region_message: str = "",
     forbid_dated: bool = True,
 ) -> None:
     """双链的硬错误：写法不对、断链、指向自己、写在日期区块里、落在允许的小节之外。
 
-    `region` 是左开右闭的行号区间，过程笔记靠它把引用关在 `## 📝 练习小结` 里；
-    过程笔记没有日期区块，传 `forbid_dated=False`。
+    `region` / `regions` 是左开右闭的行号区间：过程笔记靠它们把引用关在每一轮自己的
+    `### 📝 练习小结` 里（一节小结一个区间）；过程笔记没有日期区块，传 `forbid_dated=False`。
     """
     found = link_spans(text)
     if not found:
         return
+    allowed = tuple(regions or (() if region is None else (region,)))
     lines = text.split("\n")
     root = record_store_root(path)
     notes_dir = root / NOTE_DIR_NAME if root is not None else None
@@ -2832,7 +2860,7 @@ def check_links(
         None,
     )
     for line_no, start, inner in found:
-        if region is not None and not (region[0] < line_no < region[1]):
+        if allowed and not any(start_of < line_no < end_of for start_of, end_of in allowed):
             add(line_no, region_message)
             continue
         target, label = split_link(inner)

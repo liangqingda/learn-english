@@ -49,6 +49,24 @@ The nearest bank is the Bank of Communications. It's next to our building. Turn 
 
 <p class="noteTranslation">最近的银行是交通银行。它就在我们楼旁边。出门左转，然后你会看到转角有一家店。银行在那家店后面。走过去大约五分钟。</p>
 
+### 📝 练习小结
+
+- **beside 与 besides**：beside 是方位介词「在…旁边」（= next to），besides 是「除…之外、而且」，只差一个 s，但一个讲空间、一个讲逻辑。
+  - The bank is beside the post office. / Besides the bank, there's a post office on this street.
+- **see 与 look**：look 是主动投视线，不及物，带宾语要加 at；see 是「看见」这个结果，直接带宾语。指路讲的是对方会看见什么，用 see。
+  - Look at the map. / You'll see a bank on your left.
+- **behind 是介词，直接接名词**：不说 at the behind of。名词 behind 在英语里指「臀部」，不是「后面」；中文的「后面」是名词，英语对应的却是介词短语。
+  - The bank is behind the shop.
+- **特指名词前加 the**：说话双方都能指认的那一个，用 the + 单数可数名词；裸用单数可数名词，句子就落不到具体对象上。
+  - Turn left after you go out of the building.
+- **then 不是连词**：then 是副词，只表示顺序，连接两个分句仍要 and、分号或句号。
+  - Turn left at the corner, and then you'll see the bank. / Turn left at the corner. Then you'll see the bank.
+- **take 接时间量，不接「一段路」**：take five minutes 说的是耗时；five minutes' walk 是名词短语，指一段路程，作表语才合适。合成形容词里 minute 用单数、加连字符：a five-minute walk。
+  - It's about a five-minute walk. / It takes about five minutes to walk there.
+  - 两种说法都对，区别在语气：指路、约时间时口语更常直接给出路程 `It's about a five-minute walk.`；`It takes about five minutes to walk there` 把动作 walk there 也说了出来，是陈述耗时，信息重复一遍，稍显啰嗦。
+- **专有名词不逐字直译**：机构名按官方英文名整块使用，交通银行是 Bank of Communications。
+  - I have an account at the Bank of Communications.
+
 ## 🎯 练习题目二
 
 You've just moved into a new flat, and you send a friend a photo of your living room. In 3–5 sentences, tell them what the room looks like: where the main pieces of furniture are, and what is easy to notice in the picture.
@@ -92,23 +110,8 @@ This is the photo of my new home's living room. There's an orange couch opposite
 
 <p class="noteTranslation">这是我新家客厅的照片。橙色的沙发在电视对面。沙发旁边那张桌子兼作我的书桌。窗帘是白色的，我很喜欢。地面铺了瓷砖。</p>
 
-## 📝 练习小结
+### 📝 练习小结
 
-- **beside 与 besides**：beside 是方位介词「在…旁边」（= next to），besides 是「除…之外、而且」，只差一个 s，但一个讲空间、一个讲逻辑。
-  - The bank is beside the post office. / Besides the bank, there's a post office on this street.
-- **see 与 look**：look 是主动投视线，不及物，带宾语要加 at；see 是「看见」这个结果，直接带宾语。指路讲的是对方会看见什么，用 see。
-  - Look at the map. / You'll see a bank on your left.
-- **behind 是介词，直接接名词**：不说 at the behind of。名词 behind 在英语里指「臀部」，不是「后面」；中文的「后面」是名词，英语对应的却是介词短语。
-  - The bank is behind the shop.
-- **特指名词前加 the**：说话双方都能指认的那一个，用 the + 单数可数名词；裸用单数可数名词，句子就落不到具体对象上。
-  - Turn left after you go out of the building.
-- **then 不是连词**：then 是副词，只表示顺序，连接两个分句仍要 and、分号或句号。
-  - Turn left at the corner, and then you'll see the bank. / Turn left at the corner. Then you'll see the bank.
-- **take 接时间量，不接「一段路」**：take five minutes 说的是耗时；five minutes' walk 是名词短语，指一段路程，作表语才合适。合成形容词里 minute 用单数、加连字符：a five-minute walk。
-  - It's about a five-minute walk. / It takes about five minutes to walk there.
-  - 两种说法都对，区别在语气：指路、约时间时口语更常直接给出路程 `It's about a five-minute walk.`；`It takes about five minutes to walk there` 把动作 walk there 也说了出来，是陈述耗时，信息重复一遍，稍显啰嗦。
-- **专有名词不逐字直译**：机构名按官方英文名整块使用，交通银行是 Bank of Communications。
-  - I have an account at the Bank of Communications.
 - **元音音素前用 an**：a/an 按读音选，不按拼写；orange 以元音音素开头，用 an orange couch。
   - There is an orange couch opposite the TV.
 - **opposite 作介词直接接宾语**：opposite the TV 是「在电视对面」；前面加 on 会变成「在电视上面」；形容词 opposite 需带名词：on the opposite side of the TV。

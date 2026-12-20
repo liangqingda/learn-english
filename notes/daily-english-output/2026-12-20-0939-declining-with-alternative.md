@@ -68,6 +68,27 @@ Sorry I can't help with the move on Saturday — I've promised to take my child 
 
 </details>
 
+### 📝 练习小结
+
+- **sorry about 后面不能直接接从句**：about 是介词，只能带名词性宾语（名词、代词、动名词）；带主谓的完整从句要么去掉 about 作宾语从句，要么把动作变成动名词。
+  - I'm so sorry I can't help you. / I'm so sorry about not being able to help you.
+- **make sb do sth 与 ask sb to do sth**：make 是迫使，宾语后接不带 to 的原形，说话人是施压的一方；ask 是请求，宾语后接带 to 的不定式，做不做由对方决定。要表达「请别人来帮」只能用 ask。
+  - I can't make him help you. / I can ask my husband to help you instead.
+- **目的不定式的主语跟着主句走（可选）**：to do 表目的时默认由主句主语执行，所以 take my child to have class 读成「我去上课」；送去的地点直接作 to 的宾语（to class）就不必再交代谁上课。
+  - I take my child to class every Tuesday morning.
+- **promise to do sth（可选）**：promise 可直接带 to 不定式，主语同时是不定式的逻辑主语，比 that 从句紧凑。
+  - I've promised to take my child to class tomorrow morning.
+- **instead 放在替代动作后面（可选）**：instead 标记被替换的事与顶上来的事；句首的 instead 对照前面整句、偏向另起转折，句末的 instead 贴住替代动作、更像提议。
+  - I can't make it on Saturday, but I can ask my husband to help you instead.
+- **give sb a hand（参考版）**：搭把手，和 help 同义但更口语、更轻；被帮的人放在 hand 前面（give me a hand），具体帮的事用 with 引出。
+  - Could you give me a hand with these boxes?
+- **if that works for you（参考版）**：把替代方案的决定权交回对方，让提议读起来不像安排；that 指的是前面提出的那个安排。
+  - I can come by on Sunday, if that works for you.
+- **拒绝先说结论（参考版，可选）**：先 Sorry I can't …，再补原因，对方更早拿到结果；原因用破折号塞进同一句，省掉一层状语从句。
+  - Sorry I can't make it on Friday — I'll be out of town.
+- **could 把提议压轻（参考版，可选）**：can 是陈述能力，could 把提议降成「一个可行选项」，对方更好接。
+  - I could come by on Sunday, if that works for you.
+
 ## 🎯 练习题目二
 
 Mark messages you: he asks whether you can take his Sunday on-call shift this week, because he is going to a wedding out of town. You can't — your daughter's school sports day is that morning. Write 3–5 sentences back to him: say you can't take this one, explain why, and offer to cover his Tuesday night shift instead, leaving the decision to him.
@@ -137,28 +158,12 @@ Sorry, Mark — I'm not going to be able to take Sunday. It's my daughter's spor
 
 </details>
 
-## 📝 练习小结
+### 📝 练习小结
 
-- **sorry about 后面不能直接接从句**：about 是介词，只能带名词性宾语（名词、代词、动名词）；带主谓的完整从句要么去掉 about 作宾语从句，要么把动作变成动名词。
-  - I'm so sorry I can't help you. / I'm so sorry about not being able to help you.
-- **make sb do sth 与 ask sb to do sth**：make 是迫使，宾语后接不带 to 的原形，说话人是施压的一方；ask 是请求，宾语后接带 to 的不定式，做不做由对方决定。要表达「请别人来帮」只能用 ask。
-  - I can't make him help you. / I can ask my husband to help you instead.
-- **目的不定式的主语跟着主句走（可选）**：to do 表目的时默认由主句主语执行，所以 take my child to have class 读成「我去上课」；送去的地点直接作 to 的宾语（to class）就不必再交代谁上课。
-  - I take my child to class every Tuesday morning.
-- **promise to do sth（可选）**：promise 可直接带 to 不定式，主语同时是不定式的逻辑主语，比 that 从句紧凑。
-  - I've promised to take my child to class tomorrow morning.
-- **instead 放在替代动作后面（可选）**：instead 标记被替换的事与顶上来的事；句首的 instead 对照前面整句、偏向另起转折，句末的 instead 贴住替代动作、更像提议。
-  - I can't make it on Saturday, but I can ask my husband to help you instead.
-- **give sb a hand 与 cover a shift**：give sb a hand 是「在对方要做的事情上搭把手」，两个人一起干那件事；替人值班是把整段职责接过来、让对方脱身，动词用 cover / take the shift for you。被帮的人放在 hand 前面（give me a hand），具体帮的事用 with 引出。
-  - Could you give me a hand with these boxes?（这些箱子你能搭把手吗？）
+- **cover a shift**：替人值班是把整段职责接过来、让对方脱身，动作落在「接」而不是「帮」上，动词用 cover / take the shift for you。
   - Could you cover my Tuesday shift?（你能替我上周二那班吗？）
-- **if that works for you**：把替代方案的决定权交回对方，让提议读起来不像安排；that 指的是前面提出的那个安排。它是状语从句，自带主谓却不是完整句子，只交代条件、结果由主句给出，所以要用逗号接在提议后面，不能单独写成一句。
-  - I can come by on Sunday, if that works for you.（我周日能过来，你看行不行。）
+- **if that works for you 不能单独成句**：if 从句是状语从句，自带主谓却不是完整句子，只交代条件、结果要由主句给出，所以要用逗号接在提议后面；要独立表达「行不行你说」就说 Let me know if that works for you。
   - Let me know if that works for you.（行不行你说一声。）
-- **拒绝先说结论（参考版，可选）**：先 Sorry I can't …，再补原因，对方更早拿到结果；原因用破折号塞进同一句，省掉一层状语从句。
-  - Sorry I can't make it on Friday — I'll be out of town.
-- **could 把提议压轻（参考版，可选）**：can 是陈述能力，could 把提议降成「一个可行选项」，对方更好接。
-  - I could come by on Sunday, if that works for you.
 - **that morning 不写成 that day morning**：morning 由指示词 that 直接限定，等于 the morning of that day；that day 本身已是完整的副词性时间短语，不能再当 morning 的定语，两个时间名词叠起来不成立。
   - I've promised to be at my daughter's sports day that morning.（我答应了那天上午去女儿的运动会。）
 - **sports day**：学校运动会的固定说法，sports 用复数作定语，美式学校也说 field day；sport meeting 是从「运动会」逐字直译出来的组合。

@@ -50,6 +50,27 @@ My original plan was to keep my current job. But I'm worried I might get fired. 
 
 <p class="noteTranslation">我原本想保住现在的工作，但担心会被辞退。这份工作没什么保障，所以我决定辞职转去考公务员。</p>
 
+### 📝 练习小结
+
+- **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划——计划已不属于现在，谓语用过去时 was。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
+  - My original plan was to study abroad.（我原本打算出国学习。）
+- **参加考试**：用 `take an exam`。考公务员可说 `take the civil service exam`。
+  - I'm going to take an exam next month.（我下个月要参加考试。）
+- **放弃计划**：`give up` 表示放弃，后接名词或动名词。 `finish` 表示完成。
+  - I gave up trying before I even started the course.（课程还没开始，我就放弃尝试了。）
+- **引出替代方案**：`Instead,` 放在句首引出新选择。也可以在句末用 `instead`。
+  - Instead, I decided to stay.（我转而决定留下。）
+  - I'll study at home instead.（我改在家学习。）
+- **保住工作与辞职**：`keep my current job` 表示保住现有工作，`quit my job` 表示主动辞职。单数可数名词 job 在这里需要限定词。
+  - I want to keep my job.（我想保住工作。）
+  - She quit her job last year.（她去年辞职了。）
+- **工作保障与可能性**：`job security` 指工作保障。`be going to be fired` 表示预计被辞退，`might get fired` 表示可能被辞退。
+  - I'm worried I might get fired.（我担心自己可能会被辞退。）
+- **表达程度**：`too + 形容词` 表示程度过高。描述工作缺乏保障可用 `insecure`。
+  - The exam was too difficult for me.（这场考试对我来说太难了。）
+- **学习技能的目的**：用 `improve my English and technical skills` 表示提升英语和技术能力。用 `to + 动词` 引出目的。
+  - I'm learning English to help me in my current job.（我学英语是为了做好现在的工作。）
+
 ## 🎯 练习题目二
 
 Last month you signed up for a weekend English class. After two lessons you stopped going, and now you study on your own. Write 3–5 sentences to a friend: what your original plan was, what went wrong with the class, and how you're handling it now.
@@ -94,26 +115,10 @@ My original plan was to learn English by taking a weekend class I'd signed up fo
 
 <p class="noteTranslation">我原本打算靠上个月报的一个周末班学英语。但上了两次就不去了，因为我发现用免费的线上课完全能应付。现在我就在线上学。</p>
 
-## 📝 练习小结
+### 📝 练习小结
 
-- **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划——计划已不属于现在，谓语用过去时 was。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
-  - My original plan was to study abroad.（我原本打算出国学习。）
-- **参加考试**：用 `take an exam`。考公务员可说 `take the civil service exam`。
-  - I'm going to take an exam next month.（我下个月要参加考试。）
-- **放弃计划**：`give up` 表示放弃，后接名词或动名词。 `finish` 表示完成。
-  - I gave up trying before I even started the course.（课程还没开始，我就放弃尝试了。）
-- **引出替代方案**：`Instead,` 放在句首引出新选择。也可以在句末用 `instead`。
-  - Instead, I decided to stay.（我转而决定留下。）
-  - I'll study at home instead.（我改在家学习。）
-- **保住工作与辞职**：`keep my current job` 表示保住现有工作，`quit my job` 表示主动辞职。单数可数名词 job 在这里需要限定词；class、course 这类名词同样不能裸用，要说 the class、a weekend class。
-  - I want to keep my job.（我想保住工作。）
-  - She quit her job last year.（她去年辞职了。）
-- **工作保障与可能性**：`job security` 指工作保障。`be going to be fired` 表示预计被辞退，`might get fired` 表示可能被辞退。
-  - I'm worried I might get fired.（我担心自己可能会被辞退。）
-- **表达程度**：`too + 形容词` 表示程度过高。描述工作缺乏保障可用 `insecure`。
-  - The exam was too difficult for me.（这场考试对我来说太难了。）
-- **学习技能的目的**：用 `improve my English and technical skills` 表示提升英语和技术能力。用 `to + 动词` 引出目的。
-  - I'm learning English to help me in my current job.（我学英语是为了做好现在的工作。）
+- **单数可数名词要带限定词**：class、course 这类名词同样不能裸用，要说 the class、a weekend class。
+  - I signed up for a weekend class last month.（我上个月报了一个周末班。）
 - **用动作表示手段**：`by + 动名词`。by 引出手段，手段由动作承担，所以接动名词；名词指事件或场所，不能直接当手段，表场所改用它前面的 in。
   - I keep my English going by watching one short video a day.（我靠每天看一个短视频保持英语。）
 - **报名参加**：`sign up for + 课程/活动`。for 属于动词的搭配，关系从句里也不能丢。

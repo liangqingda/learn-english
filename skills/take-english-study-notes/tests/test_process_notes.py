@@ -1,6 +1,6 @@
 """过程笔记（`notes/daily-english-output/`）的布局校验：自带一套规则，不套知识点笔记模板。
 
-一组练习一份文件：一轮练习是 `## 🎯 练习题目`，作答是它下面的 `###` 子节，小结整份笔记只有一份。
+一组练习一份文件：一轮练习是 `## 🎯 练习题目`，作答与这一轮自己的 `### 📝 练习小结` 都是它下面的 `###` 子节。
 本文件锁住两件事：过程笔记按自己的分组 / 子节 / 编号校验，以及那几条真正的布局错误仍然拦得住。
 """
 
@@ -22,9 +22,13 @@ GOOD_NAME = "2026-12-18-0707-directions-to-bank.md"
 
 SUMMARY = "- **beside 与 besides**：一个讲空间、一个讲逻辑。\n  - The bank is beside the post office.\n"
 
+SECOND_SUMMARY = "- **sign up for**：报名参加用 for，关系从句里也不能省。\n  - the class (that) I signed up for\n"
+
 SCOPE = "> **练什么**：位置与方位——说清某处怎么走、某个东西在哪儿；每轮换一个具体场合。"
 
 PROMPT = ("Give a colleague directions to the nearest bank.", "给同事指一下去最近银行的路。")
+
+OTHER_PROMPT = ("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")
 
 
 def round_block(
@@ -36,8 +40,14 @@ def round_block(
     second: str | None = "The bank is the Bank of Communications.",
     corrected_in_first: bool = False,
     extra_after_first: str = "",
+    summary: str | None = SUMMARY,
+    summary_level: int = 3,
+    before_summary: str = "",
 ) -> list[str]:
-    """一轮练习：题面 + `###` 作答子节。`attempts_level=2` 用来造旧版「作答写成 ##」的样例。"""
+    """一轮练习：题面 + `###` 作答子节 + 这一轮自己的 `### 📝 练习小结`。
+
+    `attempts_level=2` 用来造旧版「作答写成 ##」的样例，`summary_level=2` 造「小结写成 ##」的样例。
+    """
     marks = "#" * attempts_level
     parts = [heading, "", prompt[0], ""]
     if prompt[1]:
@@ -58,14 +68,16 @@ def round_block(
         parts += [f"{marks} ✍️ 第二次作答", "", second, ""]
         parts += ["✨ **正确版本**：", "", "The bank is the Bank of Communications.", ""]
         parts += ['<p class="noteTranslation">银行是交通银行。</p>', ""]
+    if before_summary:
+        parts += [before_summary, ""]
+    if summary is not None:
+        parts += [f"{'#' * summary_level} 📝 练习小结", "", summary, ""]
     return parts
 
 
-def note_with(*blocks: list[str], summary: bool = True, scope: bool = True) -> str:
+def note_with(*blocks: list[str], scope: bool = True) -> str:
     parts = [SCOPE, ""] if scope else []
     parts += [line for block in blocks for line in block]
-    if summary:
-        parts += ["## 📝 练习小结", "", SUMMARY]
     return "\n".join(parts) + "\n"
 
 
@@ -89,16 +101,57 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertEqual(self.check(process_note()), [])
 
     def test_first_attempt_only_note_passes(self) -> None:
-        """学习者还没写第二遍时，一轮只有题面与第一次作答也成立。"""
+        """学习者还没写第二遍时，一轮只有题面、第一次作答与本轮小结也成立。"""
         self.assertEqual(self.check(process_note(second=None)), [])
 
-    def test_two_rounds_share_one_summary(self) -> None:
-        """同一主题练第二轮：新开一个带序号的练习题目，小结仍然只有一份。"""
+    def test_each_round_keeps_its_own_summary(self) -> None:
+        """同一主题练第二轮：每轮在自己的练习题目下带一节小结，互不共用。"""
         text = note_with(
             round_block("## 🎯 练习题目一"),
-            round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
+            round_block("## 🎯 练习题目二", prompt=OTHER_PROMPT, summary=SECOND_SUMMARY),
         )
         self.assertEqual(self.check(text), [])
+
+    def test_file_level_summary_is_rejected(self) -> None:
+        """文件末尾那份共用小结不再成立：小结是每一轮的子节。"""
+        text = note_with(round_block()) + "\n## 📝 练习小结\n\n" + SUMMARY + "\n"
+        self.assertIn("是每一轮练习的子节", self.messages(text))
+
+    def test_missing_round_summary_is_rejected(self) -> None:
+        self.assertIn("这一轮缺 `### 📝 练习小结`", self.messages(process_note(summary=None)))
+
+    def test_round_summary_cannot_repeat(self) -> None:
+        text = note_with(round_block(before_summary="### 📝 练习小结\n\n" + SUMMARY.strip()))
+        self.assertIn("一轮练习只有一节 `### 📝 练习小结`", self.messages(text))
+
+    def test_round_summary_must_close_the_round(self) -> None:
+        block = [
+            "## 🎯 练习题目",
+            "",
+            PROMPT[0],
+            "",
+            PROMPT[1],
+            "",
+            "### ✍️ 第一次作答",
+            "",
+            "The bank is traffic bank.",
+            "",
+            "### 📝 练习小结",
+            "",
+            SUMMARY,
+            "",
+            "### ✍️ 第二次作答",
+            "",
+            "The bank is the Bank of Communications.",
+            "",
+        ]
+        self.assertIn("放在这一轮最后", self.messages(note_with(block)))
+
+    def test_empty_round_summary_is_rejected(self) -> None:
+        self.assertIn("不能空着", self.messages(process_note(summary="")))
+
+    def test_round_summary_must_be_a_list(self) -> None:
+        self.assertIn("要逐条列出", self.messages(process_note(summary="整段散文，没有列表。")))
 
     def test_filename_must_carry_date_and_time(self) -> None:
         self.assertIn("过程笔记文件名必须是", self.messages(process_note(), name="directions-to-bank.md"))
@@ -112,7 +165,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("文件第一行用一行引用交代", self.messages(note_with(round_block(), scope=False)))
 
     def test_scope_line_must_come_first(self) -> None:
-        text = "\n".join(round_block() + ["", SCOPE, ""]) + "\n## 📝 练习小结\n\n" + SUMMARY + "\n"
+        text = "\n".join(round_block() + ["", SCOPE]) + "\n"
         self.assertIn("文件第一行用一行引用交代", self.messages(text))
 
     def test_scope_line_needs_a_description(self) -> None:
@@ -154,34 +207,41 @@ class ProcessNoteValidationTest(unittest.TestCase):
     def test_round_numbers_must_be_consecutive(self) -> None:
         text = note_with(
             round_block("## 🎯 练习题目一"),
-            round_block("## 🎯 练习题目三", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
+            round_block("## 🎯 练习题目三", prompt=OTHER_PROMPT, summary=SECOND_SUMMARY),
         )
         self.assertIn("连续编号", self.messages(text))
 
     def test_round_numbers_follow_time_order(self) -> None:
         text = note_with(
             round_block("## 🎯 练习题目二"),
-            round_block("## 🎯 练习题目一", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
+            round_block("## 🎯 练习题目一", prompt=OTHER_PROMPT, summary=SECOND_SUMMARY),
         )
         self.assertIn("连续编号", self.messages(text))
 
     def test_every_round_needs_a_number_once_there_are_several(self) -> None:
         text = note_with(
             round_block(),
-            round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
+            round_block("## 🎯 练习题目二", prompt=OTHER_PROMPT, summary=SECOND_SUMMARY),
         )
         self.assertIn("连续编号", self.messages(text))
 
-    def test_summary_must_close_the_file(self) -> None:
-        text = "\n".join(["## 📝 练习小结", "", SUMMARY, ""] + round_block()) + "\n"
-        self.assertIn("放在所有", self.messages(text))
-
-    def test_duplicate_summary_is_rejected(self) -> None:
-        text = note_with(round_block(), ["## 📝 练习小结", "", SUMMARY])
-        self.assertIn("只有一份", self.messages(text))
-
     def test_round_needs_a_first_attempt(self) -> None:
-        block = ["## 🎯 练习题目", "", PROMPT[0], "", PROMPT[1], "", "### ✍️ 第二次作答", "", "The bank is beside it.", ""]
+        block = [
+            "## 🎯 练习题目",
+            "",
+            PROMPT[0],
+            "",
+            PROMPT[1],
+            "",
+            "### ✍️ 第二次作答",
+            "",
+            "The bank is beside it.",
+            "",
+            "### 📝 练习小结",
+            "",
+            SUMMARY,
+            "",
+        ]
         self.assertIn("缺 `### ✍️ 第一次作答`", self.messages(note_with(block)))
 
     def test_attempt_cannot_repeat_inside_one_round(self) -> None:
@@ -195,7 +255,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
         """前面那轮没写第二遍，后面那轮的第二遍不能替它放行范文。"""
         text = note_with(
             round_block("## 🎯 练习题目一", second=None, corrected_in_first=True),
-            round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", "告诉同事银行搬走了。")),
+            round_block("## 🎯 练习题目二", prompt=OTHER_PROMPT, summary=SECOND_SUMMARY),
         )
         self.assertIn("完整正确版本只能写在这一轮", self.messages(text))
 
@@ -203,26 +263,15 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("题干要带中文译文", self.messages(process_note(prompt=("Give directions.", ""))))
 
     def test_empty_prompt_is_rejected(self) -> None:
-        text = note_with(round_block(), summary=False).replace(PROMPT[0], "").replace(PROMPT[1], "")
-        self.assertIn("空着", self.messages(text + "\n## 📝 练习小结\n\n" + SUMMARY))
+        text = process_note().replace(PROMPT[0], "").replace(PROMPT[1], "")
+        self.assertIn("空着", self.messages(text))
 
     def test_each_round_prompt_needs_its_own_translation(self) -> None:
         text = note_with(
             round_block("## 🎯 练习题目一"),
-            round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", "")),
+            round_block("## 🎯 练习题目二", prompt=("Tell a colleague the bank has moved.", ""), summary=SECOND_SUMMARY),
         )
         self.assertIn("题干要带中文译文", self.messages(text))
-
-    def test_missing_summary_is_rejected(self) -> None:
-        self.assertIn("缺少 `## 📝 练习小结` 小节", self.messages(note_with(round_block(), summary=False)))
-
-    def test_summary_must_be_a_list(self) -> None:
-        text = note_with(round_block(), summary=False) + "\n## 📝 练习小结\n\n整段散文，没有列表。\n"
-        self.assertIn("要逐条列出", self.messages(text))
-
-    def test_empty_summary_is_rejected(self) -> None:
-        text = note_with(round_block(), summary=False) + "\n## 📝 练习小结\n"
-        self.assertIn("不能空着", self.messages(text))
 
     def test_process_notes_are_recognised_by_directory(self) -> None:
         """同一个文件名放进分类目录，仍按知识点笔记校验。"""
@@ -235,7 +284,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
 
 
 class ProcessNoteLinkTest(unittest.TestCase):
-    """过程笔记的引用只进小结，且只指向已经有笔记的知识点笔记。"""
+    """过程笔记的引用只进每一轮的小结，且只指向已经有笔记的知识点笔记。"""
 
     TARGET_ID = "phrases:pick-up-a-parcel"
     NO_NOTE_ID = "phrases:no-note-yet"
@@ -271,12 +320,23 @@ class ProcessNoteLinkTest(unittest.TestCase):
     def messages(self, text: str) -> str:
         return "\n".join(issue["message"] for issue in self.check(text))
 
-    def summary_note(self, entry: str) -> str:
-        return note_with(round_block(), summary=False) + "\n## 📝 练习小结\n\n" + entry + "\n"
-
     def test_link_to_existing_note_in_summary_passes(self) -> None:
-        text = self.summary_note(
-            f"- **pick up a parcel**：取快递说 pick up，取件点是 the pickup point（[[{self.TARGET_ID}|the pickup point]]）"
+        text = note_with(
+            round_block(
+                summary=f"- **pick up a parcel**：取快递说 pick up，取件点是 the pickup point（[[{self.TARGET_ID}|the pickup point]]）"
+            )
+        )
+        self.assertEqual(self.check(text), [])
+
+    def test_link_in_the_second_round_summary_passes(self) -> None:
+        """每轮小结各是一个落点：第二轮的链接不受第一轮那段区间限制。"""
+        text = note_with(
+            round_block("## 🎯 练习题目一"),
+            round_block(
+                "## 🎯 练习题目二",
+                prompt=OTHER_PROMPT,
+                summary=f"- **pick up a parcel**：取件点（[[{self.TARGET_ID}|the pickup point]]）",
+            ),
         )
         self.assertEqual(self.check(text), [])
 
@@ -284,18 +344,22 @@ class ProcessNoteLinkTest(unittest.TestCase):
         text = note_with(
             round_block(first=f"Picked it up at [[{self.TARGET_ID}|the pickup point]] yesterday."),
         )
-        self.assertIn("引用只写在 `## 📝 练习小结` 里", self.messages(text))
+        self.assertIn("引用只写在每一轮的 `### 📝 练习小结` 里", self.messages(text))
 
     def test_link_must_carry_its_display_text(self) -> None:
-        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.TARGET_ID}]]")
+        text = note_with(round_block(summary=f"- **pick up a parcel**：取件点见 [[{self.TARGET_ID}]]"))
         self.assertIn("`|` 后面写这一处的原话", self.messages(text))
 
     def test_link_to_record_without_a_note_is_rejected(self) -> None:
-        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.NO_NOTE_ID}|the pickup point]]")
+        text = note_with(
+            round_block(summary=f"- **pick up a parcel**：取件点见 [[{self.NO_NOTE_ID}|the pickup point]]")
+        )
         self.assertIn("还没有笔记文件", self.messages(text))
 
     def test_link_to_unknown_record_is_rejected(self) -> None:
-        text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.MISSING_ID}|the pickup point]]")
+        text = note_with(
+            round_block(summary=f"- **pick up a parcel**：取件点见 [[{self.MISSING_ID}|the pickup point]]")
+        )
         self.assertIn("不存在的记录", self.messages(text))
 
 

@@ -34,7 +34,7 @@ I bought a pair of Bluetooth headphones. They make it easier for me to listen to
 
 <p class="noteTranslation">我买了一副蓝牙耳机。有了它们，我听音乐方便多了。比如，我可以在地铁上、教室里，或几乎任何地方听音乐。</p>
 
-## 📝 练习小结
+### 📝 练习小结
 
 - **耳机与数量**：Bluetooth headphones 是复数，表示一副用 a pair of Bluetooth headphones。
 - **使某事更容易**：用 make it easier for someone to do something。
