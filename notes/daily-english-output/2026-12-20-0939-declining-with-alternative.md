@@ -1,0 +1,49 @@
+> **练什么**：拒绝与替代方案——说清这次为什么帮不上、并给出另一种帮法；每轮换一件要拒绝的事。
+
+## 🎯 练习题目
+
+A friend asks you to help him move house this Saturday, but you have already promised to take your child to a class that morning. Write 3–5 sentences to him: decline politely, explain why, and suggest another way to help.
+
+一个朋友想请你星期六帮忙搬家，可你早就答应了那天上午带孩子去上课。给他写 3–5 句英文：礼貌地说明这次帮不上，讲清原因，并提出另一种可以帮到他的方式。
+
+### ✍️ 第一次作答
+
+I'm so sorry about I can't help you, because I have promised I'll take my child to have class tomorrow morning. Instead, I can't make my husband help you.
+
+🔍 **错误讲解**：
+
+- I'm so sorry about I can't help you → I'm so sorry I can't help you（另一说法：I'm so sorry about not being able to help you）
+  - about 是介词，介词的宾语必须是名词性成分：名词、代词、动名词。I can't help you 带主语和谓语，是完整从句，不能直接放进 about 后面。要接从句就得去掉 about，让从句作 sorry 的宾语从句（that 可省）；要保留 about 就得把动作降级成动名词：not being able to help you。
+- Instead, I can't make my husband help you → Instead, I can ask my husband to help you
+  - make sb do sth 是「迫使」：宾语后面接不带 to 的原形，说话人站在施压的一方。can't make him help you 读出来是「我没法逼他帮你」，成了自己没这个权力，方向与要给替代方案相反。提出请求用 ask sb to do sth：ask 只是请求，做不做由对方决定，后面接带 to 的不定式。
+- 可选润色：take my child to have class → take my child to class
+  - to have class 是表目的的不定式，它的逻辑主语默认与主句主语一致；主句主语是 I，读起来就成了「我去上课」，而实际上课的是孩子。把 class 直接作介词 to 的宾语（to class），交代的是送去的地点，谁上课不必再用一个谓语说明。
+
+📌 **表达逻辑**：道歉、原因、替代方案三块都在，改掉上面两处后意思完全站得住；「丈夫可以帮忙」这个替代思路是本轮真正想传达的信息，保住它比句式漂亮更重要。
+
+### ✍️ 第二次作答
+
+I'm so sorry about not being able to help you, because I have promised I'll take my child to class tomorrow morning. Instead, I can ask my husband to help you.
+
+🔍 **错误讲解**：
+
+- 上一轮两处都落地了：about 后面换成动名词短语 not being able to help you，整个短语作介词宾语，不再硬塞从句；丈夫那句换成 ask my husband to help you，说成请求而不是迫使。
+- 可选润色：I have promised I'll take my child to class → I've promised to take my child to class
+  - promise 可以直接带 to 不定式作宾语，不定式的逻辑主语就是句子主语 I，所以 promise to take 已经把「我答应、我去送」说全；换成 that 从句（I'll take …）等于把同一个主语和时态再交代一遍，句子更长而信息没增加。口语里 promise to 更常用，have 也缩成 've。
+
+✨ **正确版本**：
+
+I'm so sorry about not being able to help you, because I've promised to take my child to class tomorrow morning. I can ask my husband to help you instead.
+
+<p class="noteTranslation">很抱歉这次帮不上你，因为我答应了明天上午送孩子去上课。我可以让我先生去帮你。</p>
+
+## 🧠 练习小结
+
+- **sorry about 后面不能直接接从句**：about 是介词，只能带名词性宾语（名词、代词、动名词）；带主谓的完整从句要么去掉 about 作宾语从句，要么把动作变成动名词。
+  - I'm so sorry I can't help you. / I'm so sorry about not being able to help you.
+- **make sb do sth 与 ask sb to do sth**：make 是迫使，宾语后接不带 to 的原形，说话人是施压的一方；ask 是请求，宾语后接带 to 的不定式，做不做由对方决定。要表达「请别人来帮」只能用 ask。
+  - I can't make him help you. / I can ask my husband to help you instead.
+- **目的不定式的主语跟着主句走（可选）**：to do 表目的时默认由主句主语执行，所以 take my child to have class 读成「我去上课」；送去的地点直接作 to 的宾语（to class）就不必再交代谁上课。
+  - I take my child to class every Tuesday morning.
+- **promise to do sth（可选）**：promise 可直接带 to 不定式，主语同时是不定式的逻辑主语，比 that 从句紧凑。
+  - I've promised to take my child to class tomorrow morning.
