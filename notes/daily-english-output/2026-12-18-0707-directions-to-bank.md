@@ -23,7 +23,12 @@ The nearest bank is traffic bank. It is besides our building. Turn left after yo
 - go out of building → go out of the building
   - building 在这里是说话双方都知道的那一栋，属于特指，必须加 the；单数可数名词前没有限定词，句子就落不到具体对象上。
 
-📌 **表达逻辑**：路线信息齐全——出门左转、经过一家店、银行在店后面、约五分钟，听者照着能走通。两处可以让指路更好用：`a shop` 在一条街上往往有好几家，补一个能认出来的特征（比如 a small shop on the corner）对方才能核对；`about 5 minutes` 补上交通方式，说 five minutes' walk，否则可能被理解成骑车或开车。
+📌 **表达逻辑**：
+
+- 路线信息齐全：出门左转、经过一家店、银行在店后面、约五分钟，听者照着能走通。
+- 两处可以让指路更好用
+  - `a shop` 在一条街上往往有好几家，补一个能认出来的特征（比如 a small shop on the corner）对方才能核对。
+  - `about 5 minutes` 补上交通方式，说 five minutes' walk，否则可能被理解成骑车或开车。
 
 ### ✍️ 第二次作答
 
@@ -63,7 +68,10 @@ This is the photo of my new home's living room. There is a orange couch on the o
 - The floor is tile → The floor is tiled
   - tile 是可数名词「瓷砖」。说地面铺着什么材料，要用 -ed 分词形容词 tiled（铺了瓷砖的）作表语；直接说 is tile，等于把「瓷砖」这个名词当成地面本身，落不到「铺了瓷砖」的意思上。也可以说 The floor has tile flooring.
 
-📌 **表达逻辑**：房间布局讲到了沙发、桌子、窗帘和地面，朋友能对着照片核对。一处可选优化：The curtain 一般成对，说 The curtains 更自然；写 the curtain 指单独一块，不算硬错。
+📌 **表达逻辑**：
+
+- 房间布局讲到了沙发、桌子、窗帘和地面，朋友能对着照片核对。
+- 一处可选优化：The curtain 一般成对，说 The curtains 更自然；写 the curtain 指单独一块，不算硬错。
 
 ### ✍️ 第二次作答
 

@@ -22,7 +22,10 @@ I'm so sorry about I can't help you, because I have promised I'll take my child 
 - take my child to have class → take my child to class：不是硬错，换成后者更干净。
   - to have class 是表目的的不定式，它的逻辑主语默认与主句主语一致；主句主语是 I，读起来就成了「我去上课」，而实际上课的是孩子。把 class 直接作介词 to 的宾语（to class），交代的是送去的地点，谁上课不必再用一个谓语说明。
 
-📌 **表达逻辑**：道歉、原因、替代方案三块都在，改掉上面两处后意思完全站得住；「丈夫可以帮忙」这个替代思路是本轮真正想传达的信息，保住它比句式漂亮更重要。
+📌 **表达逻辑**：
+
+- 道歉、原因、替代方案三块都在，改掉上面两处后意思完全站得住。
+- 「丈夫可以帮忙」这个替代思路是本轮真正想传达的信息，保住它比句式漂亮更重要。
 
 ### ✍️ 第二次作答
 
@@ -35,7 +38,12 @@ I'm so sorry about not being able to help you, because I have promised I'll take
 - Instead, I can ask my husband to help you → I can ask my husband to help you instead：两处都对，位置不同、语气不同。
   - instead 是副词，标记「被替换掉的那件事」与「顶上来那件事」。放句首时它对照的是前面整整一句（我帮不了你），读起来像另起一段转折；放到替代动作后面，它直接贴住那个动作，听者一眼看到「我拿出来的是这一个替代」。要让替代方案贴着自己的动作出现，就放句末。
 
-📌 **表达逻辑**：上一轮两处都落地了——about 后面换成动名词短语 not being able to help you，整个短语作介词宾语；丈夫那句换成 ask my husband to help you，是请求而不是迫使。
+📌 **表达逻辑**：
+
+- about 后面换成动名词短语 not being able to help you
+  - 整个短语作介词宾语，不再硬塞从句。
+- 丈夫那句换成 ask my husband to help you
+  - 说成请求，而不是迫使。
 
 ✨ **正确版本**：
 

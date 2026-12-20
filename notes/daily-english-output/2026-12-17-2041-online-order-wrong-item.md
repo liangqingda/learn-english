@@ -25,7 +25,11 @@ I bought a English grammar book last week. I received a message told me It had a
 - I ask them resend it → I asked them to resend it
   - ask 先带宾语、再接一个动作用不定式 to do：ask someone to do something。宾语后直接跟动词原形的是 let / make 那一类词，不是 ask。
 
-📌 **表达逻辑**：经过交代得很全——下单、收到到货消息、取件、发现错货、联系卖家、要求重寄，六步都有。诉求只写 resend it 稍显模糊，补上 the right one 或直接说 ask for a replacement / a refund 会更清楚。
+📌 **表达逻辑**：
+
+- 经过交代得很全：下单、收到到货消息、取件、发现错货、联系卖家、要求重寄，六步都有。
+- 诉求只写 resend it 稍显模糊
+  - 补上 the right one，或直接说 ask for a replacement / a refund 会更清楚。
 
 ### ✍️ 第二次作答
 
