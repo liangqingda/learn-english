@@ -39,6 +39,14 @@ I'm so sorry about not being able to help you, because I've promised to take my 
 
 <p class="noteTranslation">很抱歉这次帮不上你，因为我答应了明天上午送孩子去上课。我可以让我先生去帮你。</p>
 
+🎨 **参考版**：
+
+Sorry I can't help with the move on Saturday — I've promised to take my child to class that morning. My husband could give you a hand instead, if that works for you.
+
+<p class="noteTranslation">周六搬家我帮不上了，抱歉——那天上午我答应了送孩子去上课。要是你那边方便，我先生可以过去搭把手。</p>
+
+这一版把道歉提到最前、原因用破折号直接补在同一句里，替代方案换成更口语的 give you a hand，句尾 if that works for you 把决定权交回对方。
+
 ## 🧠 练习小结
 
 - **sorry about 后面不能直接接从句**：about 是介词，只能带名词性宾语（名词、代词、动名词）；带主谓的完整从句要么去掉 about 作宾语从句，要么把动作变成动名词。
@@ -51,3 +59,7 @@ I'm so sorry about not being able to help you, because I've promised to take my 
   - I've promised to take my child to class tomorrow morning.
 - **instead 放在替代动作后面（可选）**：instead 标记被替换的事与顶上来的事；句首的 instead 对照前面整句、偏向另起转折，句末的 instead 贴住替代动作、更像提议。
   - I can't make it on Saturday, but I can ask my husband to help you instead.
+- **give sb a hand（参考版）**：搭把手，和 help 同义但更口语、更轻；被帮的人放在 hand 前面（give me a hand），具体帮的事用 with 引出。
+  - Could you give me a hand with these boxes?
+- **if that works for you（参考版）**：把替代方案的决定权交回对方，让提议读起来不像安排；that 指的是前面提出的那个安排。
+  - I can come by on Sunday, if that works for you.
