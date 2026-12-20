@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 384,
+  "revision": 389,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -833,6 +833,32 @@
       ],
       "first_learned_at": "2026-11-21T17:12:06+08:00",
       "last_learned_at": "2026-11-21T17:12:06+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:make-vs-ask-someone-to-do": {
+      "id": "vocabulary:make-vs-ask-someone-to-do",
+      "category": "vocabulary",
+      "key": "make-vs-ask-someone-to-do",
+      "status": "learning",
+      "title": "make sb do sth（迫使）与 ask sb to do sth（请求）的区别",
+      "explanation": "make sb do sth 表示迫使、让某人做某事，说话人处在施压的一方，宾语后面用不带 to 的原形；can't make him help 就成了「我没法逼他帮你」，是在说权力不够，而不是给出替代方案。提出请求用 ask sb to do sth：ask 是请求，做不做由对方决定，后面接带 to 的不定式，正好表达「我请他帮你」。",
+      "source": "Instead, I can't make my husband help you.",
+      "example": "I can ask my husband to help you instead.",
+      "tags": [
+        "review-error",
+        "verb-pattern",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-20T09:34:41+08:00",
+      "last_learned_at": "2026-12-20T09:34:41+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

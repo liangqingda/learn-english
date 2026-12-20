@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 388,
+  "revision": 389,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -2071,6 +2071,33 @@
       ],
       "first_learned_at": "2026-11-22T20:48:56+08:00",
       "last_learned_at": "2026-11-22T20:48:56+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:sorry-about-plus-clause": {
+      "id": "grammar:sorry-about-plus-clause",
+      "category": "grammar",
+      "key": "sorry-about-plus-clause",
+      "status": "learning",
+      "title": "sorry about 后面不能直接接完整从句",
+      "explanation": "about 是介词，介词只能带名词性宾语（名词、代词、动名词），一个带主谓的完整从句不能直接放在它后面。要接从句就得去掉 about，让从句作 sorry 的宾语从句（that 可省）：sorry I can't help you；要保留 about 就得把动作降级成动名词：sorry about not being able to help you。",
+      "source": "I'm so sorry about I can't help you.",
+      "example": "I'm so sorry I can't help you. / I'm so sorry about not being able to help you.",
+      "tags": [
+        "clause",
+        "preposition",
+        "review-error",
+        "verb-pattern"
+      ],
+      "first_learned_at": "2026-12-20T09:34:41+08:00",
+      "last_learned_at": "2026-12-20T09:34:41+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
