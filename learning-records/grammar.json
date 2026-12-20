@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 396,
+  "revision": 399,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -880,6 +880,30 @@
       "mastered_at": null,
       "review_history": [],
       "key": "have-got-possession-present"
+    },
+    "grammar:hope-clause-can-not-could": {
+      "id": "grammar:hope-clause-can-not-could",
+      "category": "grammar",
+      "key": "hope-clause-can-not-could",
+      "status": "learning",
+      "title": "hope 的宾语从句用 can，不用 could",
+      "explanation": "hope 后面的宾语从句讲将来真有可能发生的事，谓语取陈述语气的 can。could 把事情挪到假设层面，进了 hope 的从句，「希望」就变成「要是能就好了」的虚拟愿望，不再是向对方提的现实请求；could 要出场得放在句首发问（Could you...?），那时它承担请求语气，不是从句里的谓语。",
+      "source": "So I hope you could fix it before six, thanks.",
+      "example": "I hope you can fix it before six.",
+      "tags": [
+        "exercise-error"
+      ],
+      "first_learned_at": "2026-12-20T20:53:53+08:00",
+      "last_learned_at": "2026-12-20T20:53:53+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:if-clause-cannot-stand-alone": {
       "id": "grammar:if-clause-cannot-stand-alone",
@@ -2123,6 +2147,30 @@
       ],
       "first_learned_at": "2026-12-20T09:34:41+08:00",
       "last_learned_at": "2026-12-20T09:34:41+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:suffer-noun-object-only": {
+      "id": "grammar:suffer-noun-object-only",
+      "category": "grammar",
+      "key": "suffer-noun-object-only",
+      "status": "learning",
+      "title": "suffer 只接名词性宾语，宾语槽装不下一个小句",
+      "explanation": "suffer 是及物动词，宾语槽里只能放一个名词性成分（suffer a loss、suffer from a flood），把受害的对象整个装进去。「水在往外渗」本身已经是一个完整小句——water 作主语、seeping 作谓语——一个小句缩不成名词，塞不进宾语槽；要让这件事当句子主角，就得让它自己立成主句，用 there be + 名词 + 现在分词 把「某处正在发生某事」摆出来。",
+      "source": "My home is suffering water seeping out from under the kitchen sink.",
+      "example": "There's water seeping out from under the kitchen sink.",
+      "tags": [
+        "exercise-error"
+      ],
+      "first_learned_at": "2026-12-20T20:53:53+08:00",
+      "last_learned_at": "2026-12-20T20:53:53+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
