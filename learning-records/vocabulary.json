@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 396,
+  "revision": 400,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -818,6 +818,32 @@
       "mastered_at": null,
       "review_history": [],
       "key": "hidden-adjective"
+    },
+    "vocabulary:ive-contraction-apostrophe": {
+      "id": "vocabulary:ive-contraction-apostrophe",
+      "category": "vocabulary",
+      "key": "ive-contraction-apostrophe",
+      "status": "learning",
+      "title": "I've 的撇号落在 I 与 ve 之间",
+      "explanation": "I've 是 I + have 的缩写，撇号标记的正是被省去的字母 ha，所以它落在 I 和 ve 之间。写成 I'v 等于把撇号挪到了被省内容之前，又少写一个 e：那既不表示任何省略，也不再是那个缩写。不缩写就直接写 I have。",
+      "source": "I'v had no internet at home since Thursday.",
+      "example": "I've had no internet at home since Thursday.",
+      "tags": [
+        "contraction",
+        "exercise-error",
+        "spelling"
+      ],
+      "first_learned_at": "2026-12-20T21:14:35+08:00",
+      "last_learned_at": "2026-12-20T21:14:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "vocabulary:late-is-adjective-not-verb": {
       "id": "vocabulary:late-is-adjective-not-verb",

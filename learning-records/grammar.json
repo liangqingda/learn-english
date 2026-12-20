@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 399,
+  "revision": 400,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -2084,17 +2084,19 @@
       "key": "singular-countable-needs-determiner",
       "status": "learning",
       "title": "单数可数名词不能裸用：要带 a / the / my",
-      "explanation": "class、job 这类单数可数名词指的是“一个”，语法上必须由限定词交代是哪一个（a weekend class、the class、my job）。裸用会让名词失去指称对象，读者不知道说的是哪一门课、哪份工作；复数或不可数名词才可以不带限定词直接出现。",
-      "source": "by weekend English class / give up current job",
-      "example": "I stopped going to the class after two lessons.",
+      "explanation": "engineer 是可数名词单数，而单数可数名词单独出现在句子里时必须带限定词（a / an / the / my）：它指「一个个体」，说话人得交代听者怎么定位这个个体——an 是随便哪一位，the 是双方已知的那位，my 交代归属。裸单数把这个定位槽空着，句子不成立；复数与不可数名词才允许裸形式（Engineers came. / Water seeped in.），因为它们指类属或物质，不需要定位到某一个。",
+      "source": "The provider said they will send engineer next Wednesday, so could engineer come by before next Monday?",
+      "example": "The provider said they will send an engineer next Wednesday.",
       "tags": [
         "article",
+        "countable-noun",
         "determiner",
+        "exercise-error",
         "noun"
       ],
       "first_learned_at": "2026-12-19T14:01:08+08:00",
-      "last_learned_at": "2026-12-19T14:01:08+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-20T21:14:35+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,

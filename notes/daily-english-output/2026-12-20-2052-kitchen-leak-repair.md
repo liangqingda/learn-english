@@ -1,6 +1,6 @@
 > **练什么**：向物业或维修方报修——说清哪儿出了什么问题、自己什么时候能接待上门、并请对方在某个时间点前派人来处理。
 
-## 🎯 练习题目
+## 🎯 练习题目一
 
 You've just got home from work and found water seeping out from under the kitchen sink, with a small puddle already spreading across the floor tiles. The building's maintenance office closes at six, it takes requests by message only, and it's twenty past five now. You have to head out again at seven for a dinner you can't get out of, so whatever happens has to fit before then. Write 3–5 sentences to the maintenance office, as if it's the message you'd actually send — tell them what's wrong, say when you'll be home, and ask them to send someone today.
 
@@ -62,3 +62,85 @@ Hi, there's water leaking out from under the kitchen sink and the kitchen floor'
   - Could you send it today, while the office is still open?（能不能趁办公室还没下班，今天发过来？）
 - **`Hi,` / `Thanks a lot`：留言的开口与收口定调**：给办公室这类机构留言，开头一个 Hi 交代说话对象与场合，结尾把 Thanks 加个 a lot 多带一层「麻烦你们了」；语气靠这两处撑起来，不靠句中的形容词。
   - Hi, sorry to bother you, but could someone take a look today? Thanks a lot.（您好，不好意思打扰，今天能有人来看看吗？多谢。）
+
+## 🎯 练习题目二
+
+You've had no internet at home since Thursday, and the provider says the earliest engineer they can send will be next Wednesday morning. You fly out on Monday for two weeks, the flat will stand empty the whole time, and no one else has a key to let anyone in. Write 3–5 sentences to the support agent, as if it's the message you'd actually send: tell them what's still wrong at home, say when you'll really be there, and get the visit moved to this weekend.
+
+你家里从周四起就断网了，运营商说最早能派工程师上门是下周三上午。你周一要飞出去两周，这段时间房子一直空着，也没有别人有钥匙能开门。给客服写 3–5 句，就当作你真实发给对方的那条消息：说清家里现在到底出了什么问题、你什么时候真的在家、并请他们把上门时间改到这周末。
+
+### ✍️ 第一次作答
+
+Hi, I'v had no internet at home since Thursday. The provider said they will send engineer next Wednesday, but I'll fly abroad for two weeks. I'll be in this weekend, so could engineer come by before next Monday? Thanks a lot.
+
+📌 **表达逻辑**：三件事全在——断网从周四算起、对方只排到下周三、你周一就走、这周末你在家、请对方把时间挪到周末之前。信息一条不缺，`I'll be in this weekend` 这个时间窗写得准，`Hi,` 和 `Thanks a lot` 也把留言该有的语气定住了。
+
+🔍 **错误讲解**：
+
+- `I'v` → `I've`
+  - `I've` 是 I + have 的缩写，撇号替掉的正是被省去的 ha，所以它落在 I 和 ve 之间；`I'v` 把撇号挪到了被省内容前面，还少了一个 e，读起来就不再是那个缩写。
+- `they will send engineer`、`could engineer come by` → `send an engineer`、`could an engineer come by`（或 `could someone come by`）
+  - engineer 是可数名词单数，它单独出现在句子里时必须带限定词（a / an / the / my）：单数可数名词默认要求听者知道「哪一个」，`an` 交代的是「随便派一位」，`the` 指双方都清楚的那位，而裸单数把这个槽空着，句子就不成立。两处缺的是同一个成分。
+
+💡 **可选润色**：
+
+- `before next Monday` → `before I fly out on Monday`
+  - 现在的写法只报一个时间点，对方还得自己把你的行程和这个日期对上，才知道为什么不能往后挪；换成时间状语从句，把「周一我要走」这件事直接装进期限里，日期本身就成了理由，对方不必推算也知道这个时间动不了。`before next Monday` 本身没错，所以这条只是可选。
+
+### ✍️ 第二次作答
+
+Hi, I've had no internet at home since Thursday. The provider said they will send an engineer next Wednesday, but I'll fly abroad for two weeks. I'll be in this weekend, so could an engineer come by before I fly out on Monday? Thanks a lot.
+
+📌 **表达逻辑**：三处都改到了——`I've` 恢复成缩写、两处 `engineer` 都补上了 `an`、结尾换成 `before I fly out on Monday`，期限现在带着理由。这一版已经可以直接发出去。
+
+💡 **可选润色**：
+
+- `I'll fly abroad for two weeks` → `I'm flying abroad on Monday for two weeks`
+  - 票已经买好、日期固定，这在英语里属于「已定的安排」，用现在进行时把行程摆成确定会发生的事；`will` 读作说话这一刻才做的决定或意愿，对方收到的信息从板上钉钉的行程降成一句打算，而这条留言全部的说服力正落在「周一之前必须来」上。另外 `for two weeks` 只交代时长、不交代几号走，时点补进来对方才排得了单；`abroad` 保留你这版的意思。
+- `before I fly out on Monday` → `before I fly out`
+  - 同一段三四句里，周一走这件事前面已经报过一次，末句再报一遍不带新信息；收掉 `on Monday`，「周一之前」这个期限仍由前一句撑着，句子短一截，读的人也不会以为你在改口。
+
+✨ **正确版本**：
+
+Hi, I've had no internet at home since Thursday. The provider said they will send an engineer next Wednesday, but I'm flying abroad on Monday for two weeks. I'll be in this weekend, so could an engineer come by before I fly out? Thanks a lot.
+
+您好，我从周四起家里就断网了。运营商说最早下周三才能派工程师上门，可我周一就要飞出国，一走两周。这周末我在家，能不能请人在我走之前过来一趟？多谢。
+
+🎨 **参考版**：
+
+Hello, our home broadband has been down since Thursday and we're still offline. Your earliest slot is next Wednesday, but I'm flying abroad on Monday and the flat will sit empty for the next two weeks. I'll be home all weekend, so could you bring the visit forward — Saturday morning, say — while I'm still here to let your engineer in? Many thanks.
+
+您好，我家的宽带从周四起就断了，到现在还没恢复。你们最早的空档是下周三，可我周一就要飞出国，房子接下来两周都空着。这周末我都在家，能不能把上门往前挪——比如周六上午？趁我还在，我可以给你们的工程师开门。多谢。
+
+<details>
+<summary>参考版讲解</summary>
+
+- `I've had no internet` → `our home broadband has been down since Thursday`：报修这条线上，「宽带断了」比「我没有网」更贴对方系统里的对象——客服查的是账号下那条线路的状态，`be down` 说的是线路停摆，`have no internet` 说的是你的处境。
+- `The provider said they will send an engineer` → `Your earliest slot is next Wednesday`：把「对方说过什么」这层转述删掉，直接报对方手上的排单结果 `earliest slot`；转述一删，下一句的「但是」就正对着对方能改的那个东西，而不是正对着他昨天说过的话。
+- `bring the visit forward`：把上门往前挪，一个动词短语交代改期这个动作，比 `come earlier` 明确是谁在挪什么；`— Saturday morning, say —` 补一个具体时段，对方可以直接填进排单，不必再来回问你要哪天。
+- `while I'm still here to let your engineer in`：时间状语从句把期限换成理由（这一轮练的那条），后面这半句顺手回答了「谁开门」——题面里没有别人有钥匙，这句一给，对方就少问一轮。
+- `Hi,` → `Hello,`、`Thanks a lot` → `Many thanks`：同一件事写给机构客服，开口和收口都稍正式一档，语气靠这两处定，句子里不加形容词。
+
+</details>
+
+### 📝 练习小结
+
+- **已定行程用现在进行时，不用 will**：票已买、日期固定的安排属于已经定下来的事，`be + -ing` 把它摆成确定会发生；`will` 表示说话这一刻的决定或意愿，读作「打算」而不是「行程」。这条留言的说服力全压在「周一之前必须来」上，时态一松，期限也就松了。
+  - I'm flying out on Monday for two weeks.（我周一飞出去，走两周。）
+- **`I'll be in this weekend`：be in 给出可接待的时间窗**：be in 指人在住处、能接待上门，一个短语同时给出「我在」和「我能在」；配一般将来时，因为这个空档属于接下来几天的安排。
+  - I'll be in all morning if the engineer can come early.（师傅要是能早点来，我一上午都在。）
+- **`before I fly out on Monday`：把期限写成理由**：`before + 名词短语` 只报一个时间点，对方还得自己把你的行程和日期对上；`before + 从句` 把「周一我要走」直接装进期限，日期本身成了理由，对方不必推算也知道这个点动不了。
+  - Could you send someone before I leave on Friday?（能不能在我周五走之前派人来？）
+  - I'll be in all weekend, so could you send someone on Saturday, while I'm still here to open the door?（我周末都在家，能不能周六派人来，趁我还在可以开门。）
+- **单数可数名词必须带限定词**：engineer 这类可数名词单数指的是「一个个体」，说话人得交代听者怎么定位它——`an` 是随便哪一位、`the` 是双方已知的那位、`my` 交代归属；裸单数把这个定位槽空着，句子不成立。复数与不可数名词才允许裸形式，因为它们指类属或物质。
+  - The provider said they'll send an engineer next Wednesday.（运营商说下周三派一位工程师来。）
+- **`I've` 的撇号位置**：`I've` 是 I + have 的缩写，撇号标记的是被省去的 ha，位置落在 I 与 ve 之间；`I'v` 把撇号挪到了被省内容之前，又少写一个 e，既不表示任何省略，也不再是那个缩写。
+  - I've been offline since Thursday.（我从周四起就断网了。）
+- **同一段里已交代过的时点不在末句重报**：末句再写 `on Monday` 不带新信息，前面那句已经交代过周一走；收掉之后期限仍由前一句撑着，句子短一截，读的人也不会以为你在改口。
+  - The visit can't wait until next week — I'm flying out on Monday, so could someone come by before I go?（上门不能等到下周了——我周一就走，能不能在我走之前来一趟？）
+- **`bring the visit forward`：一个动词短语交代改期**：`bring … forward` 说的是把已定的时间往前提，比 `come earlier` 明确谁在挪什么；配一个具体时段作落点，对方就能直接排单。
+  - Could you bring the visit forward to Saturday morning?（能不能把上门挪到周六上午？）
+- **`Your earliest slot is next Wednesday`：把转述降成对方的排单**：删掉「对方说」这层，直接报客服系统里那个最早空档，下一句的「但是」因此正对着对方能改的那个东西。
+  - Your earliest slot is next Wednesday, but I'm flying out on Monday.（你们最早的空档是下周三，可我周一就走。）
+- **`Hello,` / `Many thanks`：写给机构客服的正式一档**：同一件事写给机构，开口用 Hello 比 Hi 略正式一档，收口把 Thanks 加 a lot 换成 Many thanks 也多一分分量；语气靠这两处定，句子里不加形容词。
+  - Hello, could someone take a look at our line today? Many thanks.（您好，今天能有人来看看我们这条线路吗？多谢。）
