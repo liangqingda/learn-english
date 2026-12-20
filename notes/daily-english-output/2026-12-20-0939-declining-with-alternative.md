@@ -16,8 +16,11 @@ I'm so sorry about I can't help you, because I have promised I'll take my child 
   - about 是介词，介词的宾语必须是名词性成分：名词、代词、动名词。I can't help you 带主语和谓语，是完整从句，不能直接放进 about 后面。要接从句就得去掉 about，让从句作 sorry 的宾语从句（that 可省）；要保留 about 就得把动作降级成动名词：not being able to help you。
 - Instead, I can't make my husband help you → Instead, I can ask my husband to help you
   - make sb do sth 是「迫使」：宾语后面接不带 to 的原形，说话人站在施压的一方。can't make him help you 读出来是「我没法逼他帮你」，成了自己没这个权力，方向与要给替代方案相反。提出请求用 ask sb to do sth：ask 只是请求，做不做由对方决定，后面接带 to 的不定式。
-- 可选润色：take my child to have class → take my child to class
-  - to have class 是表目的的不定式，它的逻辑主语默认与主句主语一致；主句主语是 I，读起来就成了「我去上课」，而实际上课的是孩子。把 class 直接作介词 to 的宾语（to class），交代的是送去的地点，谁上课不必再用一个谓语说明。
+
+💡 **可选润色**：
+
+- take my child to have class → take my child to class
+  - to have class 是表目的的不定式，它的逻辑主语默认与主句主语一致；主句主语是 I，读起来就成了「我去上课」，而实际上课的是孩子。把 class 直接作介词 to 的宾语（to class），交代的是送去的地点，谁上课不必再用一个谓语说明。这是自然度选择，不是硬错。
 
 📌 **表达逻辑**：道歉、原因、替代方案三块都在，改掉上面两处后意思完全站得住；「丈夫可以帮忙」这个替代思路是本轮真正想传达的信息，保住它比句式漂亮更重要。
 
@@ -25,13 +28,14 @@ I'm so sorry about I can't help you, because I have promised I'll take my child 
 
 I'm so sorry about not being able to help you, because I have promised I'll take my child to class tomorrow morning. Instead, I can ask my husband to help you.
 
-🔍 **错误讲解**：
+💡 **可选润色**：
 
-- 上一轮两处都落地了：about 后面换成动名词短语 not being able to help you，整个短语作介词宾语，不再硬塞从句；丈夫那句换成 ask my husband to help you，说成请求而不是迫使。
-- 可选润色：I have promised I'll take my child to class → I've promised to take my child to class
-  - promise 可以直接带 to 不定式作宾语，不定式的逻辑主语就是句子主语 I，所以 promise to take 已经把「我答应、我去送」说全；换成 that 从句（I'll take …）等于把同一个主语和时态再交代一遍，句子更长而信息没增加。口语里 promise to 更常用，have 也缩成 've。
-- 可选润色：Instead, I can ask my husband to help you → I can ask my husband to help you instead
-  - instead 是副词，标记「被替换掉的那件事」与「顶上来那件事」。放句首时它对照的是前面整整一句（我帮不了你），读起来像另起一段转折；放到替代动作后面，它直接贴住那个动作，听者一眼看到「我拿出来的是这一个替代」。要让替代方案贴着自己的动作出现，就放句末。
+- I have promised I'll take my child to class → I've promised to take my child to class
+  - promise 可以直接带 to 不定式作宾语，不定式的逻辑主语就是句子主语 I，所以 promise to take 已经把「我答应、我去送」说全；换成 that 从句（I'll take …）等于把同一个主语和时态再交代一遍，句子更长而信息没增加。口语里 promise to 更常用，have 也缩成 've。这是紧凑度选择，不是硬错。
+- Instead, I can ask my husband to help you → I can ask my husband to help you instead
+  - instead 是副词，标记「被替换掉的那件事」与「顶上来那件事」。放句首时它对照的是前面整整一句（我帮不了你），读起来像另起一段转折；放到替代动作后面，它直接贴住那个动作，听者一眼看到「我拿出来的是这一个替代」。要让替代方案贴着自己的动作出现，就放句末。两种位置都成立，只是语气侧重不同。
+
+📌 **表达逻辑**：上一轮两处都落地了：about 后面换成动名词短语 not being able to help you，整个短语作介词宾语，不再硬塞从句；丈夫那句换成 ask my husband to help you，说成请求而不是迫使。这一稿没有残留错误。
 
 ✨ **正确版本**：
 

@@ -29,11 +29,15 @@ My original plan was to continue current job. But I am going to be fired. It's t
 
 - ❌ continue current job → ✅ keep my current job
   - 保住工作用 keep my job：job 是单数可数名词，不能裸用，需要限定词 my 指明是哪一个。
-- I am going to be fired 语法正确，表示预计会被辞退。如果只是担心，可以说 I'm worried I might get fired。
 - ❌ It's too not steady → ✅ My job feels insecure
   - too 修饰形容词、表示程度过高，否定词不能插在 too 和形容词之间；这里想说的是"不够稳定"，英语说 not steady enough，也可以直接换词，insecure 可以描述工作缺乏保障。
 - ❌ give up current job → ✅ quit my current job
   - 主动辞职通常用 quit。give up 常用于放弃计划或习惯。
+
+💡 **可选润色**：
+
+- I am going to be fired → I'm worried I might get fired
+  - 原句语法正确，表示预计会被辞退；如果只是担心、并不确定，用 I'm worried I might get fired 把语气收成推测。两种说法都成立，区别在把握大小。
 
 📌 **表达逻辑**：
 
@@ -77,10 +81,12 @@ My original plan was learning English by weekend English class I signed up last 
 
 My original plan was to learn English by taking a weekend English class I signed up for last month. But after two lessons, I stopped going, because I found I could totally get by with free online classes. Now I'm studying English online.
 
-🔍 **错误讲解**：
+💡 **可选润色**：
 
-- 上一轮的改动全部到位，没有残留错误。
-  - 可选优化：`a weekend English class I signed up for last month` → `a weekend class I'd signed up for last month`。报名发生在“原计划”之前，用过去完成时 had signed up 把先后标出来；用一般过去时也不算错，因为 last month 已交代时间，只是读者要自己推算先后。要不要改取决于你想不想让时间关系显性，属于可选项。
+- a weekend English class I signed up for last month → a weekend class I'd signed up for last month
+  - 报名发生在"原计划"之前，用过去完成时 had signed up 把先后标出来；用一般过去时也不算错，因为 last month 已交代时间，只是读者要自己推算先后。要不要改取决于你想不想让时间关系显性，属于可选项。
+
+📌 **表达逻辑**：上一轮的改动全部到位，这一稿没有残留错误。
 
 ✨ **正确版本**：
 

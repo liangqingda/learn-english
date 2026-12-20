@@ -39,8 +39,11 @@ I ordered  an English grammar book last week. I received a message saying It had
   - contract 是"收缩、感染（疾病）"，作名词是"合同"，它和 contact 只差词尾辅音，重音位置也不同。这里要的是"联系"这个动作，所以只能是 contacted。
 - I found it wasn't the book I bought when I picked it up… → When I picked it up…, I found it wasn't the book I had ordered.
   - 时间状语从句挂在它位置附近的谓语上，句末的 when 从句默认修饰离它最近的动词。原句里它紧跟在 bought 后面，读者会读成"我取件时买的书"，于是"发现"这件事没有时间。把它移到句首并用逗号隔开，它就框住后面的整个主句 I found…，说明发现发生在取件那一刻。
-- the book I bought → the book I had ordered（可选）
-  - 下单发生在取件和发现之前，用过去完成时 had ordered 把先后关系标出来更清楚；bought 也不算错，只是两个动作的先后要靠读者自己推。
+
+💡 **可选润色**：
+
+- the book I bought → the book I had ordered
+  - 下单发生在取件和发现之前，用过去完成时 had ordered 把先后关系标出来更清楚；bought 也不算错，只是两个动作的先后要靠读者自己推。这是时间先后显性化的选择，不是硬错。
 
 ✨ **正确版本**：
 
