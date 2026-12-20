@@ -57,10 +57,8 @@ Sorry I can't help with the move on Saturday — I've promised to take my child 
 
 <p class="noteTranslation">周六搬家我帮不上了，抱歉——那天上午我答应了送孩子去上课。要是你那边方便，我先生可以过去搭把手。</p>
 
-这一版把道歉提到最前、原因用破折号补在同一句里，替代方案换成更口语的 give you a hand，结尾 if that works for you 把决定权交回对方。
-
 <details>
-<summary>参考版讲解 · 五处做法</summary>
+<summary>参考版讲解</summary>
 
 - **先给结论，再给原因**：正确版本先铺垫「帮不上」这件事（not being able to help you），再用 because 补原因，听者要读到从句结束才知道结果；参考版开口就是 Sorry I can't help with the move on Saturday，结论先落地。拒绝别人时先说不，对方的预期立刻确定，后面的话只是补充。
 - **破折号代替 because 从句**：because 引导的是状语从句，自带主谓，主句因此有两套主谓结构；破折号把原因当插入的补充说明，后面接一个完整小句也不占主句成分，一句到底，还带一点「我不是随口推掉」的语气。
