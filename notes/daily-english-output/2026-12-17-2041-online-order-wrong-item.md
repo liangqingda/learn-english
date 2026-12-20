@@ -48,7 +48,7 @@ I ordered an English grammar book last week. I received a message saying it had 
 
 <p class="noteTranslation">上周我订了一本英语语法书。我收到一条消息说它昨天下午到了。我去取件点取的时候，发现不是我订的那本书。之后我联系了卖家，请他们把对的那本重寄过来。</p>
 
-## 🧠 练习小结
+## 📝 练习小结
 
 - **名词后接"消息内容"**：一个名词后面不能再直接跟限定动词，要么用现在分词短语作后置定语挂在名词上，要么补关系词变成定语从句。
   - I got an email saying the flight was delayed. = I got an email that said the flight was delayed.

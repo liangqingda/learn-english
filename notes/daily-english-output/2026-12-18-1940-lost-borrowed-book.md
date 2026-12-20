@@ -40,7 +40,7 @@ Tom, I can't find the English book I borrowed from you last week. I was reading 
 
 <p class="noteTranslation">汤姆，我上周从你这儿借的那本英语书找不到了。今天早饭时我还在读它。读到一半我出去吃午饭，到家才发现书不见了。真的很抱歉，我会给你买一本新的。</p>
 
-## 🧠 练习小结
+## 📝 练习小结
 
 - **三餐作时间点用 at**：breakfast / lunch / dinner 在句中当时间点，前接 at，不加 the；in 要的是容器或时间段，一顿饭不是容器。想强调「边吃边做」用 over。
   - I was reading it at breakfast. / We went over the plan over breakfast.

@@ -88,7 +88,7 @@ My original plan was to learn English by taking a weekend class I'd signed up fo
 
 <p class="noteTranslation">我原本打算靠上个月报的一个周末班学英语。但上了两次就不去了，因为我发现用免费的线上课完全能应付。现在我就在线上学。</p>
 
-## 🧠 练习小结
+## 📝 练习小结
 
 - **回顾计划**：用 `My original plan was to + 动词原形` 描述过去的计划——计划已不属于现在，谓语用过去时 was。后续决定用 `I decided to…`，强调现在已作决定可用 `I've decided to…`。
   - My original plan was to study abroad.（我原本打算出国学习。）

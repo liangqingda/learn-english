@@ -47,7 +47,7 @@ Sorry I can't help with the move on Saturday — I've promised to take my child 
 
 这一版把道歉提到最前、原因用破折号直接补在同一句里，替代方案换成更口语的 give you a hand，句尾 if that works for you 把决定权交回对方。
 
-## 🧠 练习小结
+## 📝 练习小结
 
 - **sorry about 后面不能直接接从句**：about 是介词，只能带名词性宾语（名词、代词、动名词）；带主谓的完整从句要么去掉 about 作宾语从句，要么把动作变成动名词。
   - I'm so sorry I can't help you. / I'm so sorry about not being able to help you.

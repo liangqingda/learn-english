@@ -1429,7 +1429,7 @@ def check_process_note(path: Path) -> list[dict]:
         if level > 3:
             add(
                 line_no,
-                f"过程笔记的标题最多三级（`## 🎯 练习题目` / `## 🧠 练习小结` / `### ✍️ 第一次作答`）："
+                f"过程笔记的标题最多三级（`## 🎯 练习题目` / `## 📝 练习小结` / `### ✍️ 第一次作答`）："
                 f"`{line.strip()}` 多开了一层，正文并回它所属的小节",
             )
             continue
@@ -1460,7 +1460,7 @@ def check_process_note(path: Path) -> list[dict]:
         if not match:
             add(
                 line_no,
-                f"过程笔记的小节只有两类：`## 🎯 练习题目`（一轮题面与作答）与 `## 🧠 练习小结`"
+                f"过程笔记的小节只有两类：`## 🎯 练习题目`（一轮题面与作答）与 `## 📝 练习小结`"
                 f"（整份笔记共用一份），`## {title}` 不属于其中：不写基础信息、讲解要点或菜单小节",
             )
             continue
@@ -1490,15 +1490,15 @@ def check_process_note(path: Path) -> list[dict]:
                 )
 
     if not summaries:
-        add(1, "缺少 `## 🧠 练习小结` 小节")
+        add(1, "缺少 `## 📝 练习小结` 小节")
     else:
         for line_no in summaries[1:]:
             add(
                 line_no,
-                "`## 🧠 练习小结` 只有一份：这一份笔记的每轮练习共用同一份小结，新讲到的知识点补进这一节",
+                "`## 📝 练习小结` 只有一份：这一份笔记的每轮练习共用同一份小结，新讲到的知识点补进这一节",
             )
         if h2 and h2[-1][0] not in summaries:
-            add(summaries[0], "`## 🧠 练习小结` 放在所有 `## 🎯 练习题目` 之后：它是整份笔记共用的一份，收尾")
+            add(summaries[0], "`## 📝 练习小结` 放在所有 `## 🎯 练习题目` 之后：它是整份笔记共用的一份，收尾")
 
     attempts_by_group: dict[int, dict[str, list[int]]] = {}
     for group_line, _number, _title in groups:
@@ -1573,11 +1573,11 @@ def check_process_note(path: Path) -> list[dict]:
     if summaries:
         summary_body = [(n, lines[n - 1]) for n in range(summaries[0] + 1, group_stop(summaries[0]))]
         if not any(line.strip() for _n, line in summary_body):
-            add(summaries[0], "`## 🧠 练习小结` 不能空着：逐条列出每一轮讲过的知识点")
+            add(summaries[0], "`## 📝 练习小结` 不能空着：逐条列出每一轮讲过的知识点")
         elif not any(STRUCTURED_LINE_RE.match(line) for _n, line in summary_body):
             add(
                 summary_body[0][0],
-                "`## 🧠 练习小结` 要逐条列出讲过的知识点（有序 / 无序列表），不能写成整段散文",
+                "`## 📝 练习小结` 要逐条列出讲过的知识点（有序 / 无序列表），不能写成整段散文",
             )
         # 引用只走一个方向：小结条目指向已有笔记的知识点，题面与作答保持原样。
         check_links(
@@ -1585,7 +1585,7 @@ def check_process_note(path: Path) -> list[dict]:
             text,
             add,
             region=(summaries[0], group_stop(summaries[0])),
-            region_message="过程笔记的引用只写在 `## 🧠 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
+            region_message="过程笔记的引用只写在 `## 📝 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
             forbid_dated=False,
         )
     return issues
@@ -2816,7 +2816,7 @@ def check_links(
 ) -> None:
     """双链的硬错误：写法不对、断链、指向自己、写在日期区块里、落在允许的小节之外。
 
-    `region` 是左开右闭的行号区间，过程笔记靠它把引用关在 `## 🧠 练习小结` 里；
+    `region` 是左开右闭的行号区间，过程笔记靠它把引用关在 `## 📝 练习小结` 里；
     过程笔记没有日期区块，传 `forbid_dated=False`。
     """
     found = link_spans(text)

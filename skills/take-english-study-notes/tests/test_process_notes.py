@@ -65,7 +65,7 @@ def note_with(*blocks: list[str], summary: bool = True, scope: bool = True) -> s
     parts = [SCOPE, ""] if scope else []
     parts += [line for block in blocks for line in block]
     if summary:
-        parts += ["## 🧠 练习小结", "", SUMMARY]
+        parts += ["## 📝 练习小结", "", SUMMARY]
     return "\n".join(parts) + "\n"
 
 
@@ -112,7 +112,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("文件第一行用一行引用交代", self.messages(note_with(round_block(), scope=False)))
 
     def test_scope_line_must_come_first(self) -> None:
-        text = "\n".join(round_block() + ["", SCOPE, ""]) + "\n## 🧠 练习小结\n\n" + SUMMARY + "\n"
+        text = "\n".join(round_block() + ["", SCOPE, ""]) + "\n## 📝 练习小结\n\n" + SUMMARY + "\n"
         self.assertIn("文件第一行用一行引用交代", self.messages(text))
 
     def test_scope_line_needs_a_description(self) -> None:
@@ -173,11 +173,11 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("连续编号", self.messages(text))
 
     def test_summary_must_close_the_file(self) -> None:
-        text = "\n".join(["## 🧠 练习小结", "", SUMMARY, ""] + round_block()) + "\n"
+        text = "\n".join(["## 📝 练习小结", "", SUMMARY, ""] + round_block()) + "\n"
         self.assertIn("放在所有", self.messages(text))
 
     def test_duplicate_summary_is_rejected(self) -> None:
-        text = note_with(round_block(), ["## 🧠 练习小结", "", SUMMARY])
+        text = note_with(round_block(), ["## 📝 练习小结", "", SUMMARY])
         self.assertIn("只有一份", self.messages(text))
 
     def test_round_needs_a_first_attempt(self) -> None:
@@ -204,7 +204,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
 
     def test_empty_prompt_is_rejected(self) -> None:
         text = note_with(round_block(), summary=False).replace(PROMPT[0], "").replace(PROMPT[1], "")
-        self.assertIn("空着", self.messages(text + "\n## 🧠 练习小结\n\n" + SUMMARY))
+        self.assertIn("空着", self.messages(text + "\n## 📝 练习小结\n\n" + SUMMARY))
 
     def test_each_round_prompt_needs_its_own_translation(self) -> None:
         text = note_with(
@@ -214,14 +214,14 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("题干要带中文译文", self.messages(text))
 
     def test_missing_summary_is_rejected(self) -> None:
-        self.assertIn("缺少 `## 🧠 练习小结` 小节", self.messages(note_with(round_block(), summary=False)))
+        self.assertIn("缺少 `## 📝 练习小结` 小节", self.messages(note_with(round_block(), summary=False)))
 
     def test_summary_must_be_a_list(self) -> None:
-        text = note_with(round_block(), summary=False) + "\n## 🧠 练习小结\n\n整段散文，没有列表。\n"
+        text = note_with(round_block(), summary=False) + "\n## 📝 练习小结\n\n整段散文，没有列表。\n"
         self.assertIn("要逐条列出", self.messages(text))
 
     def test_empty_summary_is_rejected(self) -> None:
-        text = note_with(round_block(), summary=False) + "\n## 🧠 练习小结\n"
+        text = note_with(round_block(), summary=False) + "\n## 📝 练习小结\n"
         self.assertIn("不能空着", self.messages(text))
 
     def test_process_notes_are_recognised_by_directory(self) -> None:
@@ -272,7 +272,7 @@ class ProcessNoteLinkTest(unittest.TestCase):
         return "\n".join(issue["message"] for issue in self.check(text))
 
     def summary_note(self, entry: str) -> str:
-        return note_with(round_block(), summary=False) + "\n## 🧠 练习小结\n\n" + entry + "\n"
+        return note_with(round_block(), summary=False) + "\n## 📝 练习小结\n\n" + entry + "\n"
 
     def test_link_to_existing_note_in_summary_passes(self) -> None:
         text = self.summary_note(
@@ -284,7 +284,7 @@ class ProcessNoteLinkTest(unittest.TestCase):
         text = note_with(
             round_block(first=f"Picked it up at [[{self.TARGET_ID}|the pickup point]] yesterday."),
         )
-        self.assertIn("引用只写在 `## 🧠 练习小结` 里", self.messages(text))
+        self.assertIn("引用只写在 `## 📝 练习小结` 里", self.messages(text))
 
     def test_link_must_carry_its_display_text(self) -> None:
         text = self.summary_note(f"- **pick up a parcel**：取件点见 [[{self.TARGET_ID}]]")

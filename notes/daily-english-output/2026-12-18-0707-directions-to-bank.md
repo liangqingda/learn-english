@@ -84,7 +84,7 @@ This is the photo of my new home's living room. There's an orange couch opposite
 
 <p class="noteTranslation">这是我新家客厅的照片。橙色的沙发在电视对面。沙发旁边那张桌子兼作我的书桌。窗帘是白色的，我很喜欢。地面铺了瓷砖。</p>
 
-## 🧠 练习小结
+## 📝 练习小结
 
 - **beside 与 besides**：beside 是方位介词「在…旁边」（= next to），besides 是「除…之外、而且」，只差一个 s，但一个讲空间、一个讲逻辑。
   - The bank is beside the post office. / Besides the bank, there's a post office on this street.
