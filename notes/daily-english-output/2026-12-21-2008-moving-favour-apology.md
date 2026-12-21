@@ -1,6 +1,6 @@
 > **练什么**：向朋友说清自己临时去不了、交代原因、并给出具体的补救办法——换人去帮、或换个时间。每轮换一个场合。
 
-## 🎯 练习题目
+## 🎯 练习题目一
 
 You promised a close friend you'd help him move into his new flat this Saturday, and he's already booked the van for eight that morning. Your manager has just told you that the release you've been working on has to go out that same Saturday, and there's no way out of it. He's paying for the van tomorrow, so he needs to know tonight whether he can still count on you. Write 3–5 sentences to him, as if it's the message you'd actually send — tell him you can't make it, say why, and offer something concrete to make up for it.
 
@@ -76,3 +76,77 @@ Sorry to do this to you, but I can't make Saturday — the release I'm responsib
   - The new version ships on Friday, so I can't leave town this week.（新版本周五上线，这周我走不开。）
 - **`be left short`：被弄得缺人手**：short 在这里是「不够、短缺」，`be left short` 指因为某件事、某个人缺席而落到人手不足的境地。它的主语是被留下的那一方，说的是对方落到什么状态，而不是你替他下判断（`so you have no help`）；替对方把处境说出来，这个替代方案才显得是冲着他的难处去的。
   - With two people off sick, we're left short all week.（两个人病假，我们一整周都缺人手。）
+
+## 🎯 练习题目二
+
+You promised your friend Lin that you'd be her second pair of hands at her bakery's stall at the Saturday farmers' market, and she put your name down for seven that morning when she booked the pitch. This morning your manager put you on an urgent visit to a client that same Saturday, and the client has already moved their own schedule to make room for you. Lin is collecting the keys tomorrow and can still ask someone else, but only if she knows before then. Write 3–5 sentences to her, as if it's the message you'd actually send — tell her you can't make it, say why, and offer something concrete to make up for it.
+
+你跟朋友林说好了，这周六早上七点去她的面包摊位搭把手；她订摊位时，把你们两个人的名字都报了上去。可今天早上，主管安排你周六去客户那边做一次紧急拜访，而客户为了配合你已经改了自己的安排。她明天就去拿钥匙，现在还能另找人，但前提是得在那之前知道。给她写 3–5 句，就当作你真实发给对方的那条消息：说明你去不了、讲清原因，并给出一个具体的补救办法。
+
+### ✍️ 第一次作答
+
+Sorry to do this to you, Lin, But I can't make Saturday — an urgent visit to a client I have to go that day and there's no getting out of it. I can ask my husband to come and give you a hand instead, so you're not left short. He's free all day, and I'll send you his number. Tell me if that works.
+
+🔍 **错误讲解**：
+
+- `an urgent visit to a client I have to go that day` → `I have an urgent visit to a client that day`
+  - `an urgent visit to a client` 是名词短语，没有时态，也当不了谓语；紧跟的 `I have to go that day` 却是自带主语与时态的完整小句。两截直接贴在一起，中间既没有关系词（that / which）也没有介词，读的人拿不到这个名词短语在干什么活——是宾语？是状语？它就成了悬空碎片。把它放进 `have` 的宾语位置，句子才立得住。
+  - 想保留 `visit` 作中心词，就得把它接回小句：`a visit that I have to go on that day`。问题出在 `go`：它是不及物动词，`a client` 这种名词不能直接贴在它后面当宾语；去某人那里要靠 `to`（`go to a client`），去办一件事要靠 `on`（`go on a visit`、`go on a business trip`）。`that day` 只是时间状语，本身不是毛病所在。
+- `, But I can't make Saturday` → `, but I can't make Saturday`
+  - 逗号只在句内切一刀，句子并没有结束，后面的词仍处在句中，首字母保持小写。`But` 大写属于句首形式，只有句号、问号这类真正结束句子的标点之后才开新句大写。前半截 `Sorry to do this to you, Lin` 只是称呼加道歉，本身不是完整一句，后半截接着往下说，所以 `but` 留在句中。
+
+📌 **表达逻辑**：三个目标点都到位了——`can't make Saturday` 先交代人到不了，`there's no getting out of it` 说明为什么推不掉，`come and give you a hand` 加 `so you're not left short` 把替代方案落到 Lin 缺人手的处境上；替代方案还带了可用的信息（他一整天有空、电话随后发），对方拿着就能决定。问题只在理由那半句的句子结构。
+
+### ✍️ 第二次作答
+
+Sorry to do this to you, Lin, but I can't make Saturday — I have an urgent visit to a client that day and there's no getting out of it. I can ask my husband to come and give you a hand instead, so you're not left short. He's free all day, and I'll send you his number. Tell me if that works.
+
+📌 **表达逻辑**：两处都改到了——`an urgent visit to a client` 有了 `have` 这个落点，成了宾语；句中的 `but` 收回小写。这一版读下来是一条可以直接发出去的消息，没有残留错误。
+
+💡 **可选润色**：
+
+- `I can ask my husband to come and give you a hand instead` → `I'll ask him tonight and text you by nine either way`
+  - `I can` 说的是「我有这个办法」，事情会不会发生还悬着；Lin 今晚就得把第二个名字报上去，她要的不是一个可能性，而是一个确定会在某刻到达的答复。`I'll` 加时间点把动作变成承诺，`either way` 再把「成不成都会回你」写死。这不是错句——没有期限压力时，`I can ask` 反而是留余地的礼貌说法。
+
+✨ **正确版本**：
+
+Sorry to do this to you, Lin, but I can't make Saturday — I have an urgent visit to a client that day and there's no getting out of it. I can ask my husband to come and give you a hand instead, so you're not left short. He's free all day, and I'll send you his number. Tell me if that works.
+
+真是抱歉，林，周六我恐怕去不了了——那天我要去见一个客户，是件急事，推不掉。我可以问问我丈夫，让他过去替你搭把手，不至于让你一个人缺人手。他一整天都有空，我把他的电话发给你。你看这样行不行。
+
+🎨 **参考版**：
+
+Lin, I'm really sorry about this — I can't make Saturday after all. I've been put on a client visit that morning and there's no shifting it; it's not something I can hand to anyone else. I'll ask my husband tonight and text you by nine either way — he's free all day and would come and give you a hand from seven, so you won't be left short. Tell me if that works, and if it doesn't I'll find someone else.
+
+林，这事真的很抱歉——周六我最后还是去不了了。那天上午我被安排去拜访客户，挪不动，也不是能随手交给别人的事。我今晚就问我丈夫，九点前不管成不成我都给你回话——他一整天都有空，七点就能过去替你搭把手，不至于让你缺人手。你看这样行不行，要是不行我再想办法找个人。
+
+<details>
+<summary>参考版讲解</summary>
+
+- `Sorry to do this to you, Lin, but I can't make Saturday` → `Lin, I'm really sorry about this — I can't make Saturday after all`：`after all` 是「与先前说定的相反」的标记词，把这次改口直接标出来，Lin 不用从上下文自己推断事情变了；`about this` 让道歉落在眼前这件具体的事上，`to do this to you` 那层「我在你身上做了件坏事」的戏剧感收掉，熟人之间更平。
+- `I have an urgent visit to a client that day` → `I've been put on a client visit that morning and there's no shifting it`：`I've been put on` 用被动加完成时，把「这趟差是别人派给我的」摆出来，理由因此立得住——责任不在自己这边；`that morning` 落在上午，比「那天」更贴七点的约；`there's no shifting it` 与 `there's no getting out of it` 同型，`there's no + 动名词` 把「没有可做的动作」写成一种状态，而 `shift` 专指挪时间，正好对上「改期也不行」。
+- `I can ask my husband...` → `I'll ask my husband tonight and text you by nine either way`：把「有办法」换成带时限的承诺，`either way` 明确成不成都会回话；后半句 `he's free all day and would come and give you a hand from seven` 里 `would` 写的是还没落实的安排（他愿意来就会来），`from seven` 直接对上摊位七点开场，Lin 不必再问几点到。
+- `Tell me if that works.` → `Tell me if that works, and if it doesn't I'll find someone else.`：在请对方拍板的同时先递一条退路，把「你拒绝也不会害我」提前说出来，对方说「不行」的代价就小了，回话也更快。
+
+</details>
+
+### 📝 练习小结
+
+- **名词短语不能悬空挂在完整小句前**：`an urgent visit to a client` 是名词短语，没有时态、也当不了谓语；紧跟的 `I have to go that day` 却是自带主语与时态的完整小句。两截之间既没有关系词也没有介词，这个名词短语在句中没有落点，就成了碎片。要么让它当动词的宾语（`I have an urgent visit to a client that day`），要么用关系词把它降成定语从句（`a visit that I have to go on that day`）。
+  - I have an urgent visit to a client that day, so I can't make Saturday.（那天我要去见一个客户，所以周六去不了。）
+- **go on a visit / go on a trip：出门办的一件事用 on**：`go` 是不及物动词，不能直接带宾语，`a client`、`a visit` 这类名词都得靠介词挂上去；去某人那里、去某地用 `to`（`go to a client`、`go to the office`），去办一件事用 `on`（`go on a visit`、`go on a business trip`）。`I have to go that day` 里的 `that day` 是时间状语，不占宾语的位置。
+  - I have to go on a client visit that Saturday morning.（那个周六上午我得去拜访一个客户。）
+- **逗号不断句，句中的 but 不大写**：逗号只在一句话内部切分，句子没有结束，紧跟的词保持小写；`But` 大写属于句首形式，只有句号、问号之后开新句才这样写。
+  - Sorry to do this to you, Lin, but I can't make Saturday.（林，真不好意思，周六我去不了了。）
+- **`Sorry to do this to you, but …`：临时放人鸽子时的开场**：`do this to you` 把道歉落在「这件事给你添的麻烦」上，先认下对方要承担的后果，再交代坏消息；比 `I'm afraid` 更贴「先前说好了、现在变卦」的场合。
+  - Sorry to do this to you, but I have to pull out of Sunday.（真不好意思，周日我得退出了。）
+- **（可选）对方今晚就要定的事，用 `I'll` + 时点承诺，不用 `I can`**：`I can ask` 只说明「有办法」，事情会不会发生还悬着；`I'll ask him tonight and text you by nine either way` 用 will 加时间点变成承诺，`either way` 把「成不成都会回」写死。没有期限压力时，`I can ask` 反而是留余地的礼貌说法。
+  - I'll ask my brother tonight and text you by nine either way.（我今晚问我哥，九点前不管成不成我都给你回话。）
+- **`after all` 标记「与先前说定的相反」**：它把改口这件事本身标出来，读的人立刻知道先前那个安排变了，不必自己从上下文推断；位置常落在谓语之后或句末（`I can't make Saturday after all`）。
+  - We're not going after all — the van broke down.（我们最后还是不去了，货车坏了。）
+- **`there's no + 动名词`：把「没有可做的动作」写成状态**：`there's no shifting it` 与 `there's no getting out of it` 同型，那里摆的是一个没有出口的事实；`shift` 专指挪时间，用在「改期也不行」上比 `get out of` 更准。
+  - The deadline's Friday and there's no shifting it.（截止就是周五，挪不了。）
+- **`would` + 具体时点，写还没落实的替代安排**：`he would come and give you a hand from seven` 里的 `would` 说明这是「他愿意的话就会来」的安排，`from seven` 直接对上七点开场，对方不用再问几点到。
+  - My sister would pick you up from the station at six.（我姐姐六点可以从车站接你。）
+- **请对方拍板时先递退路**：`Tell me if that works, and if it doesn't I'll find someone else.` 在请求答复的同时说明「你拒绝也不会害我」，对方说「不行」的代价变小，回话也更快。
+  - Tell me if Sunday suits you, and if it doesn't we'll try the week after.（你看周日行不行，不行就再往后一周。）

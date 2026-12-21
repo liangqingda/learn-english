@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 401,
+  "revision": 402,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -1375,6 +1375,32 @@
       ],
       "first_learned_at": "2026-11-15T11:18:58+08:00",
       "last_learned_at": "2026-11-15T11:18:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "errors:but-capitalized-after-comma": {
+      "id": "errors:but-capitalized-after-comma",
+      "category": "errors",
+      "key": "but-capitalized-after-comma",
+      "status": "learning",
+      "title": "逗号不断句：句中的 but 不大写",
+      "explanation": "逗号只在一句话内部切分，句子没有结束，紧跟的词仍处在句中，首字母保持小写。`But` 大写是句首形式，只有句号、问号、感叹号之后开新句才这样写。前半截 `Sorry to do this to you, Lin` 只是称呼加道歉，不是完整的一句，后面接着往下说，`but` 就留在句中。",
+      "source": "Sorry to do this to you, Lin, But I can't make Saturday",
+      "example": "Sorry to do this to you, Lin, but I can't make Saturday.",
+      "tags": [
+        "capitalization",
+        "comma",
+        "punctuation"
+      ],
+      "first_learned_at": "2026-12-21T22:57:01+08:00",
+      "last_learned_at": "2026-12-21T22:57:01+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

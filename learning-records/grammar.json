@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 401,
+  "revision": 402,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1311,6 +1311,32 @@
       ],
       "first_learned_at": "2026-11-10T07:51:35+08:00",
       "last_learned_at": "2026-11-10T07:51:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "grammar:noun-phrase-dangling-before-clause": {
+      "id": "grammar:noun-phrase-dangling-before-clause",
+      "category": "grammar",
+      "key": "noun-phrase-dangling-before-clause",
+      "status": "learning",
+      "title": "名词短语不能悬空挂在完整小句前",
+      "explanation": "`an urgent visit to a client I have to go that day` 把名词短语 `an urgent visit to a client` 直接贴在一个完整小句 `I have to go that day` 前面，中间既没有关系词也没有介词，这个名词短语在句子里没有任何成分可当，成了悬空碎片。两种接法：让它当谓语动词的宾语（`I have an urgent visit to a client that day`），或用关系词把它降成定语从句（`a visit that I have to go on that day`）。判据是那截名词有没有落点——跟着动词走或跟着关系词走，否则就收掉。",
+      "source": "Sorry to do this to you, Lin, But I can't make Saturday — an urgent visit to a client I have to go that day and there's no getting out of it.",
+      "example": "I have an urgent visit to a client that day, so I can't make Saturday.",
+      "tags": [
+        "fragment",
+        "noun-phrase",
+        "sentence-structure"
+      ],
+      "first_learned_at": "2026-12-21T22:57:01+08:00",
+      "last_learned_at": "2026-12-21T22:57:01+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

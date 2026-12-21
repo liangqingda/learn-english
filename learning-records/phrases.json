@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 398,
+  "revision": 403,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -1215,6 +1215,32 @@
       "first_learned_at": "2026-12-11T20:34:58+08:00",
       "last_learned_at": "2026-12-11T20:34:58+08:00",
       "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "phrases:go-on-activity-noun": {
+      "id": "phrases:go-on-activity-noun",
+      "category": "phrases",
+      "key": "go-on-activity-noun",
+      "status": "learning",
+      "title": "go on a visit / go on a trip：出门办的一件事用 on",
+      "explanation": "`go` 是不及物动词，不能直接带宾语：`a client`、`a visit` 这类名词都不能贴在它后面当宾语。去某人那里、去某地用 `to`（`go to a client`、`go to the office`）；去办一件事，这类活动名词用 `on`：`go on a visit`、`go on a business trip`、`go on a trip`，所以 `a visit that I have to go on that day` 才立得住。时间状语不占宾语位置：`I have to go that day` 里的 `that day` 只是时间状语，不是宾语。",
+      "source": "an urgent visit to a client I have to go that day",
+      "example": "I have to go on a client visit that Saturday morning.",
+      "tags": [
+        "collocation",
+        "go",
+        "preposition"
+      ],
+      "first_learned_at": "2026-12-21T22:57:01+08:00",
+      "last_learned_at": "2026-12-21T22:58:00+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
