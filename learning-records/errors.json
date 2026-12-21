@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 383,
+  "revision": 401,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -7125,16 +7125,17 @@
       "key": "there-are-nouns-need-to-reply",
       "status": "learning",
       "title": "there be 后直接接 need to reply，一句两个谓语",
-      "explanation": "There are + 名词后面的成分必须是修饰该名词的短语或关系从句，不能直接再放一个谓语动词。两种改法：There are two emails to reply to.（不定式后置，介词 to 不能丢）或 There are two emails that need to be replied to.（关系从句 + 被动）。",
-      "source": "There are two emails need to reply",
+      "explanation": "There be + 名词 之后只能跟修饰这个名词的成分（关系从句、不定式、分词），不能再放一个自带主语和时态的限定谓语。There are two emails need to reply 与 There are some work have to do 都多出了第二个谓语：要么用关系从句把它降成定语（two emails that need to be replied to、some work that I have to do），要么让名词自己当主语（I have some work to do）。原句漏掉关系词后，need / have 就顶在了名词后面；及物动词还得交代做什么、对谁做，to 不能丢。",
+      "source": "There are some works have to do this Saturday.",
       "example": "There are two emails to reply to before Friday.",
       "tags": [
         "follow-up-learning",
+        "relative-clause",
         "structure"
       ],
       "first_learned_at": "2026-11-15T12:13:41+08:00",
-      "last_learned_at": "2026-11-15T12:13:41+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-21T20:09:30+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,

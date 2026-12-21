@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 400,
+  "revision": 401,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1755,6 +1755,31 @@
       ],
       "first_learned_at": "2026-12-16T07:50:50+08:00",
       "last_learned_at": "2026-12-16T07:50:50+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:work-uncountable-for-tasks": {
+      "id": "vocabulary:work-uncountable-for-tasks",
+      "category": "vocabulary",
+      "key": "work-uncountable-for-tasks",
+      "status": "learning",
+      "title": "work 表示「活儿、要做的事」时不可数",
+      "explanation": "work 指手上的活儿、要做的事时是不可数名词：只取单数，不加 -s，也不跟 a/an。写成 works 就换成另一个词——「作品」（a work of art、the works of Shakespeare）或「工厂」（a steel works），都是可数的东西。要数「几件事」用 jobs、tasks 或 things to do。",
+      "source": "There are some works have to do this Saturday.",
+      "example": "I've got some work to finish before Saturday.",
+      "tags": [
+        "uncountable",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-21T20:09:30+08:00",
+      "last_learned_at": "2026-12-21T20:09:30+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

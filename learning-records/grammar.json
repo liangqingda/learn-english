@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 400,
+  "revision": 401,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1794,6 +1794,31 @@
       "mastered_at": null,
       "review_history": [],
       "key": "present-participle-as-adj"
+    },
+    "grammar:present-perfect-for-completed-one-off-action": {
+      "id": "grammar:present-perfect-for-completed-one-off-action",
+      "category": "grammar",
+      "key": "present-perfect-for-completed-one-off-action",
+      "status": "learning",
+      "title": "一次性已完成的动作用现在完成时，不用一般现在时",
+      "explanation": "一般现在时说的是反复发生、习惯性的动作（I ask him every week），它不为动作划「已经做到哪一步」。一件刚刚做完的一次性动作要用现在完成时 I've asked him，把「问过了、结果如何」这个现状交给对方；还没做、只是提议则用 I can ask him。临时改约这类消息里，对方要判断的正是替代方案成没成，时态一松，信息就落空。",
+      "source": "I ask my husband to help you instead, if that works for you.",
+      "example": "I've asked my husband to give you a hand instead.",
+      "tags": [
+        "present-perfect",
+        "tense"
+      ],
+      "first_learned_at": "2026-12-21T20:09:30+08:00",
+      "last_learned_at": "2026-12-21T20:09:30+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
     },
     "grammar:present-perfect-for-duration": {
       "id": "grammar:present-perfect-for-duration",
