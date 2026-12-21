@@ -90,8 +90,9 @@ Sorry to do this to you, Lin, But I can't make Saturday — an urgent visit to a
 🔍 **错误讲解**：
 
 - `an urgent visit to a client I have to go that day` → `I have an urgent visit to a client that day`
-  - `an urgent visit to a client` 是名词短语，没有时态，也当不了谓语；紧跟的 `I have to go that day` 却是自带主语与时态的完整小句。两截直接贴在一起，中间既没有关系词（that / which）也没有介词，读的人拿不到这个名词短语在干什么活——是宾语？是状语？它就成了悬空碎片。把它放进 `have` 的宾语位置，句子才立得住。
-  - 想保留 `visit` 作中心词，就得把它接回小句：`a visit that I have to go on that day`。问题出在 `go`：它是不及物动词，`a client` 这种名词不能直接贴在它后面当宾语；去某人那里要靠 `to`（`go to a client`），去办一件事要靠 `on`（`go on a visit`、`go on a business trip`）。`that day` 只是时间状语，本身不是毛病所在。
+  - 条件：一个名词短语要进句子，只能去占一个句子成分的位置——主语、宾语、介词宾语、表语、同位语；它自己不成句。要让它与另一个小句发生修饰或从属关系，必须有显式手段：关系词（`that` / `which`）把它降成从句、连词把两句并起来、介词把它挂到动词或名词上。三样都不给，两个单位之间就没有语法关系。
+  - 本句违反的正是这条条件：`an urgent visit to a client` 是名词短语，只能占上面那几种位置，而句子里没有空位留给它——主语和谓语已经被 `I have to go that day` 自己占住（`I` 是主语，`have to go` 是谓语）；它和后面的小句之间也没有关系词或介词。它没有落点，两个单位只是并排放着。
+  - 替换为什么成立：`have` 是及物动词，后面必须跟一个宾语，这个宾语槽正好给它——`I have [an urgent visit to a client]`，名词短语占住了位置，`that day` 作时间状语说明哪天，整句成了一条能独立当原因的单句。想把 `visit` 留作中心词、让它被从句修饰，就先给它造一个缺口：`go` 是不及物动词，不能直接带宾语，去办一件事要靠 `on`（`go on a visit`、`go on a business trip`），去某人那里用 `to`（`go to a client`）；`a visit that I have to go on that day` 的缺口在 `on` 后面，从句才修得上 visit——但整块仍是名词短语，还得靠 `I have …` 才进得了句子。
 - `, But I can't make Saturday` → `, but I can't make Saturday`
   - 逗号只在句内切一刀，句子并没有结束，后面的词仍处在句中，首字母保持小写。`But` 大写属于句首形式，只有句号、问号这类真正结束句子的标点之后才开新句大写。前半截 `Sorry to do this to you, Lin` 只是称呼加道歉，本身不是完整一句，后半截接着往下说，所以 `but` 留在句中。
 
@@ -132,7 +133,7 @@ Lin, I'm really sorry about this — I can't make Saturday after all. I've been 
 
 ### 📝 练习小结
 
-- **名词短语不能悬空挂在完整小句前**：`an urgent visit to a client` 是名词短语，没有时态、也当不了谓语；紧跟的 `I have to go that day` 却是自带主语与时态的完整小句。两截之间既没有关系词也没有介词，这个名词短语在句中没有落点，就成了碎片。要么让它当动词的宾语（`I have an urgent visit to a client that day`），要么用关系词把它降成定语从句（`a visit that I have to go on that day`）。
+- **名词短语进句子必须占一个成分位置，与另一个小句相连必须有显式手段**：名词短语自己不成句，只能去占主语、宾语、介词宾语、表语、同位语这类位置；要让它与另一句发生修饰或从属关系，得靠关系词、连词或介词。这些都不给，它就没有落点，句子只是两个单位并排放着——`an urgent visit to a client` 与 `I have to go that day` 就是这种并置。要么让及物动词的宾语槽接住它（`I have an urgent visit to a client that day`），要么用关系词把它降成定语从句（`a visit that I have to go on that day`，缺口在 `on` 后面）。
   - I have an urgent visit to a client that day, so I can't make Saturday.（那天我要去见一个客户，所以周六去不了。）
 - **go on a visit / go on a trip：出门办的一件事用 on**：`go` 是不及物动词，不能直接带宾语，`a client`、`a visit` 这类名词都得靠介词挂上去；去某人那里、去某地用 `to`（`go to a client`、`go to the office`），去办一件事用 `on`（`go on a visit`、`go on a business trip`）。`I have to go that day` 里的 `that day` 是时间状语，不占宾语的位置。
   - I have to go on a client visit that Saturday morning.（那个周六上午我得去拜访一个客户。）

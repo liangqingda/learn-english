@@ -96,15 +96,18 @@ These rules apply to every skill that presents an English exercise and evaluates
 Every explanation of an error, a usage choice or a replacement carries the mechanism that decides the case, not only the name of the rule — wherever that explanation is given: chat feedback, a note's `## 讲解`, or a 错题讲解 block. A skill that deliberately keeps the chat reply to a verdict line and defers explanation to the note is unaffected until it actually explains something.
 
 - A mechanism is a statement about how the item behaves in the sentence: which class the word or structure belongs to, which slot it fills or must fill, which element it attaches to, what relation, sequence or scope it sets up — and therefore why the learner's form cannot do that job while the replacement can.
+- The condition comes before the verdict. Start with the requirement this sentence has to meet — a rule that still holds when the sentence is swapped for another one, and that the learner can reuse to check their next sentence — then say which part of it this sentence breaks. Restating the shape of the one sentence in front of you — 「这里是名词短语，后面跟了一个完整小句」 — is not a condition: it describes this sentence and leaves the reader nothing to test the next one against.
+- A claim about the reader is not a mechanism. 「读的人拿不到」「读起来别扭」「不自然」「更地道」all report an effect, not its cause. The cause has to be a checkable fact about the sentence — which element has no position to occupy, which form carries no tense or cannot act as a predicate, which word demands which complement — and the effect then follows from that fact.
 - A rule or category name is a pointer to the mechanism, never a substitute for it: after naming it (现在分词, 后置定语, 不可数, 固定搭配), one sentence states what that form actually does in this sentence. Without that sentence the explanation has not been given, and labels such as “not natural here” or “that's the fixed phrase” are not mechanisms.
 - Depth governs how an explained point is worded, never how many points get explained: one mechanism taken all the way beats several rules named but left unexplained.
 - Reach for the mechanism that genuinely decides the case and verify it instead of defaulting to a familiar label; when two accounts are defensible, say which one the example supports rather than asserting a cause.
 
-Contrast — a real correction that stopped at a label:
+Contrast — real corrections that stopped short of the mechanism:
 
 | 写法 | 判定 |
 | --- | --- |
 | 「用 saying / telling 来引出消息内容」 | ❌ 只报了规则名称，没说为什么能这样说，读者换一句话就不会用 |
+| 「`an urgent visit to a client` 是名词短语，紧跟的 `I have to go that day` 是完整小句，两截贴在一起，读的人拿不到这个名词短语在干什么活」 | ❌ 重述了这一个句子的形状，再用读者的困惑定案：条件（名词短语进句子只能占主语、宾语、介词宾语这类位置，两个句法单位之间必须有显式手段）没有出现，换一个句子读者仍无从判断 |
 | `a message saying it had arrived`：message 是名词，后面不能直接再跟一个限定动词，所以“这条消息说了什么”只能降级成修饰成分：现在分词短语不带自己的主语，正好挂在 message 上，等于 `a message that said…`（要保留限定动词就得带关系词 that）。原句写 `told`，等于在名词后直接放了第二个谓语 | ✅ 给出结构类别、占据的位置与挂靠成分，并由此说明原句为什么错 |
 
 # Fixing reported problems
