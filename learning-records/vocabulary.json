@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 401,
+  "revision": 404,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1150,6 +1150,33 @@
       ],
       "first_learned_at": "2026-12-08T17:01:35+08:00",
       "last_learned_at": "2026-12-08T17:01:35+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:say-inserted-example": {
+      "id": "vocabulary:say-inserted-example",
+      "category": "vocabulary",
+      "key": "say-inserted-example",
+      "status": "learning",
+      "title": "say（插入语）：比如、就说",
+      "explanation": "say 作插入语时意思是「比如、就说」，用来给一个只是举例、可以替换的具体值（时间、数量、价格、型号）。它不带主语、没有时态变化，因此不能作谓语，只能作插入成分，用逗号或破折号与主句隔开；位置可在示例之前（say, half an hour）或之后（half an hour, say）。去掉这一块，主句仍完整；去掉 say 只留示例，示例就从「一个例子」变成「指定的唯一值」。",
+      "source": "could you bring the visit forward — Saturday morning, say — while I'm still here to let your engineer in?",
+      "example": "Try again in, say, half an hour.",
+      "tags": [
+        "example-marker",
+        "parenthetical",
+        "spoken",
+        "word-choice"
+      ],
+      "first_learned_at": "2026-12-22T21:06:02+08:00",
+      "last_learned_at": "2026-12-22T21:06:02+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
