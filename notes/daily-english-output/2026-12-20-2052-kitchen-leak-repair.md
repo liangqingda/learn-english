@@ -117,7 +117,7 @@ Hello, our home broadband has been down since Thursday and we're still offline. 
 
 - `I've had no internet` → `our home broadband has been down since Thursday`：报修这条线上，「宽带断了」比「我没有网」更贴对方系统里的对象——客服查的是账号下那条线路的状态，`be down` 说的是线路停摆，`have no internet` 说的是你的处境。
 - `The provider said they will send an engineer` → `Your earliest slot is next Wednesday`：把「对方说过什么」这层转述删掉，直接报对方手上的排单结果 `earliest slot`；转述一删，下一句的「但是」就正对着对方能改的那个东西，而不是正对着他昨天说过的话。
-- `bring the visit forward`：把上门往前挪，一个动词短语交代改期这个动作，比 `come earlier` 明确是谁在挪什么；`— Saturday morning, say —` 补一个具体时段，对方可以直接填进排单，不必再来回问你要哪天。
+- `bring the visit forward`：把上门往前挪，一个动词短语交代改期这个动作，比 `come earlier` 明确是谁在挪什么；[[vocabulary:say-inserted-example|— Saturday morning, say —]] 补一个具体时段，对方可以直接填进排单，不必再来回问你要哪天。这里的 say 是插入语，意思是「比如、就说」：它不带主语与时态，只能靠逗号或破折号与主干隔开，把那个时段降成「一个例子」，对方另提时间也不算出格。
 - `while I'm still here to let your engineer in`：时间状语从句把期限换成理由（这一轮练的那条），后面这半句顺手回答了「谁开门」——题面里没有别人有钥匙，这句一给，对方就少问一轮。
 - `Hi,` → `Hello,`、`Thanks a lot` → `Many thanks`：同一件事写给机构客服，开口和收口都稍正式一档，语气靠这两处定，句子里不加形容词。
 
@@ -144,5 +144,3 @@ Hello, our home broadband has been down since Thursday and we're still offline. 
   - Your earliest slot is next Wednesday, but I'm flying out on Monday.（你们最早的空档是下周三，可我周一就走。）
 - **`Hello,` / `Many thanks`：写给机构客服的正式一档**：同一件事写给机构，开口用 Hello 比 Hi 略正式一档，收口把 Thanks 加 a lot 换成 Many thanks 也多一分分量；语气靠这两处定，句子里不加形容词。
   - Hello, could someone take a look at our line today? Many thanks.（您好，今天能有人来看看我们这条线路吗？多谢。）
-- **参考版里的 [[vocabulary:say-inserted-example|say]] 是插入语，意思是「比如、就说」**：它给一个可以替换的示例值（时间、数量、价格都行），不带主语与时态，只能靠逗号或破折号与主干隔开，拿掉后主句照样成立；`— Saturday morning, say —` 就是把「就定周六上午」降成「比如周六上午」。这一层是这一轮收尾后追问补讲的，详解在那条记录的笔记里。
-  - Could we meet at, say, ten?（我们十点左右见？）

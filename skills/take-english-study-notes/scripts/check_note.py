@@ -1599,19 +1599,25 @@ def check_process_note(path: Path) -> list[dict]:
                 "整段范文要等学习者自己重写一遍再给",
             )
 
-    # 引用只走一个方向：小结条目指向已有笔记的知识点，题面与作答保持原样。
-    # 小结按轮走，落点是每一轮自己的 `### 📝 练习小结`；这些区间一个都不含链接时什么都不报。
-    summary_regions = tuple(
-        (line_no, group_stop(line_no))
-        for line_no in (n for group in summaries_by_group.values() for n in group)
-    )
-    if summary_regions:
+    # 引用只走一个方向：讲解里的提法指向已有笔记的知识点，题面保持原样。
+    # 落点是每一轮已经讲到这一处的那段讲解（错误讲解 / 可选润色 / 参考版讲解 / 练习小结），
+    # 所以区间从该轮第一个 `###` 子节开到这个 `##` 分组的结尾，题面不在其中。
+    explain_regions: list[tuple[int, int]] = []
+    for group_line, _number, _title in groups:
+        stop = group_stop(group_line)
+        inner_h3 = [line_no for line_no, _t in h3 if group_line < line_no < stop]
+        if inner_h3:
+            explain_regions.append((inner_h3[0], stop))
+    if explain_regions:
         check_links(
             path,
             text,
             add,
-            regions=summary_regions,
-            region_message="过程笔记的引用只写在每一轮的 `### 📝 练习小结` 里：题面与作答保留原样，练习过程里不加链接",
+            regions=tuple(explain_regions),
+            region_message=(
+                "过程笔记的引用写在某一轮已经讲到这一处的讲解里（`🔍 **错误讲解**`、`💡 **可选润色**`、"
+                "`参考版讲解`、`### 📝 练习小结`）：题面保持原样，英文作答与范文里不写链接"
+            ),
             forbid_dated=False,
         )
     return issues
@@ -2843,8 +2849,8 @@ def check_links(
 ) -> None:
     """双链的硬错误：写法不对、断链、指向自己、写在日期区块里、落在允许的小节之外。
 
-    `region` / `regions` 是左开右闭的行号区间：过程笔记靠它们把引用关在每一轮自己的
-    `### 📝 练习小结` 里（一节小结一个区间）；过程笔记没有日期区块，传 `forbid_dated=False`。
+    `region` / `regions` 是左开右闭的行号区间：过程笔记靠它们把引用关在每一轮已经讲到那一处的
+    讲解里（从该轮第一个 `###` 子节到分组结尾，题面不在其中）；过程笔记没有日期区块，传 `forbid_dated=False`。
     """
     found = link_spans(text)
     if not found:

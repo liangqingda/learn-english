@@ -340,11 +340,34 @@ class ProcessNoteLinkTest(unittest.TestCase):
         )
         self.assertEqual(self.check(text), [])
 
-    def test_link_outside_the_summary_is_rejected(self) -> None:
+    def test_link_in_the_prompt_is_rejected(self) -> None:
+        """题面保留原样：引用要落在这一轮已经讲到那一处的讲解里。"""
         text = note_with(
-            round_block(first=f"Picked it up at [[{self.TARGET_ID}|the pickup point]] yesterday."),
+            round_block(
+                prompt=(
+                    f"Tell a colleague the parcel is at [[{self.TARGET_ID}|the pickup point]].",
+                    "告诉同事包裹在取件点。",
+                )
+            ),
         )
-        self.assertIn("引用只写在每一轮的 `### 📝 练习小结` 里", self.messages(text))
+        self.assertIn("题面保持原样", self.messages(text))
+
+    def test_link_in_the_reference_explanation_passes(self) -> None:
+        """参考版讲解折叠块里讲到那一处时，引用就挂在那里，不必另起一条小结。"""
+        text = note_with(
+            round_block(
+                before_summary=(
+                    "🎨 **参考版**：\n\n"
+                    "The bank is right beside the post office.\n\n"
+                    "银行就在邮局旁边。\n\n"
+                    "<details>\n"
+                    "<summary>参考版讲解</summary>\n\n"
+                    f"- 取件点在 [[{self.TARGET_ID}|the pickup point]]，说清怎么走就够。\n\n"
+                    "</details>"
+                )
+            ),
+        )
+        self.assertEqual(self.check(text), [])
 
     def test_link_must_carry_its_display_text(self) -> None:
         text = note_with(round_block(summary=f"- **pick up a parcel**：取件点见 [[{self.TARGET_ID}]]"))
