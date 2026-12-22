@@ -144,3 +144,5 @@ Hello, our home broadband has been down since Thursday and we're still offline. 
   - Your earliest slot is next Wednesday, but I'm flying out on Monday.（你们最早的空档是下周三，可我周一就走。）
 - **`Hello,` / `Many thanks`：写给机构客服的正式一档**：同一件事写给机构，开口用 Hello 比 Hi 略正式一档，收口把 Thanks 加 a lot 换成 Many thanks 也多一分分量；语气靠这两处定，句子里不加形容词。
   - Hello, could someone take a look at our line today? Many thanks.（您好，今天能有人来看看我们这条线路吗？多谢。）
+- **参考版里的 [[vocabulary:say-inserted-example|say]] 是插入语，意思是「比如、就说」**：它给一个可以替换的示例值（时间、数量、价格都行），不带主语与时态，只能靠逗号或破折号与主干隔开，拿掉后主句照样成立；`— Saturday morning, say —` 就是把「就定周六上午」降成「比如周六上午」。这一层是这一轮收尾后追问补讲的，详解在那条记录的笔记里。
+  - Could we meet at, say, ten?（我们十点左右见？）
