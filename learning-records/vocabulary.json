@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 404,
+  "revision": 405,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1608,6 +1608,32 @@
       ],
       "first_learned_at": "2026-11-08T16:21:04+08:00",
       "last_learned_at": "2026-11-08T16:21:04+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": []
+    },
+    "vocabulary:swap-vs-swift": {
+      "id": "vocabulary:swap-vs-swift",
+      "category": "vocabulary",
+      "key": "swap-vs-swift",
+      "status": "learning",
+      "title": "swap 是及物动词「互换」，swift 是形容词「快的」",
+      "explanation": "swap 是及物动词，占住谓语槽并带宾语，`swap A with B` 交代两边各拿什么去换；swift 只有形容词「快的」（a swift reply）与名词「一种鸟」两个身份，都不能带宾语，放进谓语槽后 the shift 就没有支配它的动词，交换这个动作在句子里没有来源。",
+      "source": "Could you swift the shift with me?",
+      "example": "Could you swap shifts with me?",
+      "tags": [
+        "spelling",
+        "verb-transitivity",
+        "word-class"
+      ],
+      "first_learned_at": "2026-12-22T21:39:15+08:00",
+      "last_learned_at": "2026-12-22T21:39:15+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,
