@@ -21,6 +21,7 @@ description: 复习笔记（`notes/*.md`）的唯一 owner：何时写、文件�
 | 菜单型后续学习（场景对话、小故事、扩展讲解、对比相近表达） | 两者皆可 | 只讲解、不带习题的写成 `## 讲解` 之后的文件级 `## <选项原文>` 小节（`append-explain-section`），不进日期区块 |
 | 带习题的菜单项（如「练习…的关键语法结构」） | `practice-learning-records` | 讲解要点写文件级小节（第一轮写一次；之后要改或要补用 `append-explain-section --rewrite` 整节替换），本轮习题写日期区块里同名小节（`append-section`）；当轮没有讲解要点时，`append-section` 自动在讲解区补一份只挂复习历史索引的同名骨架小节 |
 | 更新既有笔记（内容体检、改写讲解正文、补双链） | 用户给出笔记路径，或任何一次不改选题的改写 | 整篇改写走 `note.py write`（先校验后落盘）；只改一节讲解要点走 `append-explain-section --rewrite`，只加一段原文走 `append-explain-part`；改完跑 `check` |
+| 同一知识点被追问、答疑实质补出讲解里没有的一层 | `practice-learning-records`（菜单之后的追问） | 读现有 `## 讲解`，合并后用 `explain --update` 整节替换（合并纪律见下）；不新增第二份讲解、不写成讲解区小节、不进日期区块 |
 | 笔记存在但缺少 `## 讲解`（历史补建、只写过复习区块） | 任一写该笔记的 skill | **先补齐讲解**：用 `explain --update` 插一份（没有正文时写占位提示），再写本轮区块 |
 | 某个知识点还没有任何笔记 | 任一提到该记录的 skill | 用 `explain` 创建文件，讲解正文缺失时写占位提示，不留空文件 |
 
@@ -74,6 +75,7 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 - 小故事的三列表（`故事里的位置` / `当时想表达什么` / `为什么不换别的表达`）折叠在同一个 `故事原文` 块内，
   写在英文叙事与译文之后；写到 `</details>` 外面等于这一段没有交付，校验器会拦。
 - `explain --update` 有两种语义：文件已有 `## 讲解` 时只替换该小节；文件没有 `## 讲解` 时把这一节插入到 `## 基础信息` 表之后、所有日期区块之前（返回 `inserted: true`），不覆盖任何已有内容。补讲解一律用它，不要用 `Write` 或 `replace` 手动插小块。
+- 追问答疑回写讲解走同一个 `explain --update`，但方向是**合并，不是覆盖**：先读该笔记取出 `## 讲解` 整节（`sections` 只告诉你这一节在不在，正文要自己读），保留全部既有栏目与该分类必写栏、保留原有结论，只把新讲的那层并进去（同一角度就改那一条，新角度按栏目补一条）；传进去的内容只需带 `## 讲解` 一节。只是换个说法复述既有讲解时不要重写——每次追问都重写会把讲解改散，还白改 `笔记更新时间`。这类改写属于仓库 AGENTS 的「Refreshing an existing note」，写后跑 `check`，`mention_audit` / `link_audit` 逐条落判。
 - `append` / `append-section` / `append-part` / `replace` 加 `--check` 会在写入后自动跑本 skill 的校验器，并自动修复无争议问题（行尾空格、答案题号前缀、缺失的 `---` 等），结果放在 `auto_fixed`；`explain --check` 只校验不回改。
 
 ## 规则来源与优先级
@@ -186,5 +188,5 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 ## 与其他 skill 的边界
 
 - `learn-from-english`：记录库、菜单、讲解正文；讲解要落笔记时调本 skill 的 `explain`。
-- `practice-learning-records`：复习、练习、套题评分；要落笔记时调本 skill 的 `append` / `append-explain-section` / `append-explain-part` / `append-section` / `append-part` / `replace`。
+- `practice-learning-records`：复习、练习、套题评分；要落笔记时调本 skill 的 `append` / `append-explain-section` / `append-explain-part` / `append-section` / `append-part` / `replace`，追问答疑扩写讲解时调 `explain --update`。
 - 本 skill 不读抽题调度、不算分、不改规范记录，只写 `notes/` 下的可读副本。
