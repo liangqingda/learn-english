@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 405,
+  "revision": 406,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -6047,8 +6047,8 @@
       "category": "errors",
       "key": "question-mark-on-modals-question",
       "status": "learning",
-      "title": "情态动词提前的疑问句句末用问号",
-      "explanation": "以助动词、情态动词或 be 提到主语前构成的疑问句（Could I …? / Could you …?）整句是一个问句，句末由问号收口；句号只把句子标成陈述，句式与标点互相矛盾，读者读到句号会把它当陈述句。",
+      "title": "Could I …? / Could you …? 直接问句的标点",
+      "explanation": "Could I ask you a favor? 是向对方直接征求许可的问句。情态动词 could 放在主语 I 之前，书面消息里要用问号结束这个问题。即使读者能从语序看出是在提问，句末也应写问号。",
       "source": "Hi, Sam, could I ask you a favor for this week's Saturday late shift.",
       "example": "Could I ask you a favour about this Saturday's late shift?",
       "tags": [
@@ -7175,8 +7175,8 @@
       "category": "errors",
       "key": "there-are-nouns-need-to-reply",
       "status": "learning",
-      "title": "there be 后直接接 need to reply，一句两个谓语",
-      "explanation": "There be + 名词 之后只能跟修饰这个名词的成分（关系从句、不定式、分词），不能再放一个自带主语和时态的限定谓语。There are two emails need to reply 与 There are some work have to do 都多出了第二个谓语：要么用关系从句把它降成定语（two emails that need to be replied to、some work that I have to do），要么让名词自己当主语（I have some work to do）。原句漏掉关系词后，need / have 就顶在了名词后面；及物动词还得交代做什么、对谁做，to 不能丢。",
+      "title": "there be 后说明哪些事要做，哪些邮件要回",
+      "explanation": "在 There's some work I have to do 中，I 是修饰 work 的从句的主语，work 对应 do 的宾语。作宾语的关系词 that 可以省，做事的人 I 不能一起省掉。要说「有两封邮件需要我回复」，也可用 There are two emails I need to reply to. 这里 reply to 后面留出与 emails 对应的位置。还可用不定式缩短为 two emails to reply to。",
       "source": "There are some works have to do this Saturday.",
       "example": "There are two emails to reply to before Friday.",
       "tags": [

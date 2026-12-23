@@ -1,6 +1,6 @@
 ---
 name: learn-from-english
-description: 当用户发送英文单词、短语、句子、段落、对话、标题、引用、英文错误信息，或者中英文混合内容时，帮助用户从真实输入中学习英语；只要消息中出现任何英文内容，无论多么简短，都触发本 Skill，包括单独的英文单词如 hello 或单个英文字母。唯一例外：用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时，交给 practice-learning-records；其中 practice 是无菜单直出题入口，记录 ID 直指单条知识点并直接出题，笔记路径只打开该知识点的后续菜单、不出题。解释含义、语境、语法、词汇、搭配、语气、发音和自然表达；讲解单词或短语时必须说明有助于理解当代用法的历史、地域或文化背景与来源，没有值得展开的特定背景时也要明确说明。在当前英语学习对话中，当用户回复数字选择上一轮的学习选项时，也使用本 Skill。
+description: 当用户发送英文单词、短语、句子、段落、对话、标题、引用、英文错误信息，或者中英文混合内容时，帮助用户从真实输入中学习英语；只要消息中出现任何英文内容，无论多么简短，都触发本 Skill，包括单独的英文单词如 hello 或单个英文字母。先按 AGENTS.md 排除工程任务和 daily-english-output 的专属入口及进行中的输出练习。用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（如 `notes/phrases/phrases-pull-in.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时，交给 practice-learning-records；其中 practice 是无菜单直出题入口，记录 ID 直指单条知识点并直接出题，笔记路径只打开该知识点的后续菜单、不出题。解释含义、语境、语法、词汇、搭配、语气、发音和自然表达；讲解单词或短语时必须说明有助于理解当代用法的历史、地域或文化背景与来源，没有值得展开的特定背景时也要明确说明。在当前英语学习对话中，当用户回复数字选择上一轮的学习选项时，也使用本 Skill。
 ---
 
 # 从英语输入中学习
@@ -9,9 +9,7 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 
 ## 触发前强制检查
 
-先去除用户消息的首尾空白：只要消息中含有任何英文内容——单词、短语、句子、段落、混合内容，甚至单独的 `hello` 或单个英文字母——就用本 Skill 讲解，不因输入过短而转交或跳过。
-
-不进本 Skill 的输入只有两类，判据与出口都只在仓库根目录 `AGENTS.md` 维护，这里不复述：整条只是 `你好`、`复习`、`review`、`hi`、`practice`、一条复习笔记的相对路径或一条 `<category>:<key>` 记录 ID（交 `practice-learning-records`），以及工程语境（代码块、文件路径、shell 或 Git 命令、`repo`/`skill`/`commit` 这类标识符、`#dev` 前缀）。判断看形态、不看字面相似：与命令同形的短语（`pull in`、`check out`）仍是英语表达；消息里还有其它英文时，照样按本 Skill 讲解。
+先按仓库 `AGENTS.md`「English learning menus」分派。工程任务、明确的复习入口和 `daily-english-output` 的专属入口、作答、追问及收尾不在此重复讲解或生成菜单。其余含英语的消息即使只有一个单词也触发本 Skill。`learn:` 仍强制教学。
 
 ## 完成核心流程
 
@@ -116,6 +114,10 @@ python3 skills/learn-from-english/scripts/learning_records.py search --query <te
 本 skill 只补一条自己的职责：`delete-record` 同时清掉这条记录上未过期的复习领取凭据，凭据不会残留指向已删记录。
 
 **已掌握记录自动删除**只在 `README.md`「已掌握记录自动删除」与 `skills/practice-learning-records/SKILL.md` 维护。这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记 md 还在，并如实说明；不要替它删笔记，也不要因为记录没了就把笔记当孤儿清理。
+
+## 更正既有讲解
+
+只修正旧的讲解或标题、不发生新学习时，按仓库 `README.md`「更正既有讲解」调用 `correct-text`。新作答与新讲解仍走原本的记录流程。若改了标题且有对应知识点笔记，按下节同步笔记。
 
 ## 改记录标题
 

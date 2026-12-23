@@ -13,6 +13,7 @@
     python3 skills/take-english-study-notes/scripts/note.py append-part --file <note.md> --heading "<# ...>" --section "## ..." --content-file - [--check]
     python3 skills/take-english-study-notes/scripts/note.py replace --file <note.md> --heading "<# ...>" --content-file - [--rewrite-section "## ..."] [--check]
     python3 skills/take-english-study-notes/scripts/note.py write --file <note.md> --content-file -
+    python3 skills/take-english-study-notes/scripts/note.py output-round --file <note.md> [--new --scope TEXT] --content-file -
     python3 skills/take-english-study-notes/scripts/note.py sync --file <note.md> [--check]
     python3 skills/take-english-study-notes/scripts/note.py sections --file <note.md> [--heading "<# ...>"] [--section "## <小节标题>"]
     python3 skills/take-english-study-notes/scripts/note.py list [--record <id>]
@@ -399,6 +400,8 @@ def handle_sections(args: argparse.Namespace) -> dict[str, Any]:
     text = target.read_text(encoding="utf-8") if target.is_file() else ""
     result: dict[str, Any] = {"file": whole["file"]}
     result["record_id"] = whole["record_id"]
+    if "sha256" in whole:
+        result.update(exists=whole["exists"], sha256=whole["sha256"])
     # 写入方必须先确认文件级 `## 讲解` 存在；这里一次给出答案，省掉一次 grep
     # 标题上的装饰图标（`## 📘 讲解`）不影响判断：与校验器一样先剥掉再比对
     result["has_explanation"] = bool(
@@ -419,7 +422,7 @@ def handle_sections(args: argparse.Namespace) -> dict[str, Any]:
         queried = args.section.strip()
         result["queried_section"] = queried
         result["has_section"] = queried in whole.get("explain_sections", []) or any(
-            queried in block["sections"] for block in whole["blocks"]
+            queried in block["sections"] or queried == block["heading"] for block in whole["blocks"]
         )
     return result
 
@@ -577,6 +580,15 @@ def build_parser() -> argparse.ArgumentParser:
     replace.add_argument("--check", action="store_true", help="run the validator and tracking compare afterwards")
     replace.set_defaults(handler=handle_replace)
 
+    output = subparsers.add_parser("output-round", help="create or append one daily output round")
+    output.add_argument("--file", required=True)
+    output.add_argument("--content-file", required=True, help="one unnumbered Markdown round or - for stdin")
+    output.add_argument("--new", action="store_true", help="create a new note only")
+    output.add_argument("--scope", help="description after 练什么, required with --new")
+    output.set_defaults(handler=lambda args: store().output_round(
+        args.file, read_content(args.content_file), new=args.new, scope=args.scope
+    ))
+
     write = subparsers.add_parser(
         "write", help="replace a whole note file, keeping it only if the validator accepts it"
     )
@@ -645,7 +657,7 @@ def main(argv: list[str]) -> int:
         return fail(f"unknown command: {namespace.command}")
     try:
         result = handler(namespace)
-    except NoteError as exc:
+    except (NoteError, OSError) as exc:
         return fail(str(exc))
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if isinstance(result, dict) and result.get("code") == "ECONFLICT":

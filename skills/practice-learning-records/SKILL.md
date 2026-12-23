@@ -1,6 +1,6 @@
 ---
 name: practice-learning-records
-description: 从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或其知识点记录 ID 找到那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（形如 `notes/<category>/<category>-<slug>.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 跳过菜单、直接对那一条记录出题，笔记路径跳过初始菜单、只打开该知识点的后续菜单而不出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。除 review、hi、practice、笔记路径与记录 ID 之外的英文输入（含 hello 等单词）一律由 learn-from-english 讲解，本 Skill 不拦截其它英文触发词。
+description: "从规范学习记录中选择到期或低分知识点开展复习，按回答记录 0 至 10 分，并在一次协调写操作中保存评分、状态变化和实际错题；有习题的练习项（`starter-practice`、标记 `practice: true` 的 `follow-up-learning`、两个错题聚类练习）也按 0 至 10 计分，但得分只写进 `notes/` 的笔记、不写规范记录；也支持复习已标熟或已掌握知识点、查看历史统计、基于已掌握知识点生成/持久化/续答/重做/评分四六级与 IELTS 风格等考试套题，以及按用户给出的复习笔记相对路径或其知识点记录 ID 找到那一个知识点。当用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（如 `notes/phrases/phrases-pull-in.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时必须使用；其中 practice 跳过菜单、直接从综合复习范围随机抽一条记录出题，记录 ID 跳过菜单、直接对那一条记录出题，笔记路径跳过初始菜单、只打开该知识点的后续菜单而不出题；在本 Skill 打开的复习或套题流程中，用户回复最近菜单中的数字或答案时也使用。每日输出命令、过程笔记及其作答按 AGENTS.md 的专属入口走 daily-english-output。"
 ---
 
 # 复习英语学习记录
@@ -52,6 +52,8 @@ python3 skills/learn-from-english/scripts/learning_records.py next-review --path
 4. 返回 `record: null` 时说明当前没有可抽的 `learning` 记录，不编造知识点，改为运行初始菜单。
 
 ## 从笔记相对路径打开菜单
+
+这里只处理知识点笔记。先按仓库 `AGENTS.md` 识别每日输出的专属入口。
 
 用户消息（去掉首尾空白、可带反引号或引号）整条只是一条复习笔记的相对路径时，只定位它对应的知识点并展示后续菜单：不弹初始菜单、不出题、不判分、不领取 claim、不写笔记，也不把这条路径当成文件操作。定位 `record_id`、取 `title`、菜单命令与记录缺失时的出口见 `references/note-path-entry.md`；这一轮之后的追问按「追问与答疑」处理。
 

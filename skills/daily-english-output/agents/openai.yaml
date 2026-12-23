@@ -1,4 +1,4 @@
 interface:
   display_name: "每日英语输出"
-  short_description: "用短写作或口语练习完成表达、反馈和重写"
-  default_prompt: "使用 $daily-english-output 开始一次简短的英语输出练习。"
+  short_description: "用短写作或口语练习完成表达、反馈和重写，再换情境独立运用"
+  default_prompt: "output"

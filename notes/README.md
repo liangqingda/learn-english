@@ -1,6 +1,6 @@
 # notes
 
-`daily-english-output/` 保存已完成的日常英语输出练习过程记录。它们是过程档案，不属于知识点笔记分类，不套下方分类笔记的格式；`check --all` 按目录认出这类文件，只校验它自己的首行说明、小节与位置（规则见 [`skills/daily-english-output/SKILL.md`](../skills/daily-english-output/SKILL.md)）。可复用错误仍分别进入下方分类笔记。
+[`daily-english-output/`](daily-english-output/README.md) 保存日常英语输出的过程笔记。每轮单独保存作答、讲解和回练信息，使用[独立的输入格式和校验规则](../skills/daily-english-output/references/process-note.md)。下文适用于知识点笔记。
 
 每次英语讲解、每一轮有实际作答的复习、聚焦练习或完整套题，豆包都会在此目录写 Markdown 笔记，用于事后复盘；同一个知识点的讲解与之后的复习都写在同一个文件里。
 

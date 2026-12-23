@@ -433,6 +433,12 @@ def build_parser() -> argparse.ArgumentParser:
     recategorize.add_argument("--key", help="target key (defaults to the current key)")
     recategorize.set_defaults(handler=handle_recategorize)
 
+    correct = subparsers.add_parser(
+        "correct-text", help="correct existing teaching text without recording another encounter"
+    )
+    correct.add_argument("--input", required=True, help="JSON object keyed by record ID, or - for stdin")
+    correct.set_defaults(handler=lambda args: service().correct_text(read_input(args.input)))
+
     retitle = subparsers.add_parser(
         "retitle",
         help="change one record's title (the note's 目标知识点) without touching its history",

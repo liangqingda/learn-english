@@ -26,6 +26,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import process_notes as output
 from note_icons import (
     LEAD_EMOJI_CLASS,
     apply_heading_icons,
@@ -1400,6 +1401,13 @@ class NoteStore:
         if raw.is_symlink():
             raise NoteError("refusing to write through a symbolic link")
         notes_dir = self.notes_dir.resolve()
+        if raw.parent.name == output.DIRECTORY:
+            target = raw if raw.is_absolute() else self.repo_root / raw
+            if (target.parent != self.notes_dir / output.DIRECTORY or target.parent.is_symlink()
+                    or target.is_symlink() or target.resolve().parent != notes_dir / output.DIRECTORY
+                    or not output.valid_name(target.name) or (target.exists() and not target.is_file())):
+                raise NoteError("invalid daily output note path")
+            return target
         if raw.is_absolute():
             candidate = raw.resolve()
         elif raw.parent == Path("."):
@@ -1532,6 +1540,8 @@ class NoteStore:
         所有写入都经过这里，所以调用方漏写图标也不会留下没图标的标题；
         写入器与校验器共用 `note_icons` 的映射，两边不会挑出不同的图标。
         """
+        if path.parent.name == output.DIRECTORY:
+            raise NoteError("use output-round or write for daily output notes")
         self._publish(path, apply_practice_index(apply_heading_icons(text)))
 
     def _publish(self, path: Path, text: str) -> None:
@@ -2533,7 +2543,10 @@ class NoteStore:
                 restored, count = _degrade_links(text, targets)
                 if not count:
                     continue
-                self._write(path, _bump_updated_at(restored, datetime.now()))
+                if path.parent.name == output.DIRECTORY:
+                    self._publish(path, restored)
+                else:
+                    self._write(path, _bump_updated_at(restored, datetime.now()))
                 changed.append({"file": self.relative(path), "links_removed": count})
                 removed += count
         return {
@@ -2872,6 +2885,17 @@ class NoteStore:
         only when the write is rejected.
         """
         target = self.resolve(path)
+        if target.parent.name == output.DIRECTORY:
+            raw = target.read_bytes() if target.is_file() else None
+            text = raw.decode("utf-8") if raw is not None else ""
+            blocks = [
+                {"heading": title, "sections": re.findall(r"^### .+$", body, re.M)}
+                for title, body in zip(output.ROUND.findall(text), output.split_rounds(text))
+                if heading is None or title == heading
+            ]
+            return {"file": self.relative(target), "record_id": None, "blocks": blocks,
+                    "block_count": len(blocks), "explain_sections": [], "exists": raw is not None,
+                    "sha256": hashlib.sha256(raw).hexdigest() if raw is not None else None}
         if not target.is_file():
             raise NoteError(f"note does not exist: {self.relative(target)}")
         relative = self.relative(target)
@@ -2892,6 +2916,68 @@ class NoteStore:
             "block_count": len(entry["blocks"]),
         }
 
+    def _save_output(self, target: Path, content: str) -> dict[str, Any]:
+        # Check in memory against the real target path, before publishing any bytes.
+        from check_note import check_process_note
+
+        issues = check_process_note(target, text=content)
+        if not issues:
+            self._publish(target, content)
+        return {"file": self.relative(target), "ok": not issues, "written": not issues,
+                "check": {"ok": not issues, "issues": issues},
+                "note_status": "invalid" if issues else "valid"}
+
+    def output_round(self, path: str, content: str, *, new: bool = False,
+                     scope: str | None = None) -> dict[str, Any]:
+        """Atomically create or append exactly one unnumbered output round."""
+        if Path(path).parent.name != output.DIRECTORY:
+            raise NoteError("output-round requires notes/daily-english-output/")
+        target = self.resolve(path)
+        if scope is not None and (not scope.strip() or len(scope.splitlines()) != 1):
+            raise NoteError("scope must be one nonempty line")
+        content = content.strip()
+        blocks = output.split_rounds(content)
+        if not content.startswith(output.HEADING + "\n") or len(blocks) != 1:
+            raise NoteError("supply one round beginning with " + output.HEADING)
+        block = blocks[0]
+        try:
+            info = output.metadata(block)
+        except ValueError as exc:
+            raise NoteError(str(exc)) from exc
+        if not info:
+            raise NoteError("output-round requires <!-- output {...} -->")
+        with self._exclusive_lock():
+            previous = self._read(target)
+            existing = output.split_rounds(previous)
+            for index, saved in enumerate(existing, 1):
+                if saved == block:
+                    return {"ok": True, "file": self.relative(target), "duplicate": True,
+                            "written": False, "round": index}
+            if new:
+                if target.exists() or scope is None:
+                    raise NoteError("new output note needs --scope and an unused file name")
+                previous = "> **练什么**：" + scope.strip()
+            elif not existing:
+                raise NoteError("output note does not exist or has no rounds")
+            elif scope is not None:
+                previous = "> **练什么**：" + scope.strip() + "\n" + previous.partition("\n")[2]
+            try:
+                candidate = {**info, "prompt": output.prompt_of(block)}
+                for row in output.history(self.repo_root):
+                    reason = output.collision(row, candidate)
+                    if reason:
+                        raise NoteError(f"{reason}：{row['file']} 第 {row['round']} 轮")
+            except ValueError as exc:
+                raise NoteError(str(exc)) from exc
+            if len(existing) == 1:
+                previous = output.ROUND.sub(output.HEADING + "一", previous, count=1)
+            number = len(existing) + 1
+            title = output.HEADING + (output.cn_numeral(number) if existing else "")
+            result = self._save_output(target, previous.rstrip("\n") + "\n\n" + title + "\n\n" + block + "\n")
+            if result["written"]:
+                result["round"] = number
+            return result
+
     def write_entire(
         self, path: str, content: str, *, expected_sha256: str | None = None
     ) -> dict[str, Any]:
@@ -2910,6 +2996,8 @@ class NoteStore:
                 if current != expected_sha256:
                     return {"ok": False, "written": False, "code": "ECONFLICT",
                             "error": "笔记已修改或删除，请先复制草稿，再退出编辑并刷新。"}
+            if target.parent.name == output.DIRECTORY:
+                return self._save_output(target, content)
             previous = self._read(target)
             self._write(target, content)
             report = self._validator_report(target)

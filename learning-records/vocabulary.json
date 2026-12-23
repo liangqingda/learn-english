@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 405,
+  "revision": 406,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -824,8 +824,8 @@
       "category": "vocabulary",
       "key": "ive-contraction-apostrophe",
       "status": "learning",
-      "title": "I've 的撇号落在 I 与 ve 之间",
-      "explanation": "I've 是 I + have 的缩写，撇号标记的正是被省去的字母 ha，所以它落在 I 和 ve 之间。写成 I'v 等于把撇号挪到了被省内容之前，又少写一个 e：那既不表示任何省略，也不再是那个缩写。不缩写就直接写 I have。",
+      "title": "I've 的拼写：撇号后保留 ve",
+      "explanation": "I've 是 I have 的缩写，撇号表示省去的 ha，剩下 ve。I'v 的撇号位置是对的，缺的是最后一个 e。不缩写时写 I have。",
       "source": "I'v had no internet at home since Thursday.",
       "example": "I've had no internet at home since Thursday.",
       "tags": [
@@ -1623,8 +1623,8 @@
       "category": "vocabulary",
       "key": "swap-vs-swift",
       "status": "learning",
-      "title": "swap 是及物动词「互换」，swift 是形容词「快的」",
-      "explanation": "swap 是及物动词，占住谓语槽并带宾语，`swap A with B` 交代两边各拿什么去换；swift 只有形容词「快的」（a swift reply）与名词「一种鸟」两个身份，都不能带宾语，放进谓语槽后 the shift 就没有支配它的动词，交换这个动作在句子里没有来源。",
+      "title": "swap shifts 表示换班，swift 表示迅速的",
+      "explanation": "Could you …? 中需要表达动作的动词原形。swap 表示互换，swap shifts with me 中 shifts 是互换的对象，with me 说明跟谁换。swift 在 a swift reply 里表示迅速，表达不了换班这个动作。",
       "source": "Could you swift the shift with me?",
       "example": "Could you swap shifts with me?",
       "tags": [

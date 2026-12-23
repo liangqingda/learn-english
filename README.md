@@ -6,7 +6,8 @@
 
 - `learn-from-english`：讲解单词、短语、句子、长文本和英文错误信息，并批量保存本轮知识点。
 - `practice-learning-records`：选择到期或低分记录生成练习，在一次协调写操作中保存评分、状态变化和实际错题。
-- `take-english-study-notes`：`notes/` 的唯一 owner（规则、模板、校验器、写入实现），前两个 skill 要落笔记时都调它。
+- [每日英语输出](skills/daily-english-output/SKILL.md) 用两次短写作或口头留言练习表达，按实际表现安排换情境回练。
+- `take-english-study-notes` 负责 `notes/` 的写入与校验，过程笔记和知识点笔记分别使用各自的版式。
 - 三级状态：`learning`、`familiar`、`mastered`。
 - 间隔复习：根据得分、连续高分和遗忘次数计算 `next_review_at`。
 - 掌握判定：复习中同一知识点累计 3 次达到 10 分后才进入 `mastered`。
@@ -28,7 +29,7 @@ skills/                              四个 skill 的实体（.agents/skills/ �
 skills/learn-from-english/           记录读写、菜单与评分的 CLI
 skills/practice-learning-records/    复习、练习与套题的调度规则
 skills/take-english-study-notes/     复习笔记的写入与校验
-skills/daily-english-output/         每日输出练习的过程笔记与判据
+skills/daily-english-output/         每日输出的选题、查重、反馈与回练
 docs/                                规范文档的落点与写法约定（判据见 best-docs skill）
 learning-records/                    学习中的规范记录
 mastered-learning-records/           已掌握的规范记录
@@ -136,6 +137,21 @@ exam-papers/<paper_id>.json
 任一输入无效时不会开始写入。存储层使用本机独占文件锁协调多个写进程，单个分类文件通过临时文件替换保证原子更新；多个分类文件无法由文件系统一次提交，因此中途失败时执行尽力回滚。若回滚本身失败，命令必须报告可能残留的部分变更，调用方不得声称本轮已完整保存或完整撤销。服务层不执行 Git 提交；仓库内容的提交由调用它的 agent 按 `AGENTS.md` 单独完成。
 
 ## 常用命令
+
+### 每日英语输出
+
+发 `output` 开新题，发一条原过程笔记路径可以继续练。指定来源、口语、职场和难度的写法见[选题与回练](skills/daily-english-output/references/practice.md)。
+
+```bash
+python3 skills/daily-english-output/scripts/output.py plan "output: mixed speaking"
+python3 skills/daily-english-output/scripts/output.py check --scene <情境短名> --task <任务短名> --prompt "<英文题面>"
+```
+
+`plan` 返回渠道、难度、候选目标和历史题面。两个命令都不写记录。新开、追加、重试和补讲的 `note.py` 参数见[过程笔记与保存](skills/daily-english-output/references/process-note.md)。
+
+### 更正既有讲解
+
+`python3 skills/learn-from-english/scripts/learning_records.py correct-text --input -` 从标准输入接收按已有记录 ID 索引的 JSON 对象。每条只可提供非空 `title` 或 `explanation`，也可以同时提供两者。返回 `changed` 列出改动字段。找不到记录或字段无效时整批拒绝，不增加学习次数、不改复习安排。已存在对应知识点笔记时，按 `skills/learn-from-english/SKILL.md` 同步标题并核对讲解。
 
 ### 批量学习记录
 
@@ -381,9 +397,16 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 │   └── <paper_id>.json
 ├── notes/
 │   ├── categories.json
+│   ├── daily-english-output/
 │   ├── README.md
 │   └── <category>/
 │       └── <category>-<slug>.md
+├── skills/daily-english-output/
+│   ├── SKILL.md
+│   ├── agents/openai.yaml
+│   ├── references/
+│   ├── scripts/output.py
+│   └── tests/
 ├── skills/learn-from-english/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
@@ -408,12 +431,16 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
     ├── templates/review-note.md
     ├── scripts/check_note.py
     ├── scripts/note.py
+    ├── scripts/process_notes.py
     └── agents/openai.yaml
 ```
 
 ## 测试
 
 ```bash
+python3 -m unittest discover -s skills/daily-english-output/tests -v
+python3 -m unittest discover -s skills/take-english-study-notes/tests -v
+python3 skills/take-english-study-notes/scripts/note.py check --all
 python3 -m unittest discover -s skills/learn-from-english/tests -v
 python3 skills/learn-from-english/scripts/learning_records.py validate
 python3 -m compileall -q skills/learn-from-english/scripts skills/learn-from-english/tests

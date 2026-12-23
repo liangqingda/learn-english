@@ -436,6 +436,30 @@ class RecordService:
             identifier, operation, drop_claim=True
         )
 
+    def correct_text(self, edits: dict[str, dict[str, str]]) -> dict[str, Any]:
+        """Repair teaching copy without recording another encounter or changing review state."""
+        if not isinstance(edits, dict) or not edits:
+            raise RecordError("expected a non-empty object keyed by existing record id")
+
+        def operation(database: dict[str, Any]) -> dict[str, Any]:
+            changed = {}
+            for identifier, fields in edits.items():
+                record = database["records"].get(identifier)
+                if record is None:
+                    raise RecordError(f"record does not exist: {identifier}")
+                if (not isinstance(fields, dict) or not fields
+                        or set(fields) - {"title", "explanation"}
+                        or not all(isinstance(value, str) and value.strip() for value in fields.values())):
+                    raise RecordError("only non-empty title and explanation corrections are allowed")
+                for key, value in fields.items():
+                    value = " ".join(value.split()) if key == "title" else value.strip()
+                    if record.get(key) != value:
+                        record[key] = value
+                        changed.setdefault(identifier, []).append(key)
+            return {"changed": changed}
+
+        return self.store.transaction(operation)
+
     def retitle(self, identifier: str, title: str) -> dict[str, Any]:
         """改一条记录的标题（就是笔记里的「目标知识点」）。
 

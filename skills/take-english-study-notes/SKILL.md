@@ -8,7 +8,8 @@ description: 复习笔记（`notes/*.md`）的唯一 owner：何时写、文件�
 一个知识点一个 Markdown 文件，放在仓库根 `notes/` 下**按分类分的子目录**里
 （`notes/errors/errors-out-west.md`），目录名与文件名前缀必须一致，`categories.json` 与 `README.md`
 留在目录根。`notes/daily-english-output/` 是另一类文件（一组输出练习的过程档案：同一主题、多轮情境，不是知识点笔记），
-本文件的模板不适用于它，它的布局与校验归 `skills/daily-english-output/SKILL.md`。笔记是**可读副本，不是规范数据源**：
+过程笔记走 `note.py sections`、`output-round` 和带版本检查的 `write`。单轮输入、回练信息、失败恢复和追问合并见
+[过程笔记与保存](../daily-english-output/references/process-note.md)。下文的知识点模板与评分同步只用于复习笔记。复习笔记是**可读副本，不是规范数据源**：
 不参与 `validate`、统计、抽题或调度，缺失或被删除都不影响评分与复习计划，但它是给人读的唯一入口，
 所以版式必须能被校验器机检、被多会话并发安全写入。
 
@@ -26,7 +27,7 @@ description: 复习笔记（`notes/*.md`）的唯一 owner：何时写、文件�
 | 某个知识点还没有任何笔记 | 任一提到该记录的 skill | 用 `explain` 创建文件，讲解正文缺失时写占位提示，不留空文件 |
 
 一个知识点只有一次首次讲解，复习才会多轮：讲解写成文件级固定小节，复习写成日期区块，两者不混用。
-每份笔记都必须有 `## 讲解`；正文暂时没有内容时写提示文案，不要空着、也不要省略这一节
+每份知识点笔记都必须有 `## 讲解`；正文暂时没有内容时写提示文案，不要空着、也不要省略这一节
 （校验器允许缺讲解，所以这一条只能靠写入路径执行，不能指望 `check` 拦住）。
 
 ## 唯一入口
@@ -186,6 +187,8 @@ python3 skills/take-english-study-notes/scripts/note.py check --all [--fix]
 | `note does not exist`（记录仍在，文件被 `delete-note --keep-record` 删掉或从未建过） | 不放弃落笔记：先 `explain --file <note> --content-file -` 写 `## 基础信息` 与 `## 讲解`，再按本轮需要补文件级讲解要点（`append-explain-section`），最后用 `append` / `append-section` 写本轮内容；重建后在回复里说明「这份笔记此前不存在或被删除，已重建」 |
 
 ## 与其他 skill 的边界
+
+- `daily-english-output` 负责教学、选题和回练判断。本 skill 负责过程笔记的原子写入与校验。
 
 - `learn-from-english`：记录库、菜单、讲解正文；讲解要落笔记时调本 skill 的 `explain`。
 - `practice-learning-records`：复习、练习、套题评分；要落笔记时调本 skill 的 `append` / `append-explain-section` / `append-explain-part` / `append-section` / `append-part` / `replace`，追问答疑扩写讲解时调 `explain --update`。

@@ -180,6 +180,30 @@ class LearningRecordsTest(unittest.TestCase):
         self.store.initialize(empty_database())
         self.service = RecordService(self.store)
 
+    def test_correct_text_keeps_every_non_editorial_field(self):
+        first = self.service.upsert(payload("phrases", "ask-for-help"))["id"]
+        second = self.service.upsert(payload("grammar", "question-mark"))["id"]
+        self.service.complete_review(first, 8)
+        mark_mastered(self.service, second)
+        before = self.service.records()
+        edits = {first: {"title": "请求帮助", "explanation": "提出请求。"}, second: {"explanation": "直接问句。"}}
+        self.assertEqual(set(self.service.correct_text(edits)["changed"]), set(edits))
+        for key, fields in edits.items():
+            before[key].update(fields)
+        # The compact mastered format derives source from explanation on load.
+        before[second]["source"] = edits[second]["explanation"]
+        self.assertEqual(self.service.records(), before)
+        self.assertEqual(self.service.correct_text(edits)["changed"], {})
+
+    def test_correct_text_rejects_entire_bad_batch(self):
+        key = self.service.upsert(payload("phrases", "ask-for-help"))["id"]
+        previous = self.service.records()
+        for edits in ({}, {key: {"title": " "}}, {key: {"source": "new"}},
+                      {key: {"explanation": "would change"}, "missing": {"title": "no"}}):
+            with self.assertRaises(RecordError):
+                self.service.correct_text(edits)
+            self.assertEqual(self.service.records(), previous)
+
     def test_retitle_changes_only_the_title(self) -> None:
         """标题能改，状态、复习次数与逐次历史一律不动。"""
         created = self.service.upsert(payload("phrases", "the-moment-clause"))

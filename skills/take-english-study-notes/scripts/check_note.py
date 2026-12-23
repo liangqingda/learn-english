@@ -27,6 +27,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import process_notes as output
+from process_notes import cn_numeral
 from note_icons import LEAD_EMOJI_CLASS, ensure_heading_icon, section_order_rank  # noqa: E402
 from note_store import (  # noqa: E402
     DETAIL_TITLE_MAX,
@@ -1218,15 +1220,14 @@ MASTERED_DIR_NAME = "archived"
 # 它不在 categories.json 里，也不套轮次区块、追踪表那套模板，改用自己的布局检查：
 # 首行是 `> **练什么**：…` 交代这一份练的范围，一轮练习是一个 `## 🎯 练习题目` 小节，
 # 作答与小结都是它下面的 `###` 子节，每轮各有一节小结、收这一轮自己的尾。
-PROCESS_NOTE_DIRS = ("daily-english-output",)
+PROCESS_NOTE_DIRS = (output.DIRECTORY,)
 PROCESS_NOTE_GROUP = "练习题目"
 PROCESS_NOTE_SUMMARY = "练习小结"
 PROCESS_NOTE_ATTEMPTS = ("第一次作答", "第二次作答")
-PROCESS_NOTE_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
-PROCESS_GROUP_TITLE_RE = re.compile(rf"^{PROCESS_NOTE_GROUP}(?P<num>[一二三四五六七八九十]+)?$")
+PROCESS_GROUP_TITLE_RE = re.compile(rf"^{PROCESS_NOTE_GROUP}(?P<num>[一二三四五六七八九十百零0-9]+)?$")
 # 文件第一行的范围说明：一行引用，说清这一份练的是什么范围（不是某一轮的场合），回练时靠它认这一份。
 PROCESS_SCOPE_RE = re.compile(r"^>\s*\*\*练什么\*\*：\s*\S")
-_CN_DIGITS = {char: value for value, char in enumerate("一二三四五六七八九", start=1)}
+_CN_NUMBERS = {cn_numeral(i): i for i in range(1, 1000)}
 STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 # 紧跟在英文 demo 之后的全角括号译文：括号前一个非空白字符是英文字母 / 数字 / 句末标点 / 引号 / 闭括号
 INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
@@ -1352,36 +1353,58 @@ def is_process_note(path: Path) -> bool:
     return path.parent.name in PROCESS_NOTE_DIRS
 
 
-def cn_numeral(value: int) -> str:
-    """1 → 一、10 → 十、11 → 十一、21 → 二十一（与 `parse_cn_number` 互逆）。"""
-    digits = "一二三四五六七八九"
-    if value < 10:
-        return digits[value - 1]
-    tens, ones = divmod(value, 10)
-    head = "" if tens == 1 else digits[tens - 1]
-    tail = digits[ones - 1] if ones else ""
-    return f"{head}十{tail}"
-
-
 def parse_cn_number(text: str) -> int | None:
-    """中文序号转数字：`一` → 1、`十` → 10、`十二` → 12、`二十一` → 21；不成连写序号时返回 None。"""
-    if not text or any(char not in _CN_DIGITS and char != "十" for char in text):
-        return None
-    if text.count("十") > 1:
-        return None
-    if "十" not in text:
-        return _CN_DIGITS[text] if len(text) == 1 else None
-    tens, _separator, ones = text.partition("十")
-    if len(tens) > 1 or len(ones) > 1:
-        return None
-    if not tens:
-        return 10 + (_CN_DIGITS[ones] if ones else 0)
-    if not ones:
-        return _CN_DIGITS[tens] * 10
-    return _CN_DIGITS[tens] * 10 + _CN_DIGITS[ones]
+    if text.isascii() and text.isdigit() and 4 <= len(text) <= 9 and not text.startswith("0"):
+        return int(text)
+    return _CN_NUMBERS.get(text)
 
 
-def check_process_note(path: Path) -> list[dict]:
+def check_output_versions(lines: list[str], group: int, stop: int, second: list[int], summary: int, add) -> None:
+    """All line numbers are one-based, stop and summary are exclusive."""
+    try:
+        info = output.metadata("\n".join(lines[group:stop - 1]))
+    except ValueError as exc:
+        add(group, f"回练信息无效：{exc}")
+        info = {}
+    correct, reference = [], []
+    for n in range(group + 1, stop):
+        line = lines[n - 1].strip()
+        if line.startswith(output.CORRECT):
+            correct.append(n)
+        if line.startswith(output.REFERENCE):
+            reference.append(n)
+    for n in correct + reference:
+        if not second or not second[0] < n < summary:
+            label = "完整正确版本" if n in correct else "参考版"
+            add(n, f"{label}只能写在这一轮的 `### ✍️ 第二次作答` 之后、练习小结之前")
+    if not second:
+        return
+    if len(correct) != 1:
+        add(second[0], "有第二次作答时必须有且只有一份 ✨ 正确版本")
+    if len(reference) > 1 or (reference and correct and reference[0] < correct[0]):
+        add(second[0], "参考版只能出现一次，且排在正确版本的翻译之后")
+    # Older files do not say whether the learner declined a reference.
+    if info and bool(reference) != (not info.get("no_reference", False)):
+        add(second[0], "参考版与 no_reference 不符，只有学习者明确拒绝时才省略参考版")
+    for n, end, kind in [
+        (correct[0] if correct else None, reference[0] if reference else summary, "正确版本"),
+        (reference[0] if reference else None, summary, "参考版"),
+    ]:
+        if n is None:
+            continue
+        body = [line.strip() for line in lines[n:end - 1] if line.strip()]
+        if (len(body) < 2 or not re.search(r"[a-zA-Z]", body[0]) or CJK_RE.search(body[0])
+                or not CJK_RE.search(body[1]) or body[1].startswith("<summary>")):
+            add(n, f"{kind}要先写英文，再紧跟中文翻译")
+        if kind == "正确版本" and len(body) > 2:
+            add(n, "正确版本只写英文和翻译，讲解放在版本之前")
+        if kind == "参考版" and (len(body) < 6 or body[2:4] != ["<details>", f"<summary>{output.SUMMARY}</summary>"]
+                            or body[-1] != "</details>" or body.count("<details>") != 1
+                            or body.count("</details>") != 1):
+            add(n, "参考版译文后要紧接一个完整且有内容的「参考版讲解」折叠块")
+
+
+def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
     """过程笔记的布局检查：一轮一个 `## 🎯 练习题目`，作答与小结是它下面的 `###` 子节。
 
     小结按轮走：每一轮在自己的 `## 🎯 练习题目` 下用一节 `### 📝 练习小结` 收尾，记这一轮讲过的点，
@@ -1397,14 +1420,15 @@ def check_process_note(path: Path) -> list[dict]:
     def add(line_no: int, message: str) -> None:
         issues.append({"line": line_no, "message": message})
 
-    if not PROCESS_NOTE_FILENAME_RE.match(path.name):
+    if not output.valid_name(path.name):
         add(
             1,
             "过程笔记文件名必须是 `YYYY-MM-DD-HHMM-<short-ascii-topic>.md`"
             "（例 `2026-12-18-0707-directions-to-bank.md`）：同一主题一份文件，后面再练也追加进这一份",
         )
 
-    text = path.read_text(encoding="utf-8")
+    if text is None:
+        text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
 
     # 开头的范围行：一行引用交代这一份练什么，覆盖后面每一轮，而不是第一轮的场合。
@@ -1546,6 +1570,11 @@ def check_process_note(path: Path) -> list[dict]:
                 prompt_body[0][0],
                 "题干要带中文译文：英文 prompt 下面紧接一行中文翻译，读者才知道这道题在要求什么",
             )
+        else:
+            prompt_lines = [line.strip() for _n, line in prompt_body if line.strip()]
+            if (len(prompt_lines) != 2 or CJK_RE.search(prompt_lines[0])
+                    or not re.search("[a-zA-Z]", prompt_lines[0]) or not CJK_RE.search(prompt_lines[1])):
+                add(group_line, "题面先写一段英文，紧跟一段中文译文")
         if not first:
             add(
                 group_line,
@@ -1562,7 +1591,12 @@ def check_process_note(path: Path) -> list[dict]:
         if second and not any(line.strip() for line in body_after(second[0])):
             add(second[0], "`### ✍️ 第二次作答` 是空的：第二次作答的原文与讲解挂在它下面")
 
+        for attempt in first + second:
+            answer = next((line.strip() for line in body_after(attempt) if line.strip()), "")
+            if answer.startswith(("📌", "🔍", "💡", "✨", "🎨", "<!--")):
+                add(attempt, "讲解和范文之前要保留作答原文")
         summaries = summaries_by_group[group_line]
+        check_output_versions(lines, group_line, stop, second, summaries[0] if summaries else stop, add)
         if not summaries:
             add(
                 group_line,
@@ -1586,34 +1620,23 @@ def check_process_note(path: Path) -> list[dict]:
                 "`### 📝 练习小结` 要逐条列出讲过的点（有序 / 无序列表），不能写成整段散文",
             )
 
-    for index, line in enumerate(lines):
-        if not line.startswith("✨ **正确版本**："):
-            continue
-        line_no = index + 1
-        owner = next((g for g, _number, _t in groups if g < line_no < group_stop(g)), None)
-        seconds = attempts_by_group.get(owner, {}).get("第二次作答", []) if owner else []
-        if not seconds or line_no < seconds[0]:
-            add(
-                line_no,
-                "完整正确版本只能写在这一轮的 `### ✍️ 第二次作答` 之后：第一次作答只给局部改法和讲解，"
-                "整段范文要等学习者自己重写一遍再给",
-            )
-
-    # 引用只走一个方向：讲解里的提法指向已有笔记的知识点，题面保持原样。
-    # 落点是每一轮已经讲到这一处的那段讲解（错误讲解 / 可选润色 / 参考版讲解 / 练习小结），
-    # 所以区间从该轮第一个 `###` 子节开到这个 `##` 分组的结尾，题面不在其中。
-    explain_regions: list[tuple[int, int]] = []
-    for group_line, _number, _title in groups:
-        stop = group_stop(group_line)
-        inner_h3 = [line_no for line_no, _t in h3 if group_line < line_no < stop]
-        if inner_h3:
-            explain_regions.append((inner_h3[0], stop))
-    if explain_regions:
+    # Each link must be inside an explanation, never in a prompt, answer or model message.
+    explain_regions = []
+    start = None
+    for n, line in enumerate(lines + ["## "], 1):
+        if line.startswith(("#", "📌", "🔍", "💡", "✨", "🎨", "<summary>", "</details>", output.META)):
+            if start is not None:
+                explain_regions.append((start - 1, n))
+                start = None
+            if (line.startswith(("🔍 **错误讲解**", "💡 **可选润色**", "### 📝 练习小结"))
+                    or line == f"<summary>{output.SUMMARY}</summary>"):
+                start = n
+    if "[[" in text:
         check_links(
             path,
             text,
             add,
-            regions=tuple(explain_regions),
+            regions=tuple(explain_regions) or ((0, 0),),
             region_message=(
                 "过程笔记的引用写在某一轮已经讲到这一处的讲解里（`🔍 **错误讲解**`、`💡 **可选润色**`、"
                 "`参考版讲解`、`### 📝 练习小结`）：题面保持原样，英文作答与范文里不写链接"
@@ -2850,7 +2873,7 @@ def check_links(
     """双链的硬错误：写法不对、断链、指向自己、写在日期区块里、落在允许的小节之外。
 
     `region` / `regions` 是左开右闭的行号区间：过程笔记靠它们把引用关在每一轮已经讲到那一处的
-    讲解里（从该轮第一个 `###` 子节到分组结尾，题面不在其中）；过程笔记没有日期区块，传 `forbid_dated=False`。
+    讲解里（不含题面、作答与范文）；过程笔记没有日期区块，传 `forbid_dated=False`。
     """
     found = link_spans(text)
     if not found:
@@ -2925,6 +2948,9 @@ def link_advisories(path: Path) -> list[dict]:
     notes: list[dict] = []
     seen: set[str] = set()
     for line_no, line in enumerate(text.split("\n"), start=1):
+        if is_process_note(path) and line.strip().startswith(output.META) and line.rstrip().endswith(" -->"):
+            # Machine-readable point identifiers in metadata are not prose links.
+            continue
         for match in BARE_ID_RE.finditer(line):
             target = match.group(1)
             if target in seen or target == own_id or target not in known:

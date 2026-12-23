@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 402,
+  "revision": 406,
   "category": "usage",
   "records": {
     "usage:can-offer-vs-will-commit-deadline": {
@@ -8,8 +8,8 @@
       "category": "usage",
       "key": "can-offer-vs-will-commit-deadline",
       "status": "learning",
-      "title": "对方今晚就要定的事：用 I'll + 时点承诺，不用 I can",
-      "explanation": "`I can ask my husband` 说的是「我有这个办法」，事情会不会发生还悬着；`I'll ask him tonight and text you by nine either way` 用 will 加时间点把动作变成承诺，`either way` 再把「成不成都会回你」写死。判据是对方的时间压力：Lin 今晚就得把第二个名字报上去，她要的不是一个可能性，而是一个确定会在某刻到达的答复。没有期限压力时，`I can ask` 反而是留余地的礼貌说法。",
+      "title": "I can ask / I'll ask：提出办法与承诺答复",
+      "explanation": "I can ask my husband 提供一种解决办法。Lin 明天取钥匙前还有时间另找人。若自己能够保证今晚回复，可用 I'll ask him tonight and text you by nine either way. 这里 I'll 加时间点交代承诺，either way 表示无论结果如何都会回话。九点是提议的时间，题面没有要求今晚九点前必须回复。",
       "source": "I can ask my husband to come and give you a hand instead, so you're not left short.",
       "example": "I'll ask my brother tonight and text you by nine either way.",
       "tags": [

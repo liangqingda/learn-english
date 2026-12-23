@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 402,
+  "revision": 406,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -886,8 +886,8 @@
       "category": "grammar",
       "key": "hope-clause-can-not-could",
       "status": "learning",
-      "title": "hope 的宾语从句用 can，不用 could",
-      "explanation": "hope 后面的宾语从句讲将来真有可能发生的事，谓语取陈述语气的 can。could 把事情挪到假设层面，进了 hope 的从句，「希望」就变成「要是能就好了」的虚拟愿望，不再是向对方提的现实请求；could 要出场得放在句首发问（Could you...?），那时它承担请求语气，不是从句里的谓语。",
+      "title": "I hope you can … / Could you …? 表达希望与直接请求",
+      "explanation": "表达希望对方能在六点前完成维修时，I hope you can fix it before six. 说的是希望实现的结果。要直接询问对方能否办到，可以说 Could you fix it before six? 在报修消息里，后者方便对方明确答复。这是本次请求的表达选择，不能据此把所有 hope 后出现 could 的句子判错。",
       "source": "So I hope you could fix it before six, thanks.",
       "example": "I hope you can fix it before six.",
       "tags": [
@@ -1327,7 +1327,7 @@
       "key": "noun-phrase-dangling-before-clause",
       "status": "learning",
       "title": "名词短语不能悬空挂在完整小句前",
-      "explanation": "`an urgent visit to a client I have to go that day` 把名词短语 `an urgent visit to a client` 直接贴在一个完整小句 `I have to go that day` 前面，中间既没有关系词也没有介词，这个名词短语在句子里没有任何成分可当，成了悬空碎片。两种接法：让它当谓语动词的宾语（`I have an urgent visit to a client that day`），或用关系词把它降成定语从句（`a visit that I have to go on that day`）。判据是那截名词有没有落点——跟着动词走或跟着关系词走，否则就收掉。",
+      "explanation": "在 I have an urgent visit to a client that day 中，visit 是 have 的宾语。若改用 go 表达去拜访，可以说 I have to go on an urgent visit to a client that day. 原句把 an urgent visit to a client 放在 I have to go that day 前面，既没有用 have 接这件事，也没有用 on 把 visit 接到 go 上。a visit that I have to go on 也能表达这层关系，其中 visit 对应从句里 on 的宾语，整组仍是名词短语。",
       "source": "Sorry to do this to you, Lin, But I can't make Saturday — an urgent visit to a client I have to go that day and there's no getting out of it.",
       "example": "I have an urgent visit to a client that day, so I can't make Saturday.",
       "tags": [
@@ -2215,8 +2215,8 @@
       "category": "grammar",
       "key": "suffer-noun-object-only",
       "status": "learning",
-      "title": "suffer 只接名词性宾语，宾语槽装不下一个小句",
-      "explanation": "suffer 是及物动词，宾语槽里只能放一个名词性成分（suffer a loss、suffer from a flood），把受害的对象整个装进去。「水在往外渗」本身已经是一个完整小句——water 作主语、seeping 作谓语——一个小句缩不成名词，塞不进宾语槽；要让这件事当句子主角，就得让它自己立成主句，用 there be + 名词 + 现在分词 把「某处正在发生某事」摆出来。",
+      "title": "suffer a loss 与 There's water seeping …：损失和漏水现象",
+      "explanation": "suffer a loss 里的宾语表示遭受的损失，suffer from … 可以引出困扰。报修时想说的是哪里在渗水。There's water seeping out from under the kitchen sink. 先指出有水，再用 seeping out … 说明水从哪里渗出来，避免用 my home is suffering 硬接这个场景。",
       "source": "My home is suffering water seeping out from under the kitchen sink.",
       "example": "There's water seeping out from under the kitchen sink.",
       "tags": [
