@@ -126,7 +126,9 @@ class GrammarTreeTest(unittest.TestCase):
     def test_body_and_link_validation(self):
         name = self.domain / "状语从句.md"
         for text in ("# 错\n\n待补", "# 错\n\n## 正文\n\n说明。", "# 错\n\n## 参考资料\n\n未核实",
-                     self.full("错") + "\n## 多余\n", self.full("错") + "\n```\n"):
+                     self.full("错") + "\n## 多余\n", self.full("错") + "\n### 多余\n",
+                     self.full("错") + "\n```\n",
+                     self.full("错") + "\n普通说明，不是来源。\n"):
             name.write_text(text)
             self.register(name, ok=False)
         name.write_text(self.full("状语从句"))
@@ -134,6 +136,17 @@ class GrammarTreeTest(unittest.TestCase):
         self.cli("check")
         name.write_text(self.full("状语从句") + "\n[缺页](grammar/从句/缺页.md)\n")
         self.assertIn("死链", self.cli("check", ok=False))
+
+    def test_quality_hints_accept_common_answer_heading(self):
+        note = self.domain / "状语从句.md"
+        note.write_text(
+            "# 状语从句\n\n## 判断\n\nI stayed because it rained. 我因为下雨留下。\n\n"
+            "## 练习任务\n\n改写句子。\n\n## 参考解答\n\nI stayed because it rained.\n\n"
+            "## 参考资料\n\n未核实，测试用。\n", encoding="utf-8")
+        self.register(note)
+        output = self.cli("check")
+        self.assertNotIn("核对是否有独立练习", output)
+        self.assertNotIn("核对是否有答案和理由", output)
 
     def test_promote_only_after_preserving_original(self):
         single = self.domain / "状语从句.md"

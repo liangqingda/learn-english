@@ -49,6 +49,9 @@ DEPTH_BUDGET = {
 SCOPE_SPLIT_RE = re.compile(r"[、，,。；;：:（）()\[\]【】《》/|\s]+")
 SCOPE_CUT_RE = re.compile(r"怎么|什么|如何|哪些|各自?")
 SCOPE_STOP = {"的时候", "的时候付出", "是", "有", "在", "写法", "差别", "表现", "全", "都"}
+SOURCE_EVIDENCE_RE = re.compile(
+    r"https?://[^\s)）]+|第\s*\d+\s*页|\bpp?\.?\s*\d+\b|未核实|"
+    r"\[[^\]]+\]\([^)]*\)|\b(?:19|20)\d{2}\b")
 
 def valid_name(name: str) -> bool:
     return bool(NAME.fullmatch(name)) and name.casefold() != "assets"
@@ -161,10 +164,14 @@ def body_problem(lines: list[str]) -> str | None:
             if not title or (title == "参考资料" and not section):
                 return "缺少有效的正文主节"
             section, has_content = title, False
+        elif section == "参考资料" and (line.startswith("#") or opening):
+            return "参考资料只能包含来源行，不能追加标题或代码块"
         elif text and not text.startswith("#"):
             if section == "参考资料":
-                if re.search(r"https?://[^\s)）]+|第\s*\d+\s*页|未核实", text):
+                if SOURCE_EVIDENCE_RE.search(text):
                     has_source = True
+                else:
+                    return "参考资料只能写来源条目，补充链接、页码、版次、年份或未核实说明"
             elif text not in ("待补", "TODO"):
                 has_content = True
     if fence:
@@ -638,9 +645,9 @@ def quality_hints(lines: list[str]) -> list[str]:
     hints = []
     if not re.search(r"[A-Za-z]+(?:['’-][A-Za-z]+)?\s+[A-Za-z]+", body):
         hints.append("未找到英文例句")
-    if not re.search(r"^## .*?(练习|试试|自测|造句|挑战)", body, re.M):
+    if not re.search(r"^## .*?(练习|试试|自测|造句|挑战|迁移|应用)", body, re.M):
         hints.append("核对是否有独立练习")
-    if not re.search(r"^## .*?(答案|解析|参考表达)", body, re.M):
+    if not re.search(r"^## .*?(答案|解析|参考表达|参考解答|解答)", body, re.M):
         hints.append("核对是否有答案和理由")
     return hints
 
@@ -793,7 +800,7 @@ def audit_entries(target: Path) -> Iterator[tuple[Path, str, str]]:
     """产出分档目录内的笔记路径、档位和范围。独立单篇没有固定分组。"""
     if target.name != "目录.md":
         lines = read_lines(target)
-        scope = scope_sentence(target) if is_placeholder(lines) else "、".join(h2s_of(lines)[:-1])
+        scope = note_audit_scope(lines)
         yield target, "单篇", scope
         return
     group = ""
@@ -803,6 +810,27 @@ def audit_entries(target: Path) -> Iterator[tuple[Path, str, str]]:
         entry = ENTRY_RE.match(line)
         if entry:
             yield ROOT / entry.group(2), group, line.partition(" — ")[2].strip()
+
+
+AUDIT_GENERIC_HEADINGS = {
+    "判断", "规则", "用法", "说明", "练习", "答案", "参考答案", "参考解答",
+    "解析", "练习与答案", "参考资料", "小结", "总结", "常见错误", "延伸练习",
+}
+
+
+def note_audit_scope(lines: list[str]) -> str:
+    """为没有母篇范围的一篇文章提取审计线索，优先取开头正文。"""
+    body = body_lines_after_h1(lines)
+    intro: list[str] = []
+    for line in body:
+        if line.startswith("## "):
+            break
+        if line.strip():
+            intro.append(line.strip())
+    if intro:
+        return " ".join(intro)
+    headings = [h for h in h2s_of(lines)[:-1] if h not in AUDIT_GENERIC_HEADINGS]
+    return "、".join(headings)
 
 
 # 相似只是线索。按连续字对检索中文，不要求作者给标识符加反引号。
