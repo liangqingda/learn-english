@@ -38,6 +38,8 @@
 
 ## 目录
 
+`grammar/目录.md` 是语法专题的最外层引导，位于 `grammar/` 下，分类目录位于 `grammar/<分类>/目录.md`。
+
 ```text
 skills/                              项目 skill 的实体（.agents/skills/ 里是指向它们的软链，以目录为准）
 skills/learn-from-english/           记录读写、菜单与评分的 CLI

@@ -20,6 +20,7 @@ from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[3]
 GRAMMAR = ROOT / "grammar"
+ROOT_INDEX = GRAMMAR / "目录.md"
 SKIP_DIRS = {"assets"}
 
 NAME = re.compile(r"[A-Za-z0-9_\u4e00-\u9fff-]+")
@@ -69,7 +70,7 @@ def validate_tree(domain: str | None) -> None:
     for path in root.rglob("*"):
         if path.is_symlink():
             raise ValueError(f"目录树不能含软链：{rel(path)}")
-        if path.parent == GRAMMAR and path.suffix == ".md":
+        if path.parent == GRAMMAR and path.suffix == ".md" and path.name != "目录.md":
             raise ValueError(f"请将笔记放入分类目录：{rel(path)}")
         if not skipped(path) and (path.is_dir() or path.suffix == ".md"):
             name = path.name if path.is_dir() else path.stem
@@ -735,6 +736,67 @@ def check_links(rep: Report, root: Path) -> None:
                 rep.err(rel(path), f"死链：{m.group(2)}")
 
 
+GRAMMAR_INDEX_H1 = "grammar · 目录"
+GRAMMAR_INDEX_GROUP = "## 分类"
+
+
+def grammar_domains() -> list[Path]:
+    """grammar/ 下已有领域目录的一级分类，按目录名排序。"""
+    if not GRAMMAR.is_dir():
+        return []
+    return sorted(p for p in GRAMMAR.iterdir()
+                  if p.is_dir() and not skipped(p) and (p / "目录.md").is_file())
+
+
+def check_root_index(rep: Report) -> None:
+    """grammar/ 根引导目录：每个语法分类一行，指向该分类的目录。"""
+    live = grammar_domains()
+    if not live:
+        return
+    if not ROOT_INDEX.is_file():
+        rep.err(rel(GRAMMAR), "缺少根引导目录 grammar/目录.md：每个语法分类一行，链接到 grammar/<分类>/目录.md")
+        return
+    lines = read_lines(ROOT_INDEX, rep)
+    if h1_of(lines) != GRAMMAR_INDEX_H1:
+        rep.err(rel(ROOT_INDEX), f"根引导目录 H1 应为 「# {GRAMMAR_INDEX_H1}」，实际是 「{h1_of(lines)}」")
+    listed: dict[str, str] = {}
+    in_group = False
+    for number, text in enumerate(lines[1:], start=2):
+        if text.startswith("## "):
+            in_group = text.strip() == GRAMMAR_INDEX_GROUP
+            continue
+        if not in_group or not text.strip():
+            continue
+        entry = ENTRY_RE.match(text)
+        if entry is None:
+            rep.err(f"{rel(ROOT_INDEX)}:{number}",
+                    "「## 分类」里每条写成 - [分类](grammar/<分类>/目录.md) — 一句话")
+            continue
+        target = entry.group(2)
+        if not target.startswith("grammar/") or not target.endswith("/目录.md") \
+                or target.count("/") != 2:
+            rep.err(f"{rel(ROOT_INDEX)}:{number}",
+                    f"分类条目要指向 grammar/<分类>/目录.md，实际是 {target}")
+            continue
+        name = target.split("/")[1]
+        if entry.group(1) != name:
+            rep.err(f"{rel(ROOT_INDEX)}:{number}",
+                    f"条目标题「{entry.group(1)}」与路径里的分类「{name}」不一致")
+        if name in listed:
+            rep.err(f"{rel(ROOT_INDEX)}:{number}", f"分类「{name}」重复登记")
+        listed[name] = target
+        if " — " not in text:
+            rep.warn(f"{rel(ROOT_INDEX)}:{number}", "条目缺「 — 」后的一句话说明")
+        elif not valid_link(target):
+            rep.err(f"{rel(ROOT_INDEX)}:{number}", f"分类目录不存在或不是有效链接：{target}")
+    for domain in live:
+        if domain.name not in listed:
+            rep.err(rel(ROOT_INDEX), f"分类「{domain.name}」没登记进根引导目录 grammar/目录.md")
+    for name in listed:
+        if not (GRAMMAR / name).is_dir():
+            rep.err(rel(ROOT_INDEX), f"登记了不存在的分类「{name}」")
+
+
 def run_check(domain_filter: str | None) -> int:
     rep = Report()
     key = domain_filter
@@ -772,6 +834,7 @@ def run_check(domain_filter: str | None) -> int:
                      f"{len(empties)} 个空目录还没有母篇（未开始）：{names}{more}")
 
     root = GRAMMAR / key if key else GRAMMAR
+    check_root_index(rep)
     check_links(rep, root)
 
     for w in rep.warnings:

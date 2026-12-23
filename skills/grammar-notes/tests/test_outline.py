@@ -16,6 +16,7 @@ class GrammarTreeTest(unittest.TestCase):
         self.scripts = self.root / "skills/grammar-notes/scripts"
         shutil.copytree(Path(__file__).resolve().parents[1] / "scripts", self.scripts)
         self.domain = self.make_domain("从句")
+        self.refresh_root_index()
         self.topic = self.domain / "状语从句"
 
     def make_domain(self, name):
@@ -24,7 +25,16 @@ class GrammarTreeTest(unittest.TestCase):
         (folder / "目录.md").write_text(
             f"# {name} · 目录\n\n## 主题\n\n| 主题 | 状态 | 篇数 | 落点 |\n"
             "| --- | --- | --- | --- |\n\n## 范围\n\n保留这段说明。\n", encoding="utf-8")
+        if hasattr(self, "root"):
+            self.refresh_root_index()
         return folder
+
+    def refresh_root_index(self):
+        domains = sorted(p.name for p in (self.root / "grammar").iterdir()
+                         if p.is_dir() and (p / "目录.md").is_file())
+        lines = ["# grammar · 目录", "", "## 分类", ""]
+        lines += [f"- [{name}](grammar/{name}/目录.md) — {name} 的入口。\n" for name in domains]
+        (self.root / "grammar" / "目录.md").write_text("\n".join(lines), encoding="utf-8")
 
     def cli(self, *args, plan=None, ok=True):
         script = "scaffold.py" if plan is not None else "outline.py"
@@ -71,7 +81,7 @@ class GrammarTreeTest(unittest.TestCase):
     def test_recursive_order_sync_and_read_only_audit(self):
         self.build()
         original = self.snapshot()
-        self.assertEqual(len(original), 12)  # 分类表、两层导航、三个分档目录、六篇占位
+        self.assertEqual(len(original), 13)  # 根引导、分类表、两层导航、三个分档目录、六篇占位
         self.cli("check")
         result = self.cli("audit", "--domain", "从句", "--theme", "状语从句/时间")
         self.assertIn("共 4 篇，正文 0 篇，占位 4 篇", result)
@@ -136,6 +146,14 @@ class GrammarTreeTest(unittest.TestCase):
         self.cli("check")
         name.write_text(self.full("状语从句") + "\n[缺页](grammar/从句/缺页.md)\n")
         self.assertIn("死链", self.cli("check", ok=False))
+
+    def test_root_index_is_required_and_validated(self):
+        (self.root / "grammar" / "目录.md").unlink()
+        self.assertIn("缺少根引导目录", self.cli("check", ok=False))
+        (self.root / "grammar" / "目录.md").write_text(
+            "# 错误入口\n\n## 分类\n\n- [从句](grammar/从句/目录.md) — 从句入口。\n",
+            encoding="utf-8")
+        self.assertIn("grammar · 目录", self.cli("check", ok=False))
 
     def test_quality_hints_accept_common_answer_heading(self):
         note = self.domain / "状语从句.md"
