@@ -4,7 +4,17 @@
 
 ## 语法讲解
 
-[grammar-notes](skills/grammar-notes/SKILL.md) 按专题写讲解。在本仓库发送 `grammar:时态与体:现在完成时与一般过去时` 新建，或发送 `grammar/时态与体/过去进行时与一般过去时.md 补充疑问句` 更新。工作台「英语 → 语法讲解」按一级目录分类。复习笔记里的 `notes/grammar/` 仍按记录 ID 复习。
+[grammar-notes](skills/grammar-notes/SKILL.md) 把专题放在 `grammar/`。工作台「英语 → 语法讲解」按一级目录分类，`notes/grammar/` 仍是逐条复习笔记。
+
+| 在本仓库发送 | 效果 |
+| --- | --- |
+| `grammar:时态与体` | 规划整个分类，递归检查已有分支，只建目录和占位 |
+| `grammar:时态与体:现在完成时与一般过去时` | 单一判断写成一篇，复杂主题递归拆分 |
+| `grammar/时态与体/过去进行时与一般过去时.md 补充疑问句` | 展开指定内容。占位路径可用于补全 |
+| `grammar/时态与体/目录.md 只读评审` | 只报告发现。子主题目录也支持限定范围 |
+| `grammar:past-continuous-background-action` | 英文记录 ID，进入复习流程 |
+
+用 `python3 -B skills/grammar-notes/scripts/outline.py status` 查看进度和下一篇建议。生成、登记、同步及校验见[目录契约](skills/grammar-notes/references/outline.md)。
 
 ## 核心能力
 
