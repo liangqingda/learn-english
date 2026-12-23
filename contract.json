@@ -9,31 +9,31 @@
   "categoriesFile": "notes/categories.json",
   "commands": {
     "writeNote": {
-      "script": "skills/take-english-study-notes/scripts/note.py",
+      "script": "skills/english-notes/scripts/note.py",
       "args": [
         "write"
       ]
     },
     "deleteNote": {
-      "script": "skills/learn-from-english/scripts/learning_records.py",
+      "script": "skills/english-teaching/scripts/learning_records.py",
       "args": [
         "delete-note"
       ]
     },
     "deleteRecord": {
-      "script": "skills/learn-from-english/scripts/learning_records.py",
+      "script": "skills/english-teaching/scripts/learning_records.py",
       "args": [
         "delete-record"
       ]
     },
     "masterNote": {
-      "script": "skills/take-english-study-notes/scripts/note.py",
+      "script": "skills/english-notes/scripts/note.py",
       "args": [
         "master"
       ]
     },
     "restoreNote": {
-      "script": "skills/take-english-study-notes/scripts/note.py",
+      "script": "skills/english-notes/scripts/note.py",
       "args": [
         "restore"
       ]

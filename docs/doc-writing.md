@@ -34,4 +34,4 @@
 
 1. 查第二份：同一句规则是否已在别的 skill 或 `AGENTS.md` 里解释过；有就留最源头那份，其余改成引用。
 2. 查闭集同步：动了分类键、菜单 `kind`、命令名或题型名时，校验器与本文提到的名单是否一致。
-3. 跑校验：改到笔记版式或模板时跑 `python3 skills/take-english-study-notes/scripts/note.py check --all`；改到某个 skill 的脚本时跑该 skill 的 `tests/`（目前 `learn-from-english`、`take-english-study-notes` 有）。
+3. 跑校验：改到笔记版式或模板时跑 `python3 skills/english-notes/scripts/note.py check --all`；改到某个 skill 的脚本时跑该 skill 的 `tests/`（目前 `english-teaching`、`english-notes` 有）。

@@ -4,7 +4,7 @@
 
 ## 语法讲解
 
-[grammar-notes](skills/grammar-notes/SKILL.md) 把专题放在 `grammar/`。工作台「英语 → 语法讲解」按一级目录分类，`notes/grammar/` 仍是逐条复习笔记。
+[english-grammar](skills/english-grammar/SKILL.md) 把专题放在 `grammar/`。工作台「英语 → 语法讲解」按一级目录分类，`notes/grammar/` 仍是逐条复习笔记。
 
 | 在本仓库发送 | 效果 |
 | --- | --- |
@@ -14,14 +14,14 @@
 | `grammar/时态与体/目录.md 只读评审` | 只报告发现。子主题目录也支持限定范围 |
 | `grammar:past-continuous-background-action` | 英文记录 ID，进入复习流程 |
 
-用 `python3 -B skills/grammar-notes/scripts/outline.py status` 查看进度和下一篇建议。生成、登记、同步及校验见[目录契约](skills/grammar-notes/references/outline.md)。
+用 `python3 -B skills/english-grammar/scripts/outline.py status` 查看进度和下一篇建议。生成、登记、同步及校验见[目录契约](skills/english-grammar/references/outline.md)。
 
 ## 核心能力
 
-- `learn-from-english`：讲解单词、短语、句子、长文本和英文错误信息，并批量保存本轮知识点。
-- `practice-learning-records`：选择到期或低分记录生成练习，在一次协调写操作中保存评分、状态变化和实际错题。
-- [每日英语输出](skills/daily-english-output/SKILL.md) 用两次短写作或口头留言练习表达，按实际表现安排换情境回练。
-- `take-english-study-notes` 负责 `notes/` 的写入与校验，过程笔记和知识点笔记分别使用各自的版式。
+- `english-teaching`：讲解单词、短语、句子、长文本和英文错误信息，并批量保存本轮知识点。
+- `english-review`：选择到期或低分记录生成练习，在一次协调写操作中保存评分、状态变化和实际错题。
+- [每日英语输出](skills/english-output-practice/SKILL.md) 用两次短写作或口头留言练习表达，按实际表现安排换情境回练。
+- `english-notes` 负责 `notes/` 的写入与校验，过程笔记和知识点笔记分别使用各自的版式。
 - 三级状态：`learning`、`familiar`、`mastered`。
 - 间隔复习：根据得分、连续高分和遗忘次数计算 `next_review_at`。
 - 掌握判定：复习中同一知识点累计 3 次达到 10 分后才进入 `mastered`。
@@ -42,11 +42,11 @@
 
 ```text
 skills/                              项目 skill 的实体（.agents/skills/ 里是指向它们的软链，以目录为准）
-skills/learn-from-english/           记录读写、菜单与评分的 CLI
-skills/practice-learning-records/    复习、练习与套题的调度规则
-skills/take-english-study-notes/     复习笔记的写入与校验
-skills/daily-english-output/         每日输出的选题、查重、反馈与回练
-skills/grammar-notes/                语法专题的写作与复核
+skills/english-teaching/           记录读写、菜单与评分的 CLI
+skills/english-review/    复习、练习与套题的调度规则
+skills/english-notes/     复习笔记的写入与校验
+skills/english-output-practice/         每日输出的选题、查重、反馈与回练
+skills/english-grammar/                语法专题的写作与复核
 grammar/                             按语法范畴组织的讲解
 docs/                                规范文档的落点与写法约定（判据见 best-docs skill）
 learning-records/                    学习中的规范记录
@@ -74,7 +74,7 @@ mastered-learning-records/<category>.json
 exam-papers/<paper_id>.json
 ```
 
-实现位于 `skills/learn-from-english/scripts/learning_records_tool/`：
+实现位于 `skills/english-teaching/scripts/learning_records_tool/`：
 
 | 模块 | 职责 |
 | --- | --- |
@@ -87,7 +87,7 @@ exam-papers/<paper_id>.json
 | `papers.py` | 完整套题校验、一卷一文件、多次作答、评分和历史菜单 |
 | `cli.py` | 新旧命令的兼容入口 |
 
-`skills/learn-from-english/scripts/learning_records.py` 仍是轻量兼容入口，具体实现都在同一目录的 `learning_records_tool/` 里。
+`skills/english-teaching/scripts/learning_records.py` 仍是轻量兼容入口，具体实现都在同一目录的 `learning_records_tool/` 里。
 
 ## 数据模型
 
@@ -161,23 +161,23 @@ exam-papers/<paper_id>.json
 
 ### 每日英语输出
 
-发 `output` 开新题，发一条原过程笔记路径可以继续练。指定来源、口语、职场和难度的写法见[选题与回练](skills/daily-english-output/references/practice.md)。
+发 `output` 开新题，发一条原过程笔记路径可以继续练。指定来源、口语、职场和难度的写法见[选题与回练](skills/english-output-practice/references/practice.md)。
 
 ```bash
-python3 skills/daily-english-output/scripts/output.py plan "output: mixed speaking"
-python3 skills/daily-english-output/scripts/output.py check --scene <情境短名> --task <任务短名> --prompt "<英文题面>"
+python3 skills/english-output-practice/scripts/output.py plan "output: mixed speaking"
+python3 skills/english-output-practice/scripts/output.py check --scene <情境短名> --task <任务短名> --prompt "<英文题面>"
 ```
 
-`plan` 返回渠道、难度、候选目标和历史题面。两个命令都不写记录。新开、追加、重试和补讲的 `note.py` 参数见[过程笔记与保存](skills/daily-english-output/references/process-note.md)。
+`plan` 返回渠道、难度、候选目标和历史题面。两个命令都不写记录。新开、追加、重试和补讲的 `note.py` 参数见[过程笔记与保存](skills/english-output-practice/references/process-note.md)。
 
 ### 更正既有讲解
 
-`python3 skills/learn-from-english/scripts/learning_records.py correct-text --input -` 从标准输入接收按已有记录 ID 索引的 JSON 对象。每条只可提供非空 `title` 或 `explanation`，也可以同时提供两者。返回 `changed` 列出改动字段。找不到记录或字段无效时整批拒绝，不增加学习次数、不改复习安排。已存在对应知识点笔记时，按[记录维护](skills/learn-from-english/references/maintenance.md)同步标题并核对讲解。
+`python3 skills/english-teaching/scripts/learning_records.py correct-text --input -` 从标准输入接收按已有记录 ID 索引的 JSON 对象。每条只可提供非空 `title` 或 `explanation`，也可以同时提供两者。返回 `changed` 列出改动字段。找不到记录或字段无效时整批拒绝，不增加学习次数、不改复习安排。已存在对应知识点笔记时，按[记录维护](skills/english-teaching/references/maintenance.md)同步标题并核对讲解。
 
 ### 批量学习记录
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py batch-upsert \
+python3 skills/english-teaching/scripts/learning_records.py batch-upsert \
   --input new-records.json
 ```
 
@@ -190,7 +190,7 @@ python3 skills/learn-from-english/scripts/learning_records.py batch-upsert \
 单条兼容命令仍可使用：
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py upsert \
+python3 skills/english-teaching/scripts/learning_records.py upsert \
   --category grammar \
   --key present-perfect-experience \
   --title "现在完成时表示经历" \
@@ -202,7 +202,7 @@ python3 skills/learn-from-english/scripts/learning_records.py upsert \
 ### 评分与错题协调写入
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py complete-review \
+python3 skills/english-teaching/scripts/learning_records.py complete-review \
   --input review-result.json
 ```
 
@@ -213,7 +213,7 @@ python3 skills/learn-from-english/scripts/learning_records.py complete-review \
 ### 合并重复记录
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py merge \
+python3 skills/english-teaching/scripts/learning_records.py merge \
   --target errors:existing-record \
   --source errors:duplicate-record \
   --title "优化后的标题" \
@@ -225,7 +225,7 @@ python3 skills/learn-from-english/scripts/learning_records.py merge \
 ### 重新归类记录
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py recategorize \
+python3 skills/english-teaching/scripts/learning_records.py recategorize \
   --id usage:while-for-duration --category grammar
 ```
 
@@ -234,9 +234,9 @@ python3 skills/learn-from-english/scripts/learning_records.py recategorize \
 ### 删除记录与笔记
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py delete-record \
+python3 skills/english-teaching/scripts/learning_records.py delete-record \
   --id errors:obsolete-pattern
-python3 skills/learn-from-english/scripts/learning_records.py delete-note \
+python3 skills/english-teaching/scripts/learning_records.py delete-note \
   --note notes/errors/errors-obsolete-pattern.md
 ```
 
@@ -246,7 +246,7 @@ python3 skills/learn-from-english/scripts/learning_records.py delete-note \
 
 ### 已掌握记录自动删除
 
-`mastered` 记录被抽查（`complete-review` / `review-round` 的 `review` 段）时，`RecordService.complete_review` 自己维护 `mastered_ten_streak`：本次 10 分 +1，否则清零；连击达到 `MASTERED_AUTO_DELETE_TEN_COUNT`（3）就把记录从 `mastered-learning-records/` 删除。**只删记录，笔记 md 原样保留**：之后仍可用笔记路径打开这个知识点的菜单，只是不出题、不再更新记录（见 `skills/practice-learning-records/references/note-path-entry.md` 的「记录已不在库中时」）。
+`mastered` 记录被抽查（`complete-review` / `review-round` 的 `review` 段）时，`RecordService.complete_review` 自己维护 `mastered_ten_streak`：本次 10 分 +1，否则清零；连击达到 `MASTERED_AUTO_DELETE_TEN_COUNT`（3）就把记录从 `mastered-learning-records/` 删除。**只删记录，笔记 md 原样保留**：之后仍可用笔记路径打开这个知识点的菜单，只是不出题、不再更新记录（见 `skills/english-review/references/note-path-entry.md` 的「记录已不在库中时」）。
 
 - 计数存在 `mastered_ten_streak`，已列进 `RecordStore.MASTERED_FIELDS`：否则每次写入都被精简归档掉，连击永远数不到第 3 次。
 - 存量迁移：旧口径入档时计数记 0，新口径记 1。`learning_records.py backfill-mastered-streak` 把库里计数仍为 0 的 mastered 记录一次补成 1，只补 0、重复执行不再累加，先跑 `--dry-run` 预览条数。
@@ -258,24 +258,24 @@ python3 skills/learn-from-english/scripts/learning_records.py delete-note \
 ### 菜单和选题
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py menu --context initial
-python3 skills/learn-from-english/scripts/learning_records.py menu \
+python3 skills/english-teaching/scripts/learning_records.py menu --context initial
+python3 skills/english-teaching/scripts/learning_records.py menu \
   --context review-complete --focus "present perfect"
-python3 skills/learn-from-english/scripts/learning_records.py menu \
+python3 skills/english-teaching/scripts/learning_records.py menu \
   --context review-complete --focus "present perfect" \
   --pinned-record "grammar:present-perfect-example"
-python3 skills/learn-from-english/scripts/learning_records.py menu \
+python3 skills/english-teaching/scripts/learning_records.py menu \
   --context review-complete --focus "present perfect" --focus-only
 
-python3 skills/learn-from-english/scripts/learning_records.py next-review \
+python3 skills/english-teaching/scripts/learning_records.py next-review \
   --path errors-grammar --claim-owner <conversation-owner>
-python3 skills/learn-from-english/scripts/learning_records.py next-review \
+python3 skills/english-teaching/scripts/learning_records.py next-review \
   --id "grammar:present-perfect-example" --claim-owner <conversation-owner>
-python3 skills/learn-from-english/scripts/learning_records.py next-review \
+python3 skills/english-teaching/scripts/learning_records.py next-review \
   --mastered --random --claim-owner <conversation-owner>
-python3 skills/learn-from-english/scripts/learning_records.py release-claim \
+python3 skills/english-teaching/scripts/learning_records.py release-claim \
   --id <record-id> --claim-owner <owner> --claim-token <token>
-python3 skills/learn-from-english/scripts/learning_records.py mastered-list
+python3 skills/english-teaching/scripts/learning_records.py mastered-list
 ```
 
 教学菜单可重复传入 `--also <id>` 列出最多三个同轮知识点。`switch-focus` 按 action 打开单点菜单。组合复习菜单支持 `pinned_record` 和 `focus_only`。
@@ -293,14 +293,14 @@ python3 skills/learn-from-english/scripts/learning_records.py mastered-list
 ### 考试试卷历史
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py paper-create --input paper.json
-python3 skills/learn-from-english/scripts/learning_records.py paper-list --status unanswered
-python3 skills/learn-from-english/scripts/learning_records.py paper-list --status completed --random
-python3 skills/learn-from-english/scripts/learning_records.py paper-get \
+python3 skills/english-teaching/scripts/learning_records.py paper-create --input paper.json
+python3 skills/english-teaching/scripts/learning_records.py paper-list --status unanswered
+python3 skills/english-teaching/scripts/learning_records.py paper-list --status completed --random
+python3 skills/english-teaching/scripts/learning_records.py paper-get \
   --paper-id <paper-id> --attempt-id <attempt-id>
-python3 skills/learn-from-english/scripts/learning_records.py paper-submit --input answers.json
-python3 skills/learn-from-english/scripts/learning_records.py paper-complete --input grading.json
-python3 skills/learn-from-english/scripts/learning_records.py paper-menu
+python3 skills/english-teaching/scripts/learning_records.py paper-submit --input answers.json
+python3 skills/english-teaching/scripts/learning_records.py paper-complete --input grading.json
+python3 skills/english-teaching/scripts/learning_records.py paper-menu
 ```
 
 `paper-menu` 返回未作答试卷树、进行中 attempt 树和随机重做入口，供两个英语技能统一插入 `Popular Menus`。`paper-complete` 在同一写锁下协调保存 completed attempt 和用户实际展示且已解释的错误；任一步失败时恢复试卷与学习记录文件。放弃失败的评分保存只丢弃待提交评分，不删除已经增量保存的答案。
@@ -312,13 +312,13 @@ python3 skills/learn-from-english/scripts/learning_records.py paper-menu
 讲解写成文件级的 `## 讲解` 小节（紧跟 `## 基础信息`、在所有日期区块之前，一个知识点只有一份），同一知识点的复习继续追加到同一个文件：
 
 ```bash
-python3 skills/take-english-study-notes/scripts/note.py append \
+python3 skills/english-notes/scripts/note.py append \
   --file notes/errors/errors-back-west-spacing.md \
   --content-file - --check <<'EOF'
 # 2026-11-07 21:30 · 复习
 …本轮区块全文…
 EOF
-python3 skills/take-english-study-notes/scripts/note.py replace \
+python3 skills/english-notes/scripts/note.py replace \
   --file notes/errors/errors-back-west-spacing.md \
   --heading "# 2026-11-07 21:30 · 复习" \
   --content-file - <<'EOF'
@@ -331,33 +331,33 @@ EOF
 
 区块走标准输入，不落中间文件；确需文件时用 `mktemp` 生成唯一路径，**不要**用 `/tmp/note-block.md` 这类固定路径，否则并行会话会互相覆盖内容源。`append` 在 `notes/.notes.lock` 上取排他锁，锁内完成“读现有文件 → 追加 `---` 分隔 → `os.replace` 原子替换”，因此多个会话同时写同一个笔记文件不会互相覆盖。判重按「标题 + 正文」：同标题同内容返回 `appended: false, duplicate: true`（不要重试）；同标题但内容不同不会丢内容，命令会把时间顺延到不冲突且保持升序的分钟并返回 `heading_adjusted: true` 与新的 `heading`。同一轮里隔天再练同一菜单项时，题组仍写进文件最新那个日期区块（不按今天的日期新建区块，区块标题保持本轮开始那天），日期标题不变；同一天存在多个区块、或同一区块里同一菜单项被选中第二次时，小节标题按该天的顺序自动编号（`## <选项原文> - 01`、` - 02`，单份不带后缀），一节一表、题号各从 1 起。每份带习题的菜单项小节（含 `## 本轮习题`）在自己的标题下先写三行表 `生成时间` / `本轮得分` / `题量与错题数`：`生成时间` 由写入脚本按实际落盘时刻自动盖章（可以晚于轮次标题时间，但不允许更早，后续重写原样保留），它是这一节真实发生时间的唯一来源。小节还会自动带上派生内容：标题行右侧挂一个隐藏锚点 `<a id="practice-<date>-<HHMM>-<8 hex>"></a>`（日期与时间取自该节的 `生成时间`；同一菜单项当天有多份小节时末尾再拼 ` - 01` / ` - 02` 序号；渲染时不可见，点击直接落在标题上），文件级同名小节的讲解内容之后放一行 `复习历史：` + 一块 `<!-- practice-index -->` … `<!-- /practice-index -->` 索引块，按时间倒序列出该菜单项全部习题小节的链接（新的在前）；`## 讲解` 的讲解内容之后另有一行 `复习历史：` + 一块 `<!-- round-index -->` … `<!-- /round-index -->` 复习目录，列出每个日期区块的 `## 本轮习题`（各自也在标题行右侧带 `round-` 锚点）。习题索引条目的时间取自该小节的 `生成时间`（`<日期> <HH:MM> · <复习|练习|套题>`），所以点开链接能看到这一节真正写在几点；`round-index` 里 `## 本轮习题` 的条目仍与日期区块标题同口径。同一天同一菜单项有多份时在末尾按时间先后补 ` - 01`、` - 02`。这些都在每次写入和 `check --all --fix` 时按真实小节重建，不要手写。`append-section` 用同一把锁把单个 `## <菜单项>` 小节插到既有区块最前（`## 本轮习题` 之后、既有小节之前，区块内小节按落盘时间倒序、新的在前），区块其余内容一字不动，因此给已有区块补一节不需要整块重写；`append-part` 是它的小粒度版本：只往某个既有小节的末尾补一段（故意给同一个小节多补几道 `### <n>. <题型>` 题时用；同一菜单项再选一次应当用 `append-section` 新建带序号的同标题小节，不再并节；故事 / 对话原文的第二次生成走 `append-explain-part`，写进文件级讲解区并按 `故事原文 2 · <标题>`、`场景对话原文 2 · <标题>` 编号（每段原文都必须带标题，缺标题会被写入命令拒绝），不新建小节；`replace` 只用于修正本轮自己写错的区块，一次只允许改一个小节（批量迁移逐节加 `--rewrite-section`，返回 `modified_sections`），并在锁内自动保留新内容没有带上的既有小节（返回 `preserved_sections`），只有 `--drop-section` 显式列出的小节才允许真的删除。
 
-`skills/take-english-study-notes/scripts/note.py` 是复习笔记的统一入口，写入与校验都在 `take-english-study-notes` 内完成（`note_store.py` 负责锁与原子替换，`check_note.py` 负责校验），不需要安装其他 skill 才能写。唯一跨 skill 依赖是只读的记录事实：追踪表比对通过 `learning_records.py record-tracking --id <id>` 取回期望值（按 `$LEARN_ENGLISH_CLI`、仓库内同级目录、安装位依次查找），取不到时返回 `tracking_skipped` 而不阻断写入。写入命令会自己完成三件事：撞上已有笔记时拒绝另建文件并给出应复用的路径；校验不过时自动执行可安全修复项再复检（`auto_fixed`）；把追踪表与规范记录逐字段比对，不一致时返回 `tracking_mismatch` 与 `tracking_expected`，其中记录直接拥有的 `累计复习次数` / `下次复习` 会按记录值自动回填（`basic_info_synced`），其余字段仍需调用方修正；已有笔记顶部停在旧值时用 `note.py sync --file <笔记>` 就地修复。本地体检用 `note.py check --all`。笔记里的双链 `[[<category>:<key>|<原文>]]`（`|` 后是这一处原话，表格里写成 `\|`）只允许指向**已经有笔记文件**的记录，断链、指向自己、写在日期区块里都算 issue；正文里残留的裸记录 ID 一律在 `advisories` 里以 `跨笔记引用` 列出——目标已有笔记的改写成双链，还没有笔记的删掉（目标没有笔记就不写引用）。目标笔记后来才建立时，用 `note.py relink --section "<小节>" --link "<原文>=<category:key>"` 把讲解区那一处提法本身换成双链（原话放进 `|` 后面当显示文字，前后不加「见」、不加括注，句子其余文字不动，也不整节重写）。讲解落盘后 `explain` 的返回里带 `mention_audit`，`note.py link-scan --file <笔记>` 也能单独列出别的笔记讲解区里还没加双链的同族提法（跳过同节已链、折叠原文块与已经链过本记录的行；一行里链的是别的记录不算链过，裸提照样报出），列出的每一条都要落判：符合判据的补链，不符合的说明不链的理由；反方向由 `explain`、`append-explain-section` 返回里的 `link_audit`（或 `note.py link-scan --file <笔记> --outbound`）报出——本篇讲解提到别的记录却留成纯文本时，那一侧没有别的检查会看到。`--check` 结果放进 `check` 字段，并用 `check_ok` / `note_status` 区分写入与合规：`valid` 通过，`invalid` 表示写入成功但校验未过（进程退出码 1），`unverified` 表示校验器不可用。笔记格式的唯一规则来源是 `skills/take-english-study-notes/references/note-format.md`（追加与改写细则在 `note-format-append.md`，校验与迁移在 `note-format-validation.md`），版式以 `templates/review-note.md` 为准。一轮有作答的复习用 `learning_records.py review-round` 一次完成评分、写笔记、校验与后续菜单，不必逐条调用。日期区块里第一个二级标题就是该轮题组标题：没有菜单项标题的题组用兜底标题 `## 本轮习题`，题目自带菜单项标题时直接用那个标题，本轮信息表就挂在它的标题之下、第一题之前（`生成时间` / 本轮得分 / 题量与错题数；`分类 · 状态变化` 只在这轮真的改了记录状态时才插进 `生成时间` 之后，没改就整行不写）；同一区块里另有带习题的菜单项小节时，那些小节各写一张三行表（`生成时间` / `本轮得分` / `题量与错题数`），永远不带 `分类 · 状态变化`。有习题的菜单项一律 0 至 10 计分，得分只写笔记；`分类 · 状态变化` 只在这轮真的改了记录状态时出现，练习轮次和状态没动的轮次整行不写。
+`skills/english-notes/scripts/note.py` 是复习笔记的统一入口，写入与校验都在 `english-notes` 内完成（`note_store.py` 负责锁与原子替换，`check_note.py` 负责校验），不需要安装其他 skill 才能写。唯一跨 skill 依赖是只读的记录事实：追踪表比对通过 `learning_records.py record-tracking --id <id>` 取回期望值（按 `$LEARN_ENGLISH_CLI`、仓库内同级目录、安装位依次查找），取不到时返回 `tracking_skipped` 而不阻断写入。写入命令会自己完成三件事：撞上已有笔记时拒绝另建文件并给出应复用的路径；校验不过时自动执行可安全修复项再复检（`auto_fixed`）；把追踪表与规范记录逐字段比对，不一致时返回 `tracking_mismatch` 与 `tracking_expected`，其中记录直接拥有的 `累计复习次数` / `下次复习` 会按记录值自动回填（`basic_info_synced`），其余字段仍需调用方修正；已有笔记顶部停在旧值时用 `note.py sync --file <笔记>` 就地修复。本地体检用 `note.py check --all`。笔记里的双链 `[[<category>:<key>|<原文>]]`（`|` 后是这一处原话，表格里写成 `\|`）只允许指向**已经有笔记文件**的记录，断链、指向自己、写在日期区块里都算 issue；正文里残留的裸记录 ID 一律在 `advisories` 里以 `跨笔记引用` 列出——目标已有笔记的改写成双链，还没有笔记的删掉（目标没有笔记就不写引用）。目标笔记后来才建立时，用 `note.py relink --section "<小节>" --link "<原文>=<category:key>"` 把讲解区那一处提法本身换成双链（原话放进 `|` 后面当显示文字，前后不加「见」、不加括注，句子其余文字不动，也不整节重写）。讲解落盘后 `explain` 的返回里带 `mention_audit`，`note.py link-scan --file <笔记>` 也能单独列出别的笔记讲解区里还没加双链的同族提法（跳过同节已链、折叠原文块与已经链过本记录的行；一行里链的是别的记录不算链过，裸提照样报出），列出的每一条都要落判：符合判据的补链，不符合的说明不链的理由；反方向由 `explain`、`append-explain-section` 返回里的 `link_audit`（或 `note.py link-scan --file <笔记> --outbound`）报出——本篇讲解提到别的记录却留成纯文本时，那一侧没有别的检查会看到。`--check` 结果放进 `check` 字段，并用 `check_ok` / `note_status` 区分写入与合规：`valid` 通过，`invalid` 表示写入成功但校验未过（进程退出码 1），`unverified` 表示校验器不可用。笔记格式的唯一规则来源是 `skills/english-notes/references/note-format.md`（追加与改写细则在 `note-format-append.md`，校验与迁移在 `note-format-validation.md`），版式以 `templates/review-note.md` 为准。一轮有作答的复习用 `learning_records.py review-round` 一次完成评分、写笔记、校验与后续菜单，不必逐条调用。日期区块里第一个二级标题就是该轮题组标题：没有菜单项标题的题组用兜底标题 `## 本轮习题`，题目自带菜单项标题时直接用那个标题，本轮信息表就挂在它的标题之下、第一题之前（`生成时间` / 本轮得分 / 题量与错题数；`分类 · 状态变化` 只在这轮真的改了记录状态时才插进 `生成时间` 之后，没改就整行不写）；同一区块里另有带习题的菜单项小节时，那些小节各写一张三行表（`生成时间` / `本轮得分` / `题量与错题数`），永远不带 `分类 · 状态变化`。有习题的菜单项一律 0 至 10 计分，得分只写笔记；`分类 · 状态变化` 只在这轮真的改了记录状态时出现，练习轮次和状态没动的轮次整行不写。
 
 ### 查询和统计
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py list --category grammar
-python3 skills/learn-from-english/scripts/learning_records.py list \
+python3 skills/english-teaching/scripts/learning_records.py list --category grammar
+python3 skills/english-teaching/scripts/learning_records.py list \
   --category grammar --status all --brief
-python3 skills/learn-from-english/scripts/learning_records.py search \
+python3 skills/english-teaching/scripts/learning_records.py search \
   --query "present perfect"
-python3 skills/learn-from-english/scripts/learning_records.py search \
+python3 skills/english-teaching/scripts/learning_records.py search \
   --query "article" --status learning --status familiar
-python3 skills/learn-from-english/scripts/learning_records.py summary \
+python3 skills/english-teaching/scripts/learning_records.py summary \
   --include-familiar \
   --include-mastered
-python3 skills/learn-from-english/scripts/learning_records.py history \
+python3 skills/english-teaching/scripts/learning_records.py history \
   --id grammar:present-perfect-experience
-python3 skills/learn-from-english/scripts/learning_records.py stats --period 30d
-python3 skills/learn-from-english/scripts/learning_records.py error-clusters
-python3 skills/learn-from-english/scripts/learning_records.py error-cluster-get \
+python3 skills/english-teaching/scripts/learning_records.py stats --period 30d
+python3 skills/english-teaching/scripts/learning_records.py error-clusters
+python3 skills/english-teaching/scripts/learning_records.py error-cluster-get \
   --id <cluster-id>
-python3 skills/learn-from-english/scripts/learning_records.py error-cluster-get \
+python3 skills/english-teaching/scripts/learning_records.py error-cluster-get \
   --unclustered --limit 8
-python3 skills/learn-from-english/scripts/learning_records.py familiar-list --brief
-python3 skills/learn-from-english/scripts/learning_records.py snapshot --record "<record-id>"
-python3 skills/learn-from-english/scripts/learning_records.py snapshot --notes
-python3 skills/take-english-study-notes/scripts/note.py sections \
+python3 skills/english-teaching/scripts/learning_records.py familiar-list --brief
+python3 skills/english-teaching/scripts/learning_records.py snapshot --record "<record-id>"
+python3 skills/english-teaching/scripts/learning_records.py snapshot --notes
+python3 skills/english-notes/scripts/note.py sections \
   --file "notes/<category>/<category>-<slug>.md" --section "## <section title>"
 ```
 
@@ -365,18 +365,18 @@ python3 skills/take-english-study-notes/scripts/note.py sections \
 
 `error-clusters` 默认返回**精简**结果：`clusters`（id / label / count / record_ids）与 `options`（脚本生成的错题专题菜单项，含未归类入口）、`unclustered_count`、`tag_families`（最多 12 条）+ `tag_family_total`，不再内联全部记录（`errors` 记录上百条时输出从 230 KB 降到 17 KB 量级）。需要某一类的完整材料时用 `error-cluster-get` 取回精简字段（id / title / explanation / source / example / tags / mistakes），它的 `--minimum-size` 必须与 `error-clusters` 一致，否则拿到的 cluster id 可能对不上；它不自动合并记录，也不改变多个规范记录的分数。`list` / `familiar-list` / `mastered-list` 加 `--brief` 可省略 `review_history` 与调度时间戳。
 
-`snapshot` 是一次拿齐“仓库现在到哪了”的只读入口：`git_head`、笔记文件清单、每个文件的**轮次区块与 `##` 小节标题索引**、`record_files`（记录 ID → 笔记文件，记录已改名也能定位）。结果缓存在 `.cache/snapshot.json`，默认 30 分钟有效（`--max-age` 可改，`--refresh` 强制重建），命中时带 `source: cache` 与 `age_seconds`；`live_git_head` 与 `head_drift` 给出一次实时 HEAD 比对，`head_drift: true` 表示工作树已被别的会话推进，只读展示可继续，写入前再 `--refresh`。笔记写入已独立到 `take-english-study-notes`，不再刷新这份快照；写前确认目标区块用 `skills/take-english-study-notes/scripts/note.py sections`，需要新的仓库索引时再跑 `snapshot --refresh`。缓存只是加速层：读索引前会比对文件的 `size` 与 `mtime`，不一致就回退到真实解析，删掉缓存文件也永远安全。菜单 option 现在带 `writes`：`false` 的项（学习进度、错题聚类、剖析当前题、历史试卷导航等）只展示内容，不做仓库核对；场景对话和小故事会写笔记，校验器只在写入路径运行。
+`snapshot` 是一次拿齐“仓库现在到哪了”的只读入口：`git_head`、笔记文件清单、每个文件的**轮次区块与 `##` 小节标题索引**、`record_files`（记录 ID → 笔记文件，记录已改名也能定位）。结果缓存在 `.cache/snapshot.json`，默认 30 分钟有效（`--max-age` 可改，`--refresh` 强制重建），命中时带 `source: cache` 与 `age_seconds`；`live_git_head` 与 `head_drift` 给出一次实时 HEAD 比对，`head_drift: true` 表示工作树已被别的会话推进，只读展示可继续，写入前再 `--refresh`。笔记写入已独立到 `english-notes`，不再刷新这份快照；写前确认目标区块用 `skills/english-notes/scripts/note.py sections`，需要新的仓库索引时再跑 `snapshot --refresh`。缓存只是加速层：读索引前会比对文件的 `size` 与 `mtime`，不一致就回退到真实解析，删掉缓存文件也永远安全。菜单 option 现在带 `writes`：`false` 的项（学习进度、错题聚类、剖析当前题、历史试卷导航等）只展示内容，不做仓库核对；场景对话和小故事会写笔记，校验器只在写入路径运行。
 
 `sections` 是写笔记前的只读体检：返回该文件讲解区已有的 `##` 小节（`explain_sections`）与全部轮次标题、每个轮次下的 `##` 小节标题，`--heading` 只看一个轮次；带 `--section "## ..."` 时额外返回 `has_section`，据此决定 `append-explain-section`（讲解区新建）、`append-explain-part`（讲解区再补一段原文）、`append-section`（日期区块新建带习题的菜单项）、`append-part`（日期区块既有小节补一段）还是 `replace --rewrite-section`，不必拼好整段内容再被拒。它同样走缓存索引，文件被外部改动时自动回真实解析。正常的一轮复习不需要先跑它：`review-round` 会自己判断小节是否已存在；这条命令留给单写和排查用。
 
 ### 校验、修复和迁移
 
 ```bash
-python3 skills/learn-from-english/scripts/learning_records.py validate
-python3 skills/learn-from-english/scripts/learning_records.py repair --dry-run
-python3 skills/learn-from-english/scripts/learning_records.py repair
-python3 skills/learn-from-english/scripts/learning_records.py migrate-v2 --dry-run
-python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-streak --dry-run
+python3 skills/english-teaching/scripts/learning_records.py validate
+python3 skills/english-teaching/scripts/learning_records.py repair --dry-run
+python3 skills/english-teaching/scripts/learning_records.py repair
+python3 skills/english-teaching/scripts/learning_records.py migrate-v2 --dry-run
+python3 skills/english-teaching/scripts/learning_records.py backfill-mastered-streak --dry-run
 ```
 
 `validate` 检查 Schema 版本、规范化 ID、字段类型、ISO 时区时间、状态关系、分数范围、标签重复、复习计数和时间先后关系。`repair` 只处理无歧义问题，并支持预览。`backfill-mastered-streak` 是一次性迁移：把旧口径下进 mastered 时计数为 0 的记录补成 1（入档那次 10 分记作第 1 次连击），只补 0、重复执行不再累加；计数本来就非 0 的旧记录不在这条命令范围内。
@@ -395,12 +395,12 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 | `recordsDir` | `learning-records` | 学习中的记录目录（仅读） |
 | `masteredRecordsDir` | `mastered-learning-records` | 已掌握的记录目录（仅读） |
 | `categoriesFile` | `notes/categories.json` | 分类清单唯一来源 |
-| `commands.writeNote` | `skills/take-english-study-notes/scripts/note.py write` | 整篇写入。传入 `--expected-sha256` 时在锁内核对原文件哈希，文件变化或消失则返回 `ECONFLICT` 并以 3 退出 |
-| `commands.deleteNote` | `skills/learn-from-english/scripts/learning_records.py delete-note` | 删笔记连同它的记录 |
-| `commands.deleteRecord` | `skills/learn-from-english/scripts/learning_records.py delete-record` | 只删记录，笔记文件不动 |
+| `commands.writeNote` | `skills/english-notes/scripts/note.py write` | 整篇写入。传入 `--expected-sha256` 时在锁内核对原文件哈希，文件变化或消失则返回 `ECONFLICT` 并以 3 退出 |
+| `commands.deleteNote` | `skills/english-teaching/scripts/learning_records.py delete-note` | 删笔记连同它的记录 |
+| `commands.deleteRecord` | `skills/english-teaching/scripts/learning_records.py delete-record` | 只删记录，笔记文件不动 |
 
 外部工具只在开发期按本机路径读这套数据，生产构建用构建期快照，不依赖本仓库存在。
-`contract.json` 不是说明文档：`skills/learn-from-english/tests/test_rule_invariants.py` 里的
+`contract.json` 不是说明文档：`skills/english-teaching/tests/test_rule_invariants.py` 里的
 `RepoContractTest` 会核对它声明的目录与命令真实存在、骨架字段与仓库实际一致，写歪了就测试失败。
 
 ## 目录结构
@@ -425,24 +425,24 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 │   └── <paper_id>.json
 ├── notes/
 │   ├── categories.json
-│   ├── daily-english-output/
+│   ├── english-output-practice/
 │   ├── README.md
 │   └── <category>/
 │       └── <category>-<slug>.md
-├── skills/daily-english-output/
+├── skills/english-output-practice/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   ├── references/
 │   ├── scripts/output.py
 │   └── tests/
-├── skills/learn-from-english/
+├── skills/english-teaching/
 │   ├── SKILL.md
 │   ├── agents/openai.yaml
 │   ├── scripts/
 │   │   ├── learning_records.py
 │   │   └── learning_records_tool/
 │   └── tests/
-├── skills/practice-learning-records/
+├── skills/english-review/
 │   ├── SKILL.md
 │   ├── references/
 │   │   ├── exam-papers.md
@@ -450,7 +450,7 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 │   │   ├── failure-recovery.md
 │   │   └── knowledge-recording.md
 │   └── agents/openai.yaml
-└── skills/take-english-study-notes/
+└── skills/english-notes/
     ├── SKILL.md
     ├── references/
     │   ├── note-format.md
@@ -466,12 +466,12 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 ## 测试
 
 ```bash
-python3 -m unittest discover -s skills/daily-english-output/tests -v
-python3 -m unittest discover -s skills/take-english-study-notes/tests -v
-python3 skills/take-english-study-notes/scripts/note.py check --all
-python3 -m unittest discover -s skills/learn-from-english/tests -v
-python3 skills/learn-from-english/scripts/learning_records.py validate
-python3 -m compileall -q skills/learn-from-english/scripts skills/learn-from-english/tests
+python3 -m unittest discover -s skills/english-output-practice/tests -v
+python3 -m unittest discover -s skills/english-notes/tests -v
+python3 skills/english-notes/scripts/note.py check --all
+python3 -m unittest discover -s skills/english-teaching/tests -v
+python3 skills/english-teaching/scripts/learning_records.py validate
+python3 -m compileall -q skills/english-teaching/scripts skills/english-teaching/tests
 git diff --check
 ```
 
