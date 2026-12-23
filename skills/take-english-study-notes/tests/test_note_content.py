@@ -470,7 +470,7 @@ class NoteContentValidationTest(unittest.TestCase):
             note_text(),
             story_section(
                 story_block("故事原文 1"),
-                story_block("故事原文 2"),
+                story_block("故事原文 2", title="往西的另一条路"),
             ),
         )
         self.assertEqual(self.check(text), [])

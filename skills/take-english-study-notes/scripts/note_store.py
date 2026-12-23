@@ -792,7 +792,9 @@ DETAIL_SUMMARY_PARTS_RE = re.compile(
     r"(?:\s*·\s*(?P<title>.*?))?"
     r"\s*$"
 )
-DETAIL_TITLE_MAX = 24
+DETAIL_TITLE_MIN = 4
+DETAIL_TITLE_MAX = 16
+DETAIL_TITLE_RE = re.compile(r"^[\u4e00-\u9fff]{4,16}$")
 
 
 def detail_summary_parts(summary: str) -> tuple[str, int | None, str] | None:
@@ -810,6 +812,19 @@ def detail_summary_parts(summary: str) -> tuple[str, int | None, str] | None:
         int(number) if number else None,
         (match.group("title") or "").strip(),
     )
+
+
+def detail_title_issue(title: str) -> str | None:
+    """Return the first violated scene-title rule, if any."""
+    if len(title) > DETAIL_TITLE_MAX:
+        return f"标题太长，最多 {DETAIL_TITLE_MAX} 个中文字符"
+    if len(title) < DETAIL_TITLE_MIN:
+        return f"标题太短，至少 {DETAIL_TITLE_MIN} 个中文字符"
+    if not DETAIL_TITLE_RE.fullmatch(title):
+        return "标题必须只含中文字符，不能带标点"
+    if title.startswith(("场景对话", "小故事")):
+        return "标题不能使用「场景对话」或「小故事」这类泛称前缀"
+    return None
 
 ROUND_BLOCK_EXPLAINED = (
     "日期区块只放习题：`{title}` 写的是讲解内容（讲解要点 / 场景对话原文 / 故事原文），"
@@ -865,10 +880,9 @@ def _require_detail_titles(text: str) -> None:
                 f"`<summary>{detail_summary_text(base, number, '<标题>')}</summary>`，"
                 f"当前是 `<summary>{summary}</summary>`"
             )
-        if len(title) > DETAIL_TITLE_MAX:
+        if (issue := detail_title_issue(title)):
             raise NoteError(
-                f"原文折叠块的标题太长（{len(title)} 字）：`{summary}`；"
-                f"标题是这一段场景的名字，控制在 {DETAIL_TITLE_MAX} 字以内"
+                f"原文折叠块的标题不合规：{issue}；当前是 `{summary}`"
             )
 
 
@@ -1594,6 +1608,13 @@ class NoteStore:
         requested_heading = _block_heading(block)
         with self._exclusive_lock():
             existing = self._read(target)
+            if declared and not existing.strip():
+                tracked = self.find_note_for_record(declared.group(1).strip())
+                if tracked and tracked != self.relative(target):
+                    raise NoteError(
+                        f"record {declared.group(1).strip()} already has a note at {tracked}; "
+                        f"append to that file instead of creating {self.relative(target)}"
+                    )
             existing_blocks = _split_blocks(existing)
             headings = [item[0] for item in existing_blocks]
             if requested_heading in headings:
@@ -1621,6 +1642,11 @@ class NoteStore:
             adjusted = heading != requested_heading
             if adjusted:
                 block = _swap_heading(block, heading)
+            match = HEADING_RE.match(heading)
+            heading_stamp = datetime.strptime(
+                f"{match.group('date')} {match.group('time')}", "%Y-%m-%d %H:%M"
+            )
+            block = fill_generated_at(block, _now_stamp(max(datetime.now(), heading_stamp)))
             body = _normalize_text(existing).rstrip("\n")
             block_date = HEADING_RE.match(_block_heading(block)).group("date")
             numbered_block, day_lines, renamed = _number_day_sections(
@@ -1687,7 +1713,7 @@ class NoteStore:
             raise NoteError(
                 f"an explanation note must contain a file-level `## {EXPLAIN_SECTION}` section"
             )
-        if not update and not BASIC_HEADING_RE.search(normalized) and not target.exists():
+        if not BASIC_HEADING_RE.search(normalized) and not target.exists():
             raise NoteError(
                 "an explanation note must start with the file-level `## 基础信息` section"
             )
@@ -1701,6 +1727,13 @@ class NoteStore:
                 )
         with self._exclusive_lock():
             existing = self._read(target)
+            if declared and not existing.strip():
+                tracked = self.find_note_for_record(declared.group(1).strip())
+                if tracked and tracked != self.relative(target):
+                    raise NoteError(
+                        f"record {declared.group(1).strip()} already has a note at {tracked}; "
+                        f"write the explanation into that file instead of creating {self.relative(target)}"
+                    )
             if existing.strip() and update:
                 return self._rewrite_explanation(target, normalized)
             if existing.strip():
@@ -2999,8 +3032,18 @@ class NoteStore:
             if target.parent.name == output.DIRECTORY:
                 return self._save_output(target, content)
             previous = self._read(target)
-            self._write(target, content)
-            report = self._validator_report(target)
+            candidate = _normalize_text(content)
+            if candidate != previous:
+                candidate = _bump_updated_at(candidate.rstrip("\n") + "\n", datetime.now())
+            self._write(target, candidate)
+            try:
+                report = self._validator_report(target)
+            except (NoteError, OSError):
+                if existed:
+                    self._publish(target, previous)
+                else:
+                    target.unlink(missing_ok=True)
+                raise
             if report.get("ok") is False:
                 if existed:
                     self._publish(target, previous)
@@ -3044,6 +3087,16 @@ class NoteStore:
 
     def check(self, path: str, *, fix: bool = False) -> dict[str, Any]:
         return self._validator_report(self.resolve(path), fix=fix)
+
+    def apply_safe_fixes(self, path: str, fixer) -> list[str]:
+        """Apply a checker-provided safe rewrite under the shared note lock."""
+        target = self.resolve(path)
+        with self._exclusive_lock():
+            before = self._read(target)
+            after, fixes = fixer(before)
+            if fixes:
+                self._publish(target, after)
+            return fixes
 
     def set_mastered(self, path: str, mastered: bool = True) -> dict[str, Any]:
         """把一篇笔记挪进 / 挪出归档目录 `notes/archived/`。

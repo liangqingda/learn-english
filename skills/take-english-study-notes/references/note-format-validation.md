@@ -43,8 +43,8 @@ python3 skills/take-english-study-notes/scripts/note.py check notes/<category>/<
 
 校验器对**标题**同样是硬性规则：每段场景对话 / 故事原文折叠块的 summary 必须写成
 `<summary>场景对话原文 · <标题></summary>` / `<summary>故事原文 · <标题></summary>`（多段时编号在标题之前，如 `故事原文 2 · 五点十五分的卷帘门`）。
-缺标题、标题为空或标题超过 24 字都会报错；写入命令（`append-explain-section` / `--rewrite` / `append-explain-part`）也会直接拒绝缺标题的折叠块。
-标题内容本身（是否贴合场景、两段是否重名）校验器判断不了，只能靠生成时按规则写。
+标题必须是 4–16 个中文字符，不能使用泛称前缀、标点或重复标题；写入命令（`append-explain-section` / `--rewrite` / `append-explain-part`）也会直接拒绝不合规标题。
+标题是否贴合场景仍由生成时人工判断。
 
 校验器对**译文分段与弱化标记**也是硬性规则：故事原文块与场景对话块的描述译文必须写成独立
 `<p class="noteTranslation">…</p>`，场景对话块里的台词译文子项必须用

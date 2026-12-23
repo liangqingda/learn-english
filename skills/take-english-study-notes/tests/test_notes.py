@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from datetime import datetime
 from pathlib import Path
+from unittest.mock import patch
 
 
 SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
@@ -17,6 +18,7 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 from note_store import NoteError  # noqa: E402
 from note_store import NoteStore, _normalize_block, apply_practice_index  # noqa: E402
+import note_store  # noqa: E402
 
 
 
@@ -139,6 +141,27 @@ class NoteAppendTest(unittest.TestCase):
             ),
         )
         self.assertEqual(result["heading"], "# 🗓 2026-11-07 21:01 · 复习")
+
+    def test_heading_adjustment_keeps_generated_time_at_or_after_heading(self) -> None:
+        with patch.object(
+            note_store,
+            "_now_stamp",
+            side_effect=lambda when=None: (when or datetime.now()).strftime("%Y-%m-%d %H:%M"),
+        ):
+            self.store.append(self.note, round_block("2026-11-07 21:00", body="第 1 轮"))
+            self.store.append(
+                self.note,
+                round_block("2026-11-07 21:00", body="第 2 轮").replace(
+                    "**我的答案**：west", "**我的答案**：east"
+                ),
+            )
+        text = self.note.read_text(encoding="utf-8")
+        self.assertIn("# 🗓 2026-11-07 21:01 · 复习", text)
+        generated = re.findall(
+            r"<tr><td>生成时间</td><td>([^<]+)</td></tr>", text
+        )
+        self.assertTrue(generated)
+        self.assertTrue(all(stamp >= "2026-11-07 21:01" for stamp in generated))
 
     def test_append_section_overwrites_caller_supplied_generated_time(self) -> None:
         """首次落盘时调用方手写的 `生成时间` 被落盘时刻覆盖，不保留手写值。"""
@@ -306,7 +329,7 @@ class NoteAppendTest(unittest.TestCase):
                 self.note,
                 "# 🗓 2026-11-07 21:00 · 复习",
                 "## 🗂 扩展练习",
-                "<details><summary>故事原文 2 · 第二版</summary>\n\nOne line.\n\n</details>\n",
+                "<details><summary>故事原文 2 · 第二版故事</summary>\n\nOne line.\n\n</details>\n",
             )
         self.assertIn("日期区块只放习题", str(caught.exception))
 
@@ -417,17 +440,17 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append_explain_section(
             self.note,
             "## 📖 读一个围绕 out west 的小故事\n\n"
-            "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
+            "<details>\n<summary>故事原文 · 第一版故事</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
             self.note,
             "## 📖 读一个围绕 out west 的小故事",
-            "<details>\n<summary>故事原文 2 · 第二版</summary>\n\nSecond version.\n\n</details>\n",
+            "<details>\n<summary>故事原文 2 · 第二版故事</summary>\n\nSecond version.\n\n</details>\n",
         )
         self.assertTrue(result["appended_part"])
         text = self.note.read_text(encoding="utf-8")
-        self.assertIn("<summary>故事原文 1 · 第一版</summary>", text)
-        self.assertIn("<summary>故事原文 2 · 第二版</summary>", text)
+        self.assertIn("<summary>故事原文 1 · 第一版故事</summary>", text)
+        self.assertIn("<summary>故事原文 2 · 第二版故事</summary>", text)
 
     def test_explain_section_refuses_a_story_block_without_title(self) -> None:
         """写入路径就拦住没有标题的原文折叠块，不等到校验器才发现。"""
@@ -449,12 +472,12 @@ class NoteAppendTest(unittest.TestCase):
         self.store.append_explain_section(
             self.note,
             "## 📖 读一个围绕 out west 的小故事\n\n"
-            "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst version.\n\n</details>\n",
+            "<details>\n<summary>故事原文 · 第一版故事</summary>\n\nFirst version.\n\n</details>\n",
         )
         result = self.store.append_explain_part(
             self.note,
             "## 📖 读一个围绕 out west 的小故事",
-            "<details>\n<summary>故事原文 2 · 第二版</summary>\n\nSecond version.\n\n</details>\n",
+            "<details>\n<summary>故事原文 2 · 第二版故事</summary>\n\nSecond version.\n\n</details>\n",
         )
         self.assertTrue(result["appended_part"])
         text = self.note.read_text(encoding="utf-8")
@@ -463,8 +486,8 @@ class NoteAppendTest(unittest.TestCase):
             if line.startswith("## ") and "读一个围绕 out west 的小故事" in line
         ]
         self.assertEqual(len(headings), 1)
-        self.assertIn("<summary>故事原文 1 · 第一版</summary>", text)
-        self.assertIn("<summary>故事原文 2 · 第二版</summary>", text)
+        self.assertIn("<summary>故事原文 1 · 第一版故事</summary>", text)
+        self.assertIn("<summary>故事原文 2 · 第二版故事</summary>", text)
 
     def test_explain_section_duplicate_is_detected_across_emoji(self) -> None:
         """带不带行首 emoji 是同一个菜单项：第二次写入必须返回 duplicate。"""
@@ -552,14 +575,14 @@ class NoteAppendTest(unittest.TestCase):
             self.note,
             heading
             + "\n\n"
-            "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst story.\n"
+            "<details>\n<summary>故事原文 · 第一版故事</summary>\n\nFirst story.\n"
             + table
             + "</details>\n",
         )
         self.store.append_explain_part(
             self.note,
             heading,
-            "<details>\n<summary>故事原文 2 · 第二版</summary>\n\nSecond story.\n"
+            "<details>\n<summary>故事原文 2 · 第二版故事</summary>\n\nSecond story.\n"
             + table
             + "</details>\n",
         )
@@ -568,7 +591,7 @@ class NoteAppendTest(unittest.TestCase):
                 self.note,
                 heading
                 + "\n\n"
-                "<details>\n<summary>故事原文 · 第一版</summary>\n\nFirst story.\n\n</details>\n"
+                "<details>\n<summary>故事原文 · 第一版故事</summary>\n\nFirst story.\n\n</details>\n"
                 + table,
                 rewrite=True,
             )
@@ -1146,6 +1169,14 @@ class NoteWriteEntireTest(unittest.TestCase):
         # 被拒的版本不留在仓库里
         self.assertEqual(self.note.read_text(encoding="utf-8"), self.baseline)
 
+    def test_rolls_back_when_the_validator_crashes(self) -> None:
+        checker = self.repo / "broken-checker.py"
+        checker.write_text("print('not-json')\n", encoding="utf-8")
+        store = NoteStore(self.repo, checker_path=checker)
+        with self.assertRaises(NoteError):
+            store.write_entire("notes/errors/errors-out-west.md", "NEW")
+        self.assertEqual(self.note.read_text(encoding="utf-8"), self.baseline)
+
     def test_rejection_of_a_new_file_leaves_no_file_behind(self) -> None:
         target = "notes/grammar/grammar-present-perfect.md"
 
@@ -1153,6 +1184,17 @@ class NoteWriteEntireTest(unittest.TestCase):
 
         self.assertFalse(result["written"])
         self.assertFalse((self.repo / target).exists())
+
+    def test_update_cannot_create_a_note_without_basic_info(self) -> None:
+        with self.assertRaises(NoteError):
+            self.store.write_explanation(
+                "notes/grammar/grammar-present-perfect.md",
+                "## 📘 讲解\n\n**语法机制**：\n\n- x\n",
+                update=True,
+            )
+        self.assertFalse(
+            (self.repo / "notes/grammar/grammar-present-perfect.md").exists()
+        )
 
 
 class NoteCliTest(unittest.TestCase):

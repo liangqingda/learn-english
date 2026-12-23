@@ -31,7 +31,6 @@ import process_notes as output
 from process_notes import cn_numeral
 from note_icons import LEAD_EMOJI_CLASS, ensure_heading_icon, section_order_rank  # noqa: E402
 from note_store import (  # noqa: E402
-    DETAIL_TITLE_MAX,
     INDEX_TITLE,
     INLINE_ANCHOR_RE,
     ROUND_INDEX_END,
@@ -50,6 +49,8 @@ from note_store import (  # noqa: E402
     section_index_labels,
     practice_anchor_id,
     round_anchor_id,
+    NoteStore,
+    detail_title_issue,
 )
 
 # 文件顶部「基础信息」：记录级字段，整个文件唯一一份，与单次复习无关
@@ -957,11 +958,10 @@ def check_detail_titles(add, line_no: int, blocks: list[dict], base: str, label:
                 f"`<summary>{detail_summary_text(base, block['number'] or None, '<标题>')}</summary>`，"
                 f"当前是 `{block['summary']}`；标题与聊天里这一段的标题一致",
             )
-        elif len(block["title"]) > DETAIL_TITLE_MAX:
+        elif (issue := detail_title_issue(block["title"])):
             add(
                 line_no,
-                f"{label}折叠块的标题太长（{len(block['title'])} 字）：`{block['summary']}`，"
-                f"控制在 {DETAIL_TITLE_MAX} 字以内",
+                f"{label}折叠块的标题不合规：{issue}：`{block['summary']}`",
             )
 
 
@@ -1125,6 +1125,9 @@ def validate_menu_section(
             )
         check_detail_numbering(add, line_no, dialogue_blocks, DIALOGUE_SUMMARY, "场景对话原文")
         check_detail_titles(add, line_no, dialogue_blocks, DIALOGUE_SUMMARY, "场景对话原文")
+        dialogue_titles = [block["title"] for block in dialogue_blocks]
+        if len(dialogue_titles) != len(set(dialogue_titles)):
+            add(line_no, "同一场景对话小节里的各段原文标题必须互不相同")
         for block in dialogue_blocks:
             turns = [
                 line
@@ -1159,6 +1162,9 @@ def validate_menu_section(
             )
         check_detail_numbering(add, line_no, story_blocks, STORY_SUMMARY, "故事原文")
         check_detail_titles(add, line_no, story_blocks, STORY_SUMMARY, "故事原文")
+        story_titles = [block["title"] for block in story_blocks]
+        if len(story_titles) != len(set(story_titles)):
+            add(line_no, "同一小故事小节里的各段原文标题必须互不相同")
         for block in story_blocks:
             sentence_count = count_story_sentences(block["body"])
             if sentence_count < 8:
@@ -3839,6 +3845,7 @@ def main(argv: list[str]) -> int:
     report: dict = {"ok": True, "checked": [], "issues": [], "advisories": []}
     if args.fix:
         report["fixed"] = []
+    fixer_store = NoteStore(repo_root()) if args.fix else None
     if args.all:
         report["missing_notes"] = missing_notes_report(repo_root())
         report["note_links"] = link_report(repo_root())
@@ -3848,10 +3855,8 @@ def main(argv: list[str]) -> int:
             report["issues"].append({"file": str(path), "line": 0, "message": "文件不存在"})
             continue
         if args.fix and not is_process_note(path):
-            before = path.read_text(encoding="utf-8")
-            after, fixes = apply_safe_fixes(before)
+            fixes = fixer_store.apply_safe_fixes(path, apply_safe_fixes)
             if fixes:
-                path.write_text(after, encoding="utf-8")
                 report["fixed"].append({"file": str(path), "fixes": fixes})
         report["checked"].append(str(path))
         for issue in check(path):
