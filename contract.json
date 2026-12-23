@@ -1,7 +1,8 @@
 {
-  "contractVersion": 4,
+  "contractVersion": 5,
   "python": "python3",
   "skillsDir": "skills",
+  "grammarDir": "grammar",
   "notesDir": "notes",
   "recordsDir": "learning-records",
   "masteredRecordsDir": "mastered-learning-records",

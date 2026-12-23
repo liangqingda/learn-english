@@ -16,6 +16,10 @@ These rules govern how this repository's own rule documents are written (skill `
 - Which document face a rule belongs to, and what to re-check after writing it, is `docs/doc-writing.md`.
 - Values the validator matches literally (`categories.json` category keys, menu kinds, command names, question-type names, field labels) are listed verbatim: the closed set is the rule itself, not an example.
 
+# Grammar articles
+
+After explicit `learn:` and `#dev` prefixes, check the [grammar-notes entry rules](skills/grammar-notes/SKILL.md) before general teaching and engineering routing. Requests that match those rules use the article workflow alone. The note storage, refresh and deletion rules below govern `notes/` and its records. Independent articles under `grammar/` belong to that skill.
+
 # English learning menus
 
 **Dedicated output trigger.** Before general teaching, review-note paths or the engineering exemption, apply the [daily output entry rules](skills/daily-english-output/SKILL.md) to standalone `output` commands and single process-note paths. Keep answers, follow-ups and save recovery in the active output round. The explicit prefixes `learn:` and `#dev` still take precedence. For this flow use its own prompt layout, [feedback](skills/daily-english-output/references/feedback.md) and [save recovery](skills/daily-english-output/references/process-note.md), including when a record write fails.

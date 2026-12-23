@@ -621,7 +621,8 @@ class RepoContractTest(unittest.TestCase):
 
     def test_version_and_skeleton(self) -> None:
         contract = self.contract()
-        self.assertEqual(contract["contractVersion"], 4)
+        self.assertEqual(contract["contractVersion"], 5)
+        self.assertEqual(contract["grammarDir"], "grammar")
         self.assertEqual(contract["python"], "python3")
         self.assertEqual(contract["skillsDir"], "skills")
         self.assertEqual(contract["notesDir"], "notes")
@@ -633,6 +634,7 @@ class RepoContractTest(unittest.TestCase):
         # 契约声明「能读到」的路径必须真的能读到，否则外部工具按它取数只会空手而归
         for relative in (
             contract["skillsDir"],
+            contract["grammarDir"],
             contract["notesDir"],
             contract["recordsDir"],
             contract["masteredRecordsDir"],

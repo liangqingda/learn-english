@@ -2,6 +2,10 @@
 
 这是一个面向 Codex 的个人英语学习仓库。它从真实英语输入中提取知识点，通过版本化 JSON 数据库记录重复学习、复习评分、错误模式、掌握状态和下一次复习时间。
 
+## 语法讲解
+
+[grammar-notes](skills/grammar-notes/SKILL.md) 按专题写讲解。在本仓库发送 `grammar:时态与体:现在完成时与一般过去时` 新建，或发送 `grammar/时态与体/过去进行时与一般过去时.md 补充疑问句` 更新。工作台「英语 → 语法讲解」按一级目录分类。复习笔记里的 `notes/grammar/` 仍按记录 ID 复习。
+
 ## 核心能力
 
 - `learn-from-english`：讲解单词、短语、句子、长文本和英文错误信息，并批量保存本轮知识点。
@@ -25,11 +29,13 @@
 ## 目录
 
 ```text
-skills/                              四个 skill 的实体（.agents/skills/ 里是指向它们的软链，以目录为准）
+skills/                              项目 skill 的实体（.agents/skills/ 里是指向它们的软链，以目录为准）
 skills/learn-from-english/           记录读写、菜单与评分的 CLI
 skills/practice-learning-records/    复习、练习与套题的调度规则
 skills/take-english-study-notes/     复习笔记的写入与校验
 skills/daily-english-output/         每日输出的选题、查重、反馈与回练
+skills/grammar-notes/                语法专题的写作与复核
+grammar/                             按语法范畴组织的讲解
 docs/                                规范文档的落点与写法约定（判据见 best-docs skill）
 learning-records/                    学习中的规范记录
 mastered-learning-records/           已掌握的规范记录
@@ -370,8 +376,9 @@ python3 skills/learn-from-english/scripts/learning_records.py backfill-mastered-
 
 | 字段 | 值 | 含义 |
 | --- | --- | --- |
-| `contractVersion` | `2` | 契约版本；其余字段任一变化都要 +1 |
+| `contractVersion` | `5` | 契约版本；其余字段任一变化都要 +1 |
 | `python` | `python3` | 调用下面三个脚本命令的解释器 |
+| `grammarDir` | `grammar` | 语法讲解目录（仅读） |
 | `notesDir` | `notes` | 笔记目录（相对仓库根） |
 | `recordsDir` | `learning-records` | 学习中的记录目录（仅读） |
 | `masteredRecordsDir` | `mastered-learning-records` | 已掌握的记录目录（仅读） |
