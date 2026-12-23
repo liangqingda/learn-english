@@ -7,14 +7,12 @@ from typing import Any
 from .models import CATEGORIES, RecordError
 
 
-# 只读选项：选它只是看/查，不会写任何规范记录或笔记。这类选择不需要回头核对
+# 只读选项：选它只是看/查，不会写规范记录或笔记。这类选择不需要回头核对
 # 仓库状态（git status/diff、目录扫描），否则一次纯展示会白跑一轮发现成本。
 READ_ONLY_KINDS = frozenset(
     {
         "status",
         "error-clusters",
-        "scenario-dialogue",
-        "focus-story",
         "follow-up-directions",
         "explain-current-exercise",
         "paper-history",

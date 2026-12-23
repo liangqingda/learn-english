@@ -14,6 +14,7 @@ Payload (``review-round --input -``)::
 
     {
       "review": {"id": "...", "score": 6, "errors": [...],
+                 "round_id": "round-...",
                  "claim_owner": "...", "claim_token": "..."},        # optional
       "note": {
         "file": "notes/errors/errors-out-west.md",
@@ -40,16 +41,18 @@ into the knowledge category it belongs to (``vocabulary`` / ``phrases`` /
 goes into ``errors``; omitting ``category`` keeps the old ``errors`` default.
 
 Returned payload always carries ``ok``. A round whose block already exists returns
-``already_saved: true`` and writes nothing further, so retrying the same payload
-never duplicates the explanation sections. A failed step keeps the earlier results
-and adds ``failed_step`` plus ``error``, so a caller can tell "the record was
-written but the note was rejected" from "nothing happened" and follow the
-failure-recovery matrix instead of retrying blind.
+``already_saved: true`` and writes nothing further, while ``round_id`` makes the
+record write idempotent when the same payload is retried. A failed step keeps the
+earlier results and adds ``failed_step`` plus ``error``, so a caller can tell "the
+record was written but the note was rejected" from "nothing happened" and follow
+the failure-recovery matrix instead of retrying blind.
 """
 
 from __future__ import annotations
 
 import json
+import hashlib
+import math
 import os
 import re
 import subprocess
@@ -188,6 +191,75 @@ def validate_note(note: dict[str, Any]) -> None:
         )
 
 
+def _round_id(payload: dict[str, Any], review: dict[str, Any]) -> str:
+    """Return a stable id for a composite round so retries are idempotent."""
+    explicit = review.get("round_id")
+    if explicit is not None:
+        if not isinstance(explicit, str) or not explicit.strip():
+            raise RecordError("review.round_id must be a non-empty string")
+        return explicit.strip()
+    identity = {"review": {key: value for key, value in review.items() if key != "round_id"}}
+    if isinstance(payload.get("note"), dict):
+        identity["note"] = payload["note"]
+    serialized = json.dumps(identity, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return "round-" + hashlib.sha256(serialized.encode("utf-8")).hexdigest()[:24]
+
+
+def _preflight(payload: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+    """Validate all caller-controlled shapes before any record write starts."""
+    review = payload.get("review")
+    if review is not None:
+        if not isinstance(review, dict):
+            raise RecordError("review must be an object")
+        if not str(review.get("id", "")).strip():
+            raise RecordError("review.id must not be empty")
+        raw_score = review.get("score", -1)
+        if isinstance(raw_score, bool):
+            raise RecordError("review.score must be a number")
+        try:
+            score = float(raw_score)
+        except (TypeError, ValueError) as exc:
+            raise RecordError("review.score must be a number") from exc
+        if not math.isfinite(score) or not 0 <= score <= 10:
+            raise RecordError("review.score must be between 0 and 10")
+        errors = review.get("errors", [])
+        if not isinstance(errors, list):
+            raise RecordError("review.errors must be an array")
+        owner = review.get("claim_owner")
+        token = review.get("claim_token")
+        if owner is not None and not isinstance(owner, str):
+            raise RecordError("review.claim_owner must be a string")
+        if token is not None and not isinstance(token, str):
+            raise RecordError("review.claim_token must be a string")
+        normalized = dict(review)
+        normalized["score"] = score
+        normalized["errors"] = errors
+        normalized["round_id"] = _round_id(payload, review)
+    else:
+        normalized = None
+
+    note = payload.get("note")
+    if note is not None:
+        if not isinstance(note, dict):
+            raise RecordError("note must be an object")
+        validate_note(note)
+        for field in ("explain_sections", "explain_parts"):
+            entries = note.get(field) or []
+            if not isinstance(entries, list):
+                raise RecordError(f"note.{field} must be an array")
+            for entry in entries:
+                explain_entry(entry, field)
+
+    menu = payload.get("menu")
+    if menu is not None:
+        if not isinstance(menu, dict):
+            raise RecordError("menu must be an object")
+        context = menu.get("context", "review-complete")
+        if context not in {"initial", "review-complete", "learn"}:
+            raise RecordError("menu.context must be one of initial, review-complete, learn")
+    return normalized, menu
+
+
 def explain_entry(item: Any, field: str) -> tuple[str, str]:
     """Read one ``explain_sections`` / ``explain_parts`` entry; both share one rule."""
     if not isinstance(item, dict):
@@ -289,31 +361,21 @@ def finish_round(
     """Run the whole round in one call and keep partial results when a step fails."""
     if not isinstance(payload, dict):
         raise RecordError("review-round input must be an object")
+    review, menu = _preflight(payload)
     result: dict[str, Any] = {"ok": True, "steps": []}
 
-    review = payload.get("review")
     if review is not None:
-        if not isinstance(review, dict):
-            raise RecordError("review must be an object")
-        try:
-            score = float(review.get("score", -1))
-        except (TypeError, ValueError) as exc:
-            raise RecordError("review.score must be a number") from exc
-        errors = review.get("errors", [])
-        if not isinstance(errors, list):
-            raise RecordError("review.errors must be an array")
+        score = float(review["score"])
+        errors = review["errors"]
         owner = review.get("claim_owner")
         token = review.get("claim_token")
-        if owner is not None and not isinstance(owner, str):
-            raise RecordError("review.claim_owner must be a string")
-        if token is not None and not isinstance(token, str):
-            raise RecordError("review.claim_token must be a string")
         result["review"] = service.complete_review(
-            str(review.get("id", "")),
+            str(review["id"]),
             score,
             errors,
             claim_owner=owner,
             claim_token=token,
+            round_id=review["round_id"],
         )
         result["steps"].append("review")
 
@@ -329,9 +391,6 @@ def finish_round(
             "record": result["review"].get("deleted_record"),
         }
     elif note is not None:
-        if not isinstance(note, dict):
-            raise RecordError("note must be an object")
-        validate_note(note)
         try:
             result["note"] = write_note(note, repo_root)
         except RecordError as exc:
@@ -346,8 +405,8 @@ def finish_round(
                 if "review" in result["steps"]
                 else None,
             )
-            if payload.get("menu"):
-                result["menu"] = _menu(payload["menu"], service)
+            if menu:
+                result["menu"] = _menu(menu, service)
             return result
         result["steps"].append("note")
 
@@ -365,8 +424,8 @@ def finish_round(
             else "unverified"
         )
 
-    if payload.get("menu"):
-        result["menu"] = _menu(payload["menu"], service)
+    if menu:
+        result["menu"] = _menu(menu, service)
         result["steps"].append("menu")
     return result
 

@@ -96,7 +96,7 @@ class MenuInvariantTest(unittest.TestCase):
                     f"{context}/{group} has duplicate sibling icons: {icons}",
                 )
 
-    def test_story_option_is_read_only_and_follows_the_scenario(self) -> None:
+    def test_story_option_writes_notes_and_follows_the_scenario(self) -> None:
         for context in ("initial", "review-complete", "learn"):
             options = self.context_menu(context)["options"]
             scenario_index = next(
@@ -108,7 +108,7 @@ class MenuInvariantTest(unittest.TestCase):
             self.assertEqual(story["kind"], "focus-story")
             self.assertEqual(story["icon"], "📖")
             self.assertEqual(story["group"], "other")
-            self.assertFalse(story["writes"])
+            self.assertTrue(story["writes"])
             self.assertIn("help yourself", story["label"])
             self.assertNotIn("咖啡店", story["label"])
 

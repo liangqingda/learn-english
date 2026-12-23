@@ -850,7 +850,7 @@ class LearningRecordsTest(unittest.TestCase):
         )
         self.assertIn("present perfect", story["label"])
         self.assertIn("小故事", story["label"])
-        self.assertFalse(story["writes"])
+        self.assertTrue(story["writes"])
         self.assertIn("errors errors-item", initial_labels["focus-story"])
         self.assertNotIn("咖啡店", initial_labels["focus-story"])
         mastered_paper = next(

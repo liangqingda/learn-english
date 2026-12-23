@@ -636,9 +636,12 @@ class RecordService:
         expected_status: str | None = None,
         claim_owner: str | None = None,
         claim_token: str | None = None,
+        round_id: str | None = None,
     ) -> dict[str, Any]:
         if not 0 <= score <= 10:
             raise RecordError("score must be between 0 and 10")
+        if round_id is not None and (not isinstance(round_id, str) or not round_id.strip()):
+            raise RecordError("round_id must be a non-empty string")
         error_payloads = list(errors)
         reviewed_at = datetime.now().astimezone()
         reviewed_at_text = reviewed_at.isoformat(timespec="seconds")
@@ -647,6 +650,37 @@ class RecordService:
             record = database["records"].get(identifier)
             if record is None:
                 raise RecordError(f"record does not exist: {identifier}")
+            if round_id is not None:
+                previous = next(
+                    (
+                        event
+                        for event in record.get("review_history", [])
+                        if event.get("round_id") == round_id
+                    ),
+                    None,
+                )
+                if previous is not None:
+                    return {
+                        "id": identifier,
+                        "score": float(previous.get("score", score)),
+                        "previous_status": previous.get("previous_status", record["status"]),
+                        "status": record["status"],
+                        "mastery_score": record["mastery_score"],
+                        "review_count": record["review_count"],
+                        "high_score_streak": record["high_score_streak"],
+                        "lapse_count": record["lapse_count"],
+                        "last_reviewed_at": record["last_reviewed_at"],
+                        "next_review_at": record["next_review_at"],
+                        "mastered_at": record["mastered_at"],
+                        "errors": [],
+                        "archived": record["status"] == "familiar",
+                        "mastered": record["status"] == "mastered",
+                        "moved_to_learning_records": False,
+                        "deleted": False,
+                        "deleted_record": None,
+                        "mastered_ten_streak": int(record.get("mastered_ten_streak") or 0),
+                        "already_completed": True,
+                    }
             if expected_status is not None and record["status"] != expected_status:
                 raise RecordError(f"{expected_status} record does not exist: {identifier}")
             previous_status = record["status"]
@@ -661,6 +695,7 @@ class RecordService:
                     "reviewed_at": reviewed_at_text,
                     "previous_status": previous_status,
                     "new_status": record["status"],
+                    **({"round_id": round_id} if round_id is not None else {}),
                 }
             )
             error_results = [

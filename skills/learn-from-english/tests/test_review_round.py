@@ -196,8 +196,15 @@ class ReviewRoundTest(unittest.TestCase):
         self.assertEqual(second.returncode, 0, second.stderr)
         payload = json.loads(second.stdout)
         self.assertTrue(payload["note"]["block"]["duplicate"])
+        self.assertTrue(payload["review"]["already_completed"])
         note = (self.repo / NOTE_FILE).read_text(encoding="utf-8")
         self.assertEqual(note.count("# 🗓 2026-11-16 21:30 · 复习"), 1)
+
+        listed = json.loads(
+            self.cli(["list", "--category", "errors", "--status", "all", "--brief"]).stdout
+        )
+        record = next(item for item in listed if item["id"] == "errors:out-west")
+        self.assertEqual(record["review_count"], 1)
 
     def test_retrying_the_same_payload_skips_the_explanation_writes(self) -> None:
         self.seed_record()
@@ -304,6 +311,11 @@ class ReviewRoundTest(unittest.TestCase):
         completed = self.review_round(self.round_payload(body="   "))
         self.assertEqual(completed.returncode, 2)
         self.assertIn("note.body is required", completed.stderr)
+        listed = json.loads(
+            self.cli(["list", "--category", "errors", "--status", "all", "--brief"]).stdout
+        )
+        record = next(item for item in listed if item["id"] == "errors:out-west")
+        self.assertEqual(record["review_count"], 0)
 
     def test_unknown_kind_is_refused(self) -> None:
         self.seed_record()

@@ -63,7 +63,7 @@ python3 skills/learn-from-english/scripts/learning_records.py next-review --path
 
 ## 会话效率
 
-只读选择（option 带 `writes: false`，即 `scenario-dialogue`、`focus-story`、`follow-up-directions`、`status`、`error-clusters`、`explain-current-exercise`、`paper-history`、`historical-unanswered-paper`）只展示内容或查询结果，不核对仓库状态：不运行 `git status`、`git log`、`git diff`，不扫描 `notes/` 目录，不用 grep 判断小节是否存在。直接根据当前对话和快照作答。
+只读选择（option 带 `writes: false`，即 `follow-up-directions`、`status`、`error-clusters`、`explain-current-exercise`、`paper-history`、`historical-unanswered-paper`）只展示内容或查询结果，不核对仓库状态：不运行 `git status`、`git log`、`git diff`，不扫描 `notes/` 目录，不用 grep 判断小节是否存在。`scenario-dialogue` 和 `focus-story` 会把完整原文写入笔记，按菜单分派规则处理，不能当作只读项。
 
 需要知道“仓库现在到哪了”（HEAD、笔记文件清单、记录→笔记文件映射、某个文件已有哪些区块和小节）时，只运行一次 `snapshot`，不要用多条 `ls` / `git` / `grep` 拼出同一个答案：
 
@@ -82,7 +82,7 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 
 payload 只有四段，缺省段跳过：
 
-- `review`：一次 `complete-review` 的入参（`id`、`score`、`errors`，带 claim 时再加 `claim_owner` / `claim_token`）。普通复习、套题评分必填；纯练习轮次不评分，整段省略。
+- `review`：一次 `complete-review` 的入参（`id`、`score`、`errors`，可带稳定的 `round_id`，带 claim 时再加 `claim_owner` / `claim_token`）。普通复习、套题评分必填；纯练习轮次不评分，整段省略。`review-round` 会为缺省的 `round_id` 生成稳定指纹，原样重试同一 payload 不会重复计分。
 - `note`：本轮笔记。`file` 是笔记相对路径；`date`（`YYYY-MM-DD`）、`time`（`HH:MM`）、`kind`（`复习` / `练习` / `套题`）决定区块标题；`body` 是本轮区块正文，从该轮题组标题开始（兜底标题 `## 本轮习题`，或题目自带菜单项标题时用那个标题），不含 `# 标题` 行。目标文件还没有文件级 `## 讲解` 时必须给 `explain.content`（含 `## 基础信息` 与 `## 讲解`），命令会先补讲解再写区块。`explain_sections` / `explain_parts` 用来写 `## 讲解` 之后的文件级小节：`explain_sections` 的 `content` 是**整段**文件级小节（含 `## 标题` 行），同名小节已存在时只回报 `duplicate` 并跳过这一项（除场景对话与小故事外不再重复记录），不需要先跑 `sections` 判断；`explain_parts` 的 `content` 只是**正文片段**（不带标题），用于同一菜单项再产出一段故事 / 对话原文，追加到 `title` 指定的小节末尾。
 - `menu`：后续菜单的入参（`context`、`focus`、`has_answer_errors`、`current_exercise_explained`、`grammar_explained`）。
 - `check`：默认 `true`，写完自动跑校验器，能安全修的先修再复验。
@@ -245,7 +245,7 @@ python3 skills/learn-from-english/scripts/learning_records.py review-round --inp
 - `lapse_count` 增加：原已标熟或已掌握知识点出现遗忘。
 - `deleted: true`：这是一条**已掌握**记录，本轮是它连续第 3 次 10 分，记录已被自动删除、笔记 md 保留，见下面「删除记录与笔记」。`mastered_ten_streak` 报出当前连击次数（离开 mastered 时为 0）。
 
-命令还会返回 `next_review_at`、`status` 与 `lapse_count`，这些只用来判断记录已怎么变化，不再写进聊天回复。写入成功后按「生成本轮学习笔记」准备好本轮笔记，与评分一起用一次 `review-round` 落盘，再按「评分后的回复」输出得分行、判定表格与后续菜单。写入失败时仍完成教学反馈，说明“本轮评分与错题未能保存；本轮记录变更已回滚”，并把含 `claim_owner`、`claim_token` 的完整 payload 只保留在当前对话。此时不要输出得分行与判定表格，只显示“重试保存本轮评分”和“放弃保存并返回菜单”；重试时原样调用 `complete-review` 并复用凭据，放弃时必须确保本轮评分、状态、历史、错题和 claim 全部清除，再清除 payload。若回滚未完整成功，说明可能残留部分变更并停止后续写入。上下文丢失时说明无法重试并返回初始菜单。
+命令还会返回 `next_review_at`、`status` 与 `lapse_count`，这些只用来判断记录已怎么变化，不再写进聊天回复。写入成功后按「生成本轮学习笔记」准备好本轮笔记，与评分一起用一次 `review-round` 落盘，再按「评分后的回复」输出得分行、判定表格与后续菜单。写入失败时先看 `failed_step` 与 `steps`。`review` 步骤失败时说明评分与错题未保存，按恢复矩阵提供重试或放弃。`note` 步骤失败时评分可能已经保存，不能重试整个 `review-round`，应只修复或重试笔记写入。仍需重试的完整 payload 只保留在当前对话。若回滚未完整成功，说明可能残留部分变更并停止后续写入。上下文丢失时说明无法重试并返回初始菜单。
 
 如果重试仍返回“review claim does not exist”或其他领取凭据失效错误，不得暗示评分已经保存；如实说明当前 payload 无法再提交。只有用户明确选择放弃时才尝试 `release-claim`；释放成功后清除 payload 并返回初始菜单，释放失败也要如实说明，不能把失败当作已回滚。
 

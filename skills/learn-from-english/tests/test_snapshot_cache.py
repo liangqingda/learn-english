@@ -95,7 +95,7 @@ class SnapshotTests(unittest.TestCase):
 
 
 class WritesFlagTests(unittest.TestCase):
-    def test_read_only_kinds_are_marked(self) -> None:
+    def test_note_writing_and_read_only_kinds_are_marked(self) -> None:
         options = annotate_writes(
             [
                 {"id": "scenario-dialogue", "kind": "scenario-dialogue"},
@@ -108,7 +108,7 @@ class WritesFlagTests(unittest.TestCase):
                 {"id": "no-kind"},
             ]
         )
-        self.assertFalse(options[0]["writes"])
+        self.assertTrue(options[0]["writes"])
         self.assertFalse(options[1]["writes"])
         self.assertTrue(options[2]["writes"])
         self.assertTrue(options[2]["children"][0]["writes"])
