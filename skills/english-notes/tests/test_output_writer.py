@@ -138,6 +138,8 @@ class OutputWriterTest(unittest.TestCase):
 
     def test_process_paths_are_not_category_paths(self):
         self.assertEqual(self.store.resolve(NAME), self.path)
+        legacy = NAME.replace("english-output-practice", "daily-english-output")
+        self.assertEqual(self.store.resolve(legacy), self.path)
         for name in ("README.md", "grammar-point.md", "2026-12-22-4567-directions.md", "../" + self.path.name):
             with self.subTest(name=name), self.assertRaises(NoteError):
                 self.store.resolve("notes/english-output-practice/" + name)

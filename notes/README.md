@@ -1,6 +1,6 @@
 # notes
 
-[`english-output-practice/`](english-output-practice/README.md) 保存日常英语输出的过程笔记。每轮单独保存作答、讲解和回练信息，使用[独立的输入格式和校验规则](../skills/english-output-practice/references/process-note.md)。下文适用于知识点笔记。
+[`english-output-practice/`](english-output-practice/README.md) 保存日常英语输出的过程笔记。每轮单独保存作答、讲解和回练信息，使用[独立的输入格式和校验规则](../skills/english-output-practice/references/process-note.md)。迁移前的 `notes/daily-english-output/` 路径仍可作为输入，系统会规范化到新目录。下文适用于知识点笔记。
 
 每次英语讲解、每一轮有实际作答的复习、聚焦练习或完整套题，豆包都会在此目录写 Markdown 笔记，用于事后复盘；同一个知识点的讲解与之后的复习都写在同一个文件里。
 

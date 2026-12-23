@@ -68,6 +68,19 @@ class SnapshotTests(unittest.TestCase):
         refreshed = cache.get_snapshot(self.root, refresh=True)
         self.assertEqual(refreshed["source"], "rebuild")
 
+    def test_missing_cached_note_path_forces_rebuild(self) -> None:
+        snapshot = cache.get_snapshot(self.root)
+        snapshot["notes"]["notes/old-output-path.md"] = {
+            "file": "notes/old-output-path.md",
+            "size": 1,
+            "mtime": 1,
+            "blocks": [],
+        }
+        cache._write_snapshot(self.root, snapshot)
+        rebuilt = cache.get_snapshot(self.root)
+        self.assertEqual(rebuilt["source"], "rebuild")
+        self.assertNotIn("notes/old-output-path.md", rebuilt["notes"])
+
     def test_entry_is_distrusted_once_the_file_changes(self) -> None:
         snapshot = cache.get_snapshot(self.root)
         note = self.root / cache.NOTES_DIR_NAME / "usage-after-vs-later-sequence.md"

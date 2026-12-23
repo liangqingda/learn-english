@@ -7,7 +7,7 @@ description: 复习笔记（`notes/*.md`）的唯一 owner：何时写、文件�
 
 一个知识点一个 Markdown 文件，放在仓库根 `notes/` 下**按分类分的子目录**里
 （`notes/errors/errors-out-west.md`），目录名与文件名前缀必须一致，`categories.json` 与 `README.md`
-留在目录根。`notes/english-output-practice/` 是另一类文件（一组输出练习的过程档案：同一主题、多轮情境，不是知识点笔记），
+留在目录根。`notes/english-output-practice/` 是另一类文件（一组输出练习的过程档案：同一主题、多轮情境，不是知识点笔记）。迁移前的 `notes/daily-english-output/` 输入会规范化到这个新目录，
 过程笔记走 `note.py sections`、`output-round` 和带版本检查的 `write`。单轮输入、回练信息、失败恢复和追问合并见
 [过程笔记与保存](../english-output-practice/references/process-note.md)。下文的知识点模板与评分同步只用于复习笔记。复习笔记是**可读副本，不是规范数据源**：
 不参与 `validate`、统计、抽题或调度，缺失或被删除都不影响评分与复习计划，但它是给人读的唯一入口，

@@ -47,8 +47,11 @@ def route(message: str, root: Path) -> dict:
     text = text.removeprefix("./").removeprefix(root.name + "/")
     path = Path(text)
     directory = Path("notes") / notes.DIRECTORY
-    if path.is_absolute() and path.parent == root / directory:
+    legacy_directory = Path("notes") / notes.LEGACY_DIRECTORY
+    if path.is_absolute() and path.parent in (root / directory, root / legacy_directory):
         path = path.relative_to(root)
+    if path.parent == legacy_directory:
+        path = directory / path.name
     if path.parent != directory or re.search(r"\s", text):
         raise ValueError("非输出练习入口，不开题")
     target = root / path

@@ -222,6 +222,17 @@ def _age_seconds(snapshot: dict[str, Any]) -> float:
         return float("inf")
 
 
+def _cached_note_paths_exist(root: Path, snapshot: dict[str, Any]) -> bool:
+    """Reject a fresh cache whose note paths disappeared during a directory migration."""
+    notes = snapshot.get("notes")
+    if not isinstance(notes, dict):
+        return False
+    for relative in notes:
+        if not isinstance(relative, str) or not (root / relative).is_file():
+            return False
+    return True
+
+
 def get_snapshot(
     repo_root: Path | str,
     *,
@@ -232,7 +243,8 @@ def get_snapshot(
     root = Path(repo_root).resolve()
     cached = None if refresh else load_snapshot(root)
     age = _age_seconds(cached) if cached is not None else float("inf")
-    if cached is not None and cached.get("schema") == SNAPSHOT_SCHEMA and age <= max_age:
+    if (cached is not None and cached.get("schema") == SNAPSHOT_SCHEMA
+            and age <= max_age and _cached_note_paths_exist(root, cached)):
         cached["age_seconds"] = round(age, 1)
         cached["source"] = "cache"
         return cached

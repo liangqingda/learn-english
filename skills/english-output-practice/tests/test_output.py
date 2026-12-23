@@ -67,6 +67,9 @@ class PlanTest(unittest.TestCase):
                 output.route(text, self.root)
         for text in (FILE, f"`{FILE}`", f'"{FILE}"', "./" + FILE, str(self.note), self.root.name + "/" + FILE):
             self.assertEqual(output.route(text, self.root)["file"], FILE)
+        legacy = FILE.replace("english-output-practice", "daily-english-output")
+        for text in (legacy, f"`{legacy}`", str(self.root / legacy)):
+            self.assertEqual(output.route(text, self.root)["file"], FILE)
         self.assertEqual(output.route("output: describe your morning", self.root)["topic"], "describe your morning")
 
     def test_new_topic_and_speaking(self):

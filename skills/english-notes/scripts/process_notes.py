@@ -8,6 +8,10 @@ from datetime import datetime
 from pathlib import Path
 
 DIRECTORY = "english-output-practice"
+# The skill and process-note directory were renamed together. Keep accepting the
+# old directory in user-supplied paths and canonicalize it before any read/write.
+LEGACY_DIRECTORY = "daily-english-output"
+PROCESS_DIRECTORIES = (DIRECTORY, LEGACY_DIRECTORY)
 FILENAME = re.compile(r"\d{4}-\d{2}-\d{2}-\d{4}-[a-z0-9]+(?:-[a-z0-9]+)*\.md")
 HEADING = "## 🎯 练习题目"
 ROUND = re.compile(r"^## (?:🎯 )?练习题目[一二三四五六七八九十百零\d]*[ \t]*$", re.M)

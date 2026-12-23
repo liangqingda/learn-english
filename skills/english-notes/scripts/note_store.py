@@ -1415,10 +1415,13 @@ class NoteStore:
         if raw.is_symlink():
             raise NoteError("refusing to write through a symbolic link")
         notes_dir = self.notes_dir.resolve()
-        if raw.parent.name == output.DIRECTORY:
-            target = raw if raw.is_absolute() else self.repo_root / raw
-            if (target.parent != self.notes_dir / output.DIRECTORY or target.parent.is_symlink()
-                    or target.is_symlink() or target.resolve().parent != notes_dir / output.DIRECTORY
+        if raw.parent.name in output.PROCESS_DIRECTORIES:
+            supplied = raw if raw.is_absolute() else self.repo_root / raw
+            supplied_dir = self.notes_dir / raw.parent.name
+            target = self.notes_dir / output.DIRECTORY / supplied.name
+            if (supplied.parent != supplied_dir or supplied.parent.is_symlink()
+                    or supplied.is_symlink()
+                    or target.parent.is_symlink() or target.is_symlink()
                     or not output.valid_name(target.name) or (target.exists() and not target.is_file())):
                 raise NoteError("invalid daily output note path")
             return target
