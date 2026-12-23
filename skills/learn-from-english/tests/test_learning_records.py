@@ -391,7 +391,7 @@ class LearningRecordsTest(unittest.TestCase):
         vocabulary = read_json(self.store.category_path("vocabulary"))
         self.assertEqual(vocabulary["revision"], 2)
 
-    def test_batch_upsert_reuses_similar_existing_records(self) -> None:
+    def test_batch_preview_allows_explicit_reuse_before_writing(self) -> None:
         original = payload("errors", "back-east-direction")
         original["title"] = "back east 不能表示西行方向"
         original["explanation"] = "back east 通常指美国东部，不适合修饰从东部去西部的行程。"
@@ -404,15 +404,22 @@ class LearningRecordsTest(unittest.TestCase):
         similar["source"] = original["source"]
         similar["example"] = original["example"]
 
-        repeated = self.service.upsert(similar)
+        preview = self.service.batch_upsert([similar], dry_run=True)
+        suggestion = preview["results"][0]["possible_duplicates"][0]
+        self.assertEqual(suggestion["id"], "errors:back-east-direction")
+        self.assertEqual(len(self.service.records()), 1)
+        similar["key"] = original["key"]
+        repeated = self.service.batch_upsert(
+            [similar], expected_revision=preview["revision"]
+        )["results"][0]
 
         self.assertFalse(repeated["created"])
         self.assertEqual(repeated["id"], "errors:back-east-direction")
-        self.assertEqual(repeated["match_reason"], "same-source-example")
+        self.assertEqual(repeated["match_reason"], "exact-id")
         self.assertEqual(len(self.service.records()), 1)
         self.assertEqual(self.service.records()["errors:back-east-direction"]["learned_count"], 2)
 
-    def test_fuzzy_upsert_enriches_canonical_record_content(self) -> None:
+    def test_enrichment_requires_explicit_id_and_preserves_existing_text(self) -> None:
         original = payload("usage", "polite-request")
         original["title"] = "polite request with could"
         original["explanation"] = "Could makes a request polite."
@@ -426,16 +433,106 @@ class LearningRecordsTest(unittest.TestCase):
         richer["example"] = "Could you open the window, please?"
         richer["tags"] = ["requests", "politeness"]
 
+        preview = self.service.batch_upsert([richer], dry_run=True)
+        self.assertTrue(preview["results"][0]["created"])
+        self.assertEqual(preview["results"][0]["possible_duplicates"][0]["id"], "usage:polite-request")
+        richer.update(key=original["key"], supplement=True)
         result = self.service.upsert(richer)
 
         record = self.service.records()["usage:polite-request"]
         self.assertFalse(result["created"])
         self.assertEqual(
-            set(result["enriched_fields"]), {"tags", "explanation", "source", "example"}
+            set(result["enriched_fields"]), {"tags", "explanation", "example"}
         )
         self.assertEqual(record["tags"], ["politeness", "requests"])
         self.assertEqual(record["example"], richer["example"])
+        self.assertEqual(record["source"], original["source"])
+        self.assertEqual(record["explanation"], original["explanation"] + "\n" + richer["explanation"])
+        self.assertNotIn("explanation", self.service.upsert(richer)["enriched_fields"])
         self.assertEqual(record["status"], "learning")
+
+    def test_different_points_share_the_same_sentence(self):
+        tense = dict(payload("grammar", "past"), title="一般过去时",
+                     source="Yesterday she go to library.", example="Yesterday she went to the library.")
+        article = dict(tense, key="article", title="特指定冠词", explanation="特指双方知道的名词。")
+        result = self.service.batch_upsert([tense, article])
+        self.assertEqual([r["id"] for r in result["results"]], ["grammar:past", "grammar:article"])
+        self.assertEqual(self.service.records()["grammar:past"]["explanation"], tense["explanation"])
+        self.assertEqual(self.service.mistake_report(), [])
+        self.service.complete_review("grammar:past", 7, [tense, article])
+        self.service.batch_upsert([article], origin="daily-output")
+        rows = self.service.mistake_report()
+        self.assertEqual(rows[0]["by_origin"], {"daily-output": 1, "review": 1})
+        self.assertEqual(rows[1]["count"], 1)
+        self.assertIn("error-clusters", [r["kind"] for r in self.service.menu("initial")["options"]])
+        groups = self.service.error_pattern_clusters()
+        self.assertEqual(set(groups["unclustered"]), {"grammar:past", "grammar:article"})
+        mark_mastered(self.service, "grammar:article")
+        self.assertEqual(self.service.mistake_report(), rows)
+
+    def test_preview_validates_and_stale_revision_does_not_write(self):
+        first = payload("grammar", "future")
+        with self.assertRaises(RecordError):
+            self.service.batch_upsert([dict(first, tags=["中文"])], dry_run=True)
+        preview = self.service.batch_upsert([first], dry_run=True)
+        self.service.upsert(payload("usage", "request"))
+        with self.assertRaisesRegex(RecordError, "since preview"):
+            self.service.batch_upsert([first], expected_revision=preview["revision"])
+        self.assertNotIn("grammar:future", self.service.records())
+
+    def test_merge_crosses_mastery_boundary_and_clears_claims(self):
+        a = self.service.upsert(payload("grammar", "a"))["id"]
+        b = self.service.upsert(payload("grammar", "b"))["id"]
+        for key in [a, a, b]:
+            self.service.complete_review(key, 10)
+        self.service.next_review(record_id=b, claim_owner="test")
+        result = self.service.merge_records(a, [b])
+        self.assertEqual(result["status"], "mastered")
+        self.assertNotIn(b, self.store.read_review_claims()["claims"])
+        self.assertEqual(self.service.next_review(status="mastered")["record"]["id"], a)
+        self.assertEqual(self.service.stats(30)["review_count"], 3)
+
+    def test_claimed_retry_across_archive_and_stats_after_exit(self):
+        key = self.service.upsert(payload("grammar", "ten"))["id"]
+        for index in range(5):
+            claim = self.service.next_review(record_id=key, claim_owner="test")["record"]["review_claim"]
+            args = dict(round_id=str(index), claim_owner="test", claim_token=claim["token"])
+            self.service.complete_review(key, 10, **args)
+            replay = self.service.complete_review(key, 10, **args)
+            self.assertTrue(replay["already_completed"])
+            self.assertEqual(replay["deleted"], index == 4)
+            if index < 4:
+                self.assertEqual(len(self.service.history(key)["history"]), index + 1)
+            self.assertEqual(self.service.stats(30)["review_count"], index + 1)
+        self.assertNotIn(key, self.service.records())
+        self.assertEqual(self.service.stats(30)["mastery_count"], 1)
+
+    def test_focus_and_search(self):
+        menu = self.service.menu("learn", focus="check out", grammar_explained=True)
+        self.assertEqual(next(o["focus"] for o in menu["options"] if o["kind"] == "focus-story"), "check out")
+        self.assertNotIn("follow-up-grammar", [o["id"] for o in menu["options"]])
+        a = self.service.upsert(distinct_payload("phrases", "dish-out", "dish out"))["id"]
+        b = self.service.upsert(distinct_payload("grammar", "past-rule", "使用一般过去时"))["id"]
+        self.assertEqual(self.service.search("check out"), [])
+        self.assertEqual(self.service.search("is"), [])
+        self.assertEqual(self.service.search("一般过去时")[0]["id"], b)
+        self.assertEqual(self.service.search(a)[0]["id"], a)
+        self.assertEqual(self.service.search("past rule")[0]["id"], b)
+        self.assertNotIn("review_history", self.service.search("out", brief=True, limit=1)[0])
+        self.assertEqual(self.service.menu("review-complete", pinned_record=b)["options"][0]["focus"], "使用一般过去时")
+
+    def test_merge_keeps_notes_and_archived_history(self):
+        old = self.service.upsert(payload("grammar", "old"))["id"]
+        new = self.service.upsert(payload("grammar", "new"))["id"]
+        mark_mastered(self.service, old)
+        note = self.root / "notes/archived/grammar-old.md"
+        note.parent.mkdir(parents=True)
+        note.write_text("original content", encoding="utf-8")
+        report = self.service.merge_records(new, [old])
+        self.assertEqual(report["retained_notes"], ["notes/archived/grammar-old.md"])
+        self.assertEqual(note.read_text(), "original content")
+        self.assertEqual(len(self.service.history(new)["history"]), 3)
+        self.assertEqual(self.service.stats(30)["review_count"], 3)
 
     def test_merge_records_combines_counts_and_deletes_sources(self) -> None:
         first = payload("errors", "first-error")
@@ -2081,6 +2178,28 @@ class ExamPaperTest(unittest.TestCase):
         self.assertEqual(passed["reported_max_score"], 710)
         self.assertEqual(passed["pass_score"], 425)
         self.assertIn("不是官方成绩", passed["score_note"])
+
+    def test_interruption_before_paper_write_recovers_before_retry(self):
+        paper_id = self.create_paper()["paper_id"]
+        attempt = self.papers.submit({"paper_id": paper_id, "answers": self.full_answers()})
+        data = {"paper_id": paper_id, "attempt_id": attempt["attempt_id"],
+                "subjective_scores": {"writing": 10, "translation": 10}, "feedback": "review",
+                "errors": [payload("grammar", "article")]}
+        write = self.store._write_file
+
+        def interrupt(path, *args, **kwargs):
+            if path == self.papers.paper_path(paper_id):
+                raise SystemExit
+            return write(path, *args, **kwargs)
+
+        with mock.patch.object(self.store, "_write_file", side_effect=interrupt):
+            with self.assertRaises(SystemExit):
+                self.papers.complete(data)
+        self.assertTrue(self.store.pending_transaction())
+        self.papers.complete(data)
+        self.assertIsNone(self.store.pending_transaction())
+        self.assertEqual(self.records.records()["grammar:article"]["learned_count"], 1)
+        self.assertEqual(self.records.mistake_report()[0]["by_origin"], {"paper": 1})
 
     def test_paper_completion_records_errors_and_rolls_back_both_files_on_failure(self) -> None:
         paper_id = str(self.create_paper()["paper_id"])

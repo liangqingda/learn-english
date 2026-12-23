@@ -571,6 +571,7 @@ class PaperService:
             raise RecordError(issues[0]["message"])
         path = self.paper_path(paper_id)
         with self.store._exclusive_lock():
+            self.store.recover_incomplete_transaction()
             records = self.store._load()["records"]
             invalid_sources = [
                 identifier
@@ -635,6 +636,7 @@ class PaperService:
         paper_id = _required_text(payload.get("paper_id"), "paper_id")
         path = self.paper_path(paper_id)
         with self.store._exclusive_lock():
+            self.store.recover_incomplete_transaction()
             paper = self._read_path(path)
             _, attempt_id, answers, skipped = self._validate_submission(
                 payload, set(paper["answer_keys"])
@@ -679,6 +681,7 @@ class PaperService:
         path = self.paper_path(paper_id)
 
         with self.store._exclusive_lock():
+            self.store.recover_incomplete_transaction()
             database = self.store._load()
             paper = self._read_path(path)
             attempt = self._find_attempt(paper, attempt_id)
@@ -711,7 +714,7 @@ class PaperService:
 
             timestamp = now_iso()
             error_results = [
-                RecordService._upsert_error(database["records"], error, timestamp)
+                RecordService._upsert_error(database["records"], error, timestamp, origin="paper")
                 for error in errors
             ]
             objective_score = _objective_score(paper, attempt["answers"])
@@ -748,42 +751,12 @@ class PaperService:
             database["revision"] += 1
             database["records"] = dict(sorted(database["records"].items()))
 
-            record_paths = [
-                path_value
-                for category in CATEGORIES
-                for path_value in (
-                    self.store.category_path(category),
-                    self.store.mastered_category_path(category),
-                )
-            ]
-            snapshots = {
-                target: (
-                    target.read_bytes() if target.exists() else None,
-                    target.stat().st_mode & 0o777 if target.exists() else None,
-                )
-                for target in [*record_paths, path]
-            }
-            try:
-                self.store._write(database, extra_pre_images={path: snapshots[path]})
+            def validate_completion(document: Any) -> list[dict[str, Any]]:
                 if os.environ.get("LEARN_ENGLISH_FAIL_PAPER_COMPLETE") == "1":
                     raise RecordError("injected paper completion failure")
-                self.store._write_file(path, paper, validate=validate_paper)
-            except Exception as write_error:
-                rollback_errors = []
-                for target, (content, mode) in snapshots.items():
-                    try:
-                        self.store._restore_file(target, content, mode)
-                    except Exception as rollback_error:
-                        rollback_errors.append(f"{target}: {rollback_error}")
-                if rollback_errors:
-                    raise RecordError(
-                        f"paper completion failed ({write_error}); rollback also failed: "
-                        + "; ".join(rollback_errors)
-                    ) from write_error
-                raise RecordError(
-                    "paper completion failed; all changes from this operation were "
-                    f"rolled back: {write_error}"
-                ) from write_error
+                return validate_paper(document)
+
+            self.store._write(database, extra_writes=((path, paper, validate_completion),))
         return {
             "paper_id": paper_id,
             "title": paper["title"],

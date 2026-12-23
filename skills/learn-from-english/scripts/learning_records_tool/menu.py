@@ -12,6 +12,7 @@ from .models import CATEGORIES, RecordError
 READ_ONLY_KINDS = frozenset(
     {
         "status",
+        "switch-focus",
         "error-clusters",
         "follow-up-directions",
         "explain-current-exercise",
@@ -310,6 +311,7 @@ def _knowledge_point_options(
 
 def _initial_options(
     counts: dict[str, Any],
+    error_count: int,
     *,
     focus: str | None = None,
     availability_counts: dict[str, Any] | None = None,
@@ -421,10 +423,6 @@ def _initial_options(
             kind="status",
             action={"command": "stats", "period": "30d"},
         )
-    )
-    error_count = sum(
-        counts["by_status"][status]["errors"]
-        for status in ("learning", "familiar", "mastered")
     )
     if error_count >= 2:
         options.append(
@@ -589,11 +587,12 @@ def build_menu(
     paper_options: list[dict[str, Any]] | None = None,
     focus_only: bool = False,
     pinned_record: dict[str, Any] | None = None,
+    alternatives: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     if context not in {"initial", "review-complete", "learn"}:
         raise RecordError(f"invalid menu context: {context}")
     counts = counts_for(records)
-    if not records:
+    if not records and not (focus_only or pinned_record or (focus and focus.strip())):
         options = _with_dynamic_other_options(
             [
                 *(paper_options or []),
@@ -622,6 +621,7 @@ def build_menu(
     elif context == "initial":
         options = _initial_options(
             counts,
+            sum(1 for r in records.values() if r["category"] == "errors" or r.get("mistakes")),
             focus=focus,
             availability_counts=availability_counts,
             paper_options=paper_options,
@@ -634,6 +634,13 @@ def build_menu(
             availability_counts=availability_counts,
             paper_options=paper_options,
         )
+        for icon, record in zip(("🎯", "📍", "🔎"), alternatives or []):
+            options.append(_option(
+                "switch-" + record["id"], icon, f"切换到「{record['title']}」", "other",
+                kind="switch-focus", focus=record["title"], record_id=record["id"],
+                action={"command": "menu", "context": "review-complete",
+                        "pinned_record": record["id"], "focus": record["title"]},
+            ))
     else:
         options = _follow_up_options(
             counts,

@@ -11,12 +11,12 @@
 - 三级状态：`learning`、`familiar`、`mastered`。
 - 间隔复习：根据得分、连续高分和遗忘次数计算 `next_review_at`。
 - 掌握判定：复习中同一知识点累计 3 次达到 10 分后才进入 `mastered`。
-- 精简归档：知识点进入 `mastered` 后保留稳定 ID、语义 `key`、标题、讲解、代表例句、标签、掌握时间和连续满分的抽查计数 `mastered_ten_streak`；逐次评分历史与计数会被重置，失分回落时例句与标签仍然可用。
+- 精简归档：知识点进入 `mastered` 后保留稳定 ID、语义 `key`、标题、讲解、代表例句、标签、掌握时间和连续满分的抽查计数 `mastered_ten_streak`；活动计数重置，评分历史单独存档，失分回落时例句与标签仍然可用。
 - 掌握退出：`mastered` 记录被抽查时，连续第 3 次 10 分自动退出记录库——只删记录，笔记 md 保留（仍可用笔记路径打开该知识点的菜单，但不再有记录可写）；中间一次不到 10 分就清零重数，进入 mastered 的那次 10 分同样计入连击、记作第 1 次。
 - 集中菜单：脚本按对话上下文生成菜单树 —— `initial`、`review-complete`、`learn`（教学侧）三种上下文共用同一生成器，历史试卷入口默认合并进 `menu` 输出；Skill 只负责渲染与分派。
 - 数量就近展示：记录数量只标在对应菜单项末尾，不额外输出状态汇总开场。
-- 相关检索与聚类：搜索先按整句子串命中，整句不成立时自动退回按词检索（返回 `matched_tokens`，查询多带一个修饰词不会把结果归零）；`error-clusters` 按可复用模式聚类，并把无法成组的错题作为 `unclustered` 单独列出，同时给出 `tag_families`；`duplicates --threshold 0.85` 列出可合并的近义记录（体检时用 `--threshold 0.6` 放宽）。
-- 重复新建预警：`batch-upsert` 新建记录时若同分类已有标题相似度 ≥ 0.55 的记录，结果里带 `possible_duplicates`（只提示、不自动合并，由调用方核对后决定复用既有 `id` 还是保留新 `key`）；确实写重的两条用 `merge` 合并并保留复习历史。
+- 相关检索与聚类：搜索优先匹配完整表达和记录标识，未命中时按词检索；`error-clusters` 按可复用模式聚类，并把无法成组的错题作为 `unclustered` 单独列出，同时给出 `tag_families`；`duplicates --threshold 0.85` 列出可合并的近义记录（体检时用 `--threshold 0.6` 放宽）。
+- 重复新建预警：`batch-upsert` 预检时若同分类存在标题相似度 ≥ 0.55 或原句和非空例句都相同的记录，结果里带 `possible_duplicates`（只提示、不自动合并，由调用方核对后决定复用既有 `id` 还是保留新 `key`）；确实写重的两条用 `merge` 合并并保留复习历史。
 - 进展分析：统计按日期、类别和分数段汇总，并报告到期积压、遗忘与掌握数量。
 - 套题历史：每张考试试卷与多次作答保存在同一个文件中，可续答未完成 attempt 或随机重做历史试卷。
 - 可配置评分：每张试卷自行定义主客观评分项、原始满分、报告满分、合格线和换算方式；四六级无听力卷报告为 710 分制，425 分合格。
@@ -64,6 +64,7 @@ exam-papers/<paper_id>.json
 | `store.py` | 按分类合并读取、按库分流、临时文件、`fsync` 和原子替换 |
 | `service.py` | 批量写入、评分协调、查询、迁移、历史与统计 |
 | `scheduler.py` | 状态转换、复习间隔和选题优先级 |
+| `teaching.py` | 教学预检、批量记录、调用笔记工具及返回菜单 |
 | `menu.py` | 初始与复习完成后的菜单策略、可用性和嵌套选项 |
 | `papers.py` | 完整套题校验、一卷一文件、多次作答、评分和历史菜单 |
 | `cli.py` | 新旧命令的兼容入口 |
@@ -74,13 +75,15 @@ exam-papers/<paper_id>.json
 
 学习中和已标熟记录按类别保存在 `learning-records/<category>.json`。已掌握记录按同一类别保存在 `mastered-learning-records/<category>.json`。查询、菜单和复习抽题会合并读取两个目录，所以 CLI 调用方式保持不变。
 
-五个分类里，`vocabulary` / `phrases` / `grammar` 装知识点，`usage` 只装语用判断，`errors` 只装判不出知识类型或只剩一次性证据价值的错误。判型规则与 `source` / `example` 的取句口径只在仓库根目录 `AGENTS.md`「Exercise and dialogue error recording」维护，这里不复述。因此 `error-clusters` 只覆盖 `errors` 分类，错题聚类菜单呈现的是证据型错误；已经进四类知识点的错误按普通知识点复习。
+五个分类里，`vocabulary` / `phrases` / `grammar` 装知识点，`usage` 只装语用判断，`errors` 只装判不出知识类型或只剩一次性证据价值的错误。判型规则与 `source` / `example` 的取句口径只在仓库根目录 `AGENTS.md`「Exercise and dialogue error recording」维护，这里不复述。`error-clusters` 和专题菜单覆盖全部 `errors` 及含实际错例的其他分类记录。
 
 `learning-records/` 下的每个分类文件都是一个 Schema v2 数据库片段，顶层 `category` 表示该文件只保存这一类记录。记录的 `status` 仍然保存在字段里；`learning` 和 `familiar` 留在 `learning-records/`。
 
-`mastered-learning-records/` 下的每个分类文件参考旧版 `mastered.json`，根节点直接是数组。字段集合由 `RecordStore.MASTERED_FIELDS` 定义，就这八个：`id`、`key`、`title`、`explanation`、`example`、`tags`、`mastered_at`、`mastered_ten_streak`——连击计数必须跨归档保留，否则“连续三次 10 分自动删除”永远数不到第 3 次。同一知识点累计第 3 次达到 10 分后才移动到对应的 mastered 分类文件。
+`mastered-learning-records/` 下的每个分类文件参考旧版 `mastered.json`，根节点直接是数组。字段集合由 `RecordStore.MASTERED_FIELDS` 定义，包含可选的 `mistakes`。同一知识点累计第 3 次达到 10 分后才移动到对应的 mastered 分类文件。
 
-读取归档记录时，工具会补齐复习流程需要的运行字段：`source` 使用 `explanation`，首次与最近学习时间使用 `mastered_at`，`learned_count` 为 1，`mastery_score` 为 10，`review_count` 与 `lapse_count` 为 0，`high_score_streak` 为 1，`last_reviewed_at` 使用 `mastered_at`，`next_review_at` 为空，`review_history` 为空。若已掌握记录复习失分并回到 `learning`，例句与标签仍然保留，掌握前的计数与逐次评分历史不会恢复。
+读取归档记录时，工具会补齐复习流程需要的运行字段：`source` 使用 `explanation`，首次与最近学习时间使用 `mastered_at`，`learned_count` 为 1，`mastery_score` 为 10，`review_count` 与 `lapse_count` 为 0，`high_score_streak` 为 1，`last_reviewed_at` 使用 `mastered_at`，`next_review_at` 为空，`review_history` 为空。若已掌握记录复习失分并回到 `learning`，例句与标签仍然保留，调度从新的活动历史开始。
+
+记录精简归档或退出库时，移出的评分事件随同一事务保存到 `learning-records/history/reviews.json`。提交记录变更时一并提交该文件。`stats` 汇总活动和归档事件，`history` 返回在库 ID 的两段历史。旧归档已丢失的逐次分数不追补。`review-round` 和 `complete-review` 都接受每轮唯一的 `round_id`，重试沿用原 ID，同一记录已有该轮评分时不再计分。组合命令省略 ID 时按提交内容判重，独立的同分轮次请显式提供不同 ID。
 
 ```json
 {
@@ -151,7 +154,7 @@ python3 skills/daily-english-output/scripts/output.py check --scene <情境短�
 
 ### 更正既有讲解
 
-`python3 skills/learn-from-english/scripts/learning_records.py correct-text --input -` 从标准输入接收按已有记录 ID 索引的 JSON 对象。每条只可提供非空 `title` 或 `explanation`，也可以同时提供两者。返回 `changed` 列出改动字段。找不到记录或字段无效时整批拒绝，不增加学习次数、不改复习安排。已存在对应知识点笔记时，按 `skills/learn-from-english/SKILL.md` 同步标题并核对讲解。
+`python3 skills/learn-from-english/scripts/learning_records.py correct-text --input -` 从标准输入接收按已有记录 ID 索引的 JSON 对象。每条只可提供非空 `title` 或 `explanation`，也可以同时提供两者。返回 `changed` 列出改动字段。找不到记录或字段无效时整批拒绝，不增加学习次数、不改复习安排。已存在对应知识点笔记时，按[记录维护](skills/learn-from-english/references/maintenance.md)同步标题并核对讲解。
 
 ### 批量学习记录
 
@@ -160,7 +163,11 @@ python3 skills/learn-from-english/scripts/learning_records.py batch-upsert \
   --input new-records.json
 ```
 
-输入可以是记录数组，也可以是 `{"records": [...]}`。重复 ID 或同类高度相似知识点会复用已有记录、增加 `learned_count`、更新时间，并用更完整的新内容补齐较弱的 `explanation`、`source` 或 `example`，同时合并标签。返回值用 `reason`、`similarity` 和 `enriched_fields` 说明匹配与补全结果，避免把同一知识点拆成多条。
+输入可以是数组或 `{"records":[...]}`。只有相同 ID 会增加学习次数、合并标签、补空字段。明确传入 `supplement: true` 才会将新的讲解附加到原文，已有例句和原句保留。结果含 `match_reason`、`similarity`、`enriched_fields`。不同 ID 只提示 `possible_duplicates`，普通写入会直接保存新 ID。
+
+- `batch-upsert --dry-run --input -` 预检整批，返回 `revision` 和每条的匹配结果。核对后用 `--expected-revision <revision>` 替代 `--dry-run` 提交。版本变化则拒绝写入。
+- `learn-round --dry-run --input -` 接收包含 `records` 数组的对象，数组有 1 至 4 条不同 ID 的记录。每条预检结果提供笔记基础信息所需的 `tracking`。正式运行 `learn-round --input -` 时在对象顶层提供预检的 `expected_revision`，可附 `notes` 和 `menu`。前者按 ID 映射到包含基础信息表与讲解的完整 Markdown，后者含 `focus`、可选主记录 `id`（默认第一条）和 `grammar_explained`。记录批量提交后按 ID 调用 `note.py explain --check`，不覆盖已有讲解。返回 `records`、`notes`、可选 `menu`。若 `failures` 非空，退出码为 1，记录已保存，只重做失败步骤。
+- `mistakes` 按在库知识点的实际错例次数降序返回来源分布和最近一次错例。错例含 `at`、`origin`、`source`、`example`，复习和试卷自动标记 `review`、`paper`，单独批次按 AGENTS.md 指定 `--error-origin`。普通讲解不累计错例，不推算旧记录的错误次数。
 
 单条兼容命令仍可使用：
 
@@ -181,7 +188,7 @@ python3 skills/learn-from-english/scripts/learning_records.py complete-review \
   --input review-result.json
 ```
 
-输入包含目标 `id`、`score` 和 `errors` 数组；`errors` 里每条可带 `category`，指明这条错误该落进哪个知识分类（缺省仍是 `errors`）。评分、状态转换、下次复习时间、历史事件和错误记录在一次加锁的协调写操作中处理；新增错题同样会先匹配同类相似记录（只在本分类内匹配，不会跨分类合并），匹配到时只记一次新的 encounter。输入校验失败时不会写入；跨文件写入中途失败时执行尽力回滚，并由调用方明确告知用户本轮评分和记录未保存以及回滚结果。
+输入包含目标 `id`、`score` 和 `errors` 数组；`errors` 里每条可带 `category`，指明这条错误该落进哪个知识分类（缺省仍是 `errors`）。评分、状态转换、下次复习时间、历史事件和错误记录在一次加锁的协调写操作中处理；错题复用同一分类的相同 ID，匹配规则同批量学习记录。输入校验失败时不会写入；跨文件写入中途失败时执行尽力回滚，并由调用方明确告知用户本轮评分和记录未保存以及回滚结果。
 
 旧的 `review` 与 `familiar-review` 命令仍可使用，但不能同时写入错题。
 
@@ -195,7 +202,7 @@ python3 skills/learn-from-english/scripts/learning_records.py merge \
   --explanation "优化后的说明"
 ```
 
-`merge` 只允许合并同一 category 的记录，会保留标签、学习次数、复习次数和历史事件，删除来源记录，并按合并后的最低掌握分重新确定当前状态。
+`merge` 只允许合并同一 category 的记录，会保留标签、学习次数、复习次数和历史事件，删除来源记录，并按合并后的最低掌握分重新确定当前状态。合并会清理来源领取凭据、保留来源笔记并返回 `retained_notes`。
 
 ### 重新归类记录
 
@@ -252,6 +259,8 @@ python3 skills/learn-from-english/scripts/learning_records.py release-claim \
   --id <record-id> --claim-owner <owner> --claim-token <token>
 python3 skills/learn-from-english/scripts/learning_records.py mastered-list
 ```
+
+教学菜单可重复传入 `--also <id>` 列出最多三个同轮知识点。`switch-focus` 按 action 打开单点菜单。组合复习菜单支持 `pinned_record` 和 `focus_only`。
 
 菜单 option 以 `kind` 决定分派，并为 CLI 操作提供结构化 `action`；调用方不得从 label 或 ID 猜行为。`menu --pinned-record <id>`（或单独的 `--focus-only`）生成只属于一个知识点的菜单：`pinned-review` 加 5 个跟进方向、场景对话与小故事，复习这一条时按 `next-review --id <id>` 抽题（记录自身的状态与分类决定选取，已掌握的那条也能定点复习）；`--focus-only` 用于记录已退出复习库的笔记，菜单里没有可 pin 的对象，只剩其余三项。`scenario-dialogue` 与 `focus-story` 不计分、不写 `errors`，但会把完整原文写入笔记，因此 `writes` 为 `true`。有习题的练习项（`starter-practice`、`practice: true` 的 `follow-up-learning`、`error-cluster-review`、`error-cluster-review-unclustered`）同样按 0 至 10 计分并输出得分行与判定表格，但得分只写 `notes/` 的笔记：不调用 `complete-review`，不改分数、状态、复习次数与下次复习，因此笔记里不写 `分类 · 状态变化` 这一行（状态没变就不写）。`follow-up-directions` 是只读的导航父项，把 5 个跟进方向作为 `children` 一次列全（不再按 focus 哈希抽 2 个），选中子项仍按 `follow-up-learning` 分派；每个方向带 `practice` 字段，`true` 出题组并计分，`false` 只讲解、不出题。`action.status` 固定映射为 `next-review --status <value>`，`action.random: true` 映射为 `--random`。综合复习项与跟进方向项都可以带 `children`，顶层编号为 `1`，子项编号为 `1-1`。菜单还会报告 `available_count`、`claimed_count`、`busy` 和 `disabled`，避免把暂时都被领取的记录显示成可立即抽取。
 
@@ -334,9 +343,9 @@ python3 skills/take-english-study-notes/scripts/note.py sections \
   --file "notes/<category>/<category>-<slug>.md" --section "## <section title>"
 ```
 
-`search` 默认检索全部状态，按相关度排序，并返回 `matched_fields`、`snippet` 和 `relevance`；调用方可以用重复的 `--status` 限制范围。`list` 的 `--status` 默认只列 `learning`，传 `--status all` 可一次查 learning / familiar / mastered；`familiar-list` / `mastered-list` 仍按各自状态只查一类。`stats` 在基础总数与事件之外返回 `snapshot_totals`、`daily`、`by_category`、`score_distribution`、`due_backlog`、`mastered_random_pool`、`lapse_count` 和 `mastery_count`；其中 `due_backlog` 只统计仍需调度的 learning/familiar 记录，已掌握记录作为随机抽查池单列。
+`search --query "<核心表达>" --brief --limit 5` 只取前五条摘要。支持中文、ID、历史 key 和英文词界。完整表达未命中时要求首个有效词和至少一个其他有效词同时命中，返回 `matched_tokens`。省略 `--limit` 时完整匹配全部返回，按词兜底最多 15 条。`search` 默认检索全部状态，按相关度排序，并返回 `matched_fields`、`snippet` 和 `relevance`；调用方可以用重复的 `--status` 限制范围。`list` 的 `--status` 默认只列 `learning`，传 `--status all` 可一次查 learning / familiar / mastered；`familiar-list` / `mastered-list` 仍按各自状态只查一类。`stats` 在基础总数与事件之外返回 `snapshot_totals`、`daily`、`by_category`、`score_distribution`、`due_backlog`、`mastered_random_pool`、`lapse_count` 和 `mastery_count`；其中 `due_backlog` 只统计仍需调度的 learning/familiar 记录，已掌握记录作为随机抽查池单列。
 
-`error-clusters` 默认返回**精简**结果：`clusters`（id / label / count / record_ids）与 `options`（脚本生成的错题专题菜单项，含未归类入口）、`unclustered_count`、`tag_families`（最多 12 条）+ `tag_family_total`，不再内联全部记录（`errors` 记录上百条时输出从 230 KB 降到 17 KB 量级）。需要某一类的完整材料时用 `error-cluster-get` 取回精简字段（id / title / explanation / source / example / tags），它的 `--minimum-size` 必须与 `error-clusters` 一致，否则拿到的 cluster id 可能对不上；它不自动合并记录，也不改变多个规范记录的分数。`list` / `familiar-list` / `mastered-list` 加 `--brief` 可省略 `review_history` 与调度时间戳。
+`error-clusters` 默认返回**精简**结果：`clusters`（id / label / count / record_ids）与 `options`（脚本生成的错题专题菜单项，含未归类入口）、`unclustered_count`、`tag_families`（最多 12 条）+ `tag_family_total`，不再内联全部记录（`errors` 记录上百条时输出从 230 KB 降到 17 KB 量级）。需要某一类的完整材料时用 `error-cluster-get` 取回精简字段（id / title / explanation / source / example / tags / mistakes），它的 `--minimum-size` 必须与 `error-clusters` 一致，否则拿到的 cluster id 可能对不上；它不自动合并记录，也不改变多个规范记录的分数。`list` / `familiar-list` / `mastered-list` 加 `--brief` 可省略 `review_history` 与调度时间戳。
 
 `snapshot` 是一次拿齐“仓库现在到哪了”的只读入口：`git_head`、笔记文件清单、每个文件的**轮次区块与 `##` 小节标题索引**、`record_files`（记录 ID → 笔记文件，记录已改名也能定位）。结果缓存在 `.cache/snapshot.json`，默认 30 分钟有效（`--max-age` 可改，`--refresh` 强制重建），命中时带 `source: cache` 与 `age_seconds`；`live_git_head` 与 `head_drift` 给出一次实时 HEAD 比对，`head_drift: true` 表示工作树已被别的会话推进，只读展示可继续，写入前再 `--refresh`。笔记写入已独立到 `take-english-study-notes`，不再刷新这份快照；写前确认目标区块用 `skills/take-english-study-notes/scripts/note.py sections`，需要新的仓库索引时再跑 `snapshot --refresh`。缓存只是加速层：读索引前会比对文件的 `size` 与 `mtime`，不一致就回退到真实解析，删掉缓存文件也永远安全。菜单 option 现在带 `writes`：`false` 的项（学习进度、错题聚类、剖析当前题、历史试卷导航等）只展示内容，不做仓库核对；场景对话和小故事会写笔记，校验器只在写入路径运行。
 

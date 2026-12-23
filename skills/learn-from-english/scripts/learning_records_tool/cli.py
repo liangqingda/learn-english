@@ -81,7 +81,16 @@ def handle_batch_upsert(args: argparse.Namespace) -> dict[str, Any]:
     records = payload.get("records") if isinstance(payload, dict) else payload
     if not isinstance(records, list):
         raise RecordError("batch input must be an array or an object containing records")
-    return service().batch_upsert(records)
+    return service().batch_upsert(
+        records, dry_run=args.dry_run, expected_revision=args.expected_revision,
+        origin=args.error_origin,
+    )
+
+
+def handle_learn_round(args: argparse.Namespace) -> dict[str, Any]:
+    from .teaching import learn_round
+
+    return learn_round(read_input(args.input), service(), dry_run=args.dry_run)
 
 
 def handle_merge(args: argparse.Namespace) -> dict[str, Any]:
@@ -161,6 +170,8 @@ def handle_complete_review(args: argparse.Namespace) -> dict[str, Any]:
     errors = payload.get("errors", [])
     if not isinstance(errors, list):
         raise RecordError("complete-review errors must be an array")
+    if isinstance(payload.get("score"), bool):
+        raise RecordError("complete-review score must be a number")
     try:
         score = float(payload.get("score", -1))
     except (TypeError, ValueError) as exc:
@@ -177,6 +188,7 @@ def handle_complete_review(args: argparse.Namespace) -> dict[str, Any]:
         errors,
         claim_owner=claim_owner,
         claim_token=claim_token,
+        round_id=payload.get("round_id"),
     )
 
 
@@ -230,7 +242,7 @@ def _maybe_brief(
 
 def handle_search(args: argparse.Namespace) -> list[dict[str, Any]]:
     statuses = set(args.status) if args.status else None
-    return service().search(args.query, statuses)
+    return service().search(args.query, statuses, brief=args.brief, limit=args.limit)
 
 
 def handle_summary(args: argparse.Namespace) -> list[dict[str, Any]]:
@@ -260,6 +272,7 @@ def handle_menu(args: argparse.Namespace) -> dict[str, Any]:
         grammar_explained=args.grammar_explained,
         focus_only=args.focus_only,
         pinned_record=args.pinned_record,
+        also=args.also,
     )
 
 
@@ -413,7 +426,18 @@ def build_parser() -> argparse.ArgumentParser:
 
     batch = subparsers.add_parser("batch-upsert", help="add multiple records in one coordinated write")
     batch.add_argument("--input", required=True, help="JSON file path or - for stdin")
+    batch.add_argument("--dry-run", action="store_true")
+    batch.add_argument("--expected-revision", type=int)
+    batch.add_argument("--error-origin", choices=("exercise", "daily-output", "dialogue"))
     batch.set_defaults(handler=handle_batch_upsert)
+
+    report = subparsers.add_parser("mistakes", help="rank demonstrated errors across categories")
+    report.set_defaults(handler=lambda args: service().mistake_report())
+
+    learn = subparsers.add_parser("learn-round", help="save teaching points, explanations and menu")
+    learn.add_argument("--input", required=True)
+    learn.add_argument("--dry-run", action="store_true")
+    learn.set_defaults(handler=handle_learn_round)
 
     merge = subparsers.add_parser("merge", help="merge duplicate records into one target")
     merge.add_argument("--target", required=True)
@@ -555,6 +579,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="limit results to one or more statuses; defaults to all statuses",
     )
+    search.add_argument("--brief", action="store_true", help="omit full history and long text")
+    search.add_argument("--limit", type=int, help="maximum number of matching points")
     search.set_defaults(handler=handle_search)
 
     summary = subparsers.add_parser("summary", help="summarize record counts")
@@ -593,6 +619,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--pinned-record",
         help="record id this menu is scoped to; also adds the pinned review option",
     )
+    menu.add_argument("--also", action="append", default=[], help="another point taught this round")
     menu.set_defaults(handler=handle_menu)
 
     next_review = subparsers.add_parser("next-review", help="select a scheduled record")

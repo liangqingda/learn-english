@@ -50,13 +50,14 @@ the failure-recovery matrix instead of retrying blind.
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import math
 import os
 import re
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -101,6 +102,8 @@ def run_note(cli: Path, argv: list[str], content: str | None = None) -> dict[str
     except json.JSONDecodeError:
         detail = (completed.stderr or completed.stdout).strip()
         raise RecordError(f"note writer returned unreadable output: {detail}") from None
+    if not isinstance(payload, dict) or not payload:
+        raise RecordError((completed.stderr or "").strip() or "note writer returned no result")
     if completed.returncode not in (0, 1) or payload.get("ok") is False:
         detail = payload.get("error") or (completed.stderr or "").strip() or "note write failed"
         raise RecordError(str(detail))
@@ -181,6 +184,10 @@ def validate_note(note: dict[str, Any]) -> None:
         raise RecordError("note.date must look like YYYY-MM-DD")
     if not TIME_PATTERN.match(str(note.get("time") or "")):
         raise RecordError("note.time must look like HH:MM")
+    try:
+        datetime.strptime(f'{note["date"]} {note["time"]}', "%Y-%m-%d %H:%M")
+    except ValueError as exc:
+        raise RecordError("invalid note date or time") from exc
     kind = str(note.get("kind") or "复习")
     if kind not in ROUND_KINDS:
         raise RecordError(f"note.kind must be one of {ROUND_KINDS}")
@@ -205,13 +212,13 @@ def _round_id(payload: dict[str, Any], review: dict[str, Any]) -> str:
     return "round-" + hashlib.sha256(serialized.encode("utf-8")).hexdigest()[:24]
 
 
-def _preflight(payload: dict[str, Any]) -> tuple[dict[str, Any] | None, str | None]:
+def _preflight(payload: dict[str, Any]) -> tuple[dict[str, Any] | None, dict[str, Any] | None]:
     """Validate all caller-controlled shapes before any record write starts."""
     review = payload.get("review")
     if review is not None:
         if not isinstance(review, dict):
             raise RecordError("review must be an object")
-        if not str(review.get("id", "")).strip():
+        if not isinstance(review.get("id"), str) or not review["id"].strip():
             raise RecordError("review.id must not be empty")
         raw_score = review.get("score", -1)
         if isinstance(raw_score, bool):
@@ -243,19 +250,32 @@ def _preflight(payload: dict[str, Any]) -> tuple[dict[str, Any] | None, str | No
         if not isinstance(note, dict):
             raise RecordError("note must be an object")
         validate_note(note)
+        if "explain" in note:
+            explain = note["explain"]
+            if (not isinstance(explain, dict) or not isinstance(explain.get("content"), str)
+                    or not explain["content"].strip()):
+                raise RecordError("note.explain.content must be a non-empty string")
         for field in ("explain_sections", "explain_parts"):
-            entries = note.get(field) or []
+            entries = note.get(field, [])
             if not isinstance(entries, list):
                 raise RecordError(f"note.{field} must be an array")
             for entry in entries:
-                explain_entry(entry, field)
+                title, content = explain_entry(entry, field)
+                if field == "explain_parts":
+                    section_body(content, title)
 
     menu = payload.get("menu")
     if menu is not None:
         if not isinstance(menu, dict):
             raise RecordError("menu must be an object")
+        for field in ("focus", "pinned_record"):
+            if menu.get(field) is not None and not isinstance(menu[field], str):
+                raise RecordError(f"menu.{field} must be a string")
+        for field in ("current_exercise_explained", "has_answer_errors", "grammar_explained", "focus_only"):
+            if not isinstance(menu.get(field, False), bool):
+                raise RecordError(f"menu.{field} must be a boolean")
         context = menu.get("context", "review-complete")
-        if context not in {"initial", "review-complete", "learn"}:
+        if context not in ("initial", "review-complete", "learn"):
             raise RecordError("menu.context must be one of initial, review-complete, learn")
     return normalized, menu
 
@@ -264,8 +284,10 @@ def explain_entry(item: Any, field: str) -> tuple[str, str]:
     """Read one ``explain_sections`` / ``explain_parts`` entry; both share one rule."""
     if not isinstance(item, dict):
         raise RecordError(f"each {field} entry must be an object with 'title' and 'content'")
-    title = str(item.get("title") or "").strip()
-    content = str(item.get("content") or "").strip()
+    if not isinstance(item.get("title"), str) or not isinstance(item.get("content"), str):
+        raise RecordError(f"{field} title and content must be strings")
+    title = item["title"].strip()
+    content = item["content"].strip()
     if not title.startswith("## ") or not content:
         raise RecordError(f"each {field} entry needs a '## ' title and content")
     return title, content
@@ -362,6 +384,23 @@ def finish_round(
     if not isinstance(payload, dict):
         raise RecordError("review-round input must be an object")
     review, menu = _preflight(payload)
+    if review and payload.get("note"):
+        from .notes import note_path_candidates, record_id_from_text
+
+        note = payload["note"]
+        category, _, key = review["id"].partition(":")
+        allowed = note_path_candidates(repo_root, category, key)
+        target = repo_root / note["file"]
+        if target not in allowed:
+            raise RecordError("note.file must match the reviewed record id")
+        supplied_id = record_id_from_text(note.get("explain", {}).get("content", ""))
+        if supplied_id and supplied_id != review["id"]:
+            raise RecordError("note.explain must match the reviewed record id")
+    if menu and menu.get("pinned_record") and not menu.get("focus"):
+        pinned = service.records().get(menu["pinned_record"])
+        if pinned is None:
+            raise RecordError("menu.pinned_record does not exist")
+        menu = {**menu, "focus": pinned["title"]}
     result: dict[str, Any] = {"ok": True, "steps": []}
 
     if review is not None:
@@ -436,6 +475,8 @@ def _menu(menu: dict[str, Any], service: Any) -> dict[str, Any]:
     return service.menu(
         menu.get("context", "review-complete"),
         focus=menu.get("focus"),
+        focus_only=bool(menu.get("focus_only", False)),
+        pinned_record=menu.get("pinned_record"),
         current_exercise_explained=bool(menu.get("current_exercise_explained", False)),
         has_answer_errors=bool(menu.get("has_answer_errors", False)),
         grammar_explained=bool(menu.get("grammar_explained", False)),

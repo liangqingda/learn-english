@@ -72,7 +72,7 @@
 
 ## 写入与失败恢复
 
-1. 只将实际作答暴露的明确、可复用错误按仓库 `AGENTS.md`「Exercise and dialogue error recording」分类。在 `skills/learn-from-english/scripts/` 下用 `learning_records.py search --query "<核心表达>"` 先查，所有错误在收尾时合并成一次 `batch-upsert`，同一错误两稿都出现只记一次。保留学习者实际错句，例句写正确表达。没有错误就跳过。交际遗漏、可选润色、未使用目标和参考版不产生错误记录。主动追问带来新的实质讲解时另按通用教学的记录规则处理。
+1. 只将实际作答暴露的明确、可复用错误按仓库 `AGENTS.md`「Exercise and dialogue error recording」分类。在 `skills/learn-from-english/scripts/` 下用 `learning_records.py search --query "<核心表达>" --brief --limit 5` 先查，所有错误在收尾时合并成一次 `batch-upsert --error-origin daily-output`，同一错误两稿都出现只记一次。保留学习者实际错句，例句写正确表达。没有错误就跳过。交际遗漏、可选润色、未使用目标和参考版不产生错误记录。主动追问带来新的实质讲解时另按通用教学的记录规则处理。
 2. 在仓库根运行下列命令。`sections` 返回目标是否存在、各轮和正文摘要值 `sha256`。新文件加 `--new --scope`，已有文件追加时省略这两项，范围确实扩大时才单给 `--scope`。正文走标准输入，不建临时文件，不手写笔记。
 
 ```bash

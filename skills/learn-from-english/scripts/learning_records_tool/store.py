@@ -23,6 +23,22 @@ from .models import (
 
 
 T = TypeVar("T")
+Write = tuple[Path, Any, Callable[[Any], list[dict[str, Any]]]]
+
+
+def validate_archive(events: Any) -> list[dict[str, Any]]:
+    if not isinstance(events, list):
+        return [{"message": "archived reviews must be an array"}]
+    for event in events:
+        try:
+            if (not isinstance(event, dict) or event["category"] not in CATEGORIES
+                    or not isinstance(event["id"], str)
+                    or not parse_timestamp(event["reviewed_at"])
+                    or not 0 <= event["score"] <= 10):
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            return [{"message": "invalid archived review"}]
+    return []
 
 
 class RecordStore:
@@ -37,6 +53,7 @@ class RecordStore:
         # 已掌握记录被抽查时，连续 10 分的次数要跨归档保留，否则每次写入都被精简掉，
         # “连续三次 10 分自动删除”永远数不到第 3 次。
         "mastered_ten_streak",
+        "mistakes",
     )
 
     def __init__(self, repo_root: Path):
@@ -48,6 +65,7 @@ class RecordStore:
         self.data_path = self.legacy_data_path
         self.mastered_path = self.legacy_mastered_path
         self.review_claims_path = self.learning_dir / ".review-claims.json"
+        self.archive_path = self.learning_dir / "history" / "reviews.json"
         self.txn_dir = self.learning_dir / ".txn"
         self.txn_journal_path = self.learning_dir / ".txn-journal.json"
         self.txn_recovery_log_path = self.learning_dir / ".txn-recovery.log"
@@ -430,6 +448,7 @@ class RecordStore:
                 "status": "mastered",
                 "title": record["title"],
                 "explanation": record["explanation"],
+                **({"mistakes": record["mistakes"]} if "mistakes" in record else {}),
                 "source": record.get("source") or record["explanation"],
                 "example": record.get("example", ""),
                 "tags": record.get("tags", []),
@@ -854,12 +873,21 @@ class RecordStore:
             mastered[category] = self._slim_mastered_records(mastered_records)
         return learning, mastered
 
+    def archived_reviews(self) -> list[dict[str, Any]]:
+        if not self.archive_path.exists():
+            return []
+        events = self._read_unvalidated_file(self.archive_path)
+        issues = validate_archive(events)
+        if issues:
+            raise RecordError(issues[0]["message"])
+        return events
+
     def _write(
         self,
         database: dict[str, Any],
         *,
         force_all: bool = False,
-        extra_pre_images: dict[Path, tuple[bytes | None, int | None]] | None = None,
+        extra_writes: tuple[Write, ...] = (),
     ) -> None:
         # Recover before snapshotting: rollback images must describe the
         # post-recovery state, not files a previous crash half-overwrote.
@@ -869,7 +897,7 @@ class RecordStore:
             raise RecordError("injected failure before atomic replace")
 
         learning, mastered = self._split_databases(database)
-        writes: list[tuple[Path, Any, Callable[[Any], list[dict[str, Any]]]]] = []
+        writes: list[Write] = []
 
         for category in CATEGORIES:
             learning_path = self.category_path(category)
@@ -922,6 +950,26 @@ class RecordStore:
                         )
                     )
 
+        # 精简归档和退出复习库都会移除活动历史。只转存本次要移出的事件。
+        retiring = [r for r in database["records"].values() if r["status"] == "mastered"]
+        retiring.extend(database.get("retired", []))
+        events = [
+            {**event, "id": r["id"], "category": r["category"]}
+            for r in retiring for event in r["review_history"]
+        ]
+        moved = database.get("moved_ids", {})
+        if events or moved:
+            archive = self.archived_reviews()
+            changed = False
+            for event in archive:
+                if event["id"] in moved:
+                    new_id = moved[event["id"]]
+                    event.update(id=new_id, category=new_id.partition(":")[0])
+                    changed = True
+            if events or changed:
+                writes.append((self.archive_path, archive + events, validate_archive))
+        writes.extend(extra_writes)
+
         snapshots = {
             path: (
                 path.read_bytes() if path.exists() else None,
@@ -932,9 +980,6 @@ class RecordStore:
         attempted: list[Path] = []
         journal_created = False
         pre_images = [(path, *snapshots[path]) for path, _document, _validator in writes]
-        for path, snapshot in (extra_pre_images or {}).items():
-            if path not in snapshots:
-                pre_images.append((path, *snapshot))
         if pre_images:
             self._begin_transaction_journal(
                 pre_images, int(database.get("revision", 0))
@@ -989,6 +1034,7 @@ class RecordStore:
         *,
         before_write: Callable[[], None] | None = None,
         after_write: Callable[[], None] | None = None,
+        drop_claims: tuple[str, ...] = (),
     ) -> T:
         with self._exclusive_lock():
             self.learning_dir.mkdir(parents=True, exist_ok=True)
@@ -1000,7 +1046,14 @@ class RecordStore:
             result = operation(database)
             database["revision"] += 1
             database["records"] = dict(sorted(database["records"].items()))
-            self._write(database)
+            extra = ()
+            if drop_claims:
+                claims = self._load_review_claims()
+                if any(key in claims["claims"] for key in drop_claims):
+                    for key in drop_claims:
+                        claims["claims"].pop(key, None)
+                    extra = ((self.review_claims_path, claims, lambda _: []),)
+            self._write(database, extra_writes=extra)
             if after_write:
                 after_write()
             return result
@@ -1029,6 +1082,7 @@ class RecordStore:
         claim_owner: str | None = None,
         claim_token: str | None = None,
         drop_claim: bool = False,
+        replay: Callable[[dict[str, Any]], T | None] | None = None,
     ) -> T:
         """在当前事务里写记录，并顺手清掉 ``identifier`` 的复习领取凭据。
 
@@ -1041,6 +1095,10 @@ class RecordStore:
             self.mastered_dir.mkdir(parents=True, exist_ok=True)
             self.recover_incomplete_transaction()
             database = self._load()
+            if replay is not None:
+                previous = replay(database)
+                if previous is not None:
+                    return previous
             claims = self._load_review_claims()
             claim_index = claims.setdefault("claims", {})
             claim = claim_index.get(identifier)

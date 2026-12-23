@@ -33,7 +33,7 @@ def normalize_key(value: str) -> str:
     中文 key 会让笔记文件名、快照索引与看板排序都出现非 ASCII 字符。
     """
     normalized = unicodedata.normalize("NFKC", value).casefold().strip()
-    normalized = re.sub(r"[^a-z0-9]+", "-", normalized)
+    normalized = re.sub(r"[^a-z0-9]+", "-", normalized.replace("’", "").replace("'", ""))
     return normalized.strip("-")
 
 
@@ -88,7 +88,7 @@ def new_record(payload: dict[str, Any], *, timestamp: str | None = None) -> dict
             raise RecordError(f"{field} must not be empty")
     key_source = payload.get("key") or payload["title"]
     canonical_key = normalize_key(str(key_source))
-    identifier = record_id(category, str(key_source))
+    identifier = record_id(category, canonical_key)
     learned_at = timestamp or now_iso()
     raw_tags = payload.get("tags", payload.get("tag", []))
     if not isinstance(raw_tags, list) or not all(isinstance(tag, str) for tag in raw_tags):
@@ -164,6 +164,19 @@ def validate_record(identifier: str, record: Any) -> list[dict[str, Any]]:
         "explanation", ""
     ).strip():
         issues.append(_issue(identifier, "explanation", "explanation must not be empty"))
+
+    mistakes = record.get("mistakes", [])
+    if not isinstance(mistakes, list):
+        issues.append(_issue(identifier, "mistakes", "mistakes must be an array"))
+    else:
+        for event in mistakes:
+            try:
+                if (not isinstance(event, dict) or not parse_timestamp(event["at"])
+                        or event["origin"] not in ("review", "paper", "exercise", "daily-output", "dialogue")
+                        or not isinstance(event["source"], str) or not isinstance(event["example"], str)):
+                    raise ValueError
+            except (TypeError, KeyError, ValueError):
+                issues.append(_issue(identifier, "mistakes", "invalid mistake event"))
 
     tags = record.get("tags")
     if not isinstance(tags, list) or not all(isinstance(tag, str) for tag in tags):

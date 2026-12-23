@@ -1,6 +1,6 @@
 ---
 name: learn-from-english
-description: 当用户发送英文单词、短语、句子、段落、对话、标题、引用、英文错误信息，或者中英文混合内容时，帮助用户从真实输入中学习英语；只要消息中出现任何英文内容，无论多么简短，都触发本 Skill，包括单独的英文单词如 hello 或单个英文字母。先按 AGENTS.md 排除工程任务和 daily-english-output 的专属入口及进行中的输出练习。用户消息去除首尾空白后仅为中文“你好”或“复习”，仅为单独的英文单词 review、hi 或 practice（忽略大小写），或仅为一条复习笔记的相对路径（如 `notes/phrases/phrases-pull-in.md`），或仅为一条知识点记录 ID（形如 `phrases:not-any-more-in-negative`）时，交给 practice-learning-records；其中 practice 是无菜单直出题入口，记录 ID 直指单条知识点并直接出题，笔记路径只打开该知识点的后续菜单、不出题。解释含义、语境、语法、词汇、搭配、语气、发音和自然表达；讲解单词或短语时必须说明有助于理解当代用法的历史、地域或文化背景与来源，没有值得展开的特定背景时也要明确说明。在当前英语学习对话中，当用户回复数字选择上一轮的学习选项时，也使用本 Skill。
+description: 按仓库 AGENTS.md 分派英文输入、learn: 请求和教学菜单选择。用简体中文解释当下语境、句法机制与用法，结合已有记录补充新知识并保存笔记。工程任务、复习与每日输出由各自入口处理。
 ---
 
 # 从英语输入中学习
@@ -13,14 +13,25 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 
 ## 完成核心流程
 
-每次回答依次完成以下任务：
+先用下文「记录本轮知识点」的精简检索查本轮核心表达，再决定要讲什么。只为定位、补充或纠正而读取相关记录和笔记。
+
+| 学习情况 | 教学重点 |
+| --- | --- |
+| 首次接触这个义项 | 用当前语境讲清含义、机制和一个迁移例句 |
+| 见过相同用法 | 一句话回顾，再讲新语境增加了什么。没有新增内容就不重写讲解，仍可记一次遇见 |
+| 有实际错例 | 只在同一机制相关时，结合最近一次错例对比正确用法。不根据分数推断具体错法 |
+| 已标熟或掌握 | 优先讲使用限制、易混表达和跨场景迁移 |
+
+用户指定「快速理解」时用最短的解释覆盖必讲内容，指定「深入分析」时展开结构、替换条件和反例，其余用标准深度。用户要求「先回忆」且已有相关记录时，先用新语境出一道未附答案的题，等作答后再讲解。按未计入复习的练习规则处理，出题本身不记学习次数。
+
+普通讲解依次完成以下任务：
 
 1. 先给出最直接、自然的理解。
 2. 找出最有学习价值的内容。
 3. 解释这些内容为什么这样使用。
 4. 输入是单词或短语时，必须给出简短的历史、地域或文化背景与来源结论；没有值得展开的特定背景时，明确说明这一点。
 5. 给出少量可以迁移到其他场景的例子。
-6. 若本轮可以显示正常菜单，运行 `python3 skills/learn-from-english/scripts/learning_records.py menu --context learn --focus "<本轮核心表达>"`，严格按返回的 `options` 顺序、`label` 原文与 `group` 渲染菜单；本轮已经实质讲解过语法时追加 `--grammar-explained`，跳过通用语法入口。历史试卷入口已由该命令合并返回，不再单独运行 `paper-menu`。选项带 `practice: false` 时（例如发音与重读方向），用户选中后只讲解、不出习题、不计分，把讲解要点写进文件级小节后照常给下一菜单；其余选项的作答、计分与落盘按 `skills/practice-learning-records/references/menu-dispatch.md` 分派。
+6. 若本轮可以显示正常菜单，复用下文组合命令返回的菜单，单独取菜单时运行 `python3 skills/learn-from-english/scripts/learning_records.py menu --context learn --focus "<本轮核心表达>"`，严格按返回的 `options` 顺序、`label` 原文与 `group` 渲染菜单；本轮已经实质讲解过语法时追加 `--grammar-explained`，跳过通用语法入口。同轮有多个知识点且单独取菜单时，每个其他知识点追加一次 `--also <id>`。选中 `switch-focus` 时按 action 的 `context`、`focus` 和 `pinned_record` 运行 `menu --context review-complete --focus "<标题>" --pinned-record "<id>"`，平铺该点菜单，不重新记学习次数。选项带 `practice: false` 时（例如发音与重读方向），用户选中后只讲解、不出习题、不计分，把讲解要点写进文件级小节后照常给下一菜单；其余选项的作答、计分与落盘按 `skills/practice-learning-records/references/menu-dispatch.md` 分派。
 
 在完成正文并发送回复之前，按照“记录本轮知识点”流程用一次批量写操作保存本轮实际讲解的内容，再根据是否有未作答练习决定是否生成快捷菜单。记录失败不得阻断教学回复，但必须按失败恢复流程处理。
 
@@ -29,14 +40,14 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 笔记的规则、模板、校验器与写入实现都在 `take-english-study-notes` skill 里，本节只说明「什么时候写、哪条记录写什么栏目」；格式细节一律以
 `skills/take-english-study-notes/SKILL.md` 与 `skills/take-english-study-notes/references/note-format.md` 为准。
 
-记录保存成功后，为**每条实际讲解的记录**在仓库根目录 `notes/` 的对应分类子目录里写一份笔记
+使用 `learn-round` 时，按预检结果中的 `tracking` 填写各条笔记，命令代办创建与校验，仍须处理下文的检查结果和引用候选。单独写入时，在记录保存成功后为**每条实际讲解的记录**在仓库根目录 `notes/` 的对应分类子目录里写一份笔记
 （`notes/<category>/<category>-<slug>.md`）：一个知识点一个文件，之后的复习继续写在同一个文件里。
 
 讲解是**文件级固定小节** `## 讲解`，位置紧跟 `## 基础信息` 表格之后、在所有日期区块之前：一个知识点只有一次首次讲解，只有复习才会多轮，所以讲解不进入轮次编号、不带 `讲解时间` / `分类 · 状态变化` / 本轮得分 / 题量这些本轮字段。
 
 1. 先读 `skills/take-english-study-notes/references/note-format.md` 与 `skills/take-english-study-notes/templates/review-note.md` 里的讲解骨架，逐字替换占位符；不要凭记忆拼格式。
 2. 路径按记录 ID 生成：`<category>/<category>-<key>.md`（`phrases:you-are-what-you-eat` → `notes/phrases/phrases-you-are-what-you-eat.md`）。同一记录已有笔记时命令会拒绝另建文件并给出应复用的路径。
-3. 只通过 `skills/take-english-study-notes/scripts/note.py explain --file notes/<category>/<category>-<slug>.md --content-file - --check` 创建，内容走标准输入；禁止用 `Write` 改写笔记文件，也不要用固定路径的中转文件。返回 `duplicate: true` 说明该文件已有 `## 讲解`，按已写入处理，不要再写第二份。**例外**：用户就这条已有讲解追问、答疑又补出讲解里没有的一层时，不在 `duplicate` 处停手，按 `practice-learning-records`「追问与答疑」用 `explain --update` 合并进整节。命令返回的 `mention_audit.candidates` 是本条记录在别的笔记里还没加双链的同族提法，必须逐条落判：符合判据的用 `note.py relink` 补链，不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，留着不处理就是漏引用。候选分 `phrase` / `word` 两档、`phrase` 档必须看正文再判，判法见 `skills/take-english-study-notes/references/note-format.md`「跨笔记引用」。同一个返回里的 `link_audit.candidates` 是反方向：本篇讲解提到的别的记录还没加双链，判据与处理完全相同。
+3. 只通过 `skills/take-english-study-notes/scripts/note.py explain --file notes/<category>/<category>-<slug>.md --content-file - --check` 创建，内容走标准输入；禁止用 `Write` 改写笔记文件，也不要用固定路径的中转文件。返回 `duplicate: true` 说明该文件已有 `## 讲解`，按已写入处理，不要再写第二份。**例外**：本轮新语境或追问补出了笔记里没有的一层时，不在 `duplicate` 处停手，按 `practice-learning-records`「追问与答疑」用 `explain --update` 合并进整节。命令返回的 `mention_audit.candidates` 是本条记录在别的笔记里还没加双链的同族提法，必须逐条落判：符合判据的用 `note.py relink` 补链，不符合的（另一层含义、普通行文、同节已链过）在回复里说明不链的理由，留着不处理就是漏引用。候选分 `phrase` / `word` 两档、`phrase` 档必须看正文再判，判法见 `skills/take-english-study-notes/references/note-format.md`「跨笔记引用」。同一个返回里的 `link_audit.candidates` 是反方向：本篇讲解提到的别的记录还没加双链，判据与处理完全相同。
 4. **写之前若发现该记录已有笔记但没有 `## 讲解`**（历史补建、只被复习写过区块），先用同一个命令加 `--update` 补齐，再写本轮内容：命令会把这一节插到 `## 基础信息` 表之后、所有日期区块之前（返回 `inserted: true`），不覆盖已有区块；确实没有正文可写时按 `note-format.md` 的占位提示写法填写，不要留空或省略这一节。
 5. 基础信息表用脚本返回的 tracking 值（记录 ID、目标知识点、累计复习次数、下次复习、笔记生成时间、笔记更新时间）；讲解小节不写任何追踪行。
 6. `## 讲解` 必须**只讲这条记录自己那一层**，栏目按分类自选、不要求凑齐固定几项（至少两栏，每栏写成列表或表格）：
@@ -65,29 +76,16 @@ description: 当用户发送英文单词、短语、句子、段落、对话、�
 - `usage`：只装「语用判断」——语气、语域、礼貌程度、自然度或场景选择，且这条记录本身就是那次判断，必须有对比对象（同一个意思的两种说法差在哪，或一句话在某个场合是否得体）。能挂到具体词义或结构的差别不算：词义 / 词形辨析进 `vocabulary`，固定搭配与介词搭配进 `phrases`，连词、时态、句型机制进 `grammar`；某个词或短语顺带的语域差别，写进该词／短语自己的记录（讲解里加语域栏、`tags` 标 `register` 或 `nuance`），不再为同一个表达另开一条 `usage` 记录。
 - `errors`：只有判不出知识类型、或只剩「这一句错了」证据价值的一次性错误才用它。可迁移的错误按仓库根目录 `AGENTS.md`「Exercise and dialogue error recording」的判型落库；错句放该记录的 `source`，`key` 按知识点命名。
 
-**一个表达一条记录（先搜后写）**：写入前先运行 `python3 skills/learn-from-english/scripts/learning_records.py search --query "<本轮表达>"`
-确认是否已有记录。命中就把本轮新讲的层面（搭配、语域、典型错法）补进同一条记录的 `explanation`、`example` 与 `tags`，
-不要按「词义／搭配／语域／错法」各建一条；同一个表达被拆进多个分类，正是复习时一条知识要跨几个分类抽题的原因。
-同一表达不同层面确实无法写进一条时，才分到不同分类，并让两条记录的 `key` 指向同一个表达。
+**按义项复用。** 先运行 `python3 skills/learn-from-english/scripts/learning_records.py search --query "<核心表达>" --brief --limit 5`。用语境含义和句法功能核对候选。没找到就去掉限制、换用历史拼法或中文知识点名再查。词形、搭配或语气补充沿用同一义项的既有分类与 key。有独立含义、能单独出题并需要分别追踪掌握度的义项，各用带语义后缀的 key。示例：`pick-up-collect-person` 与 `pick-up-acquire-skill`。
 
-先搜后写要真的搜得着，因此下面四条是硬约束：
-
-- 搜索词取**核心表达**，不带修饰词：用表达本身做查询，不把搭配成分、句式或例句骨架带进关键词。整句没逐字命中时 `search` 会自动按词兜底（返回里 `matched_tokens` 标明命中了哪几个词），但结果会变长变散，核心表达仍是首选查询。（示例：讲 `can't stand` 搜 `can't stand`，而不是 `cant stand doing sth`。）
-- 同一表达的历史 `key` 可能因撇号、连字符写法不同而有多种 slug 形式；搜到任意一种都算命中，直接复用那条记录的 `id`，不要为「另一种写法」新建记录。（示例：`can't stand` 家族历史上出现过 `can-t-stand-tolerate` 与 `cant-stand-doing` 两种 slug。）
-- `batch-upsert` 的结果里出现 `possible_duplicates` 时，说明同分类已有标题很像的记录：先核对是不是同一个知识点；是就改用既有 `id` 重新提交，确认不是才保留新 `key`，并在回复里说明为什么不合并。不处理这条提示就继续写，等于又造一份重复笔记。
-- `key` 里的撇号一律压掉，不要把撇号拆成独立连字符字母段；两种 slug 写法会让同一表达在检索里变成两条。（示例：`can't` → `cant`，而不是 `can-t-stand`。）
-
-已经写重的两条记录用 `merge --target <保留的 id> --source <被并入的 id>` 合并（同分类、保留复习历史与状态），合并后按 `delete-note --note <被并入的笔记> --keep-record` 删掉那份多余笔记，不要手工 `rm`。
+近义、易混、相反、共用结构或前置知识确能解释本轮差异时，用一句话点明关系，按笔记引用判据链接已建笔记的相关点。不要为凑关联新建记录。
 
 不要记录快捷菜单、练习题题干、仅作为说明材料的普通例句、只被提及但未解释的项目，或非英语教学回复。普通英语输入或自由对话中的错误不得因此新建任何记录；只有用户提交明确习题的答案，或正在进行的英语场景对话中提交需要纠正的英文回应后，才按仓库根目录 `AGENTS.md` 的规则记录实际答错的模式，并按上面的判型规则分配分类。用户通过数字菜单继续学习时，只记录该轮新近实质讲解的知识点。
 
-把本轮所有知识点组成一个 JSON 数组，并只调用一次：
-
-```bash
-python3 skills/learn-from-english/scripts/learning_records.py batch-upsert --input <JSON 文件或 ->
-```
-
-输入格式为 `{"records": [{"category": "grammar", "key": "present-perfect-experience", "title": "...", "explanation": "...", "source": "...", "example": "...", "tags": ["..."]}]}`。`tags` 只用小写 ASCII 连字符词（`word-choice`、`register`）；大小写与空格会被自动归一，中文标签在写入前报错，需先译成英文再写。同类同义知识点必须复用同一个 `key`；键只表达知识点本身，不包含日期、会话或例句。`key` 只能用小写 ASCII 字母、数字与连字符，中文主题要意译成英文短语（直接传中文会在写入前报 key 无效，不会落成中文 ID）。脚本会生成稳定 ID；相同 ID 或同分类高度相似知识点会复用已有记录并保持当前状态，不用较弱内容覆盖较完整内容，但会用更丰富的新 `explanation`、`source`、`example` 和标签补全已有记录（相似匹配只在同一分类内进行，跨分类不会被合并）。根据返回的 `reason`、`similarity` 与 `enriched_fields` 判断匹配和补全结果。整批输入先校验后写入，任一知识点无效时整批不保存。多个分类文件由本机写锁协调并逐个原子替换；写入前脚本会把目标文件的原始内容备份到 `learning-records/.txn/` 并记录 `.txn-journal.json`；中途失败立即回滚，进程被杀时下一次写操作会先自动恢复再继续。
+1. 将一轮 1 至 4 个独立知识点整理成 `{"records":[{"category":"grammar","key":"present-perfect-experience","title":"...","explanation":"...","source":"...","example":"...","tags":[]}]}`。key 和标签用小写 ASCII 字母、数字和连字符，撇号压掉。复用记录时仅在有新内容时传 `supplement: true`，讲解只填新增部分。纠正旧讲解走[记录维护](references/maintenance.md)。
+2. 先运行 `python3 skills/learn-from-english/scripts/learning_records.py learn-round --dry-run --input -`。逐条核对 `possible_duplicates`。同义则改为旧 key，合并同一 ID 的输入后重新预检。不同义就保留独立 ID，说明区分依据。预检不计次数。
+3. 按 [README 的批量学习记录](../../README.md#批量学习记录) 补上 `expected_revision`、各条新笔记的 `notes` 和可显示的 `menu`，去掉 `--dry-run` 提交一次。已有笔记补讲走上文更新步骤。若只写记录，可改用 `batch-upsert --dry-run --input -` 后以 `batch-upsert --expected-revision <revision> --input -` 提交一次。遇到版本冲突重新查重。
+4. 返回 `records` 后记录已保存。检查每条笔记的校验和引用候选，对 `failures` 只补失败的笔记或菜单，不重交记录。写入后才发现重复时，按[记录维护](references/maintenance.md)处理，不要改 key 再提交。
 
 不要在每轮预读全部记录。只有在用户要求复习、查询学习历史，或确实需要判断既往知识点时，才调用：
 
@@ -105,31 +103,11 @@ python3 skills/learn-from-english/scripts/learning_records.py search --query <te
 
 `focus-story` 按 option 的 `focus` 输出单线叙事小故事：篇幅、目标表达落点、中文对照与收尾三列表按仓库根目录 `AGENTS.md` 的小故事规则，不写成对话、不追加练习；它不计分也不写错题记录，但完整故事仍要通过 `take-english-study-notes` 写进 `## <选项原文>` 小节，小节不写讲解要点、保留完整 `故事原文 · <标题>` 折叠块（标题与聊天里那一行 `**<标题>**` 一致，标题只写在 summary 上、块内不重复加粗标题行；收尾三列表折叠在同一块内，写在叙事与译文之后）。
 
-若写入失败，继续发送教学回复，并明确说明“本轮学习记录未能保存；本轮记录变更已回滚”。把原始 `batch-upsert` payload 只保留在当前对话，不写入仓库或其他持久文件；此时不要显示正常学习菜单，也不要展示原计划中的未作答练习，只显示“重试保存本轮记录”和“放弃保存并继续”两个恢复选项。重试时原样提交同一 payload；重试成功或用户明确放弃并清除 payload 后才恢复练习或正常菜单。完整的失败处理矩阵（含 `complete-review`、`paper-complete` 与笔记校验）只在 `skills/practice-learning-records/references/failure-recovery.md` 一处维护，不要自行另写一套。若命令报告回滚未完整成功，不得使用“已回滚”，必须说明可能残留部分记录变更并停止后续写入；上下文丢失时说明无法恢复待保存 payload，并返回新的学习菜单。
+记录提交失败时保留教学正文，按 [失败恢复矩阵](../practice-learning-records/references/failure-recovery.md) 的 `batch-upsert` 行处理，包括 `learn-round` 记录阶段。说明实际失败阶段，只有确认回滚才说已回滚。单篇笔记或菜单失败按上文处理。
 
-## 删除记录与笔记
+## 维护已有记录
 
-用户明确要求删除某条知识点或某篇学习笔记时才动删除，且只走 `learning_records.py` 的 `delete-record` 与 `delete-note`。命令的三条删法、各种拒绝口径、删完的 `link_cleanup` 收尾只在仓库根目录 `AGENTS.md`「Deletion of records and notes」与 `README.md`「删除记录与笔记」维护，这里不复述。
-
-本 skill 只补一条自己的职责：`delete-record` 同时清掉这条记录上未过期的复习领取凭据，凭据不会残留指向已删记录。
-
-**已掌握记录自动删除**只在 `README.md`「已掌握记录自动删除」与 `skills/practice-learning-records/SKILL.md` 维护。这里只需要认得 `deleted: true` 表示该知识点已退出复习库、笔记 md 还在，并如实说明；不要替它删笔记，也不要因为记录没了就把笔记当孤儿清理。
-
-## 更正既有讲解
-
-只修正旧的讲解或标题、不发生新学习时，按仓库 `README.md`「更正既有讲解」调用 `correct-text`。新作答与新讲解仍走原本的记录流程。若改了标题且有对应知识点笔记，按下节同步笔记。
-
-## 改记录标题
-
-一条记录扩到同族新成员（`the moment` 扩到 `the instant` / `the minute`，`hardly` 扩到 `scarcely` / `barely`）时，成员必须写进标题：标题是别的笔记**裸提**这个成员时唯一的扫描入口，`note.py link-scan` 的扫描词表就取自记录 key 与标题里的英文词。标题不跟着扩，别的笔记写着 `the instant`、没有任何双链，扫描也看不见它，引用漏更新就又一次变成查不出来的问题。
-
-```bash
-python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<category>:<key>" --title "the moment / the instant / the minute + 从句：一……就……"
-```
-
-- 只改标题，状态、复习次数、逐次历史、标签一律不动；返回 `previous_title`、`title`、`changed`、`status`、`file`。
-- 改完必须接着 `python3 skills/take-english-study-notes/scripts/note.py sync --file <笔记>` 回填笔记的「目标知识点」行（顺手写入不会改这一行，只报 `tracking_mismatch`），再跑 `note.py check --all`：标题覆盖到的成员一旦还挂在链接外，会被报成「链接显示范围被切开」，按提示用 `relink --extend` 并回。
-- 全套顺序：`retitle` → `note.py sync` → `note.py check --all` → 逐处 `relink --extend`，缺任何一步都会留下看不见的旧引用。
+遇到合并、删除、更正正文或同族成员扩充时，按[记录维护](references/maintenance.md)处理。已有笔记必须同步核对。
 
 ## 根据输入选择讲解方式
 
@@ -149,7 +127,7 @@ python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<cat
 
 ### 完整句子
 
-说明自然中文意思、说话人的实际意图、句子主干、最值得学习的语法或表达，以及可以复用的句型。句子带有听力价值（来自影视、纪录片、歌曲、日常对话等真实语音）时，进入 🔊 连读与发音精讲，标出实际发生的连读与弱读，不只泛泛提一句“有连读”。
+说明自然中文意思、说话人的实际意图、句子主干、最值得学习的语法或表达，以及可以复用的句型。句子带有听力价值（来自影视、纪录片、歌曲、日常对话等真实语音）时，进入 🔊 连读与发音精讲，依照下文的音频证据说明连读和弱读。
 
 ### 段落或长文本
 
@@ -169,7 +147,7 @@ python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<cat
 
 ### 英文报错、命令或技术文本
 
-先帮助用户理解并解决当前问题，再选取其中值得学习的英语表达。不要因为进入英语教学模式而忽略用户真正要完成的任务。
+按仓库入口分派。仅当用户明确要求学习其中的英语时，讲解指定片段。
 
 ## 使用图标增强信息层级
 
@@ -223,11 +201,11 @@ python3 skills/learn-from-english/scripts/learning_records.py retitle --id "<cat
 
 当输入是带听口价值的句子、段落、台词、歌词或对话，且其中存在真实的发音连接现象时，把这一步作为核心环节，不要只是顺带一提。
 
-- 只列这句在美式口语里**真实发生**的连接，一条一处：哪两个词连上了、弱读成什么、哪个音被吞掉或同化，并写出连起来之后的读法（音标或近似注音），让读者照着能读出来。
+- 只有文字时，标明是常见或可能的美式口语读法，不推断原说话人的具体发音。有可听原音时，只把能辨认的现象称为实际读法，听不清的地方说明不确定。每条写清哪两个词连上了、弱读成什么、哪个音被吞掉或同化，并写出连起来之后的读法（音标或近似注音），让读者照着能读出来。
 - 不转写整句音标，不做音标对照表格，不给跟读节奏谱（句子层面的重音落点、拖长、停顿），也不单独点出“最容易听漏的一处”——这些都等于围着句子做转写和朗读训练，反而把“哪里连上了”讲丢。单词重音、音值这类词一级的读音仍可照常说明。
 - 不列举这句没有出现的连接现象（缩略形式、闪音、h-dropping 之类）：缺席不是讲解内容，用户问起时才作对比回答。
 - 只挑影响理解和模仿价值最高的 1 至 3 处，不给整句每个词都做标注。
-- 如果这句几乎不需要连读处理（每个词都清晰断开），明确说明“本句连读现象不明显，重点在词义和语调”，然后进入下一环节。
+- 若听到的录音里每个词都清晰断开，明确说明“本句连读现象不明显，重点在词义和语调”，然后进入下一环节。
 - 发音点不单独沉淀为记录分类：记录只支持 `vocabulary`、`phrases`、`grammar`、`usage` 和 `errors`，能独立复述的固定连接模式并入该句所属知识点的 `explanation` 或 `example`，只属于当前句的一次性读法直接留在讲解里，不额外建记录。
 
 ## 调整教学难度

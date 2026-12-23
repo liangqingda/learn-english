@@ -275,8 +275,9 @@ class ReviewRoundTest(unittest.TestCase):
                 }],
             )
         )
-        self.assertEqual(second.returncode, 1, "补段只能给正文，带标题要拒")
-        self.assertEqual(json.loads(second.stdout)["failed_step"], "note")
+        self.assertEqual(second.returncode, 2, "补段标题冲突必须在评分前拦截")
+        self.assertIn("section content starts with", second.stderr)
+        self.assertEqual(RecordStore(self.repo).read()["records"]["errors:out-west"]["review_count"], 1)
 
     # ---- 失败路径 -------------------------------------------------
 
@@ -322,6 +323,48 @@ class ReviewRoundTest(unittest.TestCase):
         completed = self.review_round(self.round_payload(kind="复盘"))
         self.assertEqual(completed.returncode, 2)
         self.assertIn("note.kind must be one of", completed.stderr)
+
+    def test_learn_round_previews_then_saves_explanation_and_switches_focus(self):
+        second = dict(record_payload("second"), title="another point")
+        explanation = EXPLAIN.replace("**：", "**：\n\n- ")
+        data = {"records": [record_payload(), second], "notes": {"errors:out-west": explanation},
+                "menu": {"focus": "out west"}}
+        command = ["learn-round", "--input", "-"]
+        preview = self.cli([*command, "--dry-run"], json.dumps(data))
+        self.assertEqual(preview.returncode, 0, preview.stderr)
+        self.assertFalse((self.repo / NOTE_FILE).exists())
+        tracking = json.loads(preview.stdout)["results"][0]["tracking"]
+        self.assertEqual(tracking["记录 ID / 试卷 ID"], "errors:out-west")
+        data["expected_revision"] = json.loads(preview.stdout)["revision"]
+        saved = self.cli(command, json.dumps(data))
+        self.assertEqual(saved.returncode, 0, saved.stderr + saved.stdout)
+        result = json.loads(saved.stdout)
+        self.assertTrue(result["notes"]["errors:out-west"]["check_ok"])
+        switch = next(o for o in result["menu"]["options"] if o["kind"] == "switch-focus")
+        self.assertEqual(switch["action"]["pinned_record"], "errors:second")
+        self.assertNotEqual(self.cli(command, json.dumps(data)).returncode, 0)
+
+    def test_learn_round_reports_a_failed_note_without_resubmitting(self):
+        data = {"records": [record_payload()], "notes": {"errors:out-west": EXPLAIN},
+                "expected_revision": 0}
+        result = self.cli(["learn-round", "--input", "-"], json.dumps(data))
+        self.assertEqual(result.returncode, 1)
+        report = json.loads(result.stdout)
+        self.assertIn("errors:out-west", report["failures"])
+        self.assertEqual(report["records"]["results"][0]["learned_count"], 1)
+        self.assertEqual(report["notes"]["errors:out-west"]["note_status"], "invalid")
+        self.assertEqual(RecordStore(self.repo).read()["records"]["errors:out-west"]["learned_count"], 1)
+
+    def test_review_round_rejects_another_points_note(self):
+        self.seed_record()
+        result = self.review_round(self.round_payload(file="notes/errors/errors-other.md"))
+        self.assertEqual(result.returncode, 2)
+        self.assertEqual(RecordStore(self.repo).read()["records"]["errors:out-west"]["review_count"], 0)
+
+    def test_impossible_time_fails_before_scoring(self):
+        self.seed_record()
+        self.assertEqual(self.review_round(self.round_payload(time="25:30")).returncode, 2)
+        self.assertEqual(RecordStore(self.repo).read()["records"]["errors:out-west"]["review_count"], 0)
 
     def test_record_only_round_skips_the_note(self) -> None:
         self.seed_record()

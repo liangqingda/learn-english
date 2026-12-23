@@ -18,7 +18,6 @@ from .models import (
     RecordError,
     empty_database,
     new_record,
-    normalize_key,
     normalize_tags,
     now_iso,
     parse_timestamp,
@@ -45,7 +44,7 @@ LEGACY_LOCATIONS = {
 REVIEW_CLAIM_TTL = timedelta(minutes=45)
 NEW_ITEM_REVIEW_INTERVAL = 4
 
-# 整句搜索（raw_needle 子串命中）找不到时退回按词检索：查询里多带一个词
+# 完整表达找不到时退回按词检索：查询里多带一个词
 # （把 `can't stand` 写成 `cant stand doing`）不该让整条检索归零。
 SEARCH_STOPWORDS = frozenset(
     {
@@ -82,14 +81,11 @@ class RecordService:
         ).ratio()
 
     @staticmethod
-    def _word_set(value: str | None) -> set[str]:
-        """把一段文本切成小写单词集合（撇号先压掉，`can't` 与 `cant` 视为同一词）。"""
-        return set(re.findall(r"[a-z0-9]+", re.sub(r"[\u2019']", "", (value or "").casefold())))
-
-    @staticmethod
-    def _search_tokens(query: str) -> list[str]:
-        tokens = re.findall(r"[a-z0-9]+", re.sub(r"[\u2019']", "", query.casefold()))
-        return [token for token in tokens if len(token) > 1 and token not in SEARCH_STOPWORDS]
+    def _search_text(text: str) -> str:
+        text = text.casefold().replace("’", "").replace("'", "")
+        # 历史 slug 把缩略词拆成了 can-t / couldn-t。
+        text = re.sub(r"(?<=[a-z])-t\b", "t", text)
+        return re.sub(r"[\W_]+", " ", text).strip()
 
     @classmethod
     def _possible_duplicates(
@@ -108,7 +104,9 @@ class RecordService:
             if existing["id"] == candidate["id"]:
                 continue
             title_similarity = cls._text_similarity(candidate.get("title"), existing.get("title"))
-            if title_similarity < DEDUPE_ADVISORY_SIMILARITY:
+            same_evidence = (candidate.get("example") and candidate["example"] == existing.get("example")
+                             and candidate["source"] == existing.get("source"))
+            if title_similarity < DEDUPE_ADVISORY_SIMILARITY and not same_evidence:
                 continue
             rows.append((title_similarity, existing))
         rows.sort(key=lambda item: (-item[0], item[1]["id"]))
@@ -121,85 +119,60 @@ class RecordService:
             for similarity, existing in rows[:limit]
         ]
 
-    @classmethod
-    def _similar_match_reason(
-        cls, candidate: dict[str, Any], existing: dict[str, Any]
-    ) -> tuple[str, float] | None:
-        if candidate["category"] != existing["category"]:
-            return None
-        if candidate["id"] == existing["id"]:
-            return ("exact-id", 1.0)
-
-        candidate_source = cls._normalized_similarity_text(candidate.get("source"))
-        existing_source = cls._normalized_similarity_text(existing.get("source"))
-        candidate_example = cls._normalized_similarity_text(candidate.get("example"))
-        existing_example = cls._normalized_similarity_text(existing.get("example"))
-        if (
-            candidate_source
-            and candidate_example
-            and candidate_source == existing_source
-            and candidate_example == existing_example
-        ):
-            return ("same-source-example", 0.99)
-
-        title_similarity = cls._text_similarity(candidate.get("title"), existing.get("title"))
-        explanation_similarity = cls._text_similarity(
-            candidate.get("explanation"), existing.get("explanation")
-        )
-        source_similarity = cls._text_similarity(candidate.get("source"), existing.get("source"))
-        if title_similarity >= 0.78 and explanation_similarity >= 0.45:
-            return ("similar-title-explanation", round((title_similarity + explanation_similarity) / 2, 3))
-        if title_similarity >= 0.72 and source_similarity >= 0.72:
-            return ("similar-title-source", round((title_similarity + source_similarity) / 2, 3))
-        if explanation_similarity >= 0.82 and title_similarity >= 0.50:
-            return ("similar-explanation", round((title_similarity + explanation_similarity) / 2, 3))
-        return None
-
-    @classmethod
-    def _find_similar_record(
-        cls, records: dict[str, dict[str, Any]], candidate: dict[str, Any]
-    ) -> tuple[dict[str, Any], str, float] | None:
-        exact = records.get(candidate["id"])
-        if exact is not None:
-            return exact, "exact-id", 1.0
-        matches = []
-        for existing in records.values():
-            # 只在同分类里找相似记录：一条词汇拼写错误不能被并进 `errors` 记录，
-            # 一个语法点也不能被并进短语记录——合并后的记录只能有一种必写栏
-            # （见 note-format.md），跨分类合并会同时毁掉两条记录的讲解。
-            if existing.get("category") != candidate.get("category"):
-                continue
-            reason = cls._similar_match_reason(candidate, existing)
-            if reason is not None:
-                matches.append((reason[1], existing["id"], existing, reason[0]))
-        if not matches:
-            return None
-        score, _, existing, reason = max(matches, key=lambda item: (item[0], item[1]))
-        return existing, reason, score
-
     @staticmethod
     def _encounter(record: dict[str, Any], timestamp: str) -> None:
         record["last_learned_at"] = timestamp
         record["learned_count"] = int(record.get("learned_count", 0)) + 1
 
     @classmethod
-    def _merge_richer_candidate_content(
-        cls, existing: dict[str, Any], candidate: dict[str, Any]
-    ) -> list[str]:
-        enriched_fields = []
-        merged_tags = normalize_tags([*existing.get("tags", []), *candidate.get("tags", [])])
-        if merged_tags != existing.get("tags", []):
-            existing["tags"] = merged_tags
-            enriched_fields.append("tags")
-        for field in ("explanation", "source", "example"):
-            current = str(existing.get(field) or "").strip()
-            incoming = str(candidate.get(field) or "").strip()
-            if incoming and len(cls._normalized_similarity_text(incoming)) > len(
-                cls._normalized_similarity_text(current)
-            ):
-                existing[field] = incoming
-                enriched_fields.append(field)
-        return enriched_fields
+    def _record_point(
+        cls, records: dict[str, dict[str, Any]], payload: dict[str, Any], timestamp: str,
+        *, origin: str | None = None,
+    ) -> dict[str, Any]:
+        candidate = new_record(payload, timestamp=timestamp)
+        if not isinstance(payload.get("supplement", False), bool):
+            raise RecordError("supplement must be a boolean")
+        identifier = candidate["id"]
+        existing = records.get(identifier)
+        created = existing is None
+        changed = []
+        possible = []
+        if created:
+            possible = cls._possible_duplicates(records, candidate)
+            record = records[identifier] = candidate
+        else:
+            record = existing
+            cls._encounter(record, timestamp)
+            tags = normalize_tags(record["tags"] + candidate["tags"])
+            if tags != record["tags"]:
+                record["tags"] = tags
+                changed.append("tags")
+            # 正文纠错由 correct-text 处理。新语境只能补充已有内容。
+            for field in ("explanation", "example", "source"):
+                incoming = candidate[field]
+                if incoming and not record.get(field):
+                    record[field] = incoming
+                    changed.append(field)
+                elif (field == "explanation" and payload.get("supplement") is True
+                      and incoming not in record[field]):
+                    record[field] += "\n" + incoming
+                    changed.append(field)
+
+        if origin:
+            record.setdefault("mistakes", []).append({
+                "at": timestamp, "origin": origin, "source": candidate["source"],
+                "example": candidate["example"],
+            })
+        result = {
+            "id": identifier, "created": created, "encountered": not created,
+            "match_reason": None if created else "exact-id",
+            "similarity": None if created else 1.0,
+            "status": record["status"], "learned_count": record["learned_count"],
+            "enriched_fields": changed, "mistake_count": len(record.get("mistakes", [])),
+        }
+        if possible:
+            result["possible_duplicates"] = possible
+        return result
 
     @staticmethod
     def _timestamp_key(value: str | None) -> datetime | None:
@@ -263,26 +236,34 @@ class RecordService:
                 for record in records
                 for event in record.get("review_history", [])
             ],
-            key=lambda event: event.get("reviewed_at", ""),
+            key=lambda event: parse_timestamp(event["reviewed_at"]),
         )
         target["last_reviewed_at"] = cls._latest_timestamp(
             record.get("last_reviewed_at") for record in records
         )
         target["mastery_score"] = min(float(record.get("mastery_score", 0)) for record in records)
+        mistakes = [e for r in records for e in r.get("mistakes", [])]
+        if mistakes:
+            target["mistakes"] = sorted(mistakes, key=lambda e: parse_timestamp(e["at"]))
         if target["mastery_score"] == 10:
             target["status"] = (
                 "mastered"
-                if included_mastered_record or ten_score_count(target) >= 3
+                if included_mastered_record or ten_score_count(target) >= REQUIRED_MASTERY_TEN_COUNT
                 else "familiar"
             )
         else:
             target["status"] = cls._status_for_score(float(target["mastery_score"]))
+        if target["status"] != "mastered":
+            target.pop("mastered_ten_streak", None)
+        elif not included_mastered_record:
+            target["mastered_ten_streak"] = 1
+        else:
+            target["mastered_ten_streak"] = max(r.get("mastered_ten_streak", 0) for r in records)
         if target["status"] == "learning":
             target["high_score_streak"] = 0
             target["mastered_at"] = None
-            target["next_review_at"] = cls._earliest_timestamp(
-                record.get("next_review_at") for record in records
-            )
+            earliest = cls._earliest_timestamp(record.get("next_review_at") for record in records)
+            target["next_review_at"] = cls._latest_timestamp([earliest, target["last_reviewed_at"]])
         else:
             target["high_score_streak"] = max(
                 int(record.get("high_score_streak", 0)) for record in records
@@ -291,57 +272,46 @@ class RecordService:
                 record.get("next_review_at") for record in records
             )
             target["mastered_at"] = (
-                cls._earliest_timestamp(record.get("mastered_at") for record in records)
+                (cls._earliest_timestamp(record.get("mastered_at") for record in records)
+                 or target["last_reviewed_at"])
                 if target["status"] == "mastered"
                 else None
             )
 
-    def batch_upsert(self, payloads: Iterable[dict[str, Any]]) -> dict[str, Any]:
+    def batch_upsert(
+        self, payloads: Iterable[dict[str, Any]], *, dry_run: bool = False,
+        expected_revision: int | None = None, origin: str | None = None,
+    ) -> dict[str, Any]:
         payload_list = list(payloads)
         if not payload_list:
             raise RecordError("at least one record is required")
+        if origin not in (None, "exercise", "daily-output", "dialogue"):
+            raise RecordError("invalid mistake origin")
         timestamp = now_iso()
 
         def operation(database: dict[str, Any]) -> dict[str, Any]:
-            results = []
-            for payload in payload_list:
-                candidate = new_record(payload, timestamp=timestamp)
-                match = self._find_similar_record(database["records"], candidate)
-                if match is not None:
-                    existing, reason, similarity = match
-                    self._encounter(existing, timestamp)
-                    enriched_fields = self._merge_richer_candidate_content(existing, candidate)
-                    results.append(
-                        {
-                            "id": existing["id"],
-                            "created": False,
-                            "encountered": True,
-                            "match_reason": reason,
-                            "similarity": similarity,
-                            "status": existing["status"],
-                            "learned_count": existing["learned_count"],
-                            "enriched_fields": enriched_fields,
-                        }
-                    )
-                    continue
-                possible = self._possible_duplicates(database["records"], candidate)
-                database["records"][candidate["id"]] = candidate
-                entry = {
-                    "id": candidate["id"],
-                    "created": True,
-                    "encountered": False,
-                    "match_reason": None,
-                    "similarity": None,
-                    "status": candidate["status"],
-                    "learned_count": 1,
-                }
-                if possible:
-                    entry["possible_duplicates"] = possible
-                results.append(entry)
+            if expected_revision is not None and database["revision"] != expected_revision:
+                raise RecordError("records changed since preview; repeat --dry-run")
+            results = [
+                self._record_point(database["records"], payload, timestamp, origin=origin)
+                for payload in payload_list
+            ]
+            if dry_run:
+                issues = validate_database(database)
+                if issues:
+                    raise RecordError(issues[0]["message"])
+                for row in results:
+                    row["tracking"] = self._note_context(database["records"][row["id"]])["tracking"]
+                return {"dry_run": True, "revision": database["revision"],
+                        "results": results, "count": len(results)}
             return {"results": results, "count": len(results)}
 
-        result = self.store.transaction(operation)
-        return result
+        if dry_run:
+            with self.store._exclusive_lock():
+                if self.store.pending_transaction():
+                    raise RecordError("pending transaction; cannot preview partial records")
+                return operation(self.store.read())
+        return self.store.transaction(operation)
 
     def upsert(self, payload: dict[str, Any]) -> dict[str, Any]:
         result = self.batch_upsert([payload])["results"][0]
@@ -415,6 +385,7 @@ class RecordService:
             }
             del database["records"][identifier]
             database["records"][target_id] = moved
+            database["moved_ids"] = {identifier: target_id}
             directory = (
                 "mastered-learning-records"
                 if moved["status"] == "mastered"
@@ -517,6 +488,7 @@ class RecordService:
                 if missing_ok:
                     return None
                 raise RecordError(f"record does not exist: {identifier}")
+            database.setdefault("retired", []).append(record)
             del database["records"][identifier]
             directory = (
                 "mastered-learning-records"
@@ -538,43 +510,15 @@ class RecordService:
             identifier, operation, drop_claim=True
         )
 
-    @staticmethod
+    @classmethod
     def _upsert_error(
-        records: dict[str, dict[str, Any]], payload: dict[str, Any], timestamp: str
+        cls, records: dict[str, dict[str, Any]], payload: dict[str, Any], timestamp: str,
+        *, origin: str = "review",
     ) -> dict[str, Any]:
-        """把本轮答错的一条错误模式落库。
-
-        双轨：可迁移的错误按它真正所属的知识分类落库（`vocabulary` 拼写 / 词形，
-        `phrases` 搭配与固定表达，`grammar` 结构与时态，`usage` 语气与语域），
-        `source` 放用户写错的原句；只有判不出类型、或只剩「这一句错了」证据价值的
-        一次性错误才落 `errors`。因此这里不再强制 `category: "errors"`，由调用方
-        在错误条目里声明分类，缺省仍按老的 `errors` 处理。
-        """
-        normalized = {**payload, "category": str(payload.get("category") or "errors")}
-        candidate = new_record(normalized, timestamp=timestamp)
-        match = RecordService._find_similar_record(records, candidate)
-        if match is not None:
-            existing, reason, similarity = match
-            RecordService._encounter(existing, timestamp)
-            enriched_fields = RecordService._merge_richer_candidate_content(existing, candidate)
-            return {
-                "id": existing["id"],
-                "created": False,
-                "match_reason": reason,
-                "similarity": similarity,
-                "enriched_fields": enriched_fields,
-            }
-        possible = RecordService._possible_duplicates(records, candidate)
-        records[candidate["id"]] = candidate
-        entry = {
-            "id": candidate["id"],
-            "created": True,
-            "match_reason": None,
-            "similarity": None,
-        }
-        if possible:
-            entry["possible_duplicates"] = possible
-        return entry
+        if not isinstance(payload, dict):
+            raise RecordError("each error must be an object")
+        normalized = {**payload, "category": payload.get("category") or "errors"}
+        return cls._record_point(records, normalized, timestamp, origin=origin)
 
     def merge_records(
         self,
@@ -586,7 +530,9 @@ class RecordService:
         source: str | None = None,
         example: str | None = None,
     ) -> dict[str, Any]:
-        source_list = list(source_ids)
+        from .notes import note_path_candidates
+
+        source_list = list(dict.fromkeys(source_ids))
         if not source_list:
             raise RecordError("at least one source record is required")
         if target_id in source_list:
@@ -605,6 +551,12 @@ class RecordService:
                 if source_record["category"] != target["category"]:
                     raise RecordError("merged records must belong to the same category")
                 sources.append(source_record)
+            retained_notes = [
+                path.relative_to(self.store.repo_root).as_posix()
+                for r in sources
+                for path in note_path_candidates(self.store.repo_root, r["category"], r["key"])
+                if path.is_file()
+            ]
             self._merge_record_content(
                 target,
                 sources,
@@ -613,11 +565,13 @@ class RecordService:
                 source=source,
                 example=example,
             )
+            database["moved_ids"] = dict.fromkeys(source_list, target_id)
             for source_id in source_list:
                 del records[source_id]
             return {
                 "target": target["id"],
                 "merged": source_list,
+                "retained_notes": retained_notes,
                 "deleted_count": len(source_list),
                 "status": target["status"],
                 "mastery_score": target["mastery_score"],
@@ -625,7 +579,7 @@ class RecordService:
                 "review_count": target["review_count"],
             }
 
-        return self.store.transaction(operation)
+        return self.store.transaction(operation, drop_claims=tuple(source_list))
 
     def complete_review(
         self,
@@ -638,7 +592,7 @@ class RecordService:
         claim_token: str | None = None,
         round_id: str | None = None,
     ) -> dict[str, Any]:
-        if not 0 <= score <= 10:
+        if isinstance(score, bool) or not 0 <= score <= 10:
             raise RecordError("score must be between 0 and 10")
         if round_id is not None and (not isinstance(round_id, str) or not round_id.strip()):
             raise RecordError("round_id must be a non-empty string")
@@ -646,41 +600,49 @@ class RecordService:
         reviewed_at = datetime.now().astimezone()
         reviewed_at_text = reviewed_at.isoformat(timespec="seconds")
 
+        def replay(database: dict[str, Any]) -> dict[str, Any] | None:
+            record = database["records"].get(identifier)
+            previous = next((e for e in reversed(record["review_history"] if record else [])
+                             if e.get("round_id") == round_id), None)
+            if previous is None:
+                previous = next((e for e in reversed(self.store.archived_reviews())
+                                 if e["id"] == identifier and e.get("round_id") == round_id), None)
+            if previous is None:
+                return None
+            if float(previous["score"]) != score:
+                raise RecordError("round_id already used with a different score")
+            if not record:
+                if previous.get("auto_deleted"):
+                    return {"id": identifier, "score": score, "status": "mastered",
+                            "already_completed": True, "deleted": True,
+                            "deleted_record": previous["auto_deleted"], "errors": []}
+                return None
+            return {
+                "id": identifier,
+                "score": float(previous.get("score", score)),
+                "previous_status": previous.get("previous_status", record["status"]),
+                "status": record["status"],
+                "mastery_score": record["mastery_score"],
+                "review_count": record["review_count"],
+                "high_score_streak": record["high_score_streak"],
+                "lapse_count": record["lapse_count"],
+                "last_reviewed_at": record["last_reviewed_at"],
+                "next_review_at": record["next_review_at"],
+                "mastered_at": record["mastered_at"],
+                "errors": [],
+                "archived": record["status"] == "familiar",
+                "mastered": record["status"] == "mastered",
+                "moved_to_learning_records": False,
+                "deleted": False,
+                "deleted_record": None,
+                "mastered_ten_streak": int(record.get("mastered_ten_streak") or 0),
+                "already_completed": True,
+            }
+
         def operation(database: dict[str, Any]) -> dict[str, Any]:
             record = database["records"].get(identifier)
             if record is None:
                 raise RecordError(f"record does not exist: {identifier}")
-            if round_id is not None:
-                previous = next(
-                    (
-                        event
-                        for event in record.get("review_history", [])
-                        if event.get("round_id") == round_id
-                    ),
-                    None,
-                )
-                if previous is not None:
-                    return {
-                        "id": identifier,
-                        "score": float(previous.get("score", score)),
-                        "previous_status": previous.get("previous_status", record["status"]),
-                        "status": record["status"],
-                        "mastery_score": record["mastery_score"],
-                        "review_count": record["review_count"],
-                        "high_score_streak": record["high_score_streak"],
-                        "lapse_count": record["lapse_count"],
-                        "last_reviewed_at": record["last_reviewed_at"],
-                        "next_review_at": record["next_review_at"],
-                        "mastered_at": record["mastered_at"],
-                        "errors": [],
-                        "archived": record["status"] == "familiar",
-                        "mastered": record["status"] == "mastered",
-                        "moved_to_learning_records": False,
-                        "deleted": False,
-                        "deleted_record": None,
-                        "mastered_ten_streak": int(record.get("mastered_ten_streak") or 0),
-                        "already_completed": True,
-                    }
             if expected_status is not None and record["status"] != expected_status:
                 raise RecordError(f"{expected_status} record does not exist: {identifier}")
             previous_status = record["status"]
@@ -722,6 +684,9 @@ class RecordService:
                         # 只有 mastered 记录会走到这里，改动的是已掌握库
                         "file": f"mastered-learning-records/{record['category']}.json",
                     }
+                    if round_id:
+                        record["review_history"][-1]["auto_deleted"] = auto_deleted
+                    database.setdefault("retired", []).append(record)
                     del database["records"][identifier]
             else:
                 record.pop("mastered_ten_streak", None)
@@ -757,10 +722,11 @@ class RecordService:
             operation,
             claim_owner=claim_owner,
             claim_token=claim_token,
+            replay=replay if round_id else None,
         )
         # 自动删掉的记录会让别处指向它的双链点空，所以删除的收尾在服务层统一补齐，
         # 不指望每一个调用方（review / review-round / complete-review）各自记得。
-        return self._with_link_cleanup(result)
+        return result if result.get("already_completed") else self._with_link_cleanup(result)
 
     def _with_link_cleanup(self, result: dict[str, Any]) -> dict[str, Any]:
         """删记录之后把指向它的双链还原成原文，结果挂在 ``link_cleanup`` 上。
@@ -797,9 +763,9 @@ class RecordService:
             history = record.get("review_history", [])
             if not history:
                 raise RecordError(f"record has no review history to rescore: {identifier}")
-            latest = max(history, key=lambda event: event.get("reviewed_at", ""))
+            latest = max(reversed(history), key=lambda event: parse_timestamp(event["reviewed_at"]))
             latest["score"] = float(score)
-            events = sorted(history, key=lambda event: event.get("reviewed_at", ""))
+            events = sorted(history, key=lambda event: parse_timestamp(event["reviewed_at"]))
             streak = 0
             lapse = 0
             status = "learning"
@@ -847,6 +813,8 @@ class RecordService:
             record["status"] = status
             record["high_score_streak"] = streak
             record["lapse_count"] = lapse
+            if status == "mastered":
+                record["mastered_ten_streak"] = 1
             record["mastered_at"] = mastered_at
             record["next_review_at"] = next_review_at
             record["last_reviewed_at"] = last_reviewed_at
@@ -878,126 +846,82 @@ class RecordService:
         ]
         return sorted(filtered, key=lambda item: (item["category"], item["id"]))
 
-    def search(self, query: str, statuses: set[str] | None = None) -> list[dict[str, Any]]:
-        normalized_needle = normalize_key(query)
-        raw_needle = query.casefold().strip()
-        if not raw_needle:
-            raise RecordError("query must not be empty")
-        if not normalized_needle:
-            raise RecordError("query must contain at least one letter or number")
-        field_weights = {
-            "title": 8,
-            "tags": 7,
-            "source": 5,
-            "example": 4,
-            "explanation": 3,
-        }
-        ranked_results = []
-        for record in self.records().values():
-            if statuses is not None and record["status"] not in statuses:
-                continue
-            values = {
-                "title": str(record.get("title", "")),
-                "explanation": str(record.get("explanation", "")),
-                "source": str(record.get("source", "")),
-                "example": str(record.get("example", "")),
-                "tags": " ".join(record.get("tags", [])),
-            }
-            matched_fields = [
-                field
-                for field, value in values.items()
-                if raw_needle in value.casefold()
-                or normalized_needle in normalize_key(value)
-            ]
-            if not matched_fields:
-                continue
-            score = sum(field_weights[field] for field in matched_fields)
-            if values["title"].casefold() == raw_needle:
-                score += 10
-            snippet_field = max(matched_fields, key=lambda field: field_weights[field])
-            snippet = values[snippet_field].strip()
-            if len(snippet) > 180:
-                snippet = snippet[:177].rstrip() + "..."
-            ranked_results.append(
-                (
-                    -score,
-                    record["id"],
-                    {
-                        **record,
-                        "matched_fields": matched_fields,
-                        "snippet": snippet,
-                        "relevance": score,
-                    },
-                )
-            )
-        if ranked_results:
-            return [item[2] for item in sorted(ranked_results)]
-        return self._token_search(tokens=self._search_tokens(query), statuses=statuses)
-
-    def _token_search(
-        self, *, tokens: list[str], statuses: set[str] | None
+    def search(
+        self, query: str, statuses: set[str] | None = None, *,
+        limit: int | None = None, brief: bool = False,
     ) -> list[dict[str, Any]]:
-        """整句没命中时按词兜底：按命中词覆盖比例打分排序，多余的修饰词不再一票否决。
-
-        只命中一个词也会返回（排在后面），所以把 `can't stand` 写成
-        `cant stand doing` 这类“多带一个词”的查询仍能找回目标记录。
-        """
-        if not tokens:
-            return []
-        field_weights = {
-            "title": 8,
-            "tags": 7,
-            "source": 5,
-            "example": 4,
-            "explanation": 3,
-        }
-        ranked_results = []
+        if not query.strip():
+            raise RecordError("query must not be empty")
+        needle = self._search_text(query)
+        if not needle:
+            raise RecordError("query must contain at least one letter or number")
+        if limit is not None and limit < 1:
+            raise RecordError("limit must be positive")
+        boundary = re.compile(r"(?<![a-z0-9])" + re.escape(needle) + r"(?![a-z0-9])")
+        tokens = list(dict.fromkeys(
+            word for word in needle.split() if len(word) > 1 and word not in SEARCH_STOPWORDS
+        ))
+        weights = {"key": 12, "title": 8, "tags": 7, "source": 5, "example": 4, "explanation": 3}
+        exact, partial = [], []
         for record in self.records().values():
             if statuses is not None and record["status"] not in statuses:
                 continue
-            values = {
-                "title": str(record.get("title", "")),
-                "tags": " ".join(record.get("tags", [])),
-                "source": str(record.get("source", "")),
-                "example": str(record.get("example", "")),
-                "explanation": str(record.get("explanation", "")),
-            }
-            words = {field: self._word_set(value) for field, value in values.items()}
-            matched_tokens: list[str] = []
-            score = 0.0
-            for field, word_set in words.items():
-                hits = [token for token in tokens if token in word_set]
-                if not hits:
+            fields = {key: record.get(key, "") for key in weights}
+            fields["tags"] = " ".join(record.get("tags", []))
+            normalized = {key: self._search_text(value) for key, value in fields.items()}
+            matches = [key for key, value in normalized.items() if boundary.search(value)]
+            by_id = query.strip().casefold() == record["id"].casefold()
+            if by_id and "key" not in matches:
+                matches.insert(0, "key")
+            row = dict(record)
+            if matches:
+                bucket = exact
+                score = sum(weights[field] for field in matches)
+                if by_id or normalized["key"] == needle:
+                    score += 100
+                elif normalized["title"] == needle:
+                    score += 60
+                elif "title" in matches or "key" in matches:
+                    score += 30
+            else:
+                if exact or len(tokens) < 2:
                     continue
-                score += field_weights[field] * len(hits) / len(tokens)
-                for token in hits:
-                    if token not in matched_tokens:
-                        matched_tokens.append(token)
-            if not matched_tokens:
-                continue
-            matched_fields = [
-                field for field, word_set in words.items() if set(matched_tokens) & word_set
-            ]
-            snippet_field = max(matched_fields, key=lambda field: field_weights[field])
-            snippet = values[snippet_field].strip()
-            if len(snippet) > 180:
-                snippet = snippet[:177].rstrip() + "..."
-            relevance = int(round(score * 10))
-            ranked_results.append(
-                (
-                    -relevance,
-                    -len(matched_tokens),
-                    record["id"],
-                    {
-                        **record,
-                        "matched_fields": matched_fields,
-                        "matched_tokens": matched_tokens,
-                        "snippet": snippet,
-                        "relevance": relevance,
-                    },
-                )
-            )
-        return [item[3] for item in sorted(ranked_results)][:TOKEN_SEARCH_RESULT_LIMIT]
+                words = {key: set(value.split()) for key, value in normalized.items()}
+                hits = [token for token in tokens if any(token in group for group in words.values())]
+                if len(hits) < 2 or tokens[0] not in hits:
+                    continue
+                bucket = partial
+                matches = [key for key in weights if words[key].intersection(hits)]
+                score = 50 * len(hits) + sum(weights[k] for k in matches)
+                row["matched_tokens"] = hits
+            snippet = fields[next((key for key in matches if key != "key"), "title")]
+            row.update(relevance=score, matched_fields=matches, snippet=snippet[:180])
+            if brief:
+                row = {key: row[key] for key in (
+                    "id", "title", "status", "learned_count", "mastery_score", "review_count",
+                    "relevance", "matched_fields", "matched_tokens", "snippet"
+                ) if key in row}
+                row["mistake_count"] = len(record.get("mistakes", []))
+                if record.get("mistakes"):
+                    row["latest_mistake"] = record["mistakes"][-1]
+            bucket.append(row)
+        ranked = exact or partial
+        ranked.sort(key=lambda item: (-item["relevance"], item["id"]))
+        if limit is None and not exact:
+            limit = TOKEN_SEARCH_RESULT_LIMIT
+        return ranked[:limit]
+
+    def mistake_report(self) -> list[dict[str, Any]]:
+        rows = []
+        for record in self.records().values():
+            events = record.get("mistakes", [])
+            if events:
+                rows.append({
+                    "id": record["id"], "title": record["title"], "count": len(events),
+                    "by_origin": dict(Counter(e["origin"] for e in events)),
+                    "latest": events[-1],
+                })
+        return sorted(rows, key=lambda row: (-row["count"], row["id"]))
 
     def error_pattern_clusters(self, *, minimum_size: int = 2) -> dict[str, Any]:
         clusters, unclustered, tag_families = self._error_groups(minimum_size)
@@ -1048,6 +972,11 @@ class RecordService:
         record = self.records().get(identifier)
         if record is None:
             raise RecordError(f"record does not exist: {identifier}")
+        return self._note_context(record)
+
+    @staticmethod
+    def _note_context(record: dict[str, Any]) -> dict[str, Any]:
+        identifier = record["id"]
         history = record.get("review_history") or []
         last = history[-1] if history else None
         category = record["category"]
@@ -1144,6 +1073,7 @@ class RecordService:
                 "source",
                 "example",
                 "tags",
+                "mistakes",
             )
         }
 
@@ -1152,7 +1082,10 @@ class RecordService:
     ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
         if minimum_size < 1:
             raise RecordError("minimum cluster size must be at least 1")
-        errors = self.list_records(category="errors", status=None)
+        errors = [
+            record for record in self.list_records(status=None)
+            if record["category"] == "errors" or record.get("mistakes")
+        ]
         generic_tags = {
             "error",
             "errors",
@@ -1294,6 +1227,7 @@ class RecordService:
         grammar_explained: bool = False,
         focus_only: bool = False,
         pinned_record: str | None = None,
+        also: Iterable[str] = (),
     ) -> dict[str, Any]:
         records = self.records()
         now = datetime.now().astimezone()
@@ -1332,7 +1266,12 @@ class RecordService:
             },
         }
         effective_focus = focus.strip() if focus and focus.strip() else None
-        if effective_focus is None:
+        pinned = records.get(pinned_record) if pinned_record else None
+        if pinned_record and not pinned and not effective_focus:
+            raise RecordError(f"record does not exist: {pinned_record}")
+        if pinned and not effective_focus:
+            effective_focus = pinned["title"]
+        if effective_focus is None and not focus_only:
             focus_candidates = [record for record in available if record["status"] == "learning"]
             if focus_candidates:
                 effective_focus = min(
@@ -1340,7 +1279,11 @@ class RecordService:
                 )["title"]
         from .papers import PaperService
 
-        pinned = records.get(pinned_record) if pinned_record else None
+        alternatives = list(dict.fromkeys(also))
+        if alternatives and (context != "learn" or focus_only or pinned_record or len(alternatives) > 3):
+            raise RecordError("use up to three alternative ids in a teaching menu")
+        if any(key not in records for key in alternatives):
+            raise RecordError("unknown alternative record")
         result = build_menu(
             records,
             context,
@@ -1350,8 +1293,9 @@ class RecordService:
             grammar_explained=grammar_explained,
             availability_counts=availability_counts,
             paper_options=PaperService(self.store).menu_options(),
-            focus_only=focus_only or pinned is not None,
+            focus_only=focus_only or bool(pinned_record),
             pinned_record=pinned,
+            alternatives=[records[key] for key in alternatives],
         )
         result["options"] = annotate_writes(list(result.get("options", [])))
         return result
@@ -1421,6 +1365,9 @@ class RecordService:
             claim_index = claims.setdefault("claims", {})
             for identifier, claim in list(claim_index.items()):
                 record = records.get(identifier)
+                if record is None:
+                    del claim_index[identifier]
+                    continue
                 active_claim = self._active_review_claim(claim, now)
                 try:
                     claimed_at = parse_timestamp(claim.get("claimed_at"))
@@ -1440,7 +1387,7 @@ class RecordService:
                     and last_reviewed_at is not None
                     and last_reviewed_at >= claimed_at
                 )
-                if record is None or active_claim is None or review_completed:
+                if active_claim is None or review_completed:
                     del claim_index[identifier]
             resumable = [
                 (identifier, claim)
@@ -1540,7 +1487,10 @@ class RecordService:
         record = self.records().get(identifier)
         if record is None:
             raise RecordError(f"record does not exist: {identifier}")
-        return {"id": identifier, "history": record["review_history"]}
+        history = [e for e in self.store.archived_reviews() if e["id"] == identifier]
+        history.extend(record["review_history"])
+        history.sort(key=lambda event: parse_timestamp(event["reviewed_at"]))
+        return {"id": identifier, "history": history}
 
     def stats(self, days: int) -> dict[str, Any]:
         if days <= 0:
@@ -1549,7 +1499,10 @@ class RecordService:
         start_date = now.date() - timedelta(days=days - 1)
         cutoff = datetime.combine(start_date, datetime.min.time(), tzinfo=now.tzinfo)
         records = list(self.records().values())
-        events = []
+        events = [
+            e for e in self.store.archived_reviews()
+            if datetime.fromisoformat(e["reviewed_at"]) >= cutoff
+        ]
         for record in records:
             events.extend(
                 {"id": record["id"], "category": record["category"], **event}
@@ -1639,7 +1592,7 @@ class RecordService:
         ]
         due_by_status = Counter(record["status"] for record in due_records)
         due_by_category = Counter(record["category"] for record in due_records)
-        snapshot_totals = self.summary()["totals"]
+        snapshot_totals = counts_for({r["id"]: r for r in records})["totals"]
         return {
             "period_days": days,
             "review_count": len(events),
@@ -1663,6 +1616,7 @@ class RecordService:
     def validate(self) -> dict[str, Any]:
         try:
             database = self.store.read_unvalidated()
+            self.store.archived_reviews()
         except RecordError as exc:
             return {"valid": False, "issue_count": 1, "issues": [{"message": str(exc)}]}
         issues = validate_database(database)
