@@ -71,6 +71,10 @@ class GrammarTreeTest(unittest.TestCase):
         return self.cli("register", "--domain", path.relative_to(self.root).parts[1],
                         "--theme", "状语从句", "--path", str(path.relative_to(self.root)), ok=ok)
 
+    def register_after(self, path, theme, after, ok=True):
+        return self.cli("register", "--domain", "从句", "--theme", theme,
+                        "--path", str(path.relative_to(self.root)), "--after", after, ok=ok)
+
     def build(self):
         self.cli("--domain", "从句", "--theme", "状语从句", plan=self.branch())
         self.register(self.topic / "目录.md")
@@ -165,6 +169,29 @@ class GrammarTreeTest(unittest.TestCase):
         output = self.cli("check")
         self.assertNotIn("核对是否有独立练习", output)
         self.assertNotIn("核对是否有答案和理由", output)
+
+    def test_register_after_anchor_keeps_learning_order(self):
+        """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""
+        self.build()
+        a = self.domain / "时间关系.md"
+        b = self.domain / "条件关系.md"
+        a.write_text("# 时间关系\n\n根据时间关系选择连接方式。\n", encoding="utf-8")
+        b.write_text("# 条件关系\n\n根据条件组织表达。\n", encoding="utf-8")
+        self.cli("register", "--domain", "从句", "--theme", "时间关系",
+                 "--path", str(a.relative_to(self.root)))
+        self.register_after(b, "条件关系", "时间关系")
+        names = [line.split("|")[1].strip() for line in
+                 (self.domain / "目录.md").read_text(encoding="utf-8").splitlines()
+                 if line.startswith("|") and not line.startswith(("| 主题", "| ---"))]
+        self.assertEqual(names, ["状语从句", "时间关系", "条件关系"])
+
+    def test_register_after_missing_anchor_fails(self):
+        """锚点主题不存在：不猜位置、不写入，直接报错。"""
+        self.build()
+        a = self.domain / "时间关系.md"
+        a.write_text("# 时间关系\n\n根据时间关系选择连接方式。\n", encoding="utf-8")
+        self.register_after(a, "时间关系", "不存在", ok=False)
+        self.assertNotIn("时间关系", (self.domain / "目录.md").read_text(encoding="utf-8"))
 
     def test_promote_only_after_preserving_original(self):
         single = self.domain / "状语从句.md"

@@ -1244,7 +1244,8 @@ def update_row(line: str, target: Path, old_path: str | None = None) -> str:
     return "|".join(cells)
 
 
-def run_register(domain_name: str, theme: str, raw_path: str) -> int:
+def run_register(domain_name: str, theme: str, raw_path: str,
+                 after_theme: str | None = None) -> int:
     domain = GRAMMAR / domain_name
     index = domain / "目录.md"
     if not index.exists():
@@ -1295,6 +1296,10 @@ def run_register(domain_name: str, theme: str, raw_path: str) -> int:
         return 0
 
     line = theme_row(theme, target)
+    anchor = next((row for row in rows if row["name"] == after_theme), None)
+    if after_theme is not None and anchor is None:
+        print(f"错误  没有主题「{after_theme}」，无法按学习顺序定位插入位置")
+        return 1
     in_table, last_row = False, None
     for i, text in enumerate(lines):
         if text.startswith("## "):
@@ -1307,7 +1312,8 @@ def run_register(domain_name: str, theme: str, raw_path: str) -> int:
     if last_row is None:
         print("错误  「## 主题」表没找到，先按 references/outline.md 补表头")
         return 1
-    lines.insert(last_row + 1, line)
+    insert_at = anchor["number"] + 1 if anchor is not None else last_row + 1
+    lines.insert(insert_at, line)
     save_index(index, original, lines)
     print(f"已登记  {line}")
     print(f"下一步：python3 skills/english-grammar/scripts/outline.py check --domain {domain_name}")
@@ -1384,6 +1390,7 @@ def main() -> int:
         p.add_argument("--theme", required=True, help="主题名，如 过去时")
         if name == "register":
             p.add_argument("--path", required=True, help="落点，仓库相对路径或绝对路径")
+            p.add_argument("--after", help="按学习顺序插在该主题行之后；省略时追加到表末")
     args = parser.parse_args()
     try:
         validate_tree(args.domain)
@@ -1399,7 +1406,7 @@ def main() -> int:
         return run_sync(args.domain)
     if args.cmd == "deregister":
         return run_deregister(args.domain, args.theme)
-    return run_register(args.domain, args.theme, args.path)
+    return run_register(args.domain, args.theme, args.path, args.after)
 
 
 if __name__ == "__main__":
