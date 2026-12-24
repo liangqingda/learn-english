@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 406,
+  "revision": 413,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -6047,16 +6047,16 @@
       "category": "errors",
       "key": "question-mark-on-modals-question",
       "status": "learning",
-      "title": "Could I …? / Could you …? 直接问句的标点",
-      "explanation": "Could I ask you a favor? 是向对方直接征求许可的问句。情态动词 could 放在主语 I 之前，书面消息里要用问号结束这个问题。即使读者能从语序看出是在提问，句末也应写问号。",
+      "title": "情态动词提前的疑问句句末用问号",
+      "explanation": "以助动词、情态动词或 be 提到主语前构成的疑问句（Could I …? / Could you …?）整句是一个问句，句末由问号收口；句号只把句子标成陈述，句式与标点互相矛盾，读者读到句号会把它当陈述句。",
       "source": "Hi, Sam, could I ask you a favor for this week's Saturday late shift.",
       "example": "Could I ask you a favour about this Saturday's late shift?",
       "tags": [
         "punctuation",
         "sentence-type"
       ],
-      "first_learned_at": "2026-12-22T21:39:15+08:00",
-      "last_learned_at": "2026-12-22T21:39:15+08:00",
+      "first_learned_at": "2026-12-24T21:50:15+08:00",
+      "last_learned_at": "2026-12-24T21:50:15+08:00",
       "learned_count": 1,
       "mastery_score": 0.0,
       "review_count": 0,

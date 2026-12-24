@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 408,
+  "revision": 411,
   "category": "usage",
   "records": {
     "usage:can-offer-vs-will-commit-deadline": {
@@ -111,40 +111,6 @@
         }
       ],
       "key": "go-for-it-vs-go-ahead"
-    },
-    "usage:job-title-as-vocative": {
-      "id": "usage:job-title-as-vocative",
-      "category": "usage",
-      "key": "job-title-as-vocative",
-      "status": "learning",
-      "title": "称呼对方不直接用职务名",
-      "explanation": "称呼语位置只放对方的名字、Mr/Ms + 姓，或 Sir/Madam；manager、teacher 这类职务只在第三人称里指称人（the manager said ...）。把职务放进称呼位置，像在喊岗位，不是叫对方。不知道对方姓名时用 Hello,；正式的书面信件才写 Dear Sir or Madam。",
-      "source": "Hi, manager, I am the customer who booked a table this Saturday at half past seven.",
-      "example": "Hello, I'm the customer who booked a table for this Saturday at half past seven.",
-      "tags": [
-        "address-term",
-        "message-writing",
-        "register"
-      ],
-      "first_learned_at": "2026-12-24T21:19:57+08:00",
-      "last_learned_at": "2026-12-24T21:19:57+08:00",
-      "learned_count": 1,
-      "mastery_score": 0.0,
-      "review_count": 0,
-      "high_score_streak": 0,
-      "last_reviewed_at": null,
-      "next_review_at": null,
-      "lapse_count": 0,
-      "mastered_at": null,
-      "review_history": [],
-      "mistakes": [
-        {
-          "at": "2026-12-24T21:19:57+08:00",
-          "origin": "daily-output",
-          "source": "Hi, manager, I am the customer who booked a table this Saturday at half past seven.",
-          "example": "Hello, I'm the customer who booked a table for this Saturday at half past seven."
-        }
-      ]
     },
     "usage:just-a-minimizer": {
       "id": "usage:just-a-minimizer",
