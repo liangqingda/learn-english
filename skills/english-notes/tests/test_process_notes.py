@@ -148,10 +148,32 @@ class ProcessNoteValidationTest(unittest.TestCase):
         text = process_note(
             extra_after_first=(
                 "💡 **可选润色**（现在的句子成立，是否采用看你要不要加重分量）：\n\n"
-                "- `the Bank of Communications` → `Bank of Communications`"
+                "- the Bank of Communications → Bank of Communications"
             )
         )
         self.assertIn("标签行只写", self.messages(text))
+
+    def test_feedback_label_colon_stays_outside_bold(self) -> None:
+        """冒号卷进加粗（`💡 **可选润色：**`）与另外两条标签的写法不一致，同样拦下。"""
+        text = process_note(
+            extra_after_first=(
+                "💡 **可选润色：**\n\n"
+                "- the Bank of Communications → Bank of Communications\n"
+                "  - 机构名省掉冠词更简洁。"
+            )
+        )
+        self.assertIn("冒号落在加粗外面", self.messages(text))
+
+    def test_feedback_entry_line_uses_plain_text(self) -> None:
+        """条目行的错句与改句都写纯文本：套上行内代码同样拦下。"""
+        text = process_note(
+            extra_after_first=(
+                "💡 **可选润色**：\n\n"
+                "- `the Bank of Communications` → `Bank of Communications`\n"
+                "  - 机构名按官方英文名整块用更简洁。"
+            )
+        )
+        self.assertIn("条目行的对照两截都写纯文本", self.messages(text))
 
     def test_single_sub_item_is_only_reported_as_advice(self) -> None:
         """一层判断也能写成一条子项：只报告，不拦写入。"""

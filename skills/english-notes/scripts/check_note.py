@@ -1410,8 +1410,8 @@ def check_output_versions(lines: list[str], group: int, stop: int, second: list[
             add(n, "参考版译文后要紧接一个完整且有内容的「参考版讲解」折叠块")
 
 
-FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色")
-FEEDBACK_LABELS = ("📌 **表达逻辑**", "🔍 **错误讲解**", "💡 **可选润色")
+FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色**")
+FEEDBACK_LABELS = ("📌 **表达逻辑**", "🔍 **错误讲解**", "💡 **可选润色**")
 # 三段标签的几种写法：标签名后面紧跟冒号，中间允许夹 markdown 强调符。
 FEEDBACK_STEP_LABEL_RE = re.compile(
     r"^(?:条件|本句作用|原句作用|作用|改法|原句违反|原句违反了这一条|违反了这一条|原写法)"
@@ -1440,21 +1440,38 @@ def feedback_regions(lines: list[str], heading: str) -> list[tuple[int, int]]:
 def check_output_feedback_layout(lines: list[str], add) -> None:
     """反馈块的形状：一条更正一个条目，机制落在一层一条的缩进子项上。
 
-    条目行只写「错句 → 改句」。把机制压进条目行，或者反过来给每层贴上「条件：／本句作用：／
-    原句违反了这一条：」这类标签，是这块最常见的两种走形，这里按结构拦下。
+    条目行只写「错句 → 改句」，两截都用纯文本，不套行内代码。把机制压进条目行、给每层贴上
+    「条件：／本句作用：／原句违反了这一条：」这类标签，以及把对照句子包成代码，是这块最常见的
+    三种走形，这里按结构拦下。
     """
     for index, line in enumerate(lines):
-        label = next((name for name in FEEDBACK_LABELS if line.startswith(name)), None)
-        if label is not None and not line[len(label):].startswith(("：", ":")):
-            add(
-                index + 1,
-                f"标签行只写 `{label}：`：标签后面直接接冒号，"
-                "不追加括号说明、条件提示或是否采用的提示",
-            )
+        for label in FEEDBACK_LABELS:
+            head = label[:-2]  # 标签名，不带收尾的 `**`
+            if not line.startswith(head):
+                continue
+            tail = line[len(head):]
+            if tail and not tail.startswith(("**", "：", ":", "（", "(")):
+                # 这是一个更长的标签名（`📌 **表达逻辑与收口**：`），不按本条算
+                break
+            closed = tail.startswith("**")
+            tail = tail[2:] if closed else tail
+            if not closed or not tail.startswith(("：", ":")):
+                add(
+                    index + 1,
+                    f"标签行只写 `{label}：`：标签名的加粗在冒号前闭合、冒号落在加粗外面，"
+                    "后面不追加括号说明、条件提示或是否采用的提示",
+                )
+            break
 
     for start, end in feedback_regions(lines, FEEDBACK_HEADINGS):
         items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
         for position, item in enumerate(items):
+            if " → " in lines[item] and "`" in lines[item]:
+                add(
+                    item + 1,
+                    "条目行的对照两截都写纯文本：`错句 → 改句` 不套行内代码，"
+                    "行内代码留给子项里引单个词",
+                )
             stop = items[position + 1] if position + 1 < len(items) else end
             subs = [n for n in range(item + 1, stop) if lines[n].startswith("  - ")]
             if not subs:
