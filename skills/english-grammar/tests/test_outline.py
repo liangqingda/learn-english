@@ -179,11 +179,11 @@ class GrammarTreeTest(unittest.TestCase):
         b.write_text("# 条件关系\n\n根据条件组织表达。\n", encoding="utf-8")
         self.cli("register", "--domain", "从句", "--theme", "时间关系",
                  "--path", str(a.relative_to(self.root)))
-        self.register_after(b, "条件关系", "时间关系")
+        self.register_after(b, "条件关系", "状语从句")
         names = [line.split("|")[1].strip() for line in
                  (self.domain / "目录.md").read_text(encoding="utf-8").splitlines()
                  if line.startswith("|") and not line.startswith(("| 主题", "| ---"))]
-        self.assertEqual(names, ["状语从句", "时间关系", "条件关系"])
+        self.assertEqual(names, ["状语从句", "条件关系", "时间关系"])
 
     def test_register_after_missing_anchor_fails(self):
         """锚点主题不存在：不猜位置、不写入，直接报错。"""
