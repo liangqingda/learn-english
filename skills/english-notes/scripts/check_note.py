@@ -1410,6 +1410,33 @@ def check_output_versions(lines: list[str], group: int, stop: int, second: list[
             add(n, "参考版译文后要紧接一个完整且有内容的「参考版讲解」折叠块")
 
 
+COMPARISON_HEAD_RE = re.compile(r"^\|\s*检查项\s*\|\s*第一次\s*\|\s*第二次\s*\|\s*$")
+COMPARISON_RULE_RE = re.compile(r"^\|\s*:?-{2,}:?\s*\|\s*:?-{2,}:?\s*\|\s*:?-{2,}:?\s*\|\s*$")
+
+
+def check_output_comparison_table(lines: list[str], second: list[int], stop: int, add) -> None:
+    """有第二次作答就要有两稿对照表：表头固定，且排在正确版本之前。"""
+    if not second:
+        return
+    start = second[0]
+    heads = [n for n in range(start + 1, stop) if COMPARISON_HEAD_RE.match(lines[n - 1].strip())]
+    if len(heads) != 1:
+        add(
+            start,
+            "有第二次作答时要有且只有一张两稿对照表，表头写 `| 检查项 | 第一次 | 第二次 |`，"
+            "放进这一轮第二次作答的反馈里",
+        )
+        return
+    head = heads[0]
+    if head >= len(lines) or not COMPARISON_RULE_RE.match(lines[head].strip()):
+        add(head, "两稿对照表的表头下一行要写分隔行 `| --- | --- | --- |`")
+    version = next(
+        (n for n in range(start + 1, stop) if lines[n - 1].strip().startswith(output.CORRECT)), None
+    )
+    if version is not None and head > version:
+        add(head, "两稿对照表排在 `✨ 正确版本` 之前：先看两稿差别，再读范文")
+
+
 FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色**")
 FEEDBACK_LABELS = ("📌 **表达逻辑**", "🔍 **错误讲解**", "💡 **可选润色**")
 # 三段标签的几种写法：标签名后面紧跟冒号，中间允许夹 markdown 强调符。
@@ -1750,8 +1777,9 @@ def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
 
         for attempt in first + second:
             answer = next((line.strip() for line in body_after(attempt) if line.strip()), "")
-            if answer.startswith(("📌", "🔍", "💡", "✨", "🎨", "<!--")):
-                add(attempt, "讲解和范文之前要保留作答原文")
+            if answer.startswith(("📌", "🔍", "💡", "✨", "🎨", "<!--", "|")):
+                add(attempt, "讲解、范文和两稿对照表之前要保留作答原文")
+        check_output_comparison_table(lines, second, stop, add)
         summaries = summaries_by_group[group_line]
         check_output_versions(lines, group_line, stop, second, summaries[0] if summaries else stop, add)
         if not summaries:

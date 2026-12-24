@@ -66,6 +66,12 @@ def round_block(
         parts += ["✨ **正确版本**：", "", "The bank is the Bank of Communications.", ""]
     if second:
         parts += [f"{marks} ✍️ 第二次作答", "", second, ""]
+        parts += [
+            "| 检查项 | 第一次 | 第二次 |",
+            "| --- | --- | --- |",
+            "| 机构名 | traffic bank | the Bank of Communications |",
+            "",
+        ]
         parts += ["✨ **正确版本**：", "", "The bank is the Bank of Communications.", ""]
         parts += ['<p class="noteTranslation">银行是交通银行。</p>', ""]
     if before_summary:
@@ -174,6 +180,27 @@ class ProcessNoteValidationTest(unittest.TestCase):
             )
         )
         self.assertIn("条目行的对照两截都写纯文本", self.messages(text))
+
+    def test_second_attempt_needs_comparison_table(self) -> None:
+        """有第二次作答却没有两稿对照表，或表头对不上，都要拦下。"""
+        text = process_note().replace(
+            "| 检查项 | 第一次 | 第二次 |\n| --- | --- | --- |\n"
+            "| 机构名 | traffic bank | the Bank of Communications |\n\n",
+            "",
+        )
+        self.assertIn("有且只有一张两稿对照表", self.messages(text))
+
+    def test_comparison_table_comes_before_correct_version(self) -> None:
+        """对照表挪到范文之后，读者先看到答案，顺序不对。"""
+        table = (
+            "| 检查项 | 第一次 | 第二次 |\n| --- | --- | --- |\n"
+            "| 机构名 | traffic bank | the Bank of Communications |\n\n"
+        )
+        text = process_note().replace(table, "").replace(
+            '<p class="noteTranslation">银行是交通银行。</p>',
+            '<p class="noteTranslation">银行是交通银行。</p>\n\n' + table.strip(),
+        )
+        self.assertIn("排在 `✨ 正确版本` 之前", self.messages(text))
 
     def test_single_sub_item_is_only_reported_as_advice(self) -> None:
         """一层判断也能写成一条子项：只报告，不拦写入。"""
