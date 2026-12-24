@@ -114,12 +114,22 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("反馈的每一条都要有缩进子项", self.messages(text))
 
     def test_feedback_sub_item_cannot_carry_a_step_label(self) -> None:
-        """子项不贴「条件：／本句作用：／改法：」这类标签。"""
+        """子项不贴「条件：／本句作用：／原句违反了这一条：」这类标签。"""
         text = process_note().replace(
             "  - 机构名是专有名词，按官方英文名整块使用。",
             "  - 条件：机构名是专有名词。\n  - 本句作用：整块使用官方英文名。",
         )
         self.assertIn("子项不挂", self.messages(text))
+
+    def test_feedback_step_labels_in_bold_are_rejected(self) -> None:
+        """标签加粗、或写成「原句违反了这一条：」，一样拦。"""
+        text = process_note().replace(
+            "  - 机构名是专有名词，按官方英文名整块使用。",
+            "  - **条件**：机构名是专有名词。\n"
+            "  - **本句作用**：`bank` 是中心词，需要专名。\n"
+            "  - **原句违反了这一条**：`traffic bank` 不是机构名。",
+        )
+        self.assertEqual(self.messages(text).count("子项不挂"), 3)
 
     def test_single_sub_item_is_only_reported_as_advice(self) -> None:
         """一层判断也能写成一条子项：只报告，不拦写入。"""

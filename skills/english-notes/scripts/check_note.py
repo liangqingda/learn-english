@@ -1411,7 +1411,11 @@ def check_output_versions(lines: list[str], group: int, stop: int, second: list[
 
 
 FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色")
-FEEDBACK_LABEL_PREFIXES = ("条件：", "本句作用：", "原句作用：", "改法：", "作用：")
+# 三段标签的几种写法：标签名后面紧跟冒号，中间允许夹 markdown 强调符。
+FEEDBACK_STEP_LABEL_RE = re.compile(
+    r"^(?:条件|本句作用|原句作用|作用|改法|原句违反|原句违反了这一条|违反了这一条|原写法)"
+    r"\s*[*`_]*\s*[:：]"
+)
 
 
 def feedback_regions(lines: list[str], heading: str) -> list[tuple[int, int]]:
@@ -1436,7 +1440,7 @@ def check_output_feedback_layout(lines: list[str], add) -> None:
     """反馈块的形状：一条更正一个条目，机制落在一层一条的缩进子项上。
 
     条目行只写「错句 → 改句」。把机制压进条目行，或者反过来给每层贴上「条件：／本句作用：／
-    改法：」的标签，是这块最常见的两种走形，这里按结构拦下。
+    原句违反了这一条：」这类标签，是这块最常见的两种走形，这里按结构拦下。
     """
     for start, end in feedback_regions(lines, FEEDBACK_HEADINGS):
         items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
@@ -1451,10 +1455,11 @@ def check_output_feedback_layout(lines: list[str], add) -> None:
                 )
                 continue
             for sub in subs:
-                if lines[sub].strip()[2:].lstrip().startswith(FEEDBACK_LABEL_PREFIXES):
+                body = lines[sub].strip()[2:].lstrip().lstrip("*`_ ")
+                if FEEDBACK_STEP_LABEL_RE.match(body):
                     add(
                         sub + 1,
-                        "子项不挂「条件：／本句作用：／改法：」这类标签："
+                        "子项不挂「条件：／本句作用：／原句违反了这一条：」这类标签："
                         "一层判断写一句，接在上一条子项后面往下说",
                     )
 
