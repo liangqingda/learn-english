@@ -1474,6 +1474,35 @@ def check_output_feedback_layout(lines: list[str], add) -> None:
                     )
 
 
+FEEDBACK_BLOCK_MARKERS = (
+    "🔍 **错误讲解**",
+    "💡 **可选润色**",
+    "📌 **表达逻辑**",
+    "✨ **正确版本**",
+    "🎨 **参考版**",
+)
+
+
+def check_feedback_block_intro(lines: list[str], add) -> None:
+    """块首直接写固定标签：拿一句「需要改的有三处……」当小标题，同样拦下。"""
+    for index, line in enumerate(lines):
+        text = line.strip()
+        if not text or text.startswith(("-", " ", "#", "|", "<", "`")) or not CJK_RE.search(text):
+            continue
+        if text.startswith(FEEDBACK_BLOCK_MARKERS) or not re.search(r"[:：]$", text):
+            continue
+        following = next(
+            (lines[n].strip() for n in range(index + 1, len(lines)) if lines[n].strip()), ""
+        )
+        if following.startswith("- "):
+            add(
+                index + 1,
+                "反馈块的小标题只用固定标签（`🔍 **错误讲解**：`、`💡 **可选润色**：`、"
+                "`📌 **表达逻辑**：`）：不写「需要改的有三处……」这类导语，"
+                "先后顺序用条目排序表达",
+            )
+
+
 def feedback_item_advisories(text: str) -> list[dict]:
     """一条更正只写一条子项时报告一次：多半把词类、位置和后果并成了一段。"""
     lines = text.splitlines()
@@ -1713,6 +1742,7 @@ def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
             )
 
     check_output_feedback_layout(lines, add)
+    check_feedback_block_intro(lines, add)
 
     # Each link must be inside an explanation, never in a prompt, answer or model message.
     explain_regions = []

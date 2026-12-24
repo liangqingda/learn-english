@@ -131,6 +131,13 @@ class ProcessNoteValidationTest(unittest.TestCase):
         )
         self.assertEqual(self.messages(text).count("子项不挂"), 3)
 
+    def test_feedback_block_intro_must_be_a_label(self) -> None:
+        """块首不是固定标签、而是一句导语时，同样拦下。"""
+        text = process_note().replace(
+            "🔍 **错误讲解**：", "需要改的有三处，先讲会让对方判断出错的那条："
+        )
+        self.assertIn("小标题只用固定标签", self.messages(text))
+
     def test_feedback_label_carries_no_parenthetical(self) -> None:
         """标签行只有标签本身：后面不追加「是否可选」这类括号说明。"""
         text = process_note(
