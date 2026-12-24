@@ -400,8 +400,10 @@ python3 skills/english-teaching/scripts/learning_records.py backfill-mastered-st
 | `commands.deleteRecord` | `skills/english-teaching/scripts/learning_records.py delete-record` | 只删记录，笔记文件不动 |
 
 外部工具只在开发期按本机路径读这套数据，生产构建用构建期快照，不依赖本仓库存在。
-`contract.json` 不是说明文档：`skills/english-teaching/tests/test_rule_invariants.py` 里的
-`RepoContractTest` 会核对它声明的目录与命令真实存在、骨架字段与仓库实际一致，写歪了就测试失败。
+`contract.json` 不由人手填写：脚本路径与子命令按仓库真实骨架生成，改完技能目录后跑
+`python3 skills/english-notes/scripts/contract_export.py --write` 回写；
+`skills/english-teaching/tests/test_rule_invariants.py` 里的 `RepoContractTest` 会核对
+契约与生成值一致、声明的目录与命令真实存在、骨架字段与仓库实际一致，写歪了就测试失败。
 
 ## 目录结构
 

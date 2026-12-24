@@ -24,6 +24,7 @@ sys.path.insert(0, str(SCRIPTS_DIR))
 sys.path.insert(0, str(REPO_ROOT / "skills" / "english-notes" / "scripts"))
 
 import check_note  # noqa: E402
+import contract_export  # noqa: E402
 import note  # noqa: E402
 from note_store import apply_practice_index  # noqa: E402
 
@@ -641,6 +642,18 @@ class RepoContractTest(unittest.TestCase):
             contract["categoriesFile"],
         ):
             self.assertTrue((REPO_ROOT / relative).exists(), str(relative))
+
+    def test_contract_matches_generator(self) -> None:
+        # 契约路径不人手维护：checked-in 文件必须等于按真实骨架生成的内容，
+        # 技能目录改名后先跑生成脚本回写，否则这里直接失败。
+        generated = contract_export.render_contract_text(REPO_ROOT)
+        checked = (REPO_ROOT / "contract.json").read_text(encoding="utf-8")
+        self.assertEqual(
+            checked,
+            generated,
+            "contract.json 与生成值不一致：运行 "
+            "python3 skills/english-notes/scripts/contract_export.py --write",
+        )
 
     def test_declared_commands_exist(self) -> None:
         commands = self.contract()["commands"]
