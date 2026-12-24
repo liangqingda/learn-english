@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 411,
+  "revision": 415,
   "category": "usage",
   "records": {
     "usage:can-offer-vs-will-commit-deadline": {
@@ -137,6 +137,39 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "usage:landlord-as-form-of-address": {
+      "id": "usage:landlord-as-form-of-address",
+      "category": "usage",
+      "key": "landlord-as-form-of-address",
+      "status": "learning",
+      "title": "称呼位不用 landlord 这类身份名词",
+      "explanation": "两个逗号夹住的称呼位只放「叫住这个人的方式」：名字、`Mr/Ms` 加姓，或者干脆不点名直接开口。`landlord` 是描述两人关系身份的名词，进句子时要带限定词站进成分，比如 `my landlord`、`the landlord`；单独摆在称呼位，等于拿身份标签当名字用。",
+      "source": "Hi, landlord, the radiator in the small bedroom has been dripping since Tuesday night.",
+      "example": "Hi, the radiator in the small bedroom has been dripping since Tuesday night.",
+      "tags": [
+        "form-of-address",
+        "pragmatics"
+      ],
+      "first_learned_at": "2026-12-25T07:23:15+08:00",
+      "last_learned_at": "2026-12-25T07:23:15+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T07:23:15+08:00",
+          "origin": "daily-output",
+          "source": "Hi, landlord, the radiator in the small bedroom has been dripping since Tuesday night.",
+          "example": "Hi, the radiator in the small bedroom has been dripping since Tuesday night."
+        }
+      ]
     },
     "usage:may-proceed-traffic-permission": {
       "id": "usage:may-proceed-traffic-permission",

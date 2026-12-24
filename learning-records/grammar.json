@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 414,
+  "revision": 415,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -1438,6 +1438,40 @@
         }
       ],
       "key": "now-discourse-marker"
+    },
+    "grammar:object-clause-finite-verb": {
+      "id": "grammar:object-clause-finite-verb",
+      "category": "grammar",
+      "key": "object-clause-finite-verb",
+      "status": "learning",
+      "title": "宾语从句的谓语要用限定动词",
+      "explanation": "`tell` 后面这个 `when ...` 整体占宾语位置，是一个从句，和主句一样要有一个带时态、与主语一致的限定动词；`come` 只是词表里的原形，原形不能单独站在谓语位置。从句主语 `the plumber` 是第三人称单数，写成 `comes` 只是陈述他固定哪天来；要问「他哪天能来」这种尚未确定的事，交给情态 `can`，说成 `can come`。",
+      "source": "Please tell me when the plumber come.",
+      "example": "Please tell me when the plumber can come this week.",
+      "tags": [
+        "finite-verb",
+        "modal-verb",
+        "object-clause"
+      ],
+      "first_learned_at": "2026-12-25T07:23:15+08:00",
+      "last_learned_at": "2026-12-25T07:23:15+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T07:23:15+08:00",
+          "origin": "daily-output",
+          "source": "Please tell me when the plumber come.",
+          "example": "Please tell me when the plumber can come this week."
+        }
+      ]
     },
     "grammar:once-vs-as-soon-as": {
       "id": "grammar:once-vs-as-soon-as",
