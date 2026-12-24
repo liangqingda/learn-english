@@ -104,6 +104,29 @@ class ProcessNoteValidationTest(unittest.TestCase):
         """学习者还没写第二遍时，一轮只有题面、第一次作答与本轮小结也成立。"""
         self.assertEqual(self.check(process_note(second=None)), [])
 
+    def test_feedback_item_needs_a_sub_item(self) -> None:
+        """条目行只写「错句 → 改句」：把机制压进条目行会被拦下。"""
+        text = process_note().replace(
+            "- traffic bank → the Bank of Communications\n"
+            "  - 机构名是专有名词，按官方英文名整块使用。\n",
+            "- traffic bank → the Bank of Communications：机构名按官方英文名整块使用。\n",
+        )
+        self.assertIn("反馈的每一条都要有缩进子项", self.messages(text))
+
+    def test_feedback_sub_item_cannot_carry_a_step_label(self) -> None:
+        """子项不贴「条件：／本句作用：／改法：」这类标签。"""
+        text = process_note().replace(
+            "  - 机构名是专有名词，按官方英文名整块使用。",
+            "  - 条件：机构名是专有名词。\n  - 本句作用：整块使用官方英文名。",
+        )
+        self.assertIn("子项不挂", self.messages(text))
+
+    def test_single_sub_item_is_only_reported_as_advice(self) -> None:
+        """一层判断也能写成一条子项：只报告，不拦写入。"""
+        text = process_note()
+        self.assertEqual(self.check(text), [])
+        self.assertEqual(len(check_note.feedback_item_advisories(text)), 1)
+
     def test_each_round_keeps_its_own_summary(self) -> None:
         """同一主题练第二轮：每轮在自己的练习题目下带一节小结，互不共用。"""
         text = note_with(

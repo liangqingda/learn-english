@@ -1410,6 +1410,77 @@ def check_output_versions(lines: list[str], group: int, stop: int, second: list[
             add(n, "参考版译文后要紧接一个完整且有内容的「参考版讲解」折叠块")
 
 
+FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色")
+FEEDBACK_LABEL_PREFIXES = ("条件：", "本句作用：", "原句作用：", "改法：", "作用：")
+
+
+def feedback_regions(lines: list[str], heading: str) -> list[tuple[int, int]]:
+    """反馈块的范围与其中的条目行：条目后面到下一个条目或块尾之间的缩进行就是它的子项。"""
+    regions: list[tuple[int, int]] = []
+    for index, line in enumerate(lines):
+        if not line.startswith(heading):
+            continue
+        end = next(
+            (
+                n
+                for n in range(index + 1, len(lines))
+                if lines[n].strip() and not lines[n].startswith(("-", "  "))
+            ),
+            len(lines),
+        )
+        regions.append((index, end))
+    return regions
+
+
+def check_output_feedback_layout(lines: list[str], add) -> None:
+    """反馈块的形状：一条更正一个条目，机制落在一层一条的缩进子项上。
+
+    条目行只写「错句 → 改句」。把机制压进条目行，或者反过来给每层贴上「条件：／本句作用：／
+    改法：」的标签，是这块最常见的两种走形，这里按结构拦下。
+    """
+    for start, end in feedback_regions(lines, FEEDBACK_HEADINGS):
+        items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
+        for position, item in enumerate(items):
+            stop = items[position + 1] if position + 1 < len(items) else end
+            subs = [n for n in range(item + 1, stop) if lines[n].startswith("  - ")]
+            if not subs:
+                add(
+                    item + 1,
+                    "反馈的每一条都要有缩进子项：条目行只写「错句 → 改句」，"
+                    "机制按一层一条写成 `  - …`",
+                )
+                continue
+            for sub in subs:
+                if lines[sub].strip()[2:].lstrip().startswith(FEEDBACK_LABEL_PREFIXES):
+                    add(
+                        sub + 1,
+                        "子项不挂「条件：／本句作用：／改法：」这类标签："
+                        "一层判断写一句，接在上一条子项后面往下说",
+                    )
+
+
+def feedback_item_advisories(text: str) -> list[dict]:
+    """一条更正只写一条子项时报告一次：多半把词类、位置和后果并成了一段。"""
+    lines = text.splitlines()
+    notes: list[dict] = []
+    for start, end in feedback_regions(lines, "🔍 **错误讲解**"):
+        items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
+        for position, item in enumerate(items):
+            stop = items[position + 1] if position + 1 < len(items) else end
+            subs = [n for n in range(item + 1, stop) if lines[n].startswith("  - ")]
+            if len(subs) == 1:
+                notes.append(
+                    {
+                        "line": item + 1,
+                        "message": (
+                            "这条更正只写了一条子项：如果它同时交代了词类、位置和后果，"
+                            "按一层一条拆成并列子项再发"
+                        ),
+                    }
+                )
+    return notes
+
+
 def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
     """过程笔记的布局检查：一轮一个 `## 🎯 练习题目`，作答与小结是它下面的 `###` 子节。
 
@@ -1625,6 +1696,8 @@ def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
                 summary_body[0][0],
                 "`### 📝 练习小结` 要逐条列出讲过的点（有序 / 无序列表），不能写成整段散文",
             )
+
+    check_output_feedback_layout(lines, add)
 
     # Each link must be inside an explanation, never in a prompt, answer or model message.
     explain_regions = []
@@ -3217,6 +3290,7 @@ def advisories(path: Path) -> list[dict]:
                     }
                 )
     notes.extend(summary_only_sections(text))
+    notes.extend(feedback_item_advisories(text))
     notes.extend(mention_token_advisories(text))
     notes.extend(link_advisories(path))
     notes.extend(split_display_advisories(path))
