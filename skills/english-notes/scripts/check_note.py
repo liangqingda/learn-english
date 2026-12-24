@@ -1411,6 +1411,7 @@ def check_output_versions(lines: list[str], group: int, stop: int, second: list[
 
 
 FEEDBACK_HEADINGS = ("🔍 **错误讲解**", "💡 **可选润色")
+FEEDBACK_LABELS = ("📌 **表达逻辑**", "🔍 **错误讲解**", "💡 **可选润色")
 # 三段标签的几种写法：标签名后面紧跟冒号，中间允许夹 markdown 强调符。
 FEEDBACK_STEP_LABEL_RE = re.compile(
     r"^(?:条件|本句作用|原句作用|作用|改法|原句违反|原句违反了这一条|违反了这一条|原写法)"
@@ -1442,6 +1443,15 @@ def check_output_feedback_layout(lines: list[str], add) -> None:
     条目行只写「错句 → 改句」。把机制压进条目行，或者反过来给每层贴上「条件：／本句作用：／
     原句违反了这一条：」这类标签，是这块最常见的两种走形，这里按结构拦下。
     """
+    for index, line in enumerate(lines):
+        label = next((name for name in FEEDBACK_LABELS if line.startswith(name)), None)
+        if label is not None and not line[len(label):].startswith(("：", ":")):
+            add(
+                index + 1,
+                f"标签行只写 `{label}：`：标签后面直接接冒号，"
+                "不追加括号说明、条件提示或是否采用的提示",
+            )
+
     for start, end in feedback_regions(lines, FEEDBACK_HEADINGS):
         items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
         for position, item in enumerate(items):

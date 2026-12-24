@@ -131,6 +131,16 @@ class ProcessNoteValidationTest(unittest.TestCase):
         )
         self.assertEqual(self.messages(text).count("子项不挂"), 3)
 
+    def test_feedback_label_carries_no_parenthetical(self) -> None:
+        """标签行只有标签本身：后面不追加「是否可选」这类括号说明。"""
+        text = process_note(
+            extra_after_first=(
+                "💡 **可选润色**（现在的句子成立，是否采用看你要不要加重分量）：\n\n"
+                "- `the Bank of Communications` → `Bank of Communications`"
+            )
+        )
+        self.assertIn("标签行只写", self.messages(text))
+
     def test_single_sub_item_is_only_reported_as_advice(self) -> None:
         """一层判断也能写成一条子项：只报告，不拦写入。"""
         text = process_note()
