@@ -85,12 +85,22 @@ Hi Ms Zhao, this is Tom's mother — she's in the beginners' group for the Sunda
 <details>
 <summary>参考版讲解</summary>
 
-- `She has joined the beginners' group of the Sunday art class` → `she's in the beginners' group for the Sunday art class`：报名这个动作老师已经知道，参考版直接把孩子的位置说出来，`for the class` 说明是哪个班的组。
-- `I received a message telling me to bring some things` → `The message I got asked me to bring some things`：`ask sb to do` 把这条通知写成请求，语气比 `tell` 轻；把 `I received a message` 改成 `The message I got` 后置修饰，句子少一个动词也少一层。
-- `it didn't tell me the class number or say what those things are` → `it didn't say which room we're in or what exactly to bring`：两个并列的间接问句，`we're in` 保持陈述语序，`what exactly` 把「具体带什么」说清。
-- `Could you tell me about that?` → `Could you let me know before tomorrow morning?`：`let me know` 直接接内容，`before tomorrow morning` 把期限摆出来，老师知道什么时候之前要回。
-- `She will be there tomorrow.` → `She'll be there at nine.`：用题面给的九点，比 `tomorrow` 更具体。
-- `We have to leave home before half past eight to get there on time.` → `we need to leave home by half past eight to get there on time`：`by` 给的是最晚时点，比对对方说「在那之前」更像约好的时间。
+- She has joined the beginners' group of the Sunday art class → she's in the beginners' group for the Sunday art class
+  - 报名这个动作老师已经知道，参考版直接说孩子现在在哪个班。
+  - for the class 说明是哪个班的组，比 of the class 更像在交代归属。
+- I received a message telling me to bring some things → The message I got asked me to bring some things
+  - ask sb to do 把这条通知写成请求，语气比 tell 轻。
+  - 把 I received a message 改成 The message I got 后置修饰，句子少一个动词也少一层。
+- it didn't tell me the class number or say what those things are → it didn't say which room we're in or what exactly to bring
+  - 两个并列的间接问句，we're in 保持陈述语序。
+  - what exactly 把「具体带什么」说清。
+- Could you tell me about that? → Could you let me know before tomorrow morning?
+  - let me know 直接接内容，不用再接 about that。
+  - before tomorrow morning 把期限摆出来，老师知道什么时候之前要回。
+- She will be there tomorrow. → She'll be there at nine.
+  - 用题面给的九点，比 tomorrow 更具体。
+- We have to leave home before half past eight to get there on time. → we need to leave home by half past eight to get there on time
+  - by 给的是最晚时点，比 before 更像约好的时间。
 
 </details>
 
