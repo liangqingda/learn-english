@@ -1489,9 +1489,10 @@ ATTEMPT_HEADINGS = ("### ✍️ 第一次作答", "### ✍️ 第二次作答")
 def check_feedback_block_intro(lines: list[str], add) -> None:
     """作答小节里的块首只用固定标签：自造的小标题与导语都拦下。
 
-    作答原文是这一节的第一段，逐字保留，不参与这里的版式检查；从它后面的空行开始，
-    凡是行首「两到十个汉字直接接冒号」（`交际收口：`、`条件：`），或者整行以冒号收尾、
-    下一行紧跟条目列表（`需要改的有三处，先讲会让对方判断出错的那条：`），都算自造标签。
+    作答原文是这一节的第一段，逐字保留，不参与这里的版式检查；版本块（`✨`／`🎨`）之后
+    的中文译文是整段行文，也不查。中间凡行首「两到十个汉字直接接冒号」（`交际收口：`、
+    `条件：`），或者整行以冒号收尾、下一行紧跟条目列表（`需要改的有三处，先讲会让对方判断
+    出错的那条：`），都算自造标签。
     """
     for index, line in enumerate(lines):
         if not line.startswith(ATTEMPT_HEADINGS):
@@ -1503,6 +1504,8 @@ def check_feedback_block_intro(lines: list[str], add) -> None:
             if not passed_answer:
                 passed_answer = not text
                 continue
+            if text.startswith(("✨ **正确版本**", "🎨 **参考版**")):
+                break
             if not text or text.startswith(("-", " ", "|", "<", "`", "#")):
                 continue
             if text.startswith(FEEDBACK_BLOCK_MARKERS) or not CJK_RE.search(text):
