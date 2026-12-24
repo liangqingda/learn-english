@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 406,
+  "revision": 414,
   "category": "vocabulary",
   "records": {
     "vocabulary:a-little-bit": {
@@ -1444,6 +1444,39 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "vocabulary:something-pronoun-form": {
+      "id": "vocabulary:something-pronoun-form",
+      "category": "vocabulary",
+      "key": "something-pronoun-form",
+      "status": "learning",
+      "title": "something 是代词，不加复数也不带限定词",
+      "explanation": "something 是代词，代词不靠词尾变化表示数量，没有复数形式，前面也不能加 the 这类限定词。要指「好几样东西」用 some things，things 是可数名词复数；后面再指回它们时用 those things，谓语随之用 are。",
+      "source": "told me need bring somethings … what the something are",
+      "example": "The message asked me to bring some things, but it didn't say what those things are.",
+      "tags": [
+        "pronoun",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-24T22:07:58+08:00",
+      "last_learned_at": "2026-12-24T22:07:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T22:07:58+08:00",
+          "origin": "daily-output",
+          "source": "told me need bring somethings … what the something are",
+          "example": "The message asked me to bring some things, but it didn't say what those things are."
+        }
+      ]
     },
     "vocabulary:spoken-english-not-oral": {
       "id": "vocabulary:spoken-english-not-oral",

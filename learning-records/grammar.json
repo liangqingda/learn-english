@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 410,
+  "revision": 414,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -587,6 +587,39 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:did-not-base-form": {
+      "id": "grammar:did-not-base-form",
+      "category": "grammar",
+      "key": "did-not-base-form",
+      "status": "learning",
+      "title": "didn't 后面接动词原形",
+      "explanation": "一个谓语只能带一次时态标记。助动词 did 已经承担了时态和否定，后面的实义动词只能以原形出现；再写过去式等于同一个时态被标两遍。",
+      "source": "it didn't told me the class number",
+      "example": "It didn't tell me which room we're in.",
+      "tags": [
+        "auxiliary",
+        "verb-form"
+      ],
+      "first_learned_at": "2026-12-24T22:07:58+08:00",
+      "last_learned_at": "2026-12-24T22:07:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T22:07:58+08:00",
+          "origin": "daily-output",
+          "source": "it didn't told me the class number",
+          "example": "It didn't tell me which room we're in."
+        }
+      ]
     },
     "grammar:direction-left-countable-noun": {
       "id": "grammar:direction-left-countable-noun",
@@ -2183,6 +2216,39 @@
       "mastered_at": null,
       "review_history": []
     },
+    "grammar:so-as-to-purpose": {
+      "id": "grammar:so-as-to-purpose",
+      "category": "grammar",
+      "key": "so-as-to-purpose",
+      "status": "learning",
+      "title": "so 后面不能直接接动词表目的",
+      "explanation": "so 作连词连接的是两个分句，后面必须是一个能独立站住的主谓结构（so we arrive on time）。要直接跟动词表目的，只能用 so as to / in order to / to，这些形式后面的动词才不需要自己的主语。",
+      "source": "We must go out before half past eight so arrive on time.",
+      "example": "We have to leave home before half past eight so as to get there on time.",
+      "tags": [
+        "connector",
+        "purpose"
+      ],
+      "first_learned_at": "2026-12-24T22:07:58+08:00",
+      "last_learned_at": "2026-12-24T22:07:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T22:07:58+08:00",
+          "origin": "daily-output",
+          "source": "We must go out before half past eight so arrive on time.",
+          "example": "We have to leave home before half past eight so as to get there on time."
+        }
+      ]
+    },
     "grammar:sorry-about-plus-clause": {
       "id": "grammar:sorry-about-plus-clause",
       "category": "grammar",
@@ -2283,6 +2349,39 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:tell-sb-to-infinitive": {
+      "id": "grammar:tell-sb-to-infinitive",
+      "category": "grammar",
+      "key": "tell-sb-to-infinitive",
+      "status": "learning",
+      "title": "tell 后接宾语加带 to 的不定式",
+      "explanation": "tell 接双宾语时只有两条路：tell sb to do sth 表示吩咐某人做某事，tell sb that … 表示转述一个内容。me 后面直接放另一个限定动词，既没有 to 也没有 that，那个动词找不到位置，也没说清动作由谁执行。",
+      "source": "a message that told me need bring somethings",
+      "example": "The message told me to bring some things.",
+      "tags": [
+        "complementation",
+        "verb-pattern"
+      ],
+      "first_learned_at": "2026-12-24T22:07:58+08:00",
+      "last_learned_at": "2026-12-24T22:07:58+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T22:07:58+08:00",
+          "origin": "daily-output",
+          "source": "a message that told me need bring somethings",
+          "example": "The message told me to bring some things."
+        }
+      ]
     },
     "grammar:that-morning-time-phrase": {
       "id": "grammar:that-morning-time-phrase",
