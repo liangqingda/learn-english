@@ -12,20 +12,29 @@ Hi, Ms Zhao, I'm Tom's mother. She joined a beginners' group of the Sunday art c
 
 📌 **表达逻辑**：
 
-- 赵老师读完要决定的是明天早上给不给你女儿留位置、备多少材料。这一版只说了自己在问信息、八点半要出门，没说她会到场，对方没法判断明天要不要等这个孩子。
+- 收口：还发不出去。
+  - 赵老师读完要定的事，是明天早上给不给你女儿留位置、备多少材料。
+  - 这一稿只说了自己在问信息、八点半要出门，没说她会到场，对方判断不了明天要不要等这个孩子。
 
 🔍 **错误讲解**：
 
 - `Could you tell me about that.` → `Could you tell me about that?`
-  - 句末标点要交代的是整句属于哪一类句子。`Could you …` 把情态动词提到主语前，这个语序构成的是向对方索取信息的问句；句号的功能是把句子标成陈述，也就是「我在告诉你一件事」。原句语序在提问、标点在陈述，读的人会顺着句号把整句当陈述处理。
+  - 句末标点要交代的是整句属于哪一类句子。
+  - `Could you …` 把情态动词提到主语前，这个语序构成的是向对方索取信息的问句；句号的功能是把句子标成陈述，也就是「我在告诉你一件事」。原句语序在提问、标点在陈述，读的人会顺着句号把整句当陈述处理。
 - `it didn't told me` → `it didn't tell me`
-  - 一个谓语只能带一次时态标记。`didn't` 里的 `did` 已经承担了时态和否定，后面跟的实义动词只能以原形出现。原句在 `didn't` 之后又写了一个过去式 `told`，同一个时态被标了两遍。
+  - 一个谓语只带一次时态标记。
+  - `didn't` 里的 `did` 已经承担了时态和否定，后面跟的实义动词只能以原形出现；原句在 `didn't` 之后又写了一个过去式 `told`，同一个时态被标了两遍。
 - `told me need bring` → `told me to bring`（或 `said (that) I needed to bring`）
-  - `tell` 接双宾语时只有两条路：`tell sb to do sth` 表示吩咐某人做某事，`tell sb (that) …` 表示转述一个内容。原句在 `me` 后面直接放了 `need`，既没有 `to` 也没有 `that`，`need` 找不到自己的位置，另起一个谓语，也没交代是谁需要。
+  - `tell` 接双宾语只有两条路：`tell sb to do sth` 表示吩咐某人做某事，`tell sb (that) …` 表示转述一个内容。
+  - 原句在 `me` 后面直接放了 `need`，既没有 `to` 也没有 `that`，`need` 找不到自己的位置，另起一个谓语，也没交代是谁需要。
 - `somethings`、`what the something are` → `some things`、`what those things are`
-  - `something` 是代词，代词不靠词尾变化表示数量，没有复数形式，前面也不能加 `the` 这类限定词。要指「好几样东西」，用 `some things`，`things` 是可数名词的复数；后面再指回它们时用 `those things`，谓语跟着用 `are`。两处同一个原因：把 `something` 当成可数名词用了。
+  - `something` 是代词，代词不靠词尾变化表示数量，没有复数形式，前面也不能加 `the` 这类限定词。
+  - 要指「好几样东西」，用 `some things`，`things` 是可数名词的复数；后面再指回它们时用 `those things`，谓语跟着用 `are`。
+  - 两处同一个原因：把 `something` 当成可数名词用了。
 - `so arrive on time` → `so as to arrive on time`（或 `so that we arrive on time`、`to arrive on time`）
-  - `so` 作连词连接的是两个分句，后面必须是一个能独立站住的主谓结构，如 `so we arrive on time`。要直接跟动词表目的，只能换成 `so as to` / `in order to` / `to`，这些形式后面的动词才不需要自己的主语。原句在 `so` 后面直接放 `arrive`，既不是分句，也不是不定式。
+  - `so` 作连词连接的是两个分句，后面必须是一个能独立站住的主谓结构，如 `so we arrive on time`。
+  - 要直接跟动词表目的，只能换成 `so as to` / `in order to` / `to`，这些形式后面的动词才不需要自己的主语。
+  - 原句在 `so` 后面直接放 `arrive`，既不是分句，也不是不定式。
 
 ### ✍️ 第二次作答
 
@@ -33,7 +42,9 @@ Hi, Ms Zhao, I'm Tom's mother. She joined a beginners' group of the Sunday art c
 
 📌 **表达逻辑**：
 
-- 两处交际要求都补上了：问句改用问号收口，`She will be there tomorrow.` 把到场说清楚。剩下的问题都在句子内部，还不是能直接发出去的一版。
+- 收口：还发不出去。
+  - 两处交际要求都补上了：问句改用问号收口，`She will be there tomorrow.` 把到场说清楚。
+  - 剩下的问题都在句子内部。
 
 | 检查项 | 第一次 | 第二次 |
 | --- | --- | --- |
@@ -51,9 +62,13 @@ Hi, Ms Zhao, I'm Tom's mother. She joined a beginners' group of the Sunday art c
 💡 **可选润色**：
 
 - `She joined a beginners' group of the Sunday art class` → `She has joined …` 或 `She is in the beginners' group of the Sunday art class`
-  - 现在完成时把她已经报上名、现在就在这个班的状态带出来，`is in` 更直接说位置。一般过去时 `joined` 只说报名这个动作发生过，不带现在的状态。三种都成立，差别在要不要把「现在还在这个班」讲明。
+  - 现在完成时把她已经报上名、现在就在这个班的状态带出来；`is in` 更直接说位置。
+  - 一般过去时 `joined` 只说报名这个动作发生过，不带现在的状态。
+  - 三种都成立，差别在要不要把「现在还在这个班」讲明。
 - `We must go out before half past eight` → `We have to leave home before half past eight`
-  - `must` 偏说话人自己的决心和义务，接送这类由作息决定的安排用 `have to` 更贴合；`go out` 只说人出去了，`leave home` 明确是从家里出发。原句两个词都能读懂，换这一对更贴场景。
+  - `must` 偏说话人自己的决心和义务；接送这类由作息决定的安排，用 `have to` 更贴合。
+  - `go out` 只说人出去了，`leave home` 明确是从家里出发。
+  - 原句两个词都能读懂，换这一对更贴场景。
 
 ✨ **正确版本**：
 
@@ -81,17 +96,28 @@ Hi Ms Zhao, this is Tom's mother — she's in the beginners' group for the Sunda
 
 ### 📝 练习小结
 
-- **倒装问句用问号收口**：把助动词或情态动词提到主语前，整句就是在提问，句末必须用问号；句号只把句子标成陈述。标点跟句式走，不跟停顿走。
-  - Could you tell me when the class starts?（能告诉我几点上课吗？）
-- **did / didn't 后接动词原形**：助动词已经承担了时态和否定，实义动词不能再带过去式。判断时先找助动词，它后面的实义动词一律回原形。
-  - It didn't tell me the room number.（它没告诉我教室号。）
-- **tell 后面的两条路**：吩咐用 `tell sb to do sth`，转述内容用 `tell sb (that) …`。宾语后面直接跟另一个限定动词，两条路都没走通。
-  - The message told me to bring some things.（消息让我带些东西。）
-- **something 是代词**：不加 -s，也不带 `the`；指多件东西用 `some things`，回指时用 `those things`，谓语用 `are`。
-  - It didn't say what those things are.（它没说那些东西是什么。）
-- **表目的不能用 so 直接接动词**：`so` 后面要跟完整分句；直接跟动词时换成 `so as to` / `in order to` / `to`。
-  - We have to leave early so as to get there on time.（我们得出门早一点，才能准时到。）
-- **（可选）`have to` 与 `must`**：外部安排、作息限制用 `have to`；`must` 更像说话人自己的决心。
-  - We have to leave before half past eight.（我们八点半之前就得出门。）
+- **倒装问句用问号收口**
+  - 条件：助动词或情态动词提到主语前，整句就是在提问，句末必须用问号；句号只把句子标成陈述。
+  - 为什么：标点跟句式走，不跟停顿走。
+  - `Could you tell me when the class starts?`（能告诉我几点上课吗？）
+- **did / didn't 后接动词原形**
+  - 条件：助动词已经承担了时态和否定，它后面的实义动词一律取原形。
+  - 为什么：一个谓语只带一次时态标记，`didn't told` 把过去时标了两遍。
+  - `It didn't tell me the room number.`（它没告诉我教室号。）
+- **tell 后面的两条路**
+  - 条件：吩咐用 `tell sb to do sth`，转述内容用 `tell sb (that) …`。
+  - 为什么：宾语后面直接跟另一个限定动词，两条路都没走通。
+  - `The message told me to bring some things.`（消息让我带些东西。）
+- **something 是代词**
+  - 条件：`something` 不加 -s，也不带 `the` 这类限定词。
+  - 为什么：指多件东西用 `some things`，回指时用 `those things`，谓语跟着用 `are`。
+  - `It didn't say what those things are.`（它没说那些东西是什么。）
+- **表目的不能用 so 直接接动词**
+  - 条件：`so` 后面要跟完整分句；直接跟动词时换成 `so as to` / `in order to` / `to`。
+  - 为什么：`so` 作连词连接的是两个分句，光杆动词在那个位置站不住。
+  - `We have to leave early so as to get there on time.`（我们得出门早一点，才能准时到。）
+- **（可选）`have to` 与 `must`**
+  - 条件：外部安排、作息限制用 `have to`；`must` 更像说话人自己的决心。
+  - `We have to leave before half past eight.`（我们八点半之前就得出门。）
 
 <!-- output {"at":"2026-12-24T22:07","scene":"art-class-sunday","task":"confirm-first-session-details","level":"daily","mode":"writing","needs":["身份与班级","教室号","要带的东西","确认明天到场"],"points":{"errors:question-mark-on-modals-question":["倒装问句句末用问号","提示后正确"],"grammar:did-not-base-form":["didn't 后接动词原形","仍有困难"],"grammar:tell-sb-to-infinitive":["tell 后接宾语加带 to 不定式","仍有困难"],"vocabulary:something-pronoun-form":["something 作代词不加复数","仍有困难"],"grammar:so-as-to-purpose":["so 后不能直接接动词表目的","仍有困难"],"have-to-vs-must":["外部安排用 have to","已接触"]}} -->
