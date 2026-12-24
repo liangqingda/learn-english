@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 406,
+  "revision": 408,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -2002,6 +2002,40 @@
       "review_history": [],
       "key": "range-from-to"
     },
+    "grammar:reflexive-no-possessive-determiner": {
+      "id": "grammar:reflexive-no-possessive-determiner",
+      "category": "grammar",
+      "key": "reflexive-no-possessive-determiner",
+      "status": "learning",
+      "title": "反身代词不能作定语，也没有所有格",
+      "explanation": "名词前表示「谁的」只能由限定词承担（our、my、their）。反身代词 ourselves 出现在宾语或同位语位置、指回主语，不能作定语，也没有所有格，ourself's 这样的写法不成立；ourself 在复数主语下连形式也不对。要表达「我们自己带的」，用 own 紧跟在物主限定词后面：our own cake。",
+      "source": "whether we can bring ourself's cake",
+      "example": "Could we bring our own cake?",
+      "tags": [
+        "determiner",
+        "reflexive-pronoun",
+        "word-form"
+      ],
+      "first_learned_at": "2026-12-24T21:19:57+08:00",
+      "last_learned_at": "2026-12-24T21:19:57+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T21:19:57+08:00",
+          "origin": "daily-output",
+          "source": "whether we can bring ourself's cake",
+          "example": "Could we bring our own cake?"
+        }
+      ]
+    },
     "grammar:reflexive-pronoun-plural-form": {
       "id": "grammar:reflexive-pronoun-plural-form",
       "category": "grammar",
@@ -2585,6 +2619,40 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:whether-clause-needs-main-clause": {
+      "id": "grammar:whether-clause-needs-main-clause",
+      "category": "grammar",
+      "key": "whether-clause-needs-main-clause",
+      "status": "learning",
+      "title": "whether 从句要有主句才能成句",
+      "explanation": "whether / if 引导的名词性从句只是一个成分，不能自己当句子：要么挂在有谓语的主句后面（I'd like to know whether ...），要么放弃从句、改成直接问句（助动词提到主语前，句末问号）。把 if 条件从句和 whether 从句用 and 拼在一起，两截都没有主句，整句没有谓语核心，读者拿不到你要问什么。",
+      "source": "If you have the bigger room and whether we can bring ourself's cake.",
+      "example": "Do you have a bigger room for nine? I'd also like to know whether we can bring our own cake.",
+      "tags": [
+        "clause",
+        "question-form",
+        "sentence-structure"
+      ],
+      "first_learned_at": "2026-12-24T21:19:57+08:00",
+      "last_learned_at": "2026-12-24T21:19:57+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-24T21:19:57+08:00",
+          "origin": "daily-output",
+          "source": "If you have the bigger room and whether we can bring ourself's cake.",
+          "example": "Do you have a bigger room for nine? I'd also like to know whether we can bring our own cake."
+        }
+      ]
     },
     "grammar:while-clause-simultaneous-actions": {
       "id": "grammar:while-clause-simultaneous-actions",
