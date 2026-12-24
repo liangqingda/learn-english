@@ -138,6 +138,11 @@ class ProcessNoteValidationTest(unittest.TestCase):
         )
         self.assertIn("小标题只用固定标签", self.messages(text))
 
+    def test_self_made_label_in_attempt_section_is_rejected(self) -> None:
+        """「交际收口：」这类自造块名，在作答小节里拦下。"""
+        text = process_note(extra_after_first="交际收口：前台还不知道你能不能到。")
+        self.assertIn("自造标签", self.messages(text))
+
     def test_feedback_label_carries_no_parenthetical(self) -> None:
         """标签行只有标签本身：后面不追加「是否可选」这类括号说明。"""
         text = process_note(

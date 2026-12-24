@@ -1483,24 +1483,40 @@ FEEDBACK_BLOCK_MARKERS = (
 )
 
 
+ATTEMPT_HEADINGS = ("### ✍️ 第一次作答", "### ✍️ 第二次作答")
+
+
 def check_feedback_block_intro(lines: list[str], add) -> None:
-    """块首直接写固定标签：拿一句「需要改的有三处……」当小标题，同样拦下。"""
+    """作答小节里的块首只用固定标签：自造的小标题与导语都拦下。
+
+    作答原文是这一节的第一段，逐字保留，不参与这里的版式检查；从它后面的空行开始，
+    凡是行首「两到十个汉字直接接冒号」（`交际收口：`、`条件：`），或者整行以冒号收尾、
+    下一行紧跟条目列表（`需要改的有三处，先讲会让对方判断出错的那条：`），都算自造标签。
+    """
     for index, line in enumerate(lines):
-        text = line.strip()
-        if not text or text.startswith(("-", " ", "#", "|", "<", "`")) or not CJK_RE.search(text):
+        if not line.startswith(ATTEMPT_HEADINGS):
             continue
-        if text.startswith(FEEDBACK_BLOCK_MARKERS) or not re.search(r"[:：]$", text):
-            continue
-        following = next(
-            (lines[n].strip() for n in range(index + 1, len(lines)) if lines[n].strip()), ""
-        )
-        if following.startswith("- "):
-            add(
-                index + 1,
-                "反馈块的小标题只用固定标签（`🔍 **错误讲解**：`、`💡 **可选润色**：`、"
-                "`📌 **表达逻辑**：`）：不写「需要改的有三处……」这类导语，"
-                "先后顺序用条目排序表达",
-            )
+        end = next((n for n in range(index + 1, len(lines)) if lines[n].startswith("#")), len(lines))
+        passed_answer = False
+        for n in range(index + 1, end):
+            text = lines[n].strip()
+            if not passed_answer:
+                passed_answer = not text
+                continue
+            if not text or text.startswith(("-", " ", "|", "<", "`", "#")):
+                continue
+            if text.startswith(FEEDBACK_BLOCK_MARKERS) or not CJK_RE.search(text):
+                continue
+            following = next((lines[k].strip() for k in range(n + 1, end) if lines[k].strip()), "")
+            labelled = re.match(r"^[\u4e00-\u9fff]{2,10}[：:]", text)
+            intro = re.search(r"[:：]$", text) and following.startswith("- ")
+            if labelled or intro:
+                add(
+                    n + 1,
+                    "反馈块的小标题只用固定标签（`🔍 **错误讲解**：`、`💡 **可选润色**：`、"
+                    "`📌 **表达逻辑**：`）：不写「交际收口：」「需要改的有三处……」这类自造标签或导语，"
+                    "先后顺序用条目排序表达",
+                )
 
 
 def feedback_item_advisories(text: str) -> list[dict]:
