@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 403,
+  "revision": 416,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -770,6 +770,36 @@
       ],
       "key": "clear-the-table-after-meal"
     },
+    "phrases:clock-time-in-the-afternoon": {
+      "id": "phrases:clock-time-in-the-afternoon",
+      "category": "phrases",
+      "key": "clock-time-in-the-afternoon",
+      "status": "learning",
+      "title": "钟点后接时段另起介词短语",
+      "explanation": "afternoon、morning 这类名词不能直接贴在钟点后面当修饰语，一天里的时段要用 in the + 时段这个介词短语带进句子；上下文已经交代 evening 时，只写钟点就够。",
+      "source": "I'll get in shop after half past five afternoon.",
+      "example": "I'll get to the shop at half past five in the afternoon.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'll get in shop after half past five afternoon.",
+          "example": "I'll get to the shop at half past five in the afternoon."
+        }
+      ]
+    },
     "phrases:come-on-in-invite-guest-inside": {
       "id": "phrases:come-on-in-invite-guest-inside",
       "category": "phrases",
@@ -1170,6 +1200,36 @@
       "mastered_at": null,
       "review_history": [],
       "key": "get-the-plates-fetch-or-prepare"
+    },
+    "phrases:get-to-a-place": {
+      "id": "phrases:get-to-a-place",
+      "category": "phrases",
+      "key": "get-to-a-place",
+      "status": "learning",
+      "title": "到达用 get to + 地点",
+      "explanation": "get 表示到达某地时，目的地由 to 引出（get to the shop、get to work）。get in 加地点通常指钻进一个封闭空间（get in the car），把商店读成容器，和「到店」不是一回事。",
+      "source": "I'll get in shop after half past five afternoon.",
+      "example": "I'll get to the shop after half past five.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'll get in shop after half past five afternoon.",
+          "example": "I'll get to the shop after half past five."
+        }
+      ]
     },
     "phrases:go-for-it-encouragement": {
       "id": "phrases:go-for-it-encouragement",
@@ -3046,6 +3106,36 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "phrases:would-like-to": {
+      "id": "phrases:would-like-to",
+      "category": "phrases",
+      "key": "would-like-to",
+      "status": "learning",
+      "title": "would like to 里的 like 不能省",
+      "explanation": "缩写 'd 只能还原成 would 或 had：would 后跟动词原形，had 后跟过去分词。would like to + 动词原形是固定连用，漏掉 like 只剩 would to know，would 后面不能接 to，句子不成立。",
+      "source": "I'd to know whether I can collect on Friday evening.",
+      "example": "I'd like to know whether I can collect it on Friday evening.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'd to know whether I can collect on Friday evening.",
+          "example": "I'd like to know whether I can collect it on Friday evening."
+        }
+      ]
     },
     "phrases:you-are-what-you-eat": {
       "id": "phrases:you-are-what-you-eat",

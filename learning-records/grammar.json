@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 415,
+  "revision": 417,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -75,6 +75,36 @@
       "mastered_at": null,
       "review_history": [],
       "key": "alternative-question-a-or-b"
+    },
+    "grammar:and-joins-matching-forms": {
+      "id": "grammar:and-joins-matching-forms",
+      "category": "grammar",
+      "key": "and-joins-matching-forms",
+      "status": "learning",
+      "title": "and 连接同类成分",
+      "explanation": "and 连接的成分必须同属一个类别、一个层级：两个限定动词、两个名词短语，或者两个不定式。限定动词后面直接接一个不带主语的不定式时，and 找不到第二个可并列的成分；删掉 and，让不定式改作目的状语，句子才成立。",
+      "source": "I'm the customer who ordered a birthday cake from your shop and to collect this Saturday",
+      "example": "I'm the customer who ordered a birthday cake from your shop to collect this Saturday.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'm the customer who ordered a birthday cake from your shop and to collect this Saturday",
+          "example": "I'm the customer who ordered a birthday cake from your shop to collect this Saturday."
+        }
+      ]
     },
     "grammar:article-the-before-specific-noun": {
       "id": "grammar:article-the-before-specific-noun",
@@ -195,6 +225,36 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:be-ready-state": {
+      "id": "grammar:be-ready-state",
+      "category": "grammar",
+      "key": "be-ready-state",
+      "status": "learning",
+      "title": "物品用 be ready，不用 get ready",
+      "explanation": "ready 是形容词，说明主语处在什么状态，前面要用系动词。get ready 整体是「做准备」，主语必须是有能力做准备的人；说东西准备好了用 be ready，主语只承担那个状态。",
+      "source": "Please confirm the cake can get ready if that works.",
+      "example": "Please confirm the cake can be ready by then.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "Please confirm the cake can get ready if that works.",
+          "example": "Please confirm the cake can be ready by then."
+        }
+      ]
     },
     "grammar:because-dependent-clause-fragment": {
       "id": "grammar:because-dependent-clause-fragment",
@@ -368,6 +428,36 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:collect-needs-object": {
+      "id": "grammar:collect-needs-object",
+      "category": "grammar",
+      "key": "collect-needs-object",
+      "status": "learning",
+      "title": "collect 要带宾语",
+      "explanation": "collect 是及物动词，必须有被取走的东西占宾语位；on Friday evening 是时间状语，填不了这个位置。缺了宾语，读者只能回到上文去找取的是什么。",
+      "source": "I'd like to know whether I can collect on Friday evening.",
+      "example": "I'd like to know whether I can collect it on Friday evening.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'd like to know whether I can collect on Friday evening.",
+          "example": "I'd like to know whether I can collect it on Friday evening."
+        }
+      ]
     },
     "grammar:comma-appositive-renaming": {
       "id": "grammar:comma-appositive-renaming",
@@ -771,6 +861,36 @@
       "mastered_at": null,
       "review_history": []
     },
+    "grammar:existential-there-relative-pronoun": {
+      "id": "grammar:existential-there-relative-pronoun",
+      "category": "grammar",
+      "key": "existential-there-relative-pronoun",
+      "status": "learning",
+      "title": "there be 后再接谓语要关系词",
+      "explanation": "没有并列连词时，一个分句只能有一个限定动词作谓语。there is 已经占住谓语位，后面那个名词要再挂一个谓语，必须用 that 或 which 引成定语从句；直接摞上去就是两个谓语挤在一句里，中间没有任何连接手段。",
+      "source": "but there is something has come up that day",
+      "example": "Something has come up that day.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "but there is something has come up that day",
+          "example": "Something has come up that day."
+        }
+      ]
+    },
     "grammar:first-then-action-sequence": {
       "id": "grammar:first-then-action-sequence",
       "category": "grammar",
@@ -962,6 +1082,36 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:if-clause-scope-before-request": {
+      "id": "grammar:if-clause-scope-before-request",
+      "category": "grammar",
+      "key": "if-clause-scope-before-request",
+      "status": "learning",
+      "title": "if 从句放句首罩住整个请求",
+      "explanation": "if 从句管的是它挂靠的那个分句。贴在句末时，它只落到最近的那个动词上，条件读成「可行就确认」；要让它管住整个请求，就放在句首，先给条件再提请求。",
+      "source": "Please confirm the cake can be ready if that works.",
+      "example": "If that works for you, please confirm the cake can be ready by then.",
+      "tags": [],
+      "first_learned_at": "2026-12-25T19:37:27+08:00",
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "Please confirm the cake can be ready if that works.",
+          "example": "If that works for you, please confirm the cake can be ready by then."
+        }
+      ]
     },
     "grammar:ill-volunteer-to-do-something": {
       "id": "grammar:ill-volunteer-to-do-something",
@@ -2213,8 +2363,8 @@
         "noun"
       ],
       "first_learned_at": "2026-12-19T14:01:08+08:00",
-      "last_learned_at": "2026-12-20T21:14:35+08:00",
-      "learned_count": 2,
+      "last_learned_at": "2026-12-25T19:37:27+08:00",
+      "learned_count": 3,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -2222,7 +2372,15 @@
       "next_review_at": null,
       "lapse_count": 0,
       "mastered_at": null,
-      "review_history": []
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-25T19:37:27+08:00",
+          "origin": "daily-output",
+          "source": "I'll get in shop after half past five afternoon.",
+          "example": "I'll get to the shop after half past five."
+        }
+      ]
     },
     "grammar:singular-subject-third-person-s": {
       "id": "grammar:singular-subject-third-person-s",
