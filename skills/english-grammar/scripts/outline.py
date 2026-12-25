@@ -36,6 +36,9 @@ LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+|\[)")
 # check 只汇总没有表格的成文篇数，表格有没有用对由评审判断。
 TABLE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
 TABLE_SEP_RE = re.compile(r"^\s*\|[\s:\-|]+\|\s*$")
+# 成文开头的一行简介：H1 之后、第一个二级标题之前，一句「> 学什么：…」
+OPENING_RE = re.compile(r"^>\s*学什么：(.*)$")
+OPENING_MAX = 40
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -625,6 +628,9 @@ def check_sub_note(path: Path, rep: Report) -> None:
         return
     problem = body_problem(lines)
     if problem is None:
+        opening = opening_problem(lines)
+        if opening:
+            rep.err(rel(path), opening)
         check_content_quality(path, lines, rep)
         return
     text = "\n".join(lines)
@@ -642,6 +648,29 @@ def check_sub_note(path: Path, rep: Report) -> None:
 
 def check_single(path: Path, rep: Report) -> None:
     check_sub_note(path, rep)
+
+
+def opening_problem(lines: list[str]) -> str | None:
+    """成文开头的一行简介：H1 之后一行「> 学什么：…」，说完读完能独立做什么。"""
+    head: list[str] = []
+    for line in lines[1:]:
+        if line.strip():
+            head.append(line)
+        if len(head) == 2:
+            break
+    if not head:
+        return None
+    match = OPENING_RE.match(head[0].strip())
+    if match is None:
+        return "开头缺一行「> 学什么：…」简介（H1 之后、第一个二级标题之前），一句话说清读完能独立做什么"
+    text = match.group(1).strip()
+    if not text:
+        return "「> 学什么：」冒号后面要写一句"
+    if len(text) > OPENING_MAX:
+        return f"「> 学什么：」写了 {len(text)} 字，上限 {OPENING_MAX} 字"
+    if len(head) > 1 and not head[1].startswith("## "):
+        return "「> 学什么：」只能一行，下一行直接进二级标题"
+    return None
 
 
 def has_table(lines: list[str]) -> bool:

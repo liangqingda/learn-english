@@ -54,7 +54,8 @@ class GrammarTreeTest(unittest.TestCase):
 
     @staticmethod
     def full(title):
-        return (f"# {title}\n\n## 判断\n\nI was reading. 我当时在看书。\n\n"
+        return (f"# {title}\n\n> 学什么：读完能判断该用哪种形式，并说清依据。\n\n"
+                "## 判断\n\nI was reading. 我当时在看书。\n\n"
                 "## 练习\n\n改写。\n\n## 参考答案\n\nI was writing.\n\n"
                 "## 参考资料\n\n未核实，测试用。\n")
 
@@ -162,13 +163,32 @@ class GrammarTreeTest(unittest.TestCase):
     def test_quality_hints_accept_common_answer_heading(self):
         note = self.domain / "状语从句.md"
         note.write_text(
-            "# 状语从句\n\n## 判断\n\nI stayed because it rained. 我因为下雨留下。\n\n"
+            "# 状语从句\n\n> 学什么：读完能判断该用哪种形式，并说清依据。\n\n"
+            "## 判断\n\nI stayed because it rained. 我因为下雨留下。\n\n"
             "## 练习任务\n\n改写句子。\n\n## 参考解答\n\nI stayed because it rained.\n\n"
             "## 参考资料\n\n未核实，测试用。\n", encoding="utf-8")
         self.register(note)
         output = self.cli("check")
         self.assertNotIn("核对是否有独立练习", output)
         self.assertNotIn("核对是否有答案和理由", output)
+
+    def test_opening_line_required_single_and_bounded(self):
+        """开头一行「> 学什么：…」是硬校验：缺了、超长、多行都报错。"""
+        note = self.domain / "状语从句.md"
+        head = "# 状语从句\n\n"
+        body = ("## 判断\n\nI was reading. 我当时在看书。\n\n"
+                "## 练习\n\n改写。\n\n## 参考答案\n\nI was writing.\n\n"
+                "## 参考资料\n\n未核实，测试用。\n")
+        good = "> 学什么：读完能判断该用哪种形式。\n\n"
+        note.write_text(head + good + body, encoding="utf-8")
+        self.register(note)
+        for intro, problem in (("", "开头缺一行"),
+                               ("> 学什么：" + "很" * 41 + "\n\n", "上限 40 字"),
+                               ("> 学什么：读完能判断。\n\n> 再补一行\n\n", "只能一行")):
+            note.write_text(head + intro + body, encoding="utf-8")
+            self.assertIn(problem, self.cli("check", ok=False))
+        note.write_text(head + good + body, encoding="utf-8")
+        self.cli("check")
 
     def test_table_hint_counts_articles_without_tables(self):
         """没有表格的成文只汇总成一条提示，补上管道表后提示消失。"""
