@@ -170,6 +170,17 @@ class GrammarTreeTest(unittest.TestCase):
         self.assertNotIn("核对是否有独立练习", output)
         self.assertNotIn("核对是否有答案和理由", output)
 
+    def test_table_hint_counts_articles_without_tables(self):
+        """没有表格的成文只汇总成一条提示，补上管道表后提示消失。"""
+        note = self.domain / "状语从句.md"
+        note.write_text(self.full("状语从句"), encoding="utf-8")
+        self.register(note)
+        self.assertIn("1 篇成文正文没有表格", self.cli("check"))
+        table = "| 形式 | 说明 |\n| --- | --- |\n| **was reading** | 过去进行 |\n\n"
+        note.write_text(self.full("状语从句").replace("## 判断\n\n", "## 判断\n\n" + table),
+                        encoding="utf-8")
+        self.assertNotIn("没有表格", self.cli("check"))
+
     def test_register_after_anchor_keeps_learning_order(self):
         """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""
         self.build()

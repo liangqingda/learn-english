@@ -32,6 +32,10 @@ STATE_SINGLE = "📄"     # 单篇占位
 LINK_RE = re.compile(r"\[([^\]]+)\]\((grammar/[^)]+)\)")
 ENTRY_RE = re.compile(r"^\s*(?:(?:[-*+]|\d+\.)\s+)?\[([^\]]+)\]\((grammar/[^)]+)\)")
 LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]\s+|\d+\.\s+|\[)")
+# 正文表格：表头一行 + 分隔行。成组的内容按 write.md「表格与分行对照」并排摆，
+# check 只汇总没有表格的成文篇数，表格有没有用对由评审判断。
+TABLE_ROW_RE = re.compile(r"^\s*\|.*\|\s*$")
+TABLE_SEP_RE = re.compile(r"^\s*\|[\s:\-|]+\|\s*$")
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -640,6 +644,25 @@ def check_single(path: Path, rep: Report) -> None:
     check_sub_note(path, rep)
 
 
+def has_table(lines: list[str]) -> bool:
+    """正文里有 Markdown 管道表（表头一行紧接分隔行）。"""
+    return any(TABLE_ROW_RE.match(line) and TABLE_SEP_RE.match(lines[index + 1])
+               for index, line in enumerate(lines[:-1]))
+
+
+def table_less_articles(root: Path) -> list[Path]:
+    """成文正文里没有表格的篇：汇总成一条提示，不逐篇报警告（规则先于存量，逐篇报会把老篇全刷成警告）。"""
+    bare = []
+    for path in sorted(root.rglob("*.md")):
+        if skipped(path) or not path.is_file() or path.name == "目录.md":
+            continue
+        lines = read_lines(path)
+        if is_placeholder(lines) or not h2s_of(lines) or has_table(lines):
+            continue
+        bare.append(path)
+    return bare
+
+
 def quality_hints(lines: list[str]) -> list[str]:
     """只识别篇内的可见证据。例句是否自然、答案能否推导仍由人工复核。"""
     body = "\n".join(lines).rsplit("## 参考资料", 1)[0]
@@ -836,9 +859,13 @@ def run_check(domain_filter: str | None) -> int:
     root = GRAMMAR / key if key else GRAMMAR
     check_root_index(rep)
     check_links(rep, root)
+    bare = table_less_articles(root)
 
     for w in rep.warnings:
         print(f"警告  {w}")
+    if bare:
+        print(f"提示  {len(bare)} 篇成文正文没有表格：步骤、形式与判据并排摆能省字，"
+              "补全或改写时顺手加上（判据见 skills/english-grammar/references/write.md「表格与分行对照」）")
     for e in rep.errors:
         print(f"错误  {e}")
     if rep.errors:
