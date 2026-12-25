@@ -229,21 +229,28 @@ class GrammarTreeTest(unittest.TestCase):
                         encoding="utf-8")
         self.assertNotIn("纯文本图有一行", self.cli("check"))
 
-    def test_icon_rules_reject_decorative_and_misplaced_icons(self):
-        """正文图标只有三枚、只写行首；标题里的图标报错，❌ 单独出现只提示。"""
+    def test_icon_rules_follow_position_and_one_job(self):
+        """图标自选，但只放标题行首、例句行首或格首；一枚不兼职，用满四种要图例。"""
         note = self.domain / "状语从句.md"
         body = self.full("状语从句")
+        head = "> 学什么：读完能判断该用哪种形式，并说清依据。\n"
         note.write_text(body, encoding="utf-8")
         self.register(note)
-        note.write_text(body.replace("## 判断", "## 判断 🧩"), encoding="utf-8")
-        self.assertIn("正文图标只用", self.cli("check", ok=False))
+        note.write_text(body.replace("# 状语从句", "# 状语从句 🧩"), encoding="utf-8")
+        self.assertIn("H1", self.cli("check", ok=False))
         note.write_text(body.replace("I was reading.", "I ❌ was reading."), encoding="utf-8")
         self.assertIn("行首", self.cli("check", ok=False))
-        note.write_text(body.replace("I was reading.", "❌ **I was reading.**"), encoding="utf-8")
-        self.assertIn("没配 ✅", self.cli("check"))
-        note.write_text(body.replace("I was reading.",
-                                     "❌ **I was reading.**\n\n✅ **I read.**"), encoding="utf-8")
-        self.assertNotIn("没配 ✅", self.cli("check"))
+        note.write_text(body.replace("## 判断", "## 🧩 判断")
+                        .replace("I was reading.", "🧩 记住这一句。"), encoding="utf-8")
+        self.assertIn("只担一件事", self.cli("check", ok=False))
+        many = (body.replace("## 判断", "## 🧩 判断")
+                .replace("I was reading.", "🎯 判据一。\n\n📌 记住这句。\n\n⚠️ 有边界。"
+                         "\n\n❌ **I was not reading.**\n\n✅ **I read.**"))
+        note.write_text(many, encoding="utf-8")
+        self.assertIn("没写图例", self.cli("check"))
+        legend = "> 图标：🧩 判据 · 📌 记住 · ⚠️ 边界 · ❌ 错法\n"
+        note.write_text(many.replace(head, head + "\n" + legend, 1), encoding="utf-8")
+        self.assertNotIn("没写图例", self.cli("check"))
 
     def test_register_after_anchor_keeps_learning_order(self):
         """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""

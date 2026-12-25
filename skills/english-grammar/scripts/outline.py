@@ -45,11 +45,13 @@ FIGURE_FENCE_RE = re.compile(r"^(`{3,}|~{3,})\s*(mermaid|svg)\s*$", re.IGNORECAS
 FIGURE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(")
 # 纯文本图一行最多 60 个半角宽（一个汉字算两个），窄屏和不换行的编辑器里都不折行
 FIGURE_MAX_WIDTH = 60
-# 正文图标：整套只有三枚，含义固定，按 write.md「图标：只标判定」写在例句或判断那一行的行首。
-# 母篇状态表里的 ✅🚧🧭📄 是登记状态，不走这三枚的规矩。
-ICON_WRONG, ICON_RIGHT, ICON_EDGE = "❌", "✅", "⚠"
-ICONS = (ICON_WRONG, ICON_RIGHT, ICON_EDGE)
+# 正文图标：不设固定清单，作者按本篇需要选（判定、要点、易混、练习…都行），
+# 脚本只管位置、兼职和图例三件事。母篇状态表里的 ✅🚧🧭📄 是登记状态，不走这套。
 ICON_PICTO_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
+LEGEND_RE = re.compile(r"^>\s*图标：")
+LEGEND_MIN_KINDS = 4      # 用了这么多种，读者开始猜不出含义，要补一行图例
+ICON_MAX_TOTAL = 20       # 只提示密度：图标数不该压过它标示的正文
+ICON_WRONG, ICON_RIGHT = "❌", "✅"
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -667,7 +669,7 @@ def opening_problem(lines: list[str]) -> str | None:
     for line in lines[1:]:
         if line.strip():
             head.append(line)
-        if len(head) == 2:
+        if len(head) == 3:
             break
     if not head:
         return None
@@ -679,8 +681,11 @@ def opening_problem(lines: list[str]) -> str | None:
         return "「> 学什么：」冒号后面要写一句"
     if len(text) > OPENING_MAX:
         return f"「> 学什么：」写了 {len(text)} 字，上限 {OPENING_MAX} 字"
-    if len(head) > 1 and not head[1].startswith("## "):
-        return "「> 学什么：」只能一行，下一行直接进二级标题"
+    rest = head[1:]
+    if rest and LEGEND_RE.match(rest[0].strip()):
+        rest = rest[1:]
+    if rest and not rest[0].startswith("## "):
+        return "「> 学什么：」只能一行，紧跟着的图例「> 图标：…」也只占一行，下一行直接进二级标题"
     return None
 
 
@@ -738,35 +743,67 @@ def prose_lines(lines: list[str]) -> Iterator[str]:
 
 
 def icon_problems(lines: list[str]) -> list[str]:
-    """图标只有三枚，只写在例句或判断那一行的行首，不进标题和参考资料。"""
+    """图标只管位置和兼职：H1、句中、参考资料三处不能放；一枚图标只担一件事。"""
     problems: list[str] = []
     in_sources = False
+    section_icons: set[str] = set()
+    inline_icons: set[str] = set()
     for line in prose_lines(lines):
         text = line.strip()
+        if LEGEND_RE.match(text):
+            continue
         if text.startswith("## "):
             in_sources = text == "## 参考资料"
-        found = ICON_PICTO_RE.findall(line)
-        if not found:
+        marks = ICON_PICTO_RE.findall(line)
+        if not marks:
             continue
-        odd = [ch for ch in found if ch not in ICONS]
-        if odd:
-            problems.append(f"正文图标只用 ✅ ❌ ⚠️ 三枚：「{odd[0]}」换成其中一枚，或者删掉")
-        elif text.startswith("#"):
-            problems.append("标题里不放图标：把图标挪到下面例句那一行的行首")
-        elif in_sources:
+        if in_sources:
             problems.append("参考资料区不写图标")
-        elif not (text.startswith(ICONS) or text.startswith("|")):
-            problems.append("图标只写在例句或判断那一行的行首（表格格首也可以）："
-                            "句中的图标挪到行首，或删掉")
+            continue
+        level = len(text) - len(text.lstrip("#")) if text.startswith("#") else 0
+        if level == 1:
+            problems.append("H1 要和目录里的标题对得上，不放图标：节标记写进二级标题行首")
+        elif level >= 2:
+            body = text.lstrip("#").strip()
+            if body.startswith(tuple(marks)):
+                section_icons.update(marks)
+            else:
+                problems.append("图标只写在标题行首、例句行首或表格格首：句中的图标挪到行首，或删掉")
+        elif text.startswith("|"):
+            inline_icons.update(marks)
+        elif text.startswith(tuple(marks)):
+            inline_icons.update(marks)
+        else:
+            problems.append("图标只写在标题行首、例句行首或表格格首：句中的图标挪到行首，或删掉")
+    both = sorted(section_icons & inline_icons)
+    if both:
+        problems.append(f"「{both[0]}」既当节标记又当行首标记：一枚图标只担一件事，换一枚")
     return list(dict.fromkeys(problems))
 
 
 def icon_hints(lines: list[str]) -> list[str]:
-    """❌ 与 ✅ 成对，读者才看得见两句差在哪。"""
-    body = "\n".join(prose_lines(lines))
-    if ICON_WRONG in body and ICON_RIGHT not in body:
-        return [f"标了 {ICON_WRONG} 却没配 {ICON_RIGHT} 的改对句：成对出现，读者才看得见两句差在哪"]
-    return []
+    """图标用了多少、要不要图例、❌ 有没有配 ✅——只提示，含义是否贴切仍归评审。"""
+    body = list(prose_lines(lines))
+    legend = any(LEGEND_RE.match(line.strip()) for line in body)
+    kinds: dict[str, int] = {}
+    total = 0
+    for line in body:
+        text = line.strip()
+        if LEGEND_RE.match(text):
+            continue
+        marks = ICON_PICTO_RE.findall(line)
+        for mark in marks:
+            kinds[mark] = kinds.get(mark, 0) + 1
+        total += len(marks)
+    hints = []
+    if len(kinds) >= LEGEND_MIN_KINDS and not legend:
+        hints.append(f"用了 {len(kinds)} 种图标却没写图例：在「> 学什么：」下一行补一行 "
+                     "「> 图标：🧩 判据 · 🎯 练习」，读者不必猜")
+    if total > ICON_MAX_TOTAL:
+        hints.append(f"图标共 {total} 处：回读一遍，删掉不承担判定的")
+    if ICON_WRONG in kinds and ICON_RIGHT not in kinds:
+        hints.append(f"标了 {ICON_WRONG} 却没配 {ICON_RIGHT} 的改对句：成对出现，读者才看得见两句差在哪")
+    return hints
 
 
 def figure_problem(lines: list[str]) -> str | None:
