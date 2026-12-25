@@ -229,6 +229,22 @@ class GrammarTreeTest(unittest.TestCase):
                         encoding="utf-8")
         self.assertNotIn("纯文本图有一行", self.cli("check"))
 
+    def test_icon_rules_reject_decorative_and_misplaced_icons(self):
+        """正文图标只有三枚、只写行首；标题里的图标报错，❌ 单独出现只提示。"""
+        note = self.domain / "状语从句.md"
+        body = self.full("状语从句")
+        note.write_text(body, encoding="utf-8")
+        self.register(note)
+        note.write_text(body.replace("## 判断", "## 判断 🧩"), encoding="utf-8")
+        self.assertIn("正文图标只用", self.cli("check", ok=False))
+        note.write_text(body.replace("I was reading.", "I ❌ was reading."), encoding="utf-8")
+        self.assertIn("行首", self.cli("check", ok=False))
+        note.write_text(body.replace("I was reading.", "❌ **I was reading.**"), encoding="utf-8")
+        self.assertIn("没配 ✅", self.cli("check"))
+        note.write_text(body.replace("I was reading.",
+                                     "❌ **I was reading.**\n\n✅ **I read.**"), encoding="utf-8")
+        self.assertNotIn("没配 ✅", self.cli("check"))
+
     def test_register_after_anchor_keeps_learning_order(self):
         """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""
         self.build()

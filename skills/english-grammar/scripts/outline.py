@@ -45,6 +45,11 @@ FIGURE_FENCE_RE = re.compile(r"^(`{3,}|~{3,})\s*(mermaid|svg)\s*$", re.IGNORECAS
 FIGURE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(")
 # 纯文本图一行最多 60 个半角宽（一个汉字算两个），窄屏和不换行的编辑器里都不折行
 FIGURE_MAX_WIDTH = 60
+# 正文图标：整套只有三枚，含义固定，按 write.md「图标：只标判定」写在例句或判断那一行的行首。
+# 母篇状态表里的 ✅🚧🧭📄 是登记状态，不走这三枚的规矩。
+ICON_WRONG, ICON_RIGHT, ICON_EDGE = "❌", "✅", "⚠"
+ICONS = (ICON_WRONG, ICON_RIGHT, ICON_EDGE)
+ICON_PICTO_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -715,10 +720,53 @@ def check_content_quality(path: Path, lines: list[str], rep: Report) -> None:
     figure = figure_problem(lines)
     if figure:
         rep.err(rel(path), figure)
-    for hint in figure_width_hints(lines):
+    for problem in icon_problems(lines):
+        rep.err(rel(path), problem)
+    for hint in figure_width_hints(lines) + icon_hints(lines) + quality_hints(lines):
         rep.warn(rel(path), hint)
-    for hint in quality_hints(lines):
-        rep.warn(rel(path), hint)
+
+
+def prose_lines(lines: list[str]) -> Iterator[str]:
+    """去掉围栏里的行：纯文本图里允许画箭头和符号，不按正文图标管。"""
+    fenced = False
+    for line in lines:
+        if re.match(r"^(`{3,}|~{3,})", line.strip()):
+            fenced = not fenced
+            continue
+        if not fenced:
+            yield line
+
+
+def icon_problems(lines: list[str]) -> list[str]:
+    """图标只有三枚，只写在例句或判断那一行的行首，不进标题和参考资料。"""
+    problems: list[str] = []
+    in_sources = False
+    for line in prose_lines(lines):
+        text = line.strip()
+        if text.startswith("## "):
+            in_sources = text == "## 参考资料"
+        found = ICON_PICTO_RE.findall(line)
+        if not found:
+            continue
+        odd = [ch for ch in found if ch not in ICONS]
+        if odd:
+            problems.append(f"正文图标只用 ✅ ❌ ⚠️ 三枚：「{odd[0]}」换成其中一枚，或者删掉")
+        elif text.startswith("#"):
+            problems.append("标题里不放图标：把图标挪到下面例句那一行的行首")
+        elif in_sources:
+            problems.append("参考资料区不写图标")
+        elif not (text.startswith(ICONS) or text.startswith("|")):
+            problems.append("图标只写在例句或判断那一行的行首（表格格首也可以）："
+                            "句中的图标挪到行首，或删掉")
+    return list(dict.fromkeys(problems))
+
+
+def icon_hints(lines: list[str]) -> list[str]:
+    """❌ 与 ✅ 成对，读者才看得见两句差在哪。"""
+    body = "\n".join(prose_lines(lines))
+    if ICON_WRONG in body and ICON_RIGHT not in body:
+        return [f"标了 {ICON_WRONG} 却没配 {ICON_RIGHT} 的改对句：成对出现，读者才看得见两句差在哪"]
+    return []
 
 
 def figure_problem(lines: list[str]) -> str | None:
