@@ -46,10 +46,8 @@ FIGURE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(")
 # 纯文本图一行最多 60 个半角宽（一个汉字算两个），窄屏和不换行的编辑器里都不折行
 FIGURE_MAX_WIDTH = 60
 # 正文图标：不设固定清单，作者按本篇需要选（判定、要点、易混、练习…都行），
-# 脚本只管位置、兼职和图例三件事。母篇状态表里的 ✅🚧🧭📄 是登记状态，不走这套。
+# 脚本只管位置和兼职两件事。母篇状态表里的 ✅🚧🧭📄 是登记状态，不走这套。
 ICON_PICTO_RE = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF]")
-LEGEND_RE = re.compile(r"^>\s*图标：")
-LEGEND_MIN_KINDS = 4      # 用了这么多种，读者开始猜不出含义，要补一行图例
 ICON_MAX_TOTAL = 20       # 只提示密度：图标数不该压过它标示的正文
 ICON_WRONG, ICON_RIGHT = "❌", "✅"
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
@@ -682,10 +680,8 @@ def opening_problem(lines: list[str]) -> str | None:
     if len(text) > OPENING_MAX:
         return f"「> 学什么：」写了 {len(text)} 字，上限 {OPENING_MAX} 字"
     rest = head[1:]
-    if rest and LEGEND_RE.match(rest[0].strip()):
-        rest = rest[1:]
     if rest and not rest[0].startswith("## "):
-        return "「> 学什么：」只能一行，紧跟着的图例「> 图标：…」也只占一行，下一行直接进二级标题"
+        return "「> 学什么：」只能一行，下一行直接进二级标题"
     return None
 
 
@@ -750,8 +746,6 @@ def icon_problems(lines: list[str]) -> list[str]:
     inline_icons: set[str] = set()
     for line in prose_lines(lines):
         text = line.strip()
-        if LEGEND_RE.match(text):
-            continue
         if text.startswith("## "):
             in_sources = text == "## 参考资料"
         marks = ICON_PICTO_RE.findall(line)
@@ -782,23 +776,16 @@ def icon_problems(lines: list[str]) -> list[str]:
 
 
 def icon_hints(lines: list[str]) -> list[str]:
-    """图标用了多少、要不要图例、❌ 有没有配 ✅——只提示，含义是否贴切仍归评审。"""
+    """图标用了多少、❌ 有没有配 ✅——只提示，含义是否贴切仍归评审。"""
     body = list(prose_lines(lines))
-    legend = any(LEGEND_RE.match(line.strip()) for line in body)
     kinds: dict[str, int] = {}
     total = 0
     for line in body:
-        text = line.strip()
-        if LEGEND_RE.match(text):
-            continue
         marks = ICON_PICTO_RE.findall(line)
         for mark in marks:
             kinds[mark] = kinds.get(mark, 0) + 1
         total += len(marks)
     hints = []
-    if len(kinds) >= LEGEND_MIN_KINDS and not legend:
-        hints.append(f"用了 {len(kinds)} 种图标却没写图例：在「> 学什么：」下一行补一行 "
-                     "「> 图标：🧩 判据 · 🎯 练习」，读者不必猜")
     if total > ICON_MAX_TOTAL:
         hints.append(f"图标共 {total} 处：回读一遍，删掉不承担判定的")
     if ICON_WRONG in kinds and ICON_RIGHT not in kinds:
