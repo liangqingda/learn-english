@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from collections.abc import Iterator
 from difflib import SequenceMatcher
@@ -42,6 +43,8 @@ OPENING_MAX = 40
 # 正文里的图只能是纯文本：Mermaid、SVG、截图在不渲染的编辑器里读不出内容，也进不了 diff
 FIGURE_FENCE_RE = re.compile(r"^(`{3,}|~{3,})\s*(mermaid|svg)\s*$", re.IGNORECASE)
 FIGURE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(")
+# 纯文本图一行最多 60 个半角宽（一个汉字算两个），窄屏和不换行的编辑器里都不折行
+FIGURE_MAX_WIDTH = 60
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -712,6 +715,8 @@ def check_content_quality(path: Path, lines: list[str], rep: Report) -> None:
     figure = figure_problem(lines)
     if figure:
         rep.err(rel(path), figure)
+    for hint in figure_width_hints(lines):
+        rep.warn(rel(path), hint)
     for hint in quality_hints(lines):
         rep.warn(rel(path), hint)
 
@@ -725,6 +730,39 @@ def figure_problem(lines: list[str]) -> str | None:
         if FIGURE_IMAGE_RE.search(line):
             return "正文不能贴图片：并排的内容写成表格，位置和嵌套关系写成 ```text 纯文本图"
     return None
+
+
+def text_fence_blocks(lines: list[str]) -> list[list[str]]:
+    """取出 ```text 围栏里的内容，一个块一组行。"""
+    blocks: list[list[str]] = []
+    current: list[str] | None = None
+    for line in lines:
+        text = line.strip()
+        if current is None:
+            if re.match(r"^(`{3,}|~{3,})\s*text\s*$", text, re.IGNORECASE):
+                current = []
+            continue
+        if re.match(r"^(`{3,}|~{3,})\s*$", text):
+            blocks.append(current)
+            current = None
+            continue
+        current.append(line)
+    return blocks
+
+
+def display_width(text: str) -> int:
+    """按渲染宽度算：全角字符占两格。"""
+    return sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in text)
+
+
+def figure_width_hints(lines: list[str]) -> list[str]:
+    """图太宽会在窄屏上折行，折了就说不清标签压的是哪一截。"""
+    for block in text_fence_blocks(lines):
+        widest = max((display_width(line.rstrip()) for line in block), default=0)
+        if widest > FIGURE_MAX_WIDTH:
+            return [f"纯文本图有一行宽 {widest} 格（上限 {FIGURE_MAX_WIDTH}）："
+                    "把句子拆成两段画，或去掉多余的分隔线"]
+    return []
 
 
 def scope_sentence(path: Path) -> str:

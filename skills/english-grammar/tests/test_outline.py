@@ -216,6 +216,19 @@ class GrammarTreeTest(unittest.TestCase):
                             encoding="utf-8")
             self.assertIn(problem, self.cli("check", ok=False))
 
+    def test_figure_width_bounded(self):
+        """图一行超过 60 格会折行，折了标签就压不住词：报提示，拆短后消失。"""
+        note = self.domain / "状语从句.md"
+        wide = "```text\n" + "x" * 61 + "\n```\n\n"
+        note.write_text(self.full("状语从句").replace("## 判断\n\n", "## 判断\n\n" + wide),
+                        encoding="utf-8")
+        self.register(note)
+        self.assertIn("纯文本图有一行宽 61 格", self.cli("check"))
+        narrow = "```text\n" + "x" * 60 + "\n```\n\n"
+        note.write_text(self.full("状语从句").replace("## 判断\n\n", "## 判断\n\n" + narrow),
+                        encoding="utf-8")
+        self.assertNotIn("纯文本图有一行", self.cli("check"))
+
     def test_register_after_anchor_keeps_learning_order(self):
         """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""
         self.build()
