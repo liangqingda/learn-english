@@ -39,6 +39,9 @@ TABLE_SEP_RE = re.compile(r"^\s*\|[\s:\-|]+\|\s*$")
 # 成文开头的一行简介：H1 之后、第一个二级标题之前，一句「> 学什么：…」
 OPENING_RE = re.compile(r"^>\s*学什么：(.*)$")
 OPENING_MAX = 40
+# 正文里的图只能是纯文本：Mermaid、SVG、截图在不渲染的编辑器里读不出内容，也进不了 diff
+FIGURE_FENCE_RE = re.compile(r"^(`{3,}|~{3,})\s*(mermaid|svg)\s*$", re.IGNORECASE)
+FIGURE_IMAGE_RE = re.compile(r"!\[[^\]]*\]\(")
 # 母篇的入口：默认是 `## 入门` 第一条，只在想从别的篇开始时才写 `入口：[篇名](grammar/…/x.md)`
 ENTRY_DECL_RE = re.compile(r"^入口：\s*(.*)$")
 # 母篇的四层分组：标题只写这四个词，顺序固定，空层不写
@@ -706,8 +709,22 @@ def quality_hints(lines: list[str]) -> list[str]:
 
 
 def check_content_quality(path: Path, lines: list[str], rep: Report) -> None:
+    figure = figure_problem(lines)
+    if figure:
+        rep.err(rel(path), figure)
     for hint in quality_hints(lines):
         rep.warn(rel(path), hint)
+
+
+def figure_problem(lines: list[str]) -> str | None:
+    """正文的图只能是纯文本图：Mermaid / SVG / 图片都读不出、也进不了 diff。"""
+    for line in lines:
+        text = line.strip()
+        if FIGURE_FENCE_RE.match(text):
+            return "正文出现非纯文本图（mermaid / svg）：改用 ```text 围栏里的纯文本图"
+        if FIGURE_IMAGE_RE.search(line):
+            return "正文不能贴图片：并排的内容写成表格，位置和嵌套关系写成 ```text 纯文本图"
+    return None
 
 
 def scope_sentence(path: Path) -> str:

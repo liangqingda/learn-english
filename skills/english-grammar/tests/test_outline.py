@@ -201,6 +201,21 @@ class GrammarTreeTest(unittest.TestCase):
                         encoding="utf-8")
         self.assertNotIn("没有表格", self.cli("check"))
 
+    def test_figure_only_plain_text(self):
+        """正文的图只能是纯文本图：mermaid 围栏和 Markdown 图片都报错。"""
+        note = self.domain / "状语从句.md"
+        note.write_text(self.full("状语从句"), encoding="utf-8")
+        self.register(note)
+        plain = "```text\nI was reading | at six\n```\n\n"
+        note.write_text(self.full("状语从句").replace("## 判断\n\n", "## 判断\n\n" + plain),
+                        encoding="utf-8")
+        self.cli("check")
+        for block, problem in (("```mermaid\ngraph TD\n```\n\n", "非纯文本图"),
+                               ("![主语](grammar/x.png)\n\n", "不能贴图片")):
+            note.write_text(self.full("状语从句").replace("## 判断\n\n", "## 判断\n\n" + block),
+                            encoding="utf-8")
+            self.assertIn(problem, self.cli("check", ok=False))
+
     def test_register_after_anchor_keeps_learning_order(self):
         """`--after` 把新行插到指定主题之后，保持学习顺序而不是一律追加到表末。"""
         self.build()
