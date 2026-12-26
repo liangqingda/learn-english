@@ -33,7 +33,7 @@
 - 美式报道里同一场合更常说 bring in 或 haul in，pull in 偏英式
 
 🤝 **结构与搭配**：
-- 表进站、靠边停时不及物，地点必须靠介词带进来：`pull into + 场地`、`pull in at + 站点`
+- 表进站、靠边停时不及物，地点必须靠介词带进来：**pull into + 场地**、**pull in at + 站点**
   - We pulled into the parking lot.（我们把车开进停车场。）
   - We pulled in at a diner outside town.（我们在城外一家小餐馆靠边停下。）
   - ❌ The train pulled in the station. → ✅ The train pulled into the station.（列车驶进车站。）
@@ -43,7 +43,7 @@
 - 宾语是代词时必须夹在中间，不能后置
   - ✅ pull them in
   - ❌ pull in them
-- 常见搭配：`pull in crowds`、`pull in a crowd`、`pull in the punters`、`pull in a six-figure salary`
+- 常见搭配：**pull in crowds**、**pull in a crowd**、**pull in the punters**、**pull in a six-figure salary**
   - The new manager pulls in a six-figure salary.（新经理年薪六位数。）
 
 🕰 **历史文化背景**：

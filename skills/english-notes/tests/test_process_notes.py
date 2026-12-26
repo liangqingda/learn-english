@@ -171,7 +171,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
         self.assertIn("冒号落在加粗外面", self.messages(text))
 
     def test_feedback_entry_line_uses_plain_text(self) -> None:
-        """条目行的错句与改句都写纯文本：套上行内代码同样拦下。"""
+        """条目行的错句与改句都写纯文本：套上行内代码同样拦下，引一个词也改用加粗。"""
         text = process_note(
             extra_after_first=(
                 "💡 **可选润色**：\n\n"
@@ -179,7 +179,7 @@ class ProcessNoteValidationTest(unittest.TestCase):
                 "  - 机构名按官方英文名整块用更简洁。"
             )
         )
-        self.assertIn("条目行的对照两截都写纯文本", self.messages(text))
+        self.assertIn("行内代码只出现在场景对话原文与故事原文里", self.messages(text))
 
     def test_second_attempt_needs_comparison_table(self) -> None:
         """有第二次作答却没有两稿对照表，或表头对不上，都要拦下。"""

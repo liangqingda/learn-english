@@ -1897,36 +1897,43 @@ class NoteContentValidationTest(unittest.TestCase):
         )
         self.assertEqual(self.check(with_file_level_section(note_text(), section)), [])
 
-    def test_backticked_example_with_gloss_is_rejected(self) -> None:
-        """反引号只标骨架：整句例句被反引号包住、后面又跟中文译文时拦下。"""
-        line = "- `She headed out west.`（她往西边出发。）\n"
+    def test_inline_code_in_explanation_is_rejected(self) -> None:
+        """讲解里不写行内代码：要突出表达本体时用加粗，代码会把骨架读成一串片段。"""
+        line = "- 固定结构：`be responsible for + 名词`，负责的对象跟在 for 后面。\n"
         text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + line, 1)
-        self.assert_caught(text, "不要套反引号")
+        self.assert_caught(text, "行内代码只出现在场景对话原文与故事原文里")
 
-    def test_backticked_example_in_menu_section_is_rejected(self) -> None:
-        """文件级菜单小节的讲解要点同样不允许把整句例句包进反引号。"""
+    def test_inline_code_in_menu_section_is_rejected(self) -> None:
+        """文件级菜单小节的讲解要点同样不写行内代码。"""
         section = (
             "## 🔄 对比 out west 和 in the west\n\n"
             "**讲解要点**：\n"
-            "- 方向短语作状语\n"
-            "  - `She went out west.`（她往西边去了。）\n"
+            "- 方向短语作状语，动词跟在前头：`head out west`\n"
+            "  - She went out west.（她往西边去了。）\n"
         )
-        self.assert_caught(with_file_level_section(note_text(), section), "不要套反引号")
+        self.assert_caught(
+            with_file_level_section(note_text(), section),
+            "行内代码只出现在场景对话原文与故事原文里",
+        )
 
-    def test_backticked_skeleton_with_plain_example_passes(self) -> None:
-        """骨架用反引号、例句纯文本并附译文时通过。"""
+    def test_bold_skeleton_with_plain_example_passes(self) -> None:
+        """骨架用加粗、例句纯文本并附译文时通过。"""
         body = (
-            "- 固定结构：`be responsible for + 名词`，负责的对象跟在 for 后面。\n"
+            "- 固定结构：**be responsible for + 名词**，负责的对象跟在 for 后面。\n"
             "  - The head chef is responsible for the weekly menu.（主厨负责每周菜单。）\n"
         )
         text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + body, 1)
         self.assertEqual(self.check(text), [])
 
-    def test_gloss_that_mentions_a_link_is_still_rejected(self) -> None:
-        """译文后面顺带一句「见 [[…]]」仍是「反引号套译文」，不能因为带链接就放过。"""
-        line = "- `She headed out west.`（她往西边出发，见 [[phrases:out-west|out west]]）\n"
-        text = note_with_explanation().replace("- 一条机制\n", "- 一条机制\n" + line, 1)
-        self.assert_caught(text, "不要套反引号")
+    def test_inline_code_inside_dialogue_and_story_passes(self) -> None:
+        """行内代码的落点只有场景对话原文与故事原文：台词与叙事里标目标表达是通过的。"""
+        turns = DIALOGUE_TURNS.replace("She headed out west.", "She `headed out west`.")
+        dialogue_text = with_file_level_section(
+            note_text(), dialogue_section(dialogue_block(turns, title="车库门口的车钥匙"))
+        )
+        self.assertEqual(self.check(dialogue_text), [])
+        story = story_block("故事原文").replace("walked out west", "`walked out west`")
+        self.assertEqual(self.check(with_file_level_section(note_text(), story_section(story))), [])
 
     def test_error_pair_lines_split_one_fix_each_pass(self) -> None:
         """同一错点的两个正确写法各起一行，且错因归到 ❌ 一侧时通过。"""

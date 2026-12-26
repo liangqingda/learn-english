@@ -15,12 +15,12 @@ Hi, I took your English level test last month and was placed in the intermediate
 🔍 **错误讲解**：
 
 - and which one I could take before the term begins → and which one could I take before term begins
-  - `which one I could take` 是疑问从句，语序是陈述语序，必须挂在某个动词或介词后面才站得住（tell me which one I could take）。
+  - **which one I could take** 是疑问从句，语序是陈述语序，必须挂在某个动词或介词后面才站得住（tell me which one I could take）。
   - 它前面只有 and，没有任何成分带它，所以只能自己当问句；独立问句要把助动词提到主语前面，写成 Which one could I take before term begins?
   - 两个问题挤在同一个问号里，第二个问题被陈述语序读成了第一个问题的一部分，学校很容易只回答第一个。
 - Do you have any group meets later in the evening or at the weekend → Do you have any group that meets later in the evening or at the weekend
-  - 一个分句只能有一个限定动词作谓语，`have` 已经占住了这个位置。
-  - `meets` 要说的是这个班的排课时间，它要挂到 group 身上当谓语，只能靠 that / which 引成定语从句；直接摞在 group 后面，句子里就多出一个没有归属的谓语动词，读不成句。
+  - 一个分句只能有一个限定动词作谓语，**have** 已经占住了这个位置。
+  - **meets** 要说的是这个班的排课时间，它要挂到 group 身上当谓语，只能靠 that / which 引成定语从句；直接摞在 group 后面，句子里就多出一个没有归属的谓语动词，读不成句。
   - 拿掉 that 试读一遍：Do you have any group meets…？group 后面紧跟着两个谓语，谁管谁说不清；补回 that，全句只由 have 当谓语，meets 退进从句里管 group。
 - the intermediate group that was the six o'clock class → the intermediate group, the one at six o'clock
   - 关系从句里说的是这个班现在的排课时间，谓语要用 is：the intermediate group that is the six o'clock class；写 was，读出来是它以前排在六点、现在不是。
@@ -30,8 +30,8 @@ Hi, I took your English level test last month and was placed in the intermediate
 💡 **可选润色**：
 
 - Do you have any group that meets later in the evening or at the weekend → Is there a group that meets later in the evening or at the weekend
-  - `Do you have…` 成立，问的是学校手里有没有这样的班，把对方当供给方。
-  - `Is there…` 问的是“有没有这样的班”，焦点落在档期上，向不熟悉的机构打听空位时更常见；两种都对，看你要哪种语气。
+  - **Do you have…** 成立，问的是学校手里有没有这样的班，把对方当供给方。
+  - **Is there…** 问的是“有没有这样的班”，焦点落在档期上，向不熟悉的机构打听空位时更常见；两种都对，看你要哪种语气。
 
 ### ✍️ 第二次作答
 
@@ -48,7 +48,7 @@ Hi, I took your English level test last month and was placed in the the intermed
 🔍 **错误讲解**：
 
 - Is there a group that meets later in the evening or at the weekend and which one could I take before the term begins. → Is there a group that meets later in the evening or at the weekend? Which one could I take before the term begins?
-  - 一个句子只有一个句末标点，也只承载一个疑问：`Is there…` 把 be 提到主语前面，`which one could I…` 把助动词提到主语前面，两套疑问语序各要各的句子位置。
+  - 一个句子只有一个句末标点，也只承载一个疑问：**Is there…** 把 be 提到主语前面，**which one could I…** 把助动词提到主语前面，两套疑问语序各要各的句子位置。
   - 用 and 并排、再共用一个句号，第二个问句就只剩从句的位置，读者读到 which one 时已经不知道它在问什么，句号又把整句标成陈述。
   - 分开写就是两个问句各自带问号：先用 yes/no 问句问有没有，再用 wh- 问句问是哪一个。
 - in the the intermediate group → in the intermediate group

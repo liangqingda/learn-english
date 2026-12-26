@@ -31,7 +31,7 @@
 
 🎯 **使用场景与语气**：
 - 起飞义中性，机场广播、新闻和自己的行程都用它，比 depart 好懂，比 leave the ground 自然
-- `I'm taking off` 是熟人之间的告辞语，语气轻快；对上级或客户说会显得太随便，改说 I should get going
+- **I'm taking off** 是熟人之间的告辞语，语气轻快；对上级或客户说会显得太随便，改说 I should get going
 - 「走红」义偏口语和商业报道，主语多是 career、sales、business、a product，不说人 took off
 - 「脱掉」是最日常的一层，家里、店门口、试衣间都用它，没有正式口语之分
 
@@ -76,7 +76,7 @@
   - ✅ Take the box away.（把箱子拿走。）
 
 🧱 举一反三：
-- Our flight `takes off` at 7:40, so we should leave by five.（我们的航班 7:40 起飞，五点就得出门。）
-- `Take` your shoes `off` before you come in.（进来前把鞋脱了。）
-- Sales `took off` once the price dropped.（价格一降，销量就起来了。）
-- I'm going to `take` next Monday `off`.（下周一我请假。）
+- Our flight **takes off** at 7:40, so we should leave by five.（我们的航班 7:40 起飞，五点就得出门。）
+- **Take** your shoes **off** before you come in.（进来前把鞋脱了。）
+- Sales **took off** once the price dropped.（价格一降，销量就起来了。）
+- I'm going to **take** next Monday **off**.（下周一我请假。）

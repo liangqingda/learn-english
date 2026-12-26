@@ -28,13 +28,13 @@
   - Take his numbers with a pinch of salt.（他给的数字别全信）
 
 🤝 **结构与搭配**：
-- `a pinch of` + 不可数名词，`of` 不能省
+- **a pinch of** + 不可数名词，**of** 不能省
   - a pinch of salt / sugar / pepper / cinnamon（一小撮盐／糖／胡椒／肉桂）
 - 抽象名词同样能接，取「一点点」义
   - a pinch of luck / patience / drama（一点运气／一点耐心／一点戏剧性）
 - 复数只把量词本身变复数
   - Two pinches of chili flakes will do.（两小撮辣椒碎就够了）
-- 后面接代词或省略名词时，`of` 必须留着
+- 后面接代词或省略名词时，**of** 必须留着
   - Give me a pinch of it.（给我捏一点点）
 
 🥊 **近义辨析**：
@@ -62,13 +62,13 @@
 🗣 **发音**：
 - pinch 读 /pɪntʃ/，单音节，词尾 /tʃ/ 先堵住再放气，不能读成 /ʃ/
 - 与 punch /pʌntʃ/ 只差元音，说快了最容易混
-- `a pinch of` 里 of 弱读成 /əv/，与 /tʃ/ 相接读成 /pɪn.tʃəv/；后面的 salt 以 /s/ 开头，/v/ 不能吞掉、也不能连过去
+- **a pinch of** 里 of 弱读成 /əv/，与 /tʃ/ 相接读成 /pɪn.tʃəv/；后面的 salt 以 /s/ 开头，/v/ 不能吞掉、也不能连过去
   - a pinch of salt（一小撮盐）
 
 ⚠️ **容易混淆**：
 - ❌ a pinch of salts → ✅ a pinch of salt（不可数名词不加 s）
-- ❌ a pinch salt → ✅ a pinch of salt（`of` 不能省）
-- ❌ a pinch of apples → ✅ a few apples（`pinch` 只带不可数名词）
+- ❌ a pinch salt → ✅ a pinch of salt（**of** 不能省）
+- ❌ a pinch of apples → ✅ a few apples（**pinch** 只带不可数名词）
 - pinch 是捏、掐，punch 是抡拳打，两个词只差一个元音
   - He pinched my arm.（他掐了我胳膊一下）
   - He punched the wall.（他一拳砸在墙上）

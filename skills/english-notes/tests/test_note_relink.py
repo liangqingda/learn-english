@@ -113,6 +113,15 @@ class RelinkTest(unittest.TestCase):
     def relative_own(self) -> str:
         return f"{NOTES_DIR_NAME}/phrases/{OWN_NOTE}"
 
+    def test_mention_in_bold_becomes_a_link_inside_the_bold(self) -> None:
+        """加粗的提法连加粗一起换：链接写进加粗里，读者看到的仍是加粗原话。"""
+        self.write_own(note_text(section_body=f"- **{MENTION}** 才能连两个动作"))
+        self.write_target()
+        result = self.relink([(MENTION, TARGET_ID)])
+        self.assertEqual(result["relinked"], 1)
+        text = self.own.read_text(encoding="utf-8")
+        self.assertIn(f"- **[[{TARGET_ID}|{MENTION}]]** 才能连两个动作", text)
+
     def test_mention_in_table_cell_becomes_the_link(self) -> None:
         self.write_own()
         self.write_target()

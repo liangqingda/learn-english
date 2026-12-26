@@ -13,14 +13,14 @@
 ## 📘 讲解
 
 📌 **核心含义**：
-- `get home` = 到家。get 表示到达、进入某种状态，home 在这里是副词性用法，「往家、到家」。
-- 一个从句必须有实义动词作谓语，`back` 只说明方向，不能承担这件事。
+- **get home** = 到家。get 表示到达、进入某种状态，home 在这里是副词性用法，「往家、到家」。
+- 一个从句必须有实义动词作谓语，**back** 只说明方向，不能承担这件事。
   - ❌ When I back home → ✅ When I got home
 
 🤝 **结构与搭配**：
-- `get home` / `go home` / `come home` 里 home 是副词，前面不加 to。
+- **get home** / **go home** / **come home** 里 home 是副词，前面不加 to。
   - I got home at seven.（我七点到家）
-- `back` 是表示「往回」的方向副词，只能和动词搭在一起：come back / go back / get back。
+- **back** 是表示「往回」的方向副词，只能和动词搭在一起：come back / go back / get back。
   - I came back at six.（我六点回来的）
 - 换成名词性的地点才需要 to：get to the station、get to the office。
 

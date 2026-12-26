@@ -40,14 +40,14 @@ def note_text(explain_line: str = "", dated_block: str = "") -> str:
         "</table>\n\n"
         "## 📘 讲解\n\n"
         "🧨 **错误机制**：\n"
-        "- `a little bit` 后接名词时必须先加 `of`，`of` 不能省\n"
+        "- **a little bit** 后接名词时必须先加 **of**，**of** 不能省\n"
         "  - ❌ He has a little bit good fortune recently.\n"
     )
     if explain_line:
         text += explain_line + "\n"
     text += (
         "\n🔍 **为什么错**：\n"
-        "- 错法是把 `a little bit` 当 `a little` 用，直接贴在名词前\n"
+        "- 错法是把 **a little bit** 当 **a little** 用，直接贴在名词前\n"
     )
     if dated_block:
         text += "\n" + dated_block

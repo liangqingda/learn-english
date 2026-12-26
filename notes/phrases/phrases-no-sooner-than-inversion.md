@@ -13,12 +13,12 @@
 ## 📘 讲解
 
 📌 **核心含义**：
-- `no sooner ... than ...` 表示刚做完一件事，另一件事紧跟着发生，两件事之间几乎没有间隔。
+- **no sooner ... than ...** 表示刚做完一件事，另一件事紧跟着发生，两件事之间几乎没有间隔。
 - 中文常译作“刚一……就……”，句子里不再出现“然后”“才”这类过渡词。
   - No sooner had the bell rung than the pupils rushed out.（铃声刚一响，学生们就冲了出去）
 
 🤝 **结构与搭配**：
-- 句式骨架是 `no sooner + had + 主语 + 过去分词 + than + 主语 + 一般过去时`，两个时态各管一件事。
+- 句式骨架是 **no sooner + had + 主语 + 过去分词 + than + 主语 + 一般过去时**，两个时态各管一件事。
 - no sooner 放在句首时，主句只做部分倒装：把 had 提到主语前面，实义动词仍是过去分词。
   - ✅ No sooner had he arrived than the meeting began.（他刚到，会议就开始了）
   - ❌ No sooner he had arrived than the meeting began.（句首 no sooner 后没有把 had 提前）
@@ -28,9 +28,9 @@
 - than 从句用一般过去时，不用过去完成时，也不用进行时。
   - ❌ No sooner had the rain stopped than the children had run outside.
   - ✅ No sooner had the rain stopped than the children ran outside.（雨刚一停，孩子们就跑到了外面）
-- no sooner 留在句中时主句不倒装，写成 `主语 + had no sooner + 过去分词 + than ...`。
+- no sooner 留在句中时主句不倒装，写成 **主语 + had no sooner + 过去分词 + than ...**。
   - He had no sooner hung up than the phone rang again.（他刚挂断电话，铃声又响了起来）
-- 主语是动作承受者时，主句用过去完成时的被动 `had been + 过去分词`。
+- 主语是动作承受者时，主句用过去完成时的被动 **had been + 过去分词**。
   - No sooner had the boxes been carried upstairs than the lift broke down.（箱子刚搬上楼，电梯就坏了）
 
 🔀 **容易混淆**：
@@ -39,13 +39,13 @@
 - 两套结构不能混搭：no sooner 配 than，hardly 与 scarcely 配 when。
   - ❌ No sooner had he sat down when the phone rang.
   - ❌ Hardly had he sat down than the phone rang.
-- `as soon as` 和 [[phrases:the-moment-clause|the moment]] 也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
+- **as soon as** 和 [[phrases:the-moment-clause|the moment]] 也能表达“一……就……”，但它们引导从句、不产生倒装，也不与 than 搭配。
   - As soon as the shop opened, the first customer walked in.（店一开门，第一个顾客就走了进来）
 
 🎯 **使用场景与语气**：
 - 多用在书面叙述、新闻、故事里交代“紧接着发生”，语气偏强调，带一点戏剧感。
-- 日常口语更常说 as soon as 或 the moment，`no sooner ... than` 说出来会显得用力。
-- 与 `hardly ... when` 相比，no sooner 更强调“间隔极短”，hardly 更强调“勉强、几乎来不及”。
+- 日常口语更常说 as soon as 或 the moment，**no sooner ... than** 说出来会显得用力。
+- 与 **hardly ... when** 相比，no sooner 更强调“间隔极短”，hardly 更强调“勉强、几乎来不及”。
 
 🧱 **举一反三**：
 - No sooner had the sun set than the temperature dropped.（太阳刚一落山，气温就降了下来）
@@ -63,24 +63,24 @@
 
 | 表达 | 是否倒装 | 连词 | 常见语域 |
 |---|---|---|---|
-| `no sooner ... than ...` | 句首倒装 | than | 书面叙事、新闻 |
+| **no sooner ... than ...** | 句首倒装 | than | 书面叙事、新闻 |
 | [[phrases:hardly-when-for-immediate-sequence\|hardly / scarcely / barely ... when ...]] | 句首倒装 | when | 书面叙事 |
 | [[phrases:the-moment-clause\|the moment / the instant / the minute + 从句]] | 不倒装 | 本身即连词 | 中性 |
-| `as soon as + 从句` | 不倒装 | 无 | 通用口语 |
-| `immediately / instantly / right away` | 状语，不连接两句 | 无 | 中性 |
+| **as soon as + 从句** | 不倒装 | 无 | 通用口语 |
+| **immediately / instantly / right away** | 状语，不连接两句 | 无 | 中性 |
 
 **高频动作搭配按场景分工**
 
 | 场景 | 搭配 | 例句 |
 |---|---|---|
-| 哨声 | `blow a whistle` | The referee blew the whistle and play stopped.（裁判吹了哨，比赛停了下来） |
-| 铃声 | `ring` | The bell rang as she pushed the door open.（她一推门，铃声就响了） |
+| 哨声 | **blow a whistle** | The referee blew the whistle and play stopped.（裁判吹了哨，比赛停了下来） |
+| 铃声 | **ring** | The bell rang as she pushed the door open.（她一推门，铃声就响了） |
 | 警报 | [[phrases:go-off\|go off]] | The alarm went off seconds after the door opened.（门开几秒后警报就响了） |
 | 列车 | [[phrases:pull-out\|pull out]] / [[phrases:pull-in\|pull in]] | The train pulled out before I reached the platform.（我还没到站台，火车就开走了） |
 | 飞机 | [[phrases:touch-down\|touch down]] / [[phrases:take-off\|take off]] | The plane touched down ten minutes late.（飞机晚了十分钟落地） |
-| 幕布 | `come down` | The curtain came down and the hall went quiet.（幕布落下，大厅静了下来） |
-| 设备 | `break down` | The lift broke down on the way up.（电梯上楼时坏了） |
-| 票 | `sell out` | The tickets sold out in a matter of minutes.（票几分钟就卖光了） |
+| 幕布 | **come down** | The curtain came down and the hall went quiet.（幕布落下，大厅静了下来） |
+| 设备 | **break down** | The lift broke down on the way up.（电梯上楼时坏了） |
+| 票 | **sell out** | The tickets sold out in a matter of minutes.（票几分钟就卖光了） |
 
 **极短时间短语**
 
@@ -98,23 +98,23 @@
 
 💡 **讲解要点**：
 - 同一个“刚一……就……”有两条路：否定性副词置首倒装，或用时间名词、副词直接连句，意思相同、结构完全不同
-  - `no sooner / hardly / scarcely + had + 主语 + 过去分词 + than / when`
-  - `the moment / the instant / the minute / as soon as + 从句`
-- 倒装只属于否定性副词置首这一路：`no sooner`、`hardly`、`scarcely`、`barely` 放在句首才把 had 提前，放回句中就不倒装
+  - **no sooner / hardly / scarcely + had + 主语 + 过去分词 + than / when**
+  - **the moment / the instant / the minute / as soon as + 从句**
+- 倒装只属于否定性副词置首这一路：**no sooner**、**hardly**、**scarcely**、**barely** 放在句首才把 had 提前，放回句中就不倒装
   - Hardly had the train pulled out when the phone rang.（火车刚一开走，电话就响了）
   - The train had hardly pulled out when the phone rang.（火车刚开走，电话就响了）
-- 时间名词 `the moment`、`the instant`、`the minute` 本身就能当连词用，后面直接接从句，不带 that、也不能倒装
+- 时间名词 **the moment**、**the instant**、**the minute** 本身就能当连词用，后面直接接从句，不带 that、也不能倒装
   - The moment the ceremony was over, the guests made for the buffet.（仪式刚一结束，客人就奔向自助餐台）
-- 副词 `immediately`、`instantly`、`right away` 也能表达“立刻”，但它们是状语，不连接两个动作，需要另起一句或用 and 连接
+- 副词 **immediately**、**instantly**、**right away** 也能表达“立刻”，但它们是状语，不连接两个动作，需要另起一句或用 and 连接
   - He heard the news and immediately called me.（他一听到消息就立刻给我打了电话）
 - 与该结构高频共现的动作搭配按场景分工：哨声、铃声、警报、列车、飞机、幕布、设备与票各有固定动词，不能互换
   - The alarm went off seconds after the door opened.（门开几秒后警报就响了）
   - The tickets sold out in a matter of minutes.（票在几分钟内就卖光了）
-- 表示“极短时间内”的量词短语固定用 in：`in a matter of minutes`、`within seconds`、`on the spot`
+- 表示“极短时间内”的量词短语固定用 in：**in a matter of minutes**、**within seconds**、**on the spot**
   - The whole hall emptied within seconds.（整个大厅几秒钟内就空了）
-- 固定说法 `No sooner said than done` 表示“说到就做、说干就干”，用于答应别人之后立即行动，不做字面翻译
+- 固定说法 **No sooner said than done** 表示“说到就做、说干就干”，用于答应别人之后立即行动，不做字面翻译
   - "Could you grab me a coffee?" "Done already — here you go."（“能帮我拿杯咖啡吗？”“已经好了，给你。”）
-- 语域：`no sooner ... than` 与倒装式 `hardly ... when` 多见于书面叙事、新闻与故事；日常口语更常说 `as soon as`、`the moment`、`right after`
+- 语域：**no sooner ... than** 与倒装式 **hardly ... when** 多见于书面叙事、新闻与故事；日常口语更常说 **as soon as**、**the moment**、**right after**
 
 📜 **复习历史**：
 <!-- practice-index -->
@@ -319,13 +319,13 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`no sooner ... than ...` 的连词固定为 `than`
+- **本题知识点**：**no sooner ... than ...** 的连词固定为 **than**
 - **规则与机制**：
-  - `no sooner` 引出先发生的动作，`than` 引出紧接着发生的动作，两者是一套固定的框式结构
-  - `than` 在这里不表比较，只是这个结构的固定零件，不能按“比”去理解
-  - `when` 只属于 hardly、scarcely 那一套，`then`、`while` 都不参与这个结构
+  - **no sooner** 引出先发生的动作，**than** 引出紧接着发生的动作，两者是一套固定的框式结构
+  - **than** 在这里不表比较，只是这个结构的固定零件，不能按“比”去理解
+  - **when** 只属于 hardly、scarcely 那一套，**then**、**while** 都不参与这个结构
 - **英语的表达逻辑**：
-  - 英语把“刚做完”这件事推到句首，再用 `than` 直接接结果，句子自带一种急促感
+  - 英语把“刚做完”这件事推到句首，再用 **than** 直接接结果，句子自带一种急促感
 - **举一反三**：
   - No sooner had the bus pulled in than the doors opened.（公交车刚一进站，车门就开了）
   - No sooner had the shop opened than the first customer walked in.（店刚一开门，第一个顾客就走了进来）
@@ -343,12 +343,12 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`than` 从句用一般过去时
+- **本题知识点**：**than** 从句用一般过去时
 - **规则与机制**：
-  - 主句用过去完成交代先发生的动作，`than` 从句用一般过去时交代后发生的动作，时态形成先后差
+  - 主句用过去完成交代先发生的动作，**than** 从句用一般过去时交代后发生的动作，时态形成先后差
   - 从句不用过去完成时，也不用来表示“正在”的进行时，因为它讲的是紧跟着发生的那一件事
 - **英语的表达逻辑**：
-  - 两件事的先后靠时态自己体现，读者不需要 `and then` 也能看出顺序
+  - 两件事的先后靠时态自己体现，读者不需要 **and then** 也能看出顺序
 - **举一反三**：
   - No sooner had the guests arrived than the dinner was served.（客人一到，晚饭就上桌了）
   - No sooner had the sun set than the temperature dropped.（太阳刚一落山，气温就降了下来）
@@ -358,12 +358,12 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解</summary>
 
-- **考点**：`rise` 的过去式
+- **考点**：**rise** 的过去式
 - **为什么错**：
-  - `rase` 不是英语单词，是把 `rise` 的过去式 `rose` 记混成了另一个拼法
-  - `rise` 是不及物动词，过去式 `rose`、过去分词 `risen`；`raise` 才是“举起、提高”，过去式 `raised`，而且它需要宾语
+  - **rase** 不是英语单词，是把 **rise** 的过去式 **rose** 记混成了另一个拼法
+  - **rise** 是不及物动词，过去式 **rose**、过去分词 **risen**；**raise** 才是“举起、提高”，过去式 **raised**，而且它需要宾语
 - **英语的表达逻辑**：
-  - 不规则动词的过去式不能靠加 -ed 推出来，`rise` 走的是 `rose` / `risen` 这一组
+  - 不规则动词的过去式不能靠加 -ed 推出来，**rise** 走的是 **rose** / **risen** 这一组
 - **正确表达**：No sooner had the curtain come down than the whole audience rose to their feet.
 - **举一反三**：
   - The audience rose as soon as the conductor appeared.（指挥一出现，观众就站了起来）
@@ -382,10 +382,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：只有主句倒装，`than` 从句保持正常语序
+- **本题知识点**：只有主句倒装，**than** 从句保持正常语序
 - **规则与机制**：
-  - 句首的 `no sooner` 只把主句的 `had` 提到主语之前，倒装范围到 `than` 为止
-  - `than` 从句是普通陈述句，主语在前、谓语在后，不需要助动词提前
+  - 句首的 **no sooner** 只把主句的 **had** 提到主语之前，倒装范围到 **than** 为止
+  - **than** 从句是普通陈述句，主语在前、谓语在后，不需要助动词提前
 - **英语的表达逻辑**：
   - 倒装是主句为了强调“刚一”做的局部调整，从句只补充后一件事，不参与强调
 - **举一反三**：
@@ -405,11 +405,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`no sooner ... than ...` 的完整结构与语态
+- **本题知识点**：**no sooner ... than ...** 的完整结构与语态
 - **规则与机制**：
   - 两件事都要落进这套框式结构，先发生的用过去完成，后发生的用一般过去时
-  - 主语是动作承受者时，主句用 `had been + 过去分词` 的过去完成被动
-  - “电梯坏了”是设备停止运转，用 `break down`
+  - 主语是动作承受者时，主句用 **had been + 过去分词** 的过去完成被动
+  - “电梯坏了”是设备停止运转，用 **break down**
 - **英语的表达逻辑**：
   - 中文只说“搬上楼”，英语要由主语决定语态：书是被搬的一方，动词就得走被动
 - **举一反三**：
@@ -421,10 +421,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解 1</summary>
 
-- **考点**：过去完成时的被动语态 `had been + 过去分词`
+- **考点**：过去完成时的被动语态 **had been + 过去分词**
 - **为什么错**：
-  - `the book carried` 是主动语态，读起来像“书搬了别的东西”；书是承受动作的一方，必须补上 `been`
-  - 过去完成只解决“更早发生”，被动还要另外加 `be` 的过去分词形式，两件事要同时写出来
+  - **the book carried** 是主动语态，读起来像“书搬了别的东西”；书是承受动作的一方，必须补上 **been**
+  - 过去完成只解决“更早发生”，被动还要另外加 **be** 的过去分词形式，两件事要同时写出来
 - **英语的表达逻辑**：
   - 英语的语态由主语与动词的关系决定，不看中文句子里有没有“被”字
 - **正确表达**：No sooner had the last box of books been carried upstairs than the lift broke down.
@@ -437,10 +437,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解 2</summary>
 
-- **考点**：设备故障用 `break down`
+- **考点**：设备故障用 **break down**
 - **为什么错**：
-  - `ruin` 是及物动词“把某物毁掉”，需要宾语，而且指造成破坏
-  - 电梯自己停止运转是 `break down`，主语就是机器本身，不带宾语
+  - **ruin** 是及物动词“把某物毁掉”，需要宾语，而且指造成破坏
+  - 电梯自己停止运转是 **break down**，主语就是机器本身，不带宾语
 - **英语的表达逻辑**：
   - 英语把“机器停摆”当成一个不及物动作，出问题的是机器，不是被谁弄坏
 - **正确表达**：The lift broke down just as we reached the top floor.
@@ -461,10 +461,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`hardly ... when ...` 与 `no sooner ... than ...` 的对应改写
+- **本题知识点**：**hardly ... when ...** 与 **no sooner ... than ...** 的对应改写
 - **规则与机制**：
-  - 两套结构意思相同、倒装方式相同，区别只在连词：`no sooner` 配 `than`，`hardly` 配 `when`
-  - 改写时主句的 `had + 主语 + 过去分词` 原样保留，只换句首词和连词
+  - 两套结构意思相同、倒装方式相同，区别只在连词：**no sooner** 配 **than**，**hardly** 配 **when**
+  - 改写时主句的 **had + 主语 + 过去分词** 原样保留，只换句首词和连词
 - **英语的表达逻辑**：
   - 英语用不同的“负向副词 + 连词”组合表达同一种“几乎来不及”的时间关系，换结构就是换搭配，不是换意思
 - **举一反三**：
@@ -476,12 +476,12 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解</summary>
 
-- **考点**：`hardly ... when ...` 的完整改写
+- **考点**：**hardly ... when ...** 的完整改写
 - **为什么答不出**：
-  - 两套结构只在连词上不同，改写时容易只换句首词、忘了把 `than` 一并换成 `when`
-  - 也可能卡在 `hardly` 的位置上，不确定倒装要不要跟着变
+  - 两套结构只在连词上不同，改写时容易只换句首词、忘了把 **than** 一并换成 **when**
+  - 也可能卡在 **hardly** 的位置上，不确定倒装要不要跟着变
 - **英语的表达逻辑**：
-  - `hardly` 与 `no sooner` 都表“刚一”，倒装一样，搭配不同：`hardly` 后面接 `when` 引出的从句
+  - **hardly** 与 **no sooner** 都表“刚一”，倒装一样，搭配不同：**hardly** 后面接 **when** 引出的从句
 - **正确表达**：Hardly had the referee blown the final whistle when the fans stormed onto the pitch.
 - **举一反三**：
   - Hardly had the lights gone down when the audience fell silent.（灯光刚一暗下来，观众就安静了）
@@ -500,10 +500,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：句首 `no sooner` 触发主句部分倒装
+- **本题知识点**：句首 **no sooner** 触发主句部分倒装
 - **规则与机制**：
-  - 句首放 `no sooner` 时，主句写成 `had + 主语 + 过去分词`，把 `had` 提到主语前面
-  - 如果不想倒装，`no sooner` 必须留在句中：`主语 + had no sooner + 过去分词 + than ...`
+  - 句首放 **no sooner** 时，主句写成 **had + 主语 + 过去分词**，把 **had** 提到主语前面
+  - 如果不想倒装，**no sooner** 必须留在句中：**主语 + had no sooner + 过去分词 + than ...**
   - 倒装是整句的语序调整，主语前的限定词、动词后的介词都不跟着省
 - **英语的表达逻辑**：
   - 英语靠“助动词提前”这一个动作标记强调，主语和实义动词的位置不动，读者因此一眼能看出哪件事被强调
@@ -516,10 +516,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解 1</summary>
 
-- **考点**：句首 `no sooner` 后的部分倒装
+- **考点**：句首 **no sooner** 后的部分倒装
 - **为什么错**：
-  - `boss had walked` 是正常语序，句首 `no sooner` 要求把 `had` 提到主语前，写成 `had the boss walked`
-  - 主语 `boss` 前还缺限定词，指“那位老板”要写 `the boss`
+  - **boss had walked** 是正常语序，句首 **no sooner** 要求把 **had** 提到主语前，写成 **had the boss walked**
+  - 主语 **boss** 前还缺限定词，指“那位老板”要写 **the boss**
 - **英语的表达逻辑**：
   - 倒装只搬助动词，主语仍留在原位；限定词属于名词短语内部，倒装不会替它补上
 - **正确表达**：No sooner had the boss walked out of the office than all the phones rang at once.
@@ -532,10 +532,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解 2</summary>
 
-- **考点**：`out of + 地点`，以及可数名词前的限定词
+- **考点**：**out of + 地点**，以及可数名词前的限定词
 - **为什么错**：
-  - `out` 是副词，后面接名词地点必须用 `out of`，写成 `walked out of the office`
-  - 具体的办公室、具体的电话都要带限定词：`the office`、`all the phones`
+  - **out** 是副词，后面接名词地点必须用 **out of**，写成 **walked out of the office**
+  - 具体的办公室、具体的电话都要带限定词：**the office**、**all the phones**
 - **英语的表达逻辑**：
   - 英语的名词短语必须交代“哪一个”，限定词与介词都属于句子的固定零件，不能因为句子倒装就省略
 - **正确表达**：No sooner had the boss walked out of the office than all the phones rang at once.
@@ -548,10 +548,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解 3</summary>
 
-- **考点**：多件事同时发生用 `at once` 或 `at the same time`
+- **考点**：多件事同时发生用 **at once** 或 **at the same time**
 - **为什么错**：
-  - `together` 强调“结伴、一起做同一件事”，主语通常是有意为之的人
-  - 多部电话同时响起是时间上的重合，用 `at once`、`at the same time` 才自然
+  - **together** 强调“结伴、一起做同一件事”，主语通常是有意为之的人
+  - 多部电话同时响起是时间上的重合，用 **at once**、**at the same time** 才自然
 - **英语的表达逻辑**：
   - 英语把“同时”和“一起”分成两个概念：前者看时间点重合，后者看人是否结伴
 - **正确表达**：All the phones rang at the same time.
@@ -585,11 +585,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`pull out` 与 `pull in` 的方向区别
+- **本题知识点**：**pull out** 与 **pull in** 的方向区别
 - **规则与机制**：
-  - 列车离站是 `pull out of + 地点`，进站是 `pull in`，方向由 out / in 承担，动词本身不变形
-  - 题干是 `had already + 过去分词`，`pull` 的过去分词是 `pulled`，空格只需要选对搭配
-  - `break down` 指设备故障，`come down` 多用于幕布、价格，都不表示列车离站
+  - 列车离站是 **pull out of + 地点**，进站是 **pull in**，方向由 out / in 承担，动词本身不变形
+  - 题干是 **had already + 过去分词**，**pull** 的过去分词是 **pulled**，空格只需要选对搭配
+  - **break down** 指设备故障，**come down** 多用于幕布、价格，都不表示列车离站
 - **英语的表达逻辑**：
   - 英语用同一个动词加不同小品词改方向，读者靠 out / in 判断车是走还是来
 - **举一反三**：
@@ -609,11 +609,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：警报类 `go off` 的搭配与过去式
+- **本题知识点**：警报类 **go off** 的搭配与过去式
 - **规则与机制**：
-  - 警报器、闹钟“响起来”用 `go off`，主语是警报本身，后面不带宾语
-  - 句中的 `that night` 把时间钉在过去，`go` 的过去式是 `went`，不是 `goed`
-  - `go off` 还有“（食物）变质”的意思，靠主语区分：警报作主语就是响，食物作主语就是坏了
+  - 警报器、闹钟“响起来”用 **go off**，主语是警报本身，后面不带宾语
+  - 句中的 **that night** 把时间钉在过去，**go** 的过去式是 **went**，不是 **goed**
+  - **go off** 还有“（食物）变质”的意思，靠主语区分：警报作主语就是响，食物作主语就是坏了
 - **英语的表达逻辑**：
   - 英语把“警报自己响”当成一个不及物动作，响的是机器，不是被人弄响
 - **举一反三**：
@@ -633,11 +633,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：时间名词 `the moment` 直接作连词，后面不再加 `when`
+- **本题知识点**：时间名词 **the moment** 直接作连词，后面不再加 **when**
 - **规则与机制**：
-  - `the moment`、`the instant`、`the minute` 本身就是连接词，后面直接接完整从句，不加 `when`、`that`
+  - **the moment**、**the instant**、**the minute** 本身就是连接词，后面直接接完整从句，不加 **when**、**that**
   - 这类结构不倒装，主句与从句都用一般过去时
-  - `when` 只有在普通时间从句里才出现，例如 `when the guest left`，那时句首不能同时有 `the moment`
+  - **when** 只有在普通时间从句里才出现，例如 **when the guest left**，那时句首不能同时有 **the moment**
 - **英语的表达逻辑**：
   - 英语把“那一瞬间”整个名词短语当作连接词，用名词本身承担“就在那一刻”的意思
 - **举一反三**：
@@ -661,11 +661,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：副词 `instantly` 只能作状语，不能连接两个分句
+- **本题知识点**：副词 **instantly** 只能作状语，不能连接两个分句
 - **规则与机制**：
-  - `instantly`、`immediately`、`right away` 都是副词，修饰动词，要连接两件事得靠 `and` 或另起一句
-  - 能引导从句的连接词是 `as soon as`、`the moment` 这一类；`instantly` 不在其中
-  - 句首倒装只属于 `no sooner`、`hardly`、`scarcely` 这类否定副词，`instantly` 放句首也不会引来 had 提前
+  - **instantly**、**immediately**、**right away** 都是副词，修饰动词，要连接两件事得靠 **and** 或另起一句
+  - 能引导从句的连接词是 **as soon as**、**the moment** 这一类；**instantly** 不在其中
+  - 句首倒装只属于 **no sooner**、**hardly**、**scarcely** 这类否定副词，**instantly** 放句首也不会引来 had 提前
 - **英语的表达逻辑**：
   - 英语把“连接”和“修饰”分成两类词：连接词管句子之间的关系，副词只管动词的方式
 - **举一反三**：
@@ -689,10 +689,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`no sooner ... than` 的语域
+- **本题知识点**：**no sooner ... than** 的语域
 - **规则与机制**：
   - 这个结构带书面、叙事的强调感，常出现在新闻、故事、事故报告里
-  - 日常口语与即时消息更自然的是 `as soon as`、`the moment`、`right after`
+  - 日常口语与即时消息更自然的是 **as soon as**、**the moment**、**right after**
   - 判断语域不看句子对不对，而看这句话是说给谁、写在什么地方
 - **英语的表达逻辑**：
   - 英语用倒装和否定副词给句子加重，加重本身就把语气推离日常对话
@@ -713,11 +713,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`in a matter of + 时间` 与 `within + 时间` 表示极短时间
+- **本题知识点**：**in a matter of + 时间** 与 **within + 时间** 表示极短时间
 - **规则与机制**：
-  - 介词固定用 `in` 或 `within`，不用 `at`、`after`；`a matter of minutes` 表示“不过几分钟”
-  - 句子讲的是过去的事，动词用一般过去时 `closed`
-  - `on the street` 与 `along the street` 都成立，一个强调位置，一个强调沿街分布
+  - 介词固定用 **in** 或 **within**，不用 **at**、**after**；**a matter of minutes** 表示“不过几分钟”
+  - 句子讲的是过去的事，动词用一般过去时 **closed**
+  - **on the street** 与 **along the street** 都成立，一个强调位置，一个强调沿街分布
 - **英语的表达逻辑**：
   - 英语用“容器式”介词把一段时间包起来，强调事情在这段区间内做完，而不是强调持续多久
 - **举一反三**：
@@ -750,11 +750,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`hardly ... when ...` 的倒装与连词
+- **本题知识点**：**hardly ... when ...** 的倒装与连词
 - **规则与机制**：
-  - `hardly` 是否定性副词，置首时主句部分倒装：`hardly + had + 主语 + 过去分词 + when + 从句`
-  - 连词固定为 `when`，与 `no sooner ... than` 的 `than` 不能互换
-  - `as soon as` 与 `immediately` 都不能摆在 had 前面构成这种倒装
+  - **hardly** 是否定性副词，置首时主句部分倒装：**hardly + had + 主语 + 过去分词 + when + 从句**
+  - 连词固定为 **when**，与 **no sooner ... than** 的 **than** 不能互换
+  - **as soon as** 与 **immediately** 都不能摆在 had 前面构成这种倒装
 - **英语的表达逻辑**：
   - 英语把“几乎来不及”压缩成一个置首的否定副词，倒装是配合它的语序标记
 - **举一反三**：
@@ -774,10 +774,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`pull out` 的搭配与过去分词形式
+- **本题知识点**：**pull out** 的搭配与过去分词形式
 - **规则与机制**：
-  - 列车出站是 `pull out of + 地点`，进站是 `pull in`，靠 out / in 区分方向
-  - `had` 后面接过去分词，`pull` 的过去分词是 `pulled`
+  - 列车出站是 **pull out of + 地点**，进站是 **pull in**，靠 out / in 区分方向
+  - **had** 后面接过去分词，**pull** 的过去分词是 **pulled**
 - **英语的表达逻辑**：
   - 英语用同一个小品词给同一个动词换方向，动词本身不变形，方向全由 out / in 承担
 - **举一反三**：
@@ -801,11 +801,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：时间名词 `the minute` 作连词
+- **本题知识点**：时间名词 **the minute** 作连词
 - **规则与机制**：
-  - `the minute`、`the moment`、`the instant` 可以直接引导时间从句，后面接完整句子
+  - **the minute**、**the moment**、**the instant** 可以直接引导时间从句，后面接完整句子
   - 这类结构不倒装，主句与从句都用一般过去时
-  - 光秃秃的 `minute` 没有限定词，不能这样用
+  - 光秃秃的 **minute** 没有限定词，不能这样用
 - **英语的表达逻辑**：
   - 英语把“那一分钟”整个名词短语当作连接词，用名词本身表达“就在那一刻”
 - **举一反三**：
@@ -817,10 +817,10 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解</summary>
 
-- **考点**：`at once` 的词性与连接功能
+- **考点**：**at once** 的词性与连接功能
 - **为什么错**：
-  - `at once` 是副词短语“立刻”，只能作状语，不能引导从句
-  - 要连接两个动作，得用 `the minute`、`as soon as` 这类连词，或者写成两个句子再用 and 带 `at once`
+  - **at once** 是副词短语“立刻”，只能作状语，不能引导从句
+  - 要连接两个动作，得用 **the minute**、**as soon as** 这类连词，或者写成两个句子再用 and 带 **at once**
 - **英语的表达逻辑**：
   - 能放在句首不等于能当连词，英语的连接词是一小类封闭词，副词短语进不去
 - **正确表达**：The minute I saw her face at the door, I knew something had gone wrong.
@@ -841,11 +841,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：用 `as soon as` 或 `the moment` 表达“一……就……”，并保持两句时态一致
+- **本题知识点**：用 **as soon as** 或 **the moment** 表达“一……就……”，并保持两句时态一致
 - **规则与机制**：
-  - `as soon as` 引导时间从句，主句与从句说的是同一段过去，两边都用一般过去时
-  - 中文的“一听到”对应 `heard`，不能留原形 `hear`
-  - 消息写成 `the news` 或 `the message` 都不影响结构
+  - **as soon as** 引导时间从句，主句与从句说的是同一段过去，两边都用一般过去时
+  - 中文的“一听到”对应 **heard**，不能留原形 **hear**
+  - 消息写成 **the news** 或 **the message** 都不影响结构
 - **英语的表达逻辑**：
   - 中文靠“一……就……”标时间关系，英语靠连词加时态，时态必须跟着主句落在过去
 - **举一反三**：
@@ -859,8 +859,8 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 
 - **考点**：时间从句里的时态一致
 - **为什么错**：
-  - 主句 `called` 是过去时，`as soon as` 从句的 `hear` 却留了原形，前后时态断开
-  - 从句要写 `heard`，与主句一起落在过去
+  - 主句 **called** 是过去时，**as soon as** 从句的 **hear** 却留了原形，前后时态断开
+  - 从句要写 **heard**，与主句一起落在过去
 - **英语的表达逻辑**：
   - 英语的时态是整句层面的要求，从句不会因为“刚刚发生”就退回原形
 - **正确表达**：He called me as soon as he heard the news.
@@ -885,12 +885,12 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`No sooner said than done` 的语用
+- **本题知识点**：**No sooner said than done** 的语用
 - **规则与机制**：
   - 这句话用于“说了就办、马上就办成”，说话时事情已经办完或正在立刻办
   - 它不用于拖延、不用于宣布长期任务、也不用于拒绝
 - **英语的表达逻辑**：
-  - 英语习语常把“说”与“做”压进一个比较结构，用 `than` 表示两者之间几乎没有间隔
+  - 英语习语常把“说”与“做”压进一个比较结构，用 **than** 表示两者之间几乎没有间隔
 - **举一反三**：
   - "Could you pass me the salt?" "No sooner said than done."（“把盐递给我好吗？”“马上就办。”）
   - He asked for a chair, and one appeared at once — no sooner said than done.（他要一把椅子，椅子立刻就到了）
@@ -908,11 +908,11 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`sell out` 与极短时间短语的搭配
+- **本题知识点**：**sell out** 与极短时间短语的搭配
 - **规则与机制**：
-  - 票、库存卖完用 `sell out`，主语是票本身，不带宾语
-  - 表示“在极短时间内”用 `in a matter of + 时间` 或 `within + 时间`，介词固定
-  - 两个成分可以同时出现：`The tickets sold out within seconds.`
+  - 票、库存卖完用 **sell out**，主语是票本身，不带宾语
+  - 表示“在极短时间内”用 **in a matter of + 时间** 或 **within + 时间**，介词固定
+  - 两个成分可以同时出现：The tickets sold out within seconds.
 - **英语的表达逻辑**：
   - 英语用“容器式”介词把一段时间包起来，强调事件在这段区间内完成，而不是强调持续多久
 - **举一反三**：
@@ -924,12 +924,12 @@ Twenty bowls arrived at 11:52, still steaming, and the head nurse signed for the
 <details>
 <summary>错题讲解</summary>
 
-- **考点**：用 `sell out` 加时间短语写完整句
+- **考点**：用 **sell out** 加时间短语写完整句
 - **为什么答不出**：
-  - 卡在“抢光”该用哪个动词：`sell out` 是不及物搭配，主语必须是被卖的票
-  - 也卡在时间短语的介词上：`in a matter of minutes`、`within seconds` 都是固定搭配，不能换 `at` 或 `after`
+  - 卡在“抢光”该用哪个动词：**sell out** 是不及物搭配，主语必须是被卖的票
+  - 也卡在时间短语的介词上：**in a matter of minutes**、**within seconds** 都是固定搭配，不能换 **at** 或 **after**
 - **英语的表达逻辑**：
-  - 先定主语（票），再选不及物搭配 `sell out`，最后用 `in` 或 `within` 把时间装进去，三步各管一段结构
+  - 先定主语（票），再选不及物搭配 **sell out**，最后用 **in** 或 **within** 把时间装进去，三步各管一段结构
 - **正确表达**：The tickets sold out within seconds.
 - **举一反三**：
   - The tickets sold out in a matter of minutes.（票几分钟就卖光了）

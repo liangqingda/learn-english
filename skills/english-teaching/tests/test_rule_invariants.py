@@ -557,7 +557,7 @@ class MenuItemNoteTest(unittest.TestCase):
             for index in range(1, sentence_count + 1)
         )
         story_block = (
-            "<details>\n<summary>故事原文 · 代价</summary>\n\n"
+            "<details>\n<summary>故事原文 · 代价与回程</summary>\n\n"
             f"{body}\n\n<p class=\"noteTranslation\">第 1 段译文</p>\n\n"
             "| 故事里的位置 | 当时想表达什么 | 为什么不换别的表达 |\n"
             "|---|---|---|\n"

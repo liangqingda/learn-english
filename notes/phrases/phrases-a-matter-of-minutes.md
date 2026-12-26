@@ -27,7 +27,7 @@
   - The crowd cleared in a matter of minutes once the announcement was made.（广播一响，人群几分钟就散干净了。）
 
 🤝 **结构与搭配**：
-- `in a matter of + 时间名词（常用复数）`：minutes / seconds / hours / days / weeks
+- **in a matter of + 时间名词（常用复数）**：minutes / seconds / hours / days / weeks
   - The team shipped the update in a matter of days.（团队几天之内就把更新发了出去。）
 - 同一结构可接距离、金额等数量，表示「不过是这么些」
   - The station is a matter of a few hundred meters from here.（车站离这儿不过几百米。）

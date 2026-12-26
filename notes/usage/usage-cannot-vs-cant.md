@@ -14,7 +14,7 @@
 
 **语气与语域**：
 
-- `can't` 是 `cannot` 的缩写，常用于随口交谈和私人消息。
+- **can't** 是 **cannot** 的缩写，常用于随口交谈和私人消息。
   - I can't hear you.（我听不清你说话。）
 - 正式公告常用完整形式，口头郑重强调时也可以把它重读。
   - We cannot accept cash.（本店不收现金。）
@@ -62,8 +62,8 @@
 
 - **本题知识点**：书面正式文本与日常口头场合的否定形式选择
 - **规则与机制**：
-  - 合同条款属于长期存档、要反复引用的书面文本，否定用完整形式 `cannot`。
-  - `can't` 带缩略痕迹，属于口语层。
+  - 合同条款属于长期存档、要反复引用的书面文本，否定用完整形式 **cannot**。
+  - **can't** 带缩略痕迹，属于口语层。
 - **英语的表达逻辑**：
   - 条款面对不特定读者，措辞不能显得随意。
   - 微信与语音留言是熟人之间的即时交流，缩写更自然。
@@ -91,10 +91,10 @@
 - **本题知识点**：把口头发言改写成书面纪要
 - **规则与机制**：
   - 纪要留事实与承诺，不留说话现场的口语标记。
-  - 否定一律用完整形式 `cannot`，缩写在书面记录里没有位置。
+  - 否定一律用完整形式 **cannot**，缩写在书面记录里没有位置。
 - **英语的表达逻辑**：
-  - `until` 是书面形式，`till` 是它的口语形式，纪要统一写 `until`。
-  - `honestly` 是说话人对在场听众拉近距离的插话，不承载会议内容。
+  - **until** 是书面形式，**till** 是它的口语形式，纪要统一写 **until**。
+  - **honestly** 是说话人对在场听众拉近距离的插话，不承载会议内容。
 - **举一反三**：
   - We cannot take on new projects until June.（六月之前我们不能再接新项目。）
   - The team cannot promise a May delivery date.（团队无法承诺五月的交付日期。）
@@ -138,10 +138,10 @@ We can't guarantee same-day delivery during the holidays.
 
 - **本题知识点**：同一情态否定在正式通知里的写法
 - **规则与机制**：
-  - 通知是书面文本，否定用完整形式 `cannot`。
-  - `may not` 说的是不被允许，`must not` 说的是被禁止，两个都换了意思。
+  - 通知是书面文本，否定用完整形式 **cannot**。
+  - **may not** 说的是不被允许，**must not** 说的是被禁止，两个都换了意思。
 - **英语的表达逻辑**：
-  - `cannot` 否定的是做得到，跟 `guarantee` 搭配正好表示公司没法作出承诺。
+  - **cannot** 否定的是做得到，跟 **guarantee** 搭配正好表示公司没法作出承诺。
   - 许可与义务是另一套情态，换进去读者会以为公司在讲规定。
 - **举一反三**：
   - We cannot hold your reservation beyond 6 p.m.（预订只保留到下午六点。）
@@ -165,11 +165,11 @@ We can't guarantee same-day delivery during the holidays.
 
 - **本题知识点**：票务条款里的否定规定
 - **规则与机制**：
-  - 条款用完整形式 `cannot`，不用缩写。
+  - 条款用完整形式 **cannot**，不用缩写。
   - 后面接 be + 过去分词，把规定落在票上，而不是某个乘客身上。
 - **英语的表达逻辑**：
-  - 两项规定用 `or` 连接更自然，因为改签和退票不会被同时执行。
-  - 退票是 `refund`，改签是 `change` 或 `rebook`。
+  - 两项规定用 **or** 连接更自然，因为改签和退票不会被同时执行。
+  - 退票是 **refund**，改签是 **change** 或 **rebook**。
 - **举一反三**：
   - Promotional fares cannot be changed or refunded.（特价票不得改签、不得退票。）
   - Seat selection cannot be changed after check-in.（值机后不能更改座位。）
@@ -183,7 +183,7 @@ We can't guarantee same-day delivery during the holidays.
 - **为什么错**：
   - 用 exit 表达退票。
   - exit 是出口、离场，跟把钱退回来无关。
-- **英语的表达逻辑**：`refund` 表示把钱退回去，票务条款里的退票就写 `refund` 或 `be refunded`。
+- **英语的表达逻辑**：**refund** 表示把钱退回去，票务条款里的退票就写 **refund** 或 **be refunded**。
 - **正确表达**：Discounted tickets cannot be refunded.
 - **举一反三**：
   - The deposit cannot be refunded after 48 hours.（48 小时后押金不退。）
@@ -198,7 +198,7 @@ We can't guarantee same-day delivery during the holidays.
 - **为什么错**：cannot be changed and exit 把被动结构和动词原形并列，and 后面既没有 be 也没有过去分词。
 - **英语的表达逻辑**：
   - 并列的两项要同类成分，不能一个是被动结构、一个是光杆动词。
-  - 两个被动项各自补齐 be + 过去分词，或用 `or` 连接两个过去分词、共享前面那个 be。
+  - 两个被动项各自补齐 be + 过去分词，或用 **or** 连接两个过去分词、共享前面那个 be。
 - **正确表达**：Discounted tickets cannot be changed or refunded.
 - **举一反三**：
   - This pass cannot be shared or transferred.（本通行证不得转借或转让。）
@@ -272,7 +272,7 @@ We can't guarantee same-day delivery during the holidays.
 - **本题知识点**：折扣句子的主语与主被动
 - **规则与机制**：
   - 折扣是被使用的对象，商品不能作 use 的主语；人作主语用主动，折扣作主语用被动。
-  - 员工折扣固定说 the staff discount 或 the employee discount，作用范围用 `use … on …` 引出。
+  - 员工折扣固定说 the staff discount 或 the employee discount，作用范围用 **use … on …** 引出。
 - **英语的表达逻辑**：
   - 群里对同事说话，人作主语最直接。
   - 立牌面向所有顾客，把折扣提到主语位置，规定读起来更客观。
@@ -291,7 +291,7 @@ We can't guarantee same-day delivery during the holidays.
   - ② be used for employee 里 for + 人 表示把东西给某人用，说不出折扣的适用范围。
 - **英语的表达逻辑**：
   - 主动句让使用的人作主语，被动句让折扣作主语，两条都能说清这条规定。
-  - 折扣作用在哪些商品上，用 `on` 引出对象。
+  - 折扣作用在哪些商品上，用 **on** 引出对象。
 - **正确表达**：The staff discount cannot be used on sale items.
 - **举一反三**：
   - Staff discounts cannot be applied to gift cards.（员工折扣不适用于礼品卡。）

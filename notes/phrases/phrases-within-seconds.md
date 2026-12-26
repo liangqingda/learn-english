@@ -19,11 +19,11 @@
   - Within seconds, the whole platform was empty.（几秒钟之内，整个站台就空了。）
 
 🔍 **结构与搭配**：
-- `within + 时间段`：seconds / minutes / hours / days，也可接 24 hours、the hour
+- **within + 时间段**：seconds / minutes / hours / days，也可接 24 hours、the hour
   - You should get a reply within 24 hours.（你会在 24 小时内收到回复。）
 - 位置灵活：句末最常见；放句首时后面加逗号，承接上一句的结果
   - Within seconds, the water was up to their knees.（几秒钟，水就漫到他们膝盖了。）
-- `within seconds of + 名词 / 动名词`：刚一……几秒之内就（最值得记的一条）
+- **within seconds of + 名词 / 动名词**：刚一……几秒之内就（最值得记的一条）
   - Within seconds of the announcement, phones started ringing across the office.（广播刚一响，办公室里的电话就响成一片。）
 - seconds 是复数，前面不加冠词；要强调「就几秒」用 a few seconds
   - ❌ within a seconds → ✅ within seconds / within a few seconds

@@ -1121,7 +1121,6 @@ def validate_menu_section(
             )
         if not in_round_block:
             check_inline_demo_glosses(add, line_no, lines[1:])
-            check_backticked_examples(add, line_no, lines[1:])
     if "场景对话" in title:
         dialogue_blocks = details_blocks(section_text, DIALOGUE_SUMMARY)
         if not dialogue_blocks:
@@ -1246,20 +1245,58 @@ STRUCTURED_LINE_RE = re.compile(r"^(?:[-*] |\d+\. )")
 INLINE_DEMO_GLOSS_RE = re.compile(r"[A-Za-z0-9?.!\"'’)\]]\s*（[^）]*）")
 # 正误对照行（❌ / ✅ / →）按「一行一个错点一个改法」单独管理，不按内嵌例句拦
 CONTRAST_MARK_RE = re.compile(r"[❌✅→]")
-# 反引号包住的片段后面紧跟中文全角括号译文：反引号只标骨架，带译文的完整例句必须写成纯文本
-BACKTICKED_GLOSS_RE = re.compile(r"`[^`]+`\s*（")
+# 行内代码只允许出现在场景对话原文 / 故事原文折叠块里：summary 以这两类标签起头
+CODE_SPAN_RE = re.compile(r"`[^`\n]+`")
+KEEP_CODE_SUMMARY_RE = re.compile(r"<summary>\s*(?:场景对话原文|故事原文)")
 
 
-def check_backticked_examples(add, base_line_no: int, body: list[str]) -> None:
-    """反引号里放的是不带译文的骨架；带中文译文的一律是完整例句，保持纯文本。"""
-    for offset, line in enumerate(body):
-        match = BACKTICKED_GLOSS_RE.search(line)
-        if match:
+def check_code_scope(add, lines: list[str]) -> None:
+    """行内代码只出现在场景对话原文 / 故事原文折叠块里，其余位置用加粗。
+
+    这两类折叠块里，反引号标的是当轮练的那个目标表达；讲解各栏、讲解要点、讲解折叠块、小结、
+    表格单元格、习题题干与讲解里一律不用代码，要突出表达本体时改用加粗。围栏代码块与 HTML 注释
+    不是行内代码，跳过不判；对话与故事块里的台词、叙事、译文都不再往下分。
+    """
+    depth = 0
+    keep: int | None = None
+    fence = False
+    in_comment = False
+    for offset, line in enumerate(lines):
+        stripped = line.strip()
+        if in_comment:
+            if "-->" in stripped:
+                in_comment = False
+            continue
+        if stripped.startswith("<!--"):
+            if "-->" not in stripped:
+                in_comment = True
+            continue
+        if stripped.startswith(("```", "~~~")):
+            fence = not fence
+            continue
+        if fence:
+            continue
+        if stripped.startswith("<details"):
+            depth += 1
+            if keep is None and KEEP_CODE_SUMMARY_RE.search(stripped):
+                keep = depth
+            continue
+        if stripped.startswith("<summary>"):
+            if depth and keep is None and KEEP_CODE_SUMMARY_RE.search(stripped):
+                keep = depth
+        if stripped.startswith("</details>"):
+            if keep == depth:
+                keep = None
+            depth = max(0, depth - 1)
+            continue
+        if keep is not None:
+            continue
+        for match in CODE_SPAN_RE.finditer(line):
+            span = match.group(0)
             add(
-                base_line_no + offset + 1,
-                "带中文译文的内容不要套反引号：反引号只标可套用的骨架（`serve someone something`、"
-                "`be responsible for + 名词`），完整句子写成纯文本 "
-                "（The waiter served the tea to the guests.（服务员把茶端给了客人））",
+                offset + 1,
+                f"行内代码只出现在场景对话原文与故事原文里：这里的 {span} 改成加粗"
+                f"（**{span[1:-1]}**），其余位置不写代码",
             )
 
 
@@ -1474,9 +1511,9 @@ def feedback_regions(lines: list[str], heading: str) -> list[tuple[int, int]]:
 def check_output_feedback_layout(lines: list[str], add) -> None:
     """反馈块的形状：一条更正一个条目，机制落在一层一条的缩进子项上。
 
-    条目行只写「错句 → 改句」，两截都用纯文本，不套行内代码。把机制压进条目行、给每层贴上
-    「条件：／本句作用：／原句违反了这一条：」这类标签，以及把对照句子包成代码，是这块最常见的
-    三种走形，这里按结构拦下。
+    条目行只写「错句 → 改句」，两截都用纯文本。把机制压进条目行、给每层贴上
+    「条件：／本句作用：／原句违反了这一条：」这类标签，是这块最常见的两种走形，
+    这里按结构拦下；条目行或子项里写成代码（反引号）另由 `check_code_scope` 拦。
     """
     for index, line in enumerate(lines):
         for label in FEEDBACK_LABELS:
@@ -1500,12 +1537,6 @@ def check_output_feedback_layout(lines: list[str], add) -> None:
     for start, end in feedback_regions(lines, FEEDBACK_HEADINGS):
         items = [n for n in range(start + 1, end) if lines[n].startswith("- ")]
         for position, item in enumerate(items):
-            if " → " in lines[item] and "`" in lines[item]:
-                add(
-                    item + 1,
-                    "条目行的对照两截都写纯文本：`错句 → 改句` 不套行内代码，"
-                    "行内代码留给子项里引单个词",
-                )
             stop = items[position + 1] if position + 1 < len(items) else end
             subs = [n for n in range(item + 1, stop) if lines[n].startswith("  - ")]
             if not subs:
@@ -1621,6 +1652,7 @@ def check_process_note(path: Path, *, text: str | None = None) -> list[dict]:
     if text is None:
         text = path.read_text(encoding="utf-8")
     lines = text.splitlines()
+    check_code_scope(add, lines)
 
     # 开头的范围行：一行引用交代这一份练什么，覆盖后面每一轮，而不是第一轮的场合。
     first_line_no = next((index + 1 for index, line in enumerate(lines) if line.strip()), 1)
@@ -1858,6 +1890,7 @@ def check(path: Path) -> list[dict]:
         add(issue["line"], issue["message"])
 
     check_links(path, text, add)
+    check_code_scope(add, lines)
 
     note_category = filename_category(path)
 
@@ -2310,7 +2343,6 @@ def check(path: Path) -> list[dict]:
         if not structured:
             add(h_explain + 1, "讲解必须拆成有序列表、无序列表或表格逐条记录：不要把多条结论揉成一整段文字")
         check_inline_demo_glosses(add, h_explain + 1, explain_body)
-        check_backticked_examples(add, h_explain + 1, explain_body)
         # 标签行内直接写一句话（如 `**英文原文**：You are what you eat.`）也算有内容；
         # 只有标签后留空、内容放到下一行时才要求下面必须是列表或表格
         label_positions = [

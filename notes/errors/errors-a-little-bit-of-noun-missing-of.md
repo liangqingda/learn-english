@@ -13,23 +13,23 @@
 ## 📘 讲解
 
 🧨 **错误机制**：
-- `a little bit` 后面可以直接跟形容词、副词或比较级
+- **a little bit** 后面可以直接跟形容词、副词或比较级
   - 直接接名词的写法在英语里不成立
-- 后面要接名词时，必须先用 `of` 把名词组成介词短语，`of` 不能省
-- 错法是把 `a little bit` 当 `a little` 用，直接贴在名词前
+- 后面要接名词时，必须先用 **of** 把名词组成介词短语，**of** 不能省
+- 错法是把 **a little bit** 当 **a little** 用，直接贴在名词前
   - ❌ He has a little bit good fortune recently. → ✅ He's had a little bit of good luck recently.（他最近运气不错）
-- 判定 `of` 是否出现的唯一依据：后面是名词就要 `of`，后面是形容词、副词或比较级就不要 `of`
+- 判定 **of** 是否出现的唯一依据：后面是名词就要 **of**，后面是形容词、副词或比较级就不要 **of**
 
 🔍 **为什么错**：
-- `a little` 可以直接接不可数名词，`a little bit` 不行，它的名词宾语只能走 `of` 这条路
+- **a little** 可以直接接不可数名词，**a little bit** 不行，它的名词宾语只能走 **of** 这条路
   - ✅ We have a little time.（我们有一点时间）
   - ✅ We have a little bit of time.（我们有一点点时间）
   - ❌ We have a little bit time.
 
 ✅ **正确表达**：
-- `a little bit of + 不可数名词` 表示一点点某物
+- **a little bit of + 不可数名词** 表示一点点某物
   - Add a little bit of salt.（加一点点盐）
-- `a little bit + 形容词 / 副词 / 比较级` 表示有点…
+- **a little bit + 形容词 / 副词 / 比较级** 表示有点…
   - It's a little bit cold outside.（外面有点冷）
   - Could you come a little bit later?（你能晚一点来吗）
 
@@ -45,21 +45,21 @@
 ## 📚 扩展「a little bit 后接名词时漏 of」相关词汇和搭配
 
 💡 **讲解要点**：
-- 同一个“一点点”，英语按被修饰的成分分两条路：名词走 `a little bit of + 不可数名词`，形容词、副词和比较级直接跟 `a little bit`
+- 同一个“一点点”，英语按被修饰的成分分两条路：名词走 **a little bit of + 不可数名词**，形容词、副词和比较级直接跟 **a little bit**
   - Add a little bit of sugar.（加一点点糖）
   - The sauce is a little bit sweet.（这酱汁有点甜）
-- 可数与不可数在这里分叉：可数名词复数换成 `a few`，不可数名词才用 `a little bit of`
+- 可数与不可数在这里分叉：可数名词复数换成 **a few**，不可数名词才用 **a little bit of**
   - We need a few tomatoes for the salad.（沙拉我们要几个西红柿）
   - We need a little bit of tomato paste.（我们需要一点点番茄酱）
-- 近义搭配按用途分工：[[phrases:a-pinch-of|a pinch of]] 指手指捏起来的固体调料，[[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料，[[phrases:a-touch-of-small-amount|a touch of]] 指风味或特质，`a bit of` 是口语里的通用替换
+- 近义搭配按用途分工：[[phrases:a-pinch-of|a pinch of]] 指手指捏起来的固体调料，[[phrases:a-dash-of-liquid-seasoning|a dash of]] 指液体调料，[[phrases:a-touch-of-small-amount|a touch of]] 指风味或特质，**a bit of** 是口语里的通用替换
   - Add a pinch of salt to the boiling water.（往滚水里捏一小撮盐）
   - Pour in a dash of vinegar.（倒一点点醋进去）
   - There's a touch of lemon in the sauce.（酱汁里带一点点柠檬味）
   - Could I have a bit of milk?（能给我一点牛奶吗）
-- 常用动词可以直接接这一结构：`add`、`put in`、`stir in`、`sprinkle`、`use`、`need`、`take`
+- 常用动词可以直接接这一结构：**add**、**put in**、**stir in**、**sprinkle**、**use**、**need**、**take**
   - Stir in a little bit of butter.（拌进一点点黄油）
   - Sprinkle a little bit of pepper on top.（上面撒一点点胡椒）
-- 语气与语域：`a smidge of` 最随意，多在北美口语里出现；`a touch of` 偏描述风味与书面；`a bit of` 中性口语
+- 语气与语域：**a smidge of** 最随意，多在北美口语里出现；**a touch of** 偏描述风味与书面；**a bit of** 中性口语
   - Just a smidge of cream, please.（就来一点点奶油）
 
 📜 **复习历史**：
@@ -264,14 +264,14 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit of + 不可数名词`
+- **本题知识点**：**a little bit of + 不可数名词**
 - **规则与机制**：
-  - `a little bit of` 后面必须接不可数名词，`of` 不能省
-  - `a few` 只接可数名词复数，不能接不可数名词
-  - `a bit of a` 后面接可数名词单数，表示“有点…的一个人或一件事”
+  - **a little bit of** 后面必须接不可数名词，**of** 不能省
+  - **a few** 只接可数名词复数，不能接不可数名词
+  - **a bit of a** 后面接可数名词单数，表示“有点…的一个人或一件事”
 - **英语的表达逻辑**：
-  - 英语把“量”和“名词”分两层表达，量词短语先出现，再用 `of` 把量与名词连起来
-  - 名词前的 `of` 不是可选装饰，而是结构的必需部分
+  - 英语把“量”和“名词”分两层表达，量词短语先出现，再用 **of** 把量与名词连起来
+  - 名词前的 **of** 不是可选装饰，而是结构的必需部分
 - **举一反三**：
   - There's a little bit of cheese left in the fridge.（冰箱里还剩一点点奶酪）
   - We still have a little bit of time before the train leaves.（火车开之前我们还有一点时间）
@@ -289,10 +289,10 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit` 修饰形容词时不加 `of`
+- **本题知识点**：**a little bit** 修饰形容词时不加 **of**
 - **规则与机制**：
-  - 后面是形容词或比较级时，`a little bit` 直接贴在形容词前，不能插 `of`
-  - `of` 只在后面接名词时出现
+  - 后面是形容词或比较级时，**a little bit** 直接贴在形容词前，不能插 **of**
+  - **of** 只在后面接名词时出现
 - **英语的表达逻辑**：
   - 形容词本身已经是谓语的一部分或补语，不需要介词再把它和量词连起来
   - 只有名词需要一个介词来承接量
@@ -313,13 +313,13 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit` 与不可数名词之间必须补 `of`
+- **本题知识点**：**a little bit** 与不可数名词之间必须补 **of**
 - **规则与机制**：
-  - `advice` 是不可数名词，前面用 `a little bit of`
-  - `a little bit` 直接贴名词就是漏了介词，属于结构缺失，不是省略
+  - **advice** 是不可数名词，前面用 **a little bit of**
+  - **a little bit** 直接贴名词就是漏了介词，属于结构缺失，不是省略
 - **英语的表达逻辑**：
   - 可数名词靠数词计数，不可数名词靠“量词短语 + of”计量
-  - `of` 就是计量和名词之间的连接件
+  - **of** 就是计量和名词之间的连接件
 - **举一反三**：
   - She passed on a little bit of information about the schedule.（她透露了一点关于日程的消息）
   - I picked up a little bit of Spanish while I was there.（我在那儿的时候学了一点西班牙语）
@@ -328,11 +328,11 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 ### 4. 语境判断
 
-**题目**：下面哪种情况中，这个数量表达后面必须加 `of`？
-- A. 后面直接跟形容词，如 `tired`
-- B. 后面跟不可数名词，如 `rice`
-- C. 后面跟可数名词复数，如 `apples`
-- D. 后面跟动词原形，如 `go`
+**题目**：下面哪种情况中，这个数量表达后面必须加 **of**？
+- A. 后面直接跟形容词，如 **tired**
+- B. 后面跟不可数名词，如 **rice**
+- C. 后面跟可数名词复数，如 **apples**
+- D. 后面跟动词原形，如 **go**
 
 **我的答案**：B
 
@@ -341,13 +341,13 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`of` 的出现条件
+- **本题知识点**：**of** 的出现条件
 - **规则与机制**：
-  - 后面是不可数名词 → 必须加 `of`
-  - 后面是形容词或比较级 → 不加 `of`
-  - 后面是可数名词复数 → 该换 `a few`，不是加不加 `of` 的问题
+  - 后面是不可数名词 → 必须加 **of**
+  - 后面是形容词或比较级 → 不加 **of**
+  - 后面是可数名词复数 → 该换 **a few**，不是加不加 **of** 的问题
 - **英语的表达逻辑**：
-  - 判断先看词性再看数量：名词走 `of` 路径，形容词走直接修饰路径
+  - 判断先看词性再看数量：名词走 **of** 路径，形容词走直接修饰路径
   - 两条路不能混用
 - **举一反三**：
   - We need a little bit of rice for the soup.（这锅汤我们需要一点点米）
@@ -366,12 +366,12 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit of + 不可数名词` 在完整句中的位置
+- **本题知识点**：**a little bit of + 不可数名词** 在完整句中的位置
 - **规则与机制**：
-  - `salt` 不可数，写成 `a little bit of salt`，`of` 不能省
-  - 数量短语作宾语时放在谓语动词之后，`only` 放在实义动词之前
+  - **salt** 不可数，写成 **a little bit of salt**，**of** 不能省
+  - 数量短语作宾语时放在谓语动词之后，**only** 放在实义动词之前
 - **英语的表达逻辑**：
-  - 英语把“只要一点点”拆成限制词 `only` 与量词短语两部分，分别落在动词前后
+  - 英语把“只要一点点”拆成限制词 **only** 与量词短语两部分，分别落在动词前后
   - 中文的“只要”不能整块搬过去
 - **举一反三**：
   - This soup needs a little bit of pepper.（这锅汤需要加一点点胡椒）
@@ -384,8 +384,8 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 - **考点**：一般现在时的主谓一致
 - **为什么错**：
-  - `The soup` 是第三人称单数主语，一般现在时的实义动词必须加 `-s`，`need` 要写成 `needs`
-  - 主语后面跟了 `only` 也不改变主语的单复数，动词照样跟着主语变
+  - **The soup** 是第三人称单数主语，一般现在时的实义动词必须加 **-s**，**need** 要写成 **needs**
+  - 主语后面跟了 **only** 也不改变主语的单复数，动词照样跟着主语变
 - **英语的表达逻辑**：
   - 英语的谓语动词要和主语在人称与数上保持一致
   - 这个标记落在动词词尾，不落在量词短语上
@@ -413,8 +413,8 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 - **本题知识点**：同一量词短语在名词前与形容词前的两种形态
 - **规则与机制**：
-  - 接名词：`a little bit of + 不可数名词`
-  - 接形容词：`a little bit + 形容词`，不加 `of`
+  - 接名词：**a little bit of + 不可数名词**
+  - 接形容词：**a little bit + 形容词**，不加 **of**
 - **英语的表达逻辑**：
   - 一句话里的同一个量词短语，会因为后面接的成分词性不同而换形态
   - 这不是两种表达，而是同一条规则的两个出口
@@ -448,14 +448,14 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit of + 不可数名词`
+- **本题知识点**：**a little bit of + 不可数名词**
 - **规则与机制**：
-  - `cinnamon` 是不可数名词，量词短语与它之间必须有 `of`
-  - `a few` 只接可数名词复数
-  - `a bit of a` 接可数名词单数，用来评价人或事
+  - **cinnamon** 是不可数名词，量词短语与它之间必须有 **of**
+  - **a few** 只接可数名词复数
+  - **a bit of a** 接可数名词单数，用来评价人或事
 - **英语的表达逻辑**：
   - 不可数名词没有复数形态，只能靠“量词短语 + of”来计量
-  - 可数名词复数的量词走 `a few`，两条路互不通用
+  - 可数名词复数的量词走 **a few**，两条路互不通用
 - **举一反三**：
   - Add a little bit of ginger to the soup.（往汤里加一点点姜）
   - We need a little bit of flour for the sauce.（这酱汁我们需要一点点面粉）
@@ -473,11 +473,11 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a bit of`、`a touch of`、`a hint of` 三者的分工
+- **本题知识点**：**a bit of**、**a touch of**、**a hint of** 三者的分工
 - **规则与机制**：
-  - `a bit of` 是中性口语的通用替换，任何不可数名词都能接
-  - `a touch of` 偏描述风味、颜色或特质，强调“隐约带一点”
-  - `a hint of` 比 `a touch of` 更书面，程度更淡
+  - **a bit of** 是中性口语的通用替换，任何不可数名词都能接
+  - **a touch of** 偏描述风味、颜色或特质，强调“隐约带一点”
+  - **a hint of** 比 **a touch of** 更书面，程度更淡
 - **英语的表达逻辑**：
   - 英语的“一点点”不是一个词，而是一组按用途分工的量词短语
   - 越具体的场景越倾向选专门的搭配，通用搭配在任何场景都不会错，只是不够精准
@@ -498,13 +498,13 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`advice` 是不可数名词
+- **本题知识点**：**advice** 是不可数名词
 - **规则与机制**：
-  - `advice` 没有复数形态，不能用 `a few` 计量
-  - 要计量时写成 `a little bit of advice` 或 `a piece of advice`
+  - **advice** 没有复数形态，不能用 **a few** 计量
+  - 要计量时写成 **a little bit of advice** 或 **a piece of advice**
 - **英语的表达逻辑**：
   - 英语把抽象名词划进不可数一类，计量单位要另外造出来
-  - `a few` 只管能数出个体的事物，抽象名词不在其中
+  - **a few** 只管能数出个体的事物，抽象名词不在其中
 - **举一反三**：
   - He gave me a little bit of advice about the contract.（他给了我一点关于合同的建议）
   - She offered a piece of advice that I still remember.（她给过一条我至今记得的建议）
@@ -528,9 +528,9 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 - **本题知识点**：烹饪场景里的量词分工
 - **规则与机制**：
-  - `a pinch of` 指拇指和食指捏起来的一小撮，用于盐、糖、香料这类固体调料
-  - `a dash of` 用于液体调料，如醋、酱油、牛奶
-  - `a shred of` 多用于证据、希望这类抽象或纤维状事物，不能用于盐
+  - **a pinch of** 指拇指和食指捏起来的一小撮，用于盐、糖、香料这类固体调料
+  - **a dash of** 用于液体调料，如醋、酱油、牛奶
+  - **a shred of** 多用于证据、希望这类抽象或纤维状事物，不能用于盐
 - **英语的表达逻辑**：
   - 烹饪动词与量词是固定搭配关系，选错量词读起来就像外行写的食谱
   - 量词的选择由被量东西的形态决定：粉粒状捏、液体倒、风味带
@@ -551,12 +551,12 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 <details>
 <summary>知识点讲解</summary>
 
-- **本题知识点**：`a little bit of + 不可数名词` 与否定祈使句
+- **本题知识点**：**a little bit of + 不可数名词** 与否定祈使句
 - **规则与机制**：
-  - `milk` 不可数，写成 `a little bit of milk`，`of` 不能省
-  - “别倒太多”要还原成被否定的动作：`don't pour too much`
+  - **milk** 不可数，写成 **a little bit of milk**，**of** 不能省
+  - “别倒太多”要还原成被否定的动作：**don't pour too much**
 - **英语的表达逻辑**：
-  - 英语的否定祈使句是从肯定祈使句加 `don't` 变来的，动词必须留在原位
+  - 英语的否定祈使句是从肯定祈使句加 **don't** 变来的，动词必须留在原位
   - 中文的“别”可以单独跟程度词，英语不行
 - **举一反三**：
   - Add a little bit of cream, but don't stir it too long.（加一点点奶油，但别搅太久）
@@ -569,7 +569,7 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 - **考点**：否定祈使句里助动词与实义动词的搭配
 - **为什么错**：
-  - `don't` 只是助动词，后面必须跟实义动词，`more` 是副词，撑不起这个位置
+  - **don't** 只是助动词，后面必须跟实义动词，**more** 是副词，撑不起这个位置
   - 中文“别太多”压缩掉了动作，英语不能照搬这个压缩
 - **英语的表达逻辑**：
   - 英语的否定标记挂在助动词上，动作始终要由实义动词承担
@@ -598,10 +598,10 @@ At nine she repainted the line with the smallest brush in the shop, letter by le
 
 - **本题知识点**：同一量词短语在形容词前与名词前的两种形态
 - **规则与机制**：
-  - 形容词前：`a little bit + 形容词`，不加 `of`
-  - 不可数名词前：`a little bit of + 名词`，必须加 `of`
+  - 形容词前：**a little bit + 形容词**，不加 **of**
+  - 不可数名词前：**a little bit of + 名词**，必须加 **of**
 - **英语的表达逻辑**：
-  - `of` 只在把量词和名词接起来时出现
+  - **of** 只在把量词和名词接起来时出现
   - 形容词已经能直接跟在量词短语后面，不需要介词搭桥
 - **举一反三**：
   - The pan is a little bit hot, so turn the heat down.（锅有点热了，火关小点）

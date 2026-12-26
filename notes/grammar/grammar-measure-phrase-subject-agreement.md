@@ -23,14 +23,14 @@
   - The number of guests is rising.（客人的数量在上升）
 
 🧩 **结构拆解**：
-- `a + 量词 + of + 不可数名词`：a pinch of / a spoonful of / a cup of / a slice of
+- **a + 量词 + of + 不可数名词**：a pinch of / a spoonful of / a cup of / a slice of
   - a cup of tea（一杯茶）
   - a slice of bread（一片面包）
 - 量词变复数，谓语跟着变复数
   - Two cups of tea are on the table.（桌上放着两杯茶）
 - 量词后面接复数可数名词时，谓语同样按复数量词走
   - A handful of students were waiting outside.（几个学生在外面等）
-- 后面接代词或省略名词时，`of` 必须保留，整条仍是量词短语
+- 后面接代词或省略名词时，**of** 必须保留，整条仍是量词短语
   - Give me a pinch of it.（给我捏一点点）
   - I'll take a pinch.（我捏一点就行）
 
@@ -45,7 +45,7 @@
 🚫 **常见误用**：
 - ❌ A pinch of salt are enough. → ✅ A pinch of salt is enough.（单数量词配单数谓语）
 - ❌ Two pinch of salt are enough. → ✅ Two pinches of salt are enough.（量词要变复数）
-- ❌ A pinch salt is enough. → ✅ A pinch of salt is enough.（`of` 不能省）
+- ❌ A pinch salt is enough. → ✅ A pinch of salt is enough.（**of** 不能省）
 - ❌ A pinch of salts is enough. → ✅ A pinch of salt is enough.（不可数名词不加 s）
 
 🧱 **举一反三**：
