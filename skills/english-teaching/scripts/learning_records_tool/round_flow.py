@@ -118,12 +118,14 @@ def note_check(cli: Path, note_file: str, repo_root: Path) -> dict[str, Any]:
 
     def run(*extra: str) -> dict[str, Any] | None:
         try:
+            env = {**os.environ, "LEARN_ENGLISH_REPO_ROOT": str(repo_root)}
             completed = subprocess.run(
                 [sys.executable, str(cli), "check", str(target), *extra],
                 capture_output=True,
                 text=True,
                 check=False,
                 timeout=120,
+                env=env,
             )
         except (OSError, subprocess.SubprocessError) as exc:
             return {"ok": None, "skipped": f"cannot run the note validator: {exc}", "issues": []}

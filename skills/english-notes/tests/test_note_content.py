@@ -976,7 +976,7 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assertEqual(self.check_raw(fixed), [])
 
     def test_index_block_sits_after_the_explanation(self) -> None:
-        """`复习历史：` 与索引块都落在讲解内容之后、小节末尾，不再挡在正文前面。"""
+        """`📜 **复习历史**：` 与索引块都落在讲解内容之后、小节末尾，不再挡在正文前面。"""
         text = apply_practice_index(
             with_file_level_section(
                 note_with_explanation() + menu_practice(),
@@ -995,7 +995,7 @@ class NoteContentValidationTest(unittest.TestCase):
         self.assertEqual(text.count(INDEX_TITLE), 2)
 
     def test_index_title_is_required(self) -> None:
-        """索引块前一行必须是 `复习历史：`，漏掉会被拦下。"""
+        """索引块前一行必须是 `📜 **复习历史**：`，漏掉会被拦下。"""
         text = apply_practice_index(note_with_explanation())
         text = text.replace(f"{INDEX_TITLE}\n", "", 1)
         issues = self.check_raw(text)

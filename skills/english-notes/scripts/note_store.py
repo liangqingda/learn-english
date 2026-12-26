@@ -199,8 +199,10 @@ INDEX_START = "<!-- practice-index -->"
 INDEX_END = "<!-- /practice-index -->"
 ROUND_INDEX_START = "<!-- round-index -->"
 ROUND_INDEX_END = "<!-- /round-index -->"
-# 索引块的小标题：写在讲解内容之后、索引链接之前，渲染时显示成一行「复习历史：」
-INDEX_TITLE = "复习历史："
+# 索引块的小标题：写在讲解内容之后、索引链接之前，与讲解栏目标签同为「图标 **文字**：」样式
+INDEX_TITLE = "📜 **复习历史**："
+# 旧版纯文本标题：重建索引时一并吞掉，避免旧笔记残留一行老标题
+LEGACY_INDEX_TITLE = "复习历史："
 INLINE_ANCHOR_RE = re.compile(
     r'\s*<a id="(?P<id>'
     r"practice-\d{4}-\d{2}-\d{2}-\d{4}-[0-9a-f]{8}(?:-\d{2})?"
@@ -228,7 +230,7 @@ def _strip_practice_index(text: str) -> str:
     for raw in _normalize_text(text).split("\n"):
         stripped = _split_inline_anchor(raw.rstrip())[0]
         marker = stripped.strip()
-        if marker == INDEX_TITLE:
+        if marker in (INDEX_TITLE, LEGACY_INDEX_TITLE):
             while lines and not lines[-1].strip():
                 lines.pop()
             continue
@@ -656,9 +658,9 @@ def apply_practice_index(text: str) -> str:
 
     - 每个日期区块里的菜单项小节、以及 `## 本轮习题`，都在标题行右侧挂一行
       `<a id="practice-…"></a>` / `<a id="round-…"></a>`：标题本身不显示它，跳转直接落在标题上。
-    - 文件级同名小节的**讲解内容之后**写 `复习历史：` + `<!-- practice-index -->` …
+    - 文件级同名小节的**讲解内容之后**写 `📜 **复习历史**：` + `<!-- practice-index -->` …
       `<!-- /practice-index -->`，按时间倒序列出该菜单项的全部习题小节（新的在前）。
-    - `## 讲解` 的讲解内容之后写 `复习历史：` + `<!-- round-index -->` …
+    - `## 讲解` 的讲解内容之后写 `📜 **复习历史**：` + `<!-- round-index -->` …
       `<!-- /round-index -->`，列出整份笔记每个日期区块的 `## 本轮习题`（新的在前）。
     """
     lines = _normalize_text(text).split("\n")
@@ -735,13 +737,13 @@ def apply_practice_index(text: str) -> str:
                 ]
             continue
         marker = stripped
-        if marker in (INDEX_TITLE, INDEX_START, ROUND_INDEX_START):
+        if marker in (INDEX_TITLE, LEGACY_INDEX_TITLE, INDEX_START, ROUND_INDEX_START):
             # 旧索引块（标题行紧跟索引的旧位置、或已在末尾）整体吞掉，稍后按新位置重建
             while out and not out[-1].strip():
                 out.pop()
             while index < len(lines) and (
                 lines[index].strip()
-                in (INDEX_TITLE, INDEX_START, INDEX_END, ROUND_INDEX_START, ROUND_INDEX_END)
+                in (INDEX_TITLE, LEGACY_INDEX_TITLE, INDEX_START, INDEX_END, ROUND_INDEX_START, ROUND_INDEX_END)
                 or INDEX_LINE_RE.match(lines[index].strip())
                 or not lines[index].strip()
             ):

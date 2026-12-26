@@ -2248,6 +2248,9 @@ def check(path: Path) -> list[dict]:
         label_lines = []
         empty_labels = []
         for index, line in enumerate(explain_body):
+            # 派生索引标题（`📜 **复习历史**：`）不是讲解栏目标签，不参与栏目核对
+            if line.strip() == INDEX_TITLE:
+                continue
             # 栏目标签允许带行首 emoji（`📌 **核心含义**：`），比对前先剥掉
             match = re.match(r"^\*\*([^*]+)\*\*：\s*(.*)$", strip_leading_emoji(line.strip()))
             if not match:
@@ -2293,7 +2296,8 @@ def check(path: Path) -> list[dict]:
         label_positions = [
             (index, match.group(1), match.group(2).strip())
             for index, line in enumerate(explain_body)
-            if (match := re.match(r"^\*\*([^*]+)\*\*：\s*(.*)$", strip_leading_emoji(line.strip())))
+            if line.strip() != INDEX_TITLE
+            and (match := re.match(r"^\*\*([^*]+)\*\*：\s*(.*)$", strip_leading_emoji(line.strip())))
         ]
         for position, (index, label, inline) in enumerate(label_positions):
             if inline:

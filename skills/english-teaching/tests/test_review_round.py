@@ -35,6 +35,8 @@ def _repo_root() -> Path:
 
 
 REPO_ROOT = _repo_root()
+sys.path.insert(0, str(REPO_ROOT / "skills" / "english-notes" / "scripts"))
+from note_store import INDEX_TITLE  # noqa: E402
 SCRIPT = SCRIPT_DIR / "learning_records.py"
 NOTE_CLI = REPO_ROOT / "skills" / "english-notes" / "scripts" / "note.py"
 
@@ -300,12 +302,12 @@ class ReviewRoundTest(unittest.TestCase):
         first = self.review_round(self.round_payload())
         self.assertEqual(first.returncode, 0, first.stderr)
         target = self.repo / NOTE_FILE
-        broken = target.read_text(encoding="utf-8").replace("复习历史：", "复习历史（手改坏了）：", 1)
+        broken = target.read_text(encoding="utf-8").replace(INDEX_TITLE, "复习历史（手改坏了）：", 1)
         target.write_text(broken, encoding="utf-8")
         report = note_check(NOTE_CLI, NOTE_FILE, self.repo)
         self.assertTrue(report["ok"], report)
         self.assertIn("auto_fixed", report, "派生索引坏了要先修再报")
-        self.assertIn("复习历史：", target.read_text(encoding="utf-8"))
+        self.assertIn(INDEX_TITLE, target.read_text(encoding="utf-8"))
 
     def test_missing_body_is_refused_before_any_write(self) -> None:
         self.seed_record()
