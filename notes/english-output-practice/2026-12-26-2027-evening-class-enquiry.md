@@ -10,6 +10,8 @@ I run the evening English classes at the school above the bank on Zhongshan Road
 
 Hi, I took your English level test last month and was placed in the intermediate group that was the six o'clock class, but my new job now keeps me at the office until half past five — so I can't take the six o'clock class. Do you have any group meets later in the evening or at the weekend and which one I could take before the term begins.
 
+📌 **表达逻辑**：学校读完知道你六点这个班上不了、想换晚间或周末的班，但第二个问题跟第一问挤在一句里，答复很可能只答“有没有”，你还拿不到“插哪一个”，这次换班定不下来。
+
 🔍 **错误讲解**：
 
 - and which one I could take before the term begins → and which one could I take before term begins
@@ -40,6 +42,8 @@ Hi, I took your English level test last month and was placed in the the intermed
 - which one could I take — 助动词提到主语前面，第二问的疑问语序对了。
 - 还剩：两个问题仍然用 and 挤在一句里，句末还是句号。
 - 还剩：group 前多写了一个 the。
+
+📌 **表达逻辑**：四件事都写到了，学校能看出你要换班，但两个问题仍共用一个问号、句末是句号，答复里不一定给出“哪一个班”，这条还差这一句才定得下来。
 
 🔍 **错误讲解**：
 
