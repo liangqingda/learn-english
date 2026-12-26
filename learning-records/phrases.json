@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 416,
+  "revision": 421,
   "category": "phrases",
   "records": {
     "phrases:a-bit-informal-degree": {
@@ -2848,19 +2848,21 @@
       "category": "phrases",
       "status": "learning",
       "title": "talk about + 话题：谈论",
-      "explanation": "及物短语动词，about 是介词，后面接谈论的话题对象，常与 it/that、具体名词或 -ing 连用。讨论具体某件事用 talk about；更正式或商定某方案时用 discuss。连读上，talked about 的词尾 /t/ 后接 about 的弱读 /ə/，塞音必须释放并充当下一音节的起音，读成 /ˈtɔːk.təˌbaʊt/（听感 talk-tuh-bout），/t/ 不脱落；about 的 /ə/ 是全句最弱的音，只能压到极轻，标准读法不删除，删掉即成 'bout（如 talkin' 'bout），带浓口语标记。只有后接辅音时才失去爆破：talked to 读 /tɔːk tə/，/t/ 只做口型不出声。",
+      "explanation": "及物短语动词，about 是介词，后面接谈论的话题对象，常与 it/that、具体名词或 -ing 连用。讨论具体某件事用 talk about；更正式或商定某方案时用 discuss。连读上，talked about 的词尾 /t/ 后接 about 的弱读 /ə/，塞音必须释放并充当下一音节的起音，读成 /ˈtɔːk.təˌbaʊt/（听感 talk-tuh-bout），/t/ 不脱落；about 的 /ə/ 是全句最弱的音，只能压到极轻，标准读法不删除，删掉即成 'bout（如 talkin' 'bout），带浓口语标记。只有后接辅音时才失去爆破：talked to 读 /tɔːk tə/，/t/ 只做口型不出声。\n词尾 -ed 读哪一档只看词干最后一个音：词干收在 /t/ 或 /d/ 时读 /ɪd/，比原形多一个音节；收在其他清辅音后读 /t/；收在浊辅音或元音后读 /d/。talk 收在清辅音 /k/，所以 talked 是 /tɔːkt/，不是 /tɔːkd/。",
       "source": "He talked about economic revival to shipyard workers in Marnette.",
       "example": "They talked about the strike for an hour.（他们谈了一个小时的罢工。）",
       "tags": [
         "connected-speech",
+        "ed-suffix",
         "phrasal-verb",
         "phrase",
         "reduction",
+        "word-final-consonant",
         "word-final-t"
       ],
       "first_learned_at": "2026-10-28T07:29:40+08:00",
-      "last_learned_at": "2026-12-18T13:08:22+08:00",
-      "learned_count": 2,
+      "last_learned_at": "2026-12-26T13:19:33+08:00",
+      "learned_count": 3,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
