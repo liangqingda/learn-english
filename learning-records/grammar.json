@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 417,
+  "revision": 422,
   "category": "grammar",
   "records": {
     "grammar:a-bit-of-a-singular-countable": {
@@ -872,8 +872,8 @@
       "example": "Something has come up that day.",
       "tags": [],
       "first_learned_at": "2026-12-25T19:37:27+08:00",
-      "last_learned_at": "2026-12-25T19:37:27+08:00",
-      "learned_count": 1,
+      "last_learned_at": "2026-12-26T20:27:14+08:00",
+      "learned_count": 2,
       "mastery_score": 0.0,
       "review_count": 0,
       "high_score_streak": 0,
@@ -888,6 +888,12 @@
           "origin": "daily-output",
           "source": "but there is something has come up that day",
           "example": "Something has come up that day."
+        },
+        {
+          "at": "2026-12-26T20:27:14+08:00",
+          "origin": "daily-output",
+          "source": "Is there a group meets later in the evening or at the weekend",
+          "example": "Is there a group that meets later in the evening or at the weekend?"
         }
       ]
     },
@@ -2748,6 +2754,36 @@
       "lapse_count": 0,
       "mastered_at": null,
       "review_history": []
+    },
+    "grammar:two-questions-own-question-marks": {
+      "id": "grammar:two-questions-own-question-marks",
+      "category": "grammar",
+      "key": "two-questions-own-question-marks",
+      "status": "learning",
+      "title": "两个问句各自成句、各带问号",
+      "explanation": "一个句子只有一个句末标点，也只承载一个疑问。yes/no 问句（Is there…?）和 wh- 问句（Which one…?）各有自己的疑问语序，一个已经把 be 提到主语前，另一个要把助动词提到主语前，两者没有共用的位置；用 and 并排再共用一个问号或句号，第二个问句就没有起句的落点。",
+      "source": "Is there a group that meets later in the evening or at the weekend and which one could I take before the term begins.",
+      "example": "Is there a group that meets later in the evening or at the weekend? Which one could I take before the term begins?",
+      "tags": [],
+      "first_learned_at": "2026-12-26T20:27:14+08:00",
+      "last_learned_at": "2026-12-26T20:27:14+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-26T20:27:14+08:00",
+          "origin": "daily-output",
+          "source": "Is there a group that meets later in the evening or at the weekend and which one could I take before the term begins.",
+          "example": "Is there a group that meets later in the evening or at the weekend? Which one could I take before the term begins?"
+        }
+      ]
     },
     "grammar:unless-means-if-not": {
       "id": "grammar:unless-means-if-not",

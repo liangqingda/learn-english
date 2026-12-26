@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "revision": 413,
+  "revision": 422,
   "category": "errors",
   "records": {
     "errors:a-few-kinds-of-food-plural": {
@@ -2201,6 +2201,36 @@
       "mastered_at": null,
       "review_history": [],
       "key": "double-consonant-in-stopped"
+    },
+    "errors:doubled-definite-article": {
+      "id": "errors:doubled-definite-article",
+      "category": "errors",
+      "key": "doubled-definite-article",
+      "status": "learning",
+      "title": "冠词 the 连写两次",
+      "explanation": "单数可数名词前的限定词只占一个位置，the 写两次等于同一个位置填了两遍：读者读到第一个 the 就在等名词，等来的却是第二个 the，名词短语在这里断开。",
+      "source": "I was placed in the the intermediate group, the one at six o'clock",
+      "example": "I was placed in the intermediate group, the one at six o'clock.",
+      "tags": [],
+      "first_learned_at": "2026-12-26T20:27:14+08:00",
+      "last_learned_at": "2026-12-26T20:27:14+08:00",
+      "learned_count": 1,
+      "mastery_score": 0.0,
+      "review_count": 0,
+      "high_score_streak": 0,
+      "last_reviewed_at": null,
+      "next_review_at": null,
+      "lapse_count": 0,
+      "mastered_at": null,
+      "review_history": [],
+      "mistakes": [
+        {
+          "at": "2026-12-26T20:27:14+08:00",
+          "origin": "daily-output",
+          "source": "I was placed in the the intermediate group, the one at six o'clock",
+          "example": "I was placed in the intermediate group, the one at six o'clock."
+        }
+      ]
     },
     "errors:down-south-up-north-not-out-south": {
       "id": "errors:down-south-up-north-not-out-south",
