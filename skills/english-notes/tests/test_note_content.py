@@ -95,6 +95,25 @@ def note_with_explanation(**kwargs) -> str:
     return text[:index] + explain + text[index:]
 
 
+def vocabulary_explain_note(title: str) -> str:
+    """只有基础信息 + 讲解的知识点笔记：验证读音类目标知识点能不能单独成篇。"""
+    basic = basic_block(
+        {
+            "记录 ID / 试卷 ID": "vocabulary:ed-suffix-pronunciation",
+            "目标知识点": title,
+            "累计复习次数": "0",
+            "下次复习": "—",
+            "笔记生成时间": "2026-12-18 13:08",
+            "笔记更新时间": "2026-12-18 13:08",
+        }
+    )
+    return (
+        basic
+        + "## 📘 讲解\n\n**核心含义**：\n\n- -ed 是过去式与过去分词的后缀\n\n"
+        "**举一反三**：\n\n- He stopped at the corner.（他在街角停下。）\n"
+    )
+
+
 def note_text(
     *,
     stamp: str = "2026-11-07 12:00",
@@ -788,6 +807,18 @@ class NoteContentValidationTest(unittest.TestCase):
             any(keyword in issue["message"] for issue in issues),
             [issue["message"] for issue in issues],
         )
+
+    def test_pronunciation_only_target_is_rejected(self) -> None:
+        """目标知识点只列音标、没有承载它的英文词：读音点不许单独成篇。"""
+        text = vocabulary_explain_note("-ed 结尾读音：/t/ /d/ /ɪd/ 三档")
+        self.assert_caught(
+            text, "读音点不单独成篇", name="vocabulary-ed-suffix-pronunciation.md"
+        )
+
+    def test_pronunciation_target_naming_its_word_passes(self) -> None:
+        """写出承载读音的英文词，同一段读音内容照常成篇。"""
+        text = vocabulary_explain_note("talked：-ed 读 /t/ 不读 /d/")
+        self.assertEqual([], self.check(text, "vocabulary-ed-suffix-pronunciation.md"))
 
     def test_file_level_menu_section_after_explanation_passes(self) -> None:
         """讲解型菜单项写在 `## 讲解` 之后、日期区块之前是合法结构。"""

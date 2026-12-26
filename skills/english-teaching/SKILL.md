@@ -88,6 +88,11 @@ description: 按仓库 AGENTS.md 分派英文输入、learn: 请求和教学菜�
 
 不要记录快捷菜单、练习题题干、仅作为说明材料的普通例句、只被提及但未解释的项目，或非英语教学回复。普通英语输入或自由对话中的错误不得因此新建任何记录；只有用户提交明确习题的答案，或正在进行的英语场景对话中提交需要纠正的英文回应后，才按仓库根目录 `AGENTS.md` 的规则记录实际答错的模式，并按上面的判型规则分配分类。用户通过数字菜单继续学习时，只记录该轮新近实质讲解的知识点。
 
+**写入前先判型。** 预检之前对每条候选记录问两件事，任一答不上就不要写这条记录：
+
+- 它能不能单独出题、单独追踪掌握度？不能的（读音读法、纯语气差别、一句话的具体措辞）按上面「发音与读音不单独立记录」或各分类口径，并入承载它的那条记录。
+- 它是错误吗？判得出知识类型的错按仓库根目录 `AGENTS.md` 判型进 `vocabulary` / `phrases` / `grammar` / `usage`；`errors` 只留判不出类型、或只剩「这一句错了」证据价值的，它不是错误记录的默认桶。
+
 1. 将一轮 1 至 4 个独立知识点整理成 `{"records":[{"category":"grammar","key":"present-perfect-experience","title":"...","explanation":"...","source":"...","example":"...","tags":[]}]}`。key 和标签用小写 ASCII 字母、数字和连字符，撇号压掉。复用记录时仅在有新内容时传 `supplement: true`，讲解只填新增部分。纠正旧讲解走[记录维护](references/maintenance.md)。
 2. 先运行 `python3 skills/english-teaching/scripts/learning_records.py learn-round --dry-run --input -`。逐条核对 `possible_duplicates`。同义则改为旧 key，合并同一 ID 的输入后重新预检。不同义就保留独立 ID，说明区分依据。预检不计次数。
 3. 按 [README 的批量学习记录](../../README.md#批量学习记录) 补上 `expected_revision`、各条新笔记的 `notes` 和可显示的 `menu`，去掉 `--dry-run` 提交一次。已有笔记补讲走上文更新步骤。若只写记录，可改用 `batch-upsert --dry-run --input -` 后以 `batch-upsert --expected-revision <revision> --input -` 提交一次。遇到版本冲突重新查重。

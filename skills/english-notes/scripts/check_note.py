@@ -357,6 +357,13 @@ LIST_ITEM_RE = re.compile(r"^\s*(?:[-*+]\s+)")
 TABLE_ROW_RE = re.compile(r"<tr>\s*<td>(.*?)</td>\s*<td>(.*?)</td>\s*</tr>")
 DATE_SUFFIX_RE = re.compile(r"-\d{4}-\d{2}-\d{2}\.md$")
 RECORD_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage", "errors")
+# 「读音点不单独成篇」的机械兜底：目标知识点只列斜杠音标、去掉音标后找不到一个英文词，
+# 说明这篇讲的是读音规则本身（-ed / -s 读哪一档这类），而读音点要并入承载它的词条，
+# 判据在 english-teaching「记录本轮知识点」的「发音与读音不单独立记录」。errors 不查：
+# 那里允许只剩一次性证据的读音错误。
+IPA_TARGET_RE = re.compile(r"/[^/\s][^/]{0,30}/")
+IPA_HOST_CATEGORIES = ("vocabulary", "phrases", "grammar", "usage")
+TARGET_WORD_RE = re.compile(r"[A-Za-z]{3,}")
 SCORE_RE = re.compile(
     r"^(?:\d+(?:\.\d+)? / 10|\d+(?:\.\d+)? / 710(?:（无听力模拟折算分）)?|—|评分未保存（已放弃）)$"
 )
@@ -2185,6 +2192,19 @@ def check(path: Path) -> list[dict]:
             title_value = basic.get("目标知识点", "")
             if title_value in ("", "—"):
                 add(basic_line.get("目标知识点", h_table + 1), "`目标知识点` 必须写记录的 title，不能是 `—`")
+            if (
+                note_category in IPA_HOST_CATEGORIES
+                and title_value not in ("", "—")
+                and IPA_TARGET_RE.search(title_value)
+                and not TARGET_WORD_RE.search(IPA_TARGET_RE.sub(" ", title_value))
+            ):
+                add(
+                    basic_line.get("目标知识点", h_table + 1),
+                    f"`目标知识点` 只列了音标、没有承载它的英文词：读音点不单独成篇，"
+                    f"词尾 -ed / -s 读哪一档这类词一级音值并入承载它的词或短语记录"
+                    f"（判据见 english-teaching「记录本轮知识点」的「发音与读音不单独立记录」）；"
+                    f"当前为 `{title_value}`",
+                )
             review_count = basic.get("累计复习次数", "")
             if review_count and not REVIEW_COUNT_RE.match(review_count):
                 add(basic_line.get("累计复习次数", h_table + 1), f"`累计复习次数` 只能是数字或 `—`：当前为 `{review_count}`")

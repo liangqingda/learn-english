@@ -169,6 +169,10 @@ python3 skills/english-notes/scripts/note.py check --all [--fix]
 - `advisories` 与 `missing_notes` 同一档：故事 / 对话的句数、词数、段数、轮数与表格行数落在参考区间外时逐条列出
   （`section`、`metric`、`value`、`range`、`message`），只报告、不影响 `ok` 与退出码。落在区间外不返工拆段加句，
   在回复里用一句话说明这一段为什么更短或更长。
+- 读音类目标知识点是 issue 不是提示：`vocabulary` / `phrases` / `grammar` / `usage` 笔记的 `目标知识点` 只列了斜杠音标、
+  去掉音标后没有一个英文词时，报「读音点不单独成篇」——讲读音规则却写不出承载它的词，这条记录本身建错了，落点见
+  `skills/english-teaching/SKILL.md`「记录本轮知识点」的「发音与读音不单独立记录」。
+  校验器只兜读音这一种；分类判错本身（该进 `phrases` 却写成 `errors` 之类）判不了，靠那边的「写入前先判型」。
 - 同一节里还会出现 `metric: 讲解正文块`（`value` 为 0、不带 `range`）：文件级讲解型小节的 `**讲解要点**` 前面
   一个正文块都没有。它只是提示，因为校验器看不到聊天里展示过什么；但这一轮确实展示过表格 / 清单 / 正误对照时，
   这条就等于未交付，先补正文再留摘要。
