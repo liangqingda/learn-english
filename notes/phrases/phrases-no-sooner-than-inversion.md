@@ -52,7 +52,7 @@
 - No sooner had she opened the letter than her hands started shaking.（她刚一拆开信，手就开始发抖）
 - No sooner had the store opened than people started queuing outside.（店刚一开门，人们就在外面排起了队）
 
-复习历史：
+📜 **复习历史**：
 <!-- round-index -->
 - [2026-12-08 16:59 · 复习](#round-2026-12-08-1659)
 <!-- /round-index -->
@@ -116,7 +116,7 @@
   - "Could you grab me a coffee?" "Done already — here you go."（“能帮我拿杯咖啡吗？”“已经好了，给你。”）
 - 语域：`no sooner ... than` 与倒装式 `hardly ... when` 多见于书面叙事、新闻与故事；日常口语更常说 `as soon as`、`the moment`、`right after`
 
-复习历史：
+📜 **复习历史**：
 <!-- practice-index -->
 - [2026-12-11 20:38 · 复习](#practice-2026-12-11-2038-6da82f53-02)
 - [2026-12-08 17:17 · 复习](#practice-2026-12-08-1717-6da82f53-01)
